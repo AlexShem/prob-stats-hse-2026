@@ -107,7 +107,7 @@ $$
 :::
 
 ::: proof-fold
-Idea. The direct integral $\int_0^\infty x\,\lambda e^{-\lambda x}\,dx$ needs integration by parts, which we don't do. A route through Lecture 4 instead: cut time into short steps of length $h$, say one second, each with a customer with probability about $\lambda h$, independently. The number of steps until the first customer is $\operatorname{Geom}(\lambda h)$, with mean $1/(\lambda h)$ and variance $(1-\lambda h)/(\lambda h)^2$ (@thm-geom-moments). Multiply by the step length $h$ to get minutes (@thm-linear): the mean wait is $h\cdot\frac1{\lambda h}=\frac1\lambda$ and the variance is $h^2\cdot\frac{1-\lambda h}{(\lambda h)^2}=\frac{1-\lambda h}{\lambda^2}$, which gets closer and closer to $\frac1{\lambda^2}$ as the steps get shorter.
+Idea. The direct integral $\int_0^\infty x\,\lambda e^{-\lambda x}\,dx$ needs integration by parts, which we don't do. A route through Lecture 4 instead: cut time into short steps of length $h$ minutes, say $h=1/60$ of a minute (one second), each with a customer with probability about $\lambda h$, independently. The number of steps until the first customer is $\operatorname{Geom}(\lambda h)$, with mean $1/(\lambda h)$ and variance $(1-\lambda h)/(\lambda h)^2$ (@thm-geom-moments). Multiply by the step length $h$ to get minutes (@thm-linear): the mean wait is $h\cdot\frac1{\lambda h}=\frac1\lambda$ and the variance is $h^2\cdot\frac{1-\lambda h}{(\lambda h)^2}=\frac{1-\lambda h}{\lambda^2}$, which gets closer and closer to $\frac1{\lambda^2}$ as the steps get shorter.
 :::
 
 For Dina, $\lambda=0.3$: $\E[T]=1/0.3=10/3\approx3.33$ minutes, and the SD is also $3.33$ minutes. That matches the rate: 3 customers per 10 minutes is one customer every $10/3$ minutes on average. A common mistake is to write $\operatorname{Exp}(10/3)$, the mean in place of the rate. (SciPy does describe the exponential by its mean, `scale`$=1/\lambda$, which doesn't help.)
@@ -343,6 +343,8 @@ F(x_p)=\Prob(X\le x_p)=p .
 $$
 For $Z\sim\operatorname{N}(0,1)$ it is written $z_p$, so $\Phi(z_p)=p$. The quantile of level 0.5 is the **median**.
 :::
+
+There is exactly one such number for every distribution in this course (normal, exponential, uniform): where the density is positive, $F$ keeps rising and never stays flat, so it reaches the height $p$ at one single point.
 
 ::: {.callout-note title="How to read $x_p$ and $z_p$"}
 $x_p$ reads "x sub p" or "the p-quantile of X": the value with a share $p$ of the probability to its *left*. $z_{0.975}$ reads "z sub nought point nine seven five": the point with area 0.975 to its left under the standard bell, so area 0.025 to its right. From the table, $\Phi(1.96)=0.9750$, so $z_{0.975}=1.96$. Some books label quantiles by the area on the right instead; in this course the subscript is always the area on the left.

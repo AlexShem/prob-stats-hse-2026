@@ -4,7 +4,7 @@
 
 The table gives $\Phi(z)=\Prob(Z\le z)$, the area under the standard normal density to the left of $z$, for $Z\sim\operatorname{N}(0,1)$ (@def-std-normal).
 
-How to read it: the row gives $z$ to one decimal, the column adds the second decimal. For $\Phi(1.64)$ go to row 1.6, column 0.04, and read 0.9495. For a negative $z$ use the symmetry rule $\Phi(-z)=1-\Phi(z)$ (@eq-phi-symmetry): $\Phi(-1.64)=1-0.9495=0.0505$. For $z\ge3.5$, $\Phi(z)$ is 0.9998 or more; take it as 1.
+How to read it: the row gives $z$ to one decimal, the column adds the second decimal. For $\Phi(1.64)$ go to row 1.6, column 0.04, and read 0.9495. For a negative $z$ use the symmetry rule $\Phi(-z)=1-\Phi(z)$ (@eq-phi-symmetry): $\Phi(-1.64)=1-0.9495=0.0505$. For $z\ge3.5$, $\Phi(z)$ is above 0.9997, so for most purposes $\Phi(z)\approx1$.
 
 ```{python}
 #| echo: false
