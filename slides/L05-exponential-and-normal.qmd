@@ -511,7 +511,7 @@ ax.set_ylabel("area from 0 to b")
 ax.set_title(r"$\lambda = 0.3$", fontsize=13, loc="left")
 plt.tight_layout()
 ```
-[$e^{-\lambda b}$ gets as close to 0 as we like: $e^{-0.3\cdot50}\approx0.0000003$.]{.muted .small}
+[*Given:* $\lambda=0.3$ (Dina). The area $1-e^{-0.3b}$ creeps up to 1: $e^{-0.3\cdot50}\approx0.0000003$.]{.muted .small}
 :::
 ::::
 
@@ -1302,8 +1302,8 @@ plt.tight_layout()
 
 :::: {.columns}
 ::: {.column width="62%"}
-Take $a>0$. $Y=aX+b$: the bell gets $a$ times wider and shifts, so it is **$a$ times lower** (area 1):
-$$h(y)=\frac1a\,f\Big(\frac{y-b}{a}\Big)$$
+Take $a>0$, $Y=aX+b$. A thin strip of width $\Delta$ at $y$ comes from a strip of width $\Delta/a$ at $\frac{y-b}{a}$:
+$$h(y)\,\Delta\approx f\Big(\tfrac{y-b}{a}\Big)\frac{\Delta}{a}\;\Rightarrow\; h(y)=\frac1a\,f\Big(\frac{y-b}{a}\Big)$$
 
 . . .
 

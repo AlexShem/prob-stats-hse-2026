@@ -367,11 +367,11 @@ $$ {#eq-standardize}
 :::
 
 ::: proof
-Take $a>0$; for $a<0$ the same steps work, with the line flipped and $|a|$ in place of $a$. Multiplying by $a$ stretches the number line $a$ times, and adding $b$ shifts it. So the density of $Y=aX+b$ is the bell of $X$ stretched $a$ times sideways and moved along, and to keep the total area 1 it must also be $a$ times lower:
+Take $a>0$; for $a<0$ the same steps work, with the line flipped and $|a|$ in place of $a$. Let $h$ be the density of $Y=aX+b$ and $f$ the density of $X$. Over a short interval of width $\Delta$ the area under a density is almost a thin rectangle, height times width: $\Prob(y\le Y\le y+\Delta)\approx h(y)\,\Delta$. Now $Y$ lies between $y$ and $y+\Delta$ exactly when $X$ lies between $\frac{y-b}{a}$ and $\frac{y-b}{a}+\frac{\Delta}{a}$, a strip of width $\Delta/a$. The two probabilities are the same, so
 $$
-h(y)=\frac1a\,f\Big(\frac{y-b}{a}\Big),
+h(y)\,\Delta\approx f\Big(\frac{y-b}{a}\Big)\cdot\frac{\Delta}{a},\qquad\text{and so}\qquad h(y)=\frac1a\,f\Big(\frac{y-b}{a}\Big),
 $$
-where $h$ is the density of $Y$, $f$ the density of $X$, and $\frac{y-b}{a}$ is the value of $X$ that gives $Y=y$. Put in the bell formula of @def-normal and use $\frac{y-b}{a}-\mu=\frac{y-(a\mu+b)}{a}$:
+with "$\approx$" turning into "$=$" as $\Delta$ shrinks. In pictures: the bell of $X$ is stretched $a$ times sideways and moved by $b$, so it is $a$ times lower. Put in the bell formula of @def-normal and use $\frac{y-b}{a}-\mu=\frac{y-(a\mu+b)}{a}$:
 $$
 h(y)=\frac{1}{a\sigma\sqrt{2\pi}}\;e^{-\frac{(y-(a\mu+b))^2}{2a^2\sigma^2}} .
 $$
