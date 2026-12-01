@@ -11,8 +11,8 @@ Session numbers follow `admin/schedule.md`. Lecture N = one lecture day (usually
 | L1 | Sat 7 Nov (2 slots) | Experiments, sample space, events and set operations. Axioms and consequences. Classical probability. Counting: product rule, permutations, combinations. Geometric probability. | – (1.3 for counting) |
 | L2 | Wed 11 Nov (2) | Conditional probability, multiplication rule, independence of events (gambler's fallacy). Law of total probability, Bayes' theorem. | 2812–2846 |
 | L3 | Wed 18 Nov (2) | Discrete random variables: PMF, CDF, expectation and variance with their properties. Bernoulli, binomial. | 117–427, 429–530 |
-| L4 | Wed 25 Nov (2) | Geometric, hypergeometric, Poisson (and the Poisson approximation to the binomial). Continuous random variables: density, CDF, E and Var. Uniform, exponential, memorylessness. | 530–740 |
-| L5 | Wed 2 Dec (2) | Normal distribution: standardization, Φ tables, quantiles, the 3σ rule. Linear transformations of a random variable. | 740–1025 |
+| L4 | Wed 25 Nov (2) | Geometric, hypergeometric, Poisson (and the Poisson approximation to the binomial). Continuous random variables: density, CDF, E and Var. Uniform. | 530–692 |
+| L5 | Wed 2 Dec (2) | Exponential distribution, memorylessness. Normal distribution: standardization (linear transformations), Φ table (book appendix), quantiles, the 3σ rule. | 693–1025 |
 | L6 | Wed 9 Dec (2) | Joint distributions (discrete tables): marginals, conditionals, independence of random variables. Covariance, correlation, variance of a sum. Two-asset portfolio. | – |
 | L7 | Wed 16 Dec (1 slot) | Markov and Chebyshev inequalities, LLN, CLT, normal approximation to the binomial with continuity correction. | 1027–1393 |
 
@@ -22,7 +22,7 @@ Session numbers follow `admin/schedule.md`. Lecture N = one lecture day (usually
 | S2 | 21 Nov | L2: conditional probability, total probability, Bayes | – |
 | S3 | 27 Nov | L3: discrete random variables, E, Var, binomial | 2.2–2.5, 1.7, 3.3 |
 | S4 | 28 Nov | L4 (discrete part): geometric, hypergeometric, Poisson | 1.8, 3.9, 3.11, 6.2, 6.3 |
-| S5 | 3 Dec | L4 (continuous part): densities, uniform, exponential | 1.10, 3.12, 3.14 |
+| S5 | 3 Dec | L4 (continuous part) and L5 (exponential): densities, uniform, exponential | 1.10, 3.12, 3.14 |
 | S6 | 5 Dec | L5: normal | 1.9, 3.15, 3.16, bank example 798 |
 | S7 | 10 Dec | L6: joint tables, covariance, correlation | – |
 | S8 | 12 Dec | L6: variance of sums, portfolio, review of L3–L6 | 6.1 |
@@ -50,7 +50,7 @@ All eight topics are in. If module 3 has fewer lecture days than topics, items 1
 
 ## Decisions
 
-- Audience (Nov 2026): first-year students, weaker in maths than planned (CLAUDE.md, "This class"). From L03 on, fewer examples per lecture and every new notation explained. L4 needs a short refresher on integrals before the first density, which makes the L4 row heavy: decide what moves (e.g. hypergeometric to S4 only, or exponential to L5) before writing L4.
+- Audience (Nov 2026): first-year students, weaker in maths than planned (CLAUDE.md, "This class"). From L03 on, fewer examples per lecture and every new notation explained. L4 needs a short refresher on integrals before the first density, which makes the L4 row heavy: decide what moves (e.g. hypergeometric to S4 only, or exponential to L5) before writing L4. Decided (Nov 2026): the exponential and memorylessness moved to L5; the hypergeometric stays in L4 as a short section, with no S4 problem.
 
 - Quizzes: 4 online quizzes in module 2 and 4 in module 3 (5% each block). Dates and topics not fixed yet. Drafted privately in `assessment/quizzes/`.
 - No homework.
