@@ -1,0 +1,39 @@
+# Normal table {#sec-normal-table}
+
+{{< include ../_shared/_macros.qmd >}}
+
+The table gives $\Phi(z)=\Prob(Z\le z)$, the area under the standard normal density to the left of $z$, for $Z\sim\operatorname{N}(0,1)$ (@def-std-normal).
+
+How to read it: the row gives $z$ to one decimal, the column adds the second decimal. For $\Phi(1.64)$ go to row 1.6, column 0.04, and read 0.9495. For a negative $z$ use the symmetry rule $\Phi(-z)=1-\Phi(z)$ (@eq-phi-symmetry): $\Phi(-1.64)=1-0.9495=0.0505$. For $z\ge3.5$, $\Phi(z)$ is 0.9998 or more; take it as 1.
+
+```{python}
+#| echo: false
+#| output: asis
+# Generated with scipy, so the table cannot contain typos.
+from scipy.stats import norm
+
+cols = [j / 100 for j in range(10)]
+rows = [i / 10 for i in range(35)]
+cell = lambda r, c: f"{norm.cdf(round(r + c, 2)):.4f}"
+
+# HTML: a pipe table.
+print('::: {.content-visible unless-format="pdf"}\n')
+print("| $z$ | " + " | ".join(f"{c:.2f}" for c in cols) + " |")
+print("|:--|" + "|".join([":-:"] * 10) + "|")
+for r in rows:
+    print(f"| **{r:.1f}** | " + " | ".join(cell(r, c) for c in cols) + " |")
+print("\n:::\n")
+
+# PDF: a compact LaTeX tabular, so it fits the narrow lecturer copy on one page.
+print('::: {.content-visible when-format="pdf"}\n')
+print("```{=latex}")
+print(r"\begin{center}\footnotesize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.0}")
+print(r"\begin{tabular}{c|" + "c" * 10 + "}")
+print(r"$z$ & " + " & ".join(f"{c:.2f}" for c in cols) + r" \\ \hline")
+for i, r in enumerate(rows):
+    sep = r" \\[2pt]" if i % 5 == 4 else r" \\"
+    print(rf"\textbf{{{r:.1f}}} & " + " & ".join(cell(r, c) for c in cols) + sep)
+print(r"\end{tabular}\end{center}")
+print("```\n")
+print(":::")
+```
