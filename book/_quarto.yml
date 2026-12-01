@@ -20,6 +20,7 @@ book:
         - lectures/L02-conditional-probability.qmd
         - lectures/L03-discrete-random-variables.qmd
         - lectures/L04-poisson-and-continuous.qmd
+        - lectures/L05-exponential-and-normal.qmd
     - part: "Seminars"
       chapters:
         - seminars/S01-counting.qmd
@@ -28,6 +29,7 @@ book:
         - seminars/S04-geometric-poisson.qmd
   appendices:
     - schedule.qmd
+    - normal-table.qmd
 
 # Seminars whose solutions students can see (by number prefix). Add one after each seminar.
 solutions-released: [S01, S02]
