@@ -10,7 +10,7 @@
 
 Dina's parcel pickup point in Perm, from Lecture 4, gets on average 3 customers per 10 minutes on weekday afternoons. They come one at a time and don't coordinate. The key-cutting man who shares the room has offered Dina a coffee from the café across the road, and she wants to step out for 5 minutes. What is the chance that nobody comes while she is away?
 
-Lecture 4 can already answer that: the count in 5 minutes is $\operatorname{Pois}(1.5)$, and "nobody" has probability $e^{-1.5}\approx0.223$. But behind it sits a question about time: *how long* until the next customer walks in? That is a measurement, so it needs a density. After the break comes the second density of the day, the normal bell curve, which runs through the whole of module 3.
+Lecture 4 can already answer that: the count in 5 minutes is $\operatorname{Pois}(1.5)$, and "nobody" has probability $e^{-1.5}\approx0.223$. But behind it sits a question about time: *how long* until the next customer walks in? That is a measurement, so it needs a density.
 
 ::: lecturer
 Timing. Slot 1: 0:00–0:15 Dina, from the count to the wait; 0:15–0:35 the $e^{ax}$ row, Def 5.1, Ex 5.1 with Fig 5.1; 0:35–0:50 Thm 5.1; 0:50–1:15 memorylessness, Ex 5.2, gambler's fallacy; 5 min slack. Break. Slot 2: 0:00–0:15 Zhanna, Def 5.2, Fig 5.2; 0:15–0:45 $Z$, $\Phi$, the table, Thm 5.4, Ex 5.3; 0:45–1:05 quantiles, Ex 5.4; 1:05–1:20 3σ rule.
@@ -168,7 +168,7 @@ $$
 :::
 
 ::: {.callout-note title="How to read $\operatorname{N}(\mu,\sigma^2)$ and the bell formula"}
-$X\sim\operatorname{N}(\mu,\sigma^2)$ reads "X is normal with mean mu and variance sigma squared". The second number is the **variance**, not the SD. Zhanna's fill weight is $X\sim\operatorname{N}(256,\,4^2)$, which can also be written $\operatorname{N}(256,\,16)$: mean 256 g, SD $\sigma=\sqrt{16}=4$ g. Taking $\operatorname{N}(256,16)$ to mean "SD 16" is the classic mistake. (Some books and SciPy put the SD second. In this course it is always the variance.)
+$X\sim\operatorname{N}(\mu,\sigma^2)$ reads "X is normal with mean mu and variance sigma squared". The second number is the *variance*, not the SD. Zhanna's fill weight is $X\sim\operatorname{N}(256,\,4^2)$, which can also be written $\operatorname{N}(256,\,16)$: mean 256 g, SD $\sigma=\sqrt{16}=4$ g. Taking $\operatorname{N}(256,16)$ to mean "SD 16" is the classic mistake. (Some books and SciPy put the SD second. In this course it is always the variance.)
 
 The formula is only there to be recognised; we never integrate it by hand. Its parts: $\pi\approx3.1416$ as at school, $\sqrt{2\pi}\approx2.5066$, and $e$ to the power $-\frac{(x-\mu)^2}{2\sigma^2}$, which is 1 at $x=\mu$ and falls towards 0 on both sides. One instance: Zhanna's density at its peak $x=256$ is $f(256)=\frac{1}{4\cdot2.5066}\cdot e^{0}\approx0.0997$ per gram.
 :::
