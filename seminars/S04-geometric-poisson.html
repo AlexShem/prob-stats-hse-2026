@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -191,6 +226,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Counting events and measuring time</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L05-exponential-and-normal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Waiting times and the normal curve</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -243,6 +284,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Schedule</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../normal-table.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Normal table</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
     </ul>
@@ -289,7 +336,7 @@ window.Quarto = {
 
 
 <div class="chapter-downloads">
-<p><a href="../pdf/S04-geometric-poisson.pdf">PDF</a> · Solutions appear here after the seminar.</p>
+<p><a href="../pdf/S04-geometric-poisson.pdf">PDF</a></p>
 </div>
 <!-- Math macros for HTML/revealjs (MathJax). PDF gets the same ones from _shared/preamble.tex. Keep both in sync. -->
 <div class="hidden">
@@ -313,6 +360,44 @@ window.Quarto = {
 <li>Find the probability that Fatima needs more than 5 guests to get her first yes.</li>
 <li>How many guests does she need on average to get the first yes?</li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><em>The variable:</em> <span class="math inline">\(X\)</span> = the number of the guest who gives the first yes, counting from the start of the shift. Number of trials fixed? No: Fatima keeps asking until somebody says yes. The success is a yes, with <span class="math inline">\(p=0.15\)</span> for every guest, and the guests are independent. So <span class="math inline">\(X\sim\operatorname{Geom}(0.15)\)</span>.</p>
+<ol type="a">
+<li><p><span class="math inline">\(X\)</span> can be <span class="math inline">\(1,2,3,\dots\)</span>, with no largest value (<a href="../lectures/L04-poisson-and-continuous.html#def-geom-dist" class="quarto-xref">Definition&nbsp;<span>4.1</span></a>). <span class="math inline">\(X\sim\operatorname{Geom}(0.15)\)</span>.</p></li>
+<li><p><span class="math inline">\(X=3\)</span> means: no, no, yes. A guest says no with probability <span class="math inline">\(1-0.15=0.85\)</span>. The guests are independent, so we multiply along the path (<a href="../lectures/L02-conditional-probability.html#def-mutual" class="quarto-xref">Definition&nbsp;<span>2.3</span></a>): <span class="math display">\[
+\Prob(X=3)=0.85\cdot0.85\cdot0.15=0.7225\cdot0.15\approx0.108 .
+\]</span> This is <a href="../lectures/L04-poisson-and-continuous.html#eq-geom-pmf" class="quarto-xref">Equation&nbsp;<span>4.1</span></a> with <span class="math inline">\(p=0.15\)</span> and <span class="math inline">\(k=3\)</span>: <span class="math inline">\((1-0.15)^{3-1}\cdot0.15=0.85^2\cdot0.15\)</span>.</p></li>
+<li><p>“More than 5 guests needed” is the event <span class="math inline">\(\{X&gt;5\}\)</span>: the first 5 guests all say no. What happens after guest 5 doesn’t matter. So <span class="math display">\[
+\Prob(X&gt;5)=0.85^5=0.85\cdot0.85\cdot0.85\cdot0.85\cdot0.85\approx0.444 .
+\]</span> (Step by step: <span class="math inline">\(0.85^2=0.7225\)</span>, <span class="math inline">\(0.85^4=0.7225^2\approx0.5220\)</span>, <span class="math inline">\(0.85^5\approx0.5220\cdot0.85\approx0.444\)</span>.) On about 44% of shifts the first five guests all say no.</p></li>
+<li><p>By <a href="../lectures/L04-poisson-and-continuous.html#thm-geom-moments" class="quarto-xref">Theorem&nbsp;<span>4.1</span></a>, <span class="math display">\[
+\E[X]=\frac1p=\frac1{0.15}\approx6.67\text{ guests}.
+\]</span> Another way to read it: 15 yeses per 100 guests is one yes per <span class="math inline">\(100/15\approx6.67\)</span> guests.</p></li>
+</ol>
+<div id="93e7fcff" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>upgrade <span class="op">=</span> stats.geom(<span class="fl">0.15</span>)       <span class="co"># X ~ Geom(0.15); scipy also counts from 1</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(X = 3) = </span><span class="sc">{</span>upgrade<span class="sc">.</span>pmf(<span class="dv">3</span>)<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(X &gt; 5) = </span><span class="sc">{</span>upgrade<span class="sc">.</span>sf(<span class="dv">5</span>)<span class="sc">:.3f}</span><span class="ss">"</span>)           <span class="co"># sf(k) means P(X &gt; k)</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"E[X] = </span><span class="sc">{</span>upgrade<span class="sc">.</span>mean()<span class="sc">:.2f}</span><span class="ss"> guests"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>P(X = 3) = 0.108
+P(X &gt; 5) = 0.444
+E[X] = 6.67 guests</code></pre>
+</div>
+</div>
+</div>
+</div>
 <!-- adapted from sources/Модули_1_2_новые.md, task 1.8, line 93 -->
 </section>
 <section id="problem-2" class="level2 unnumbered">
@@ -324,6 +409,46 @@ window.Quarto = {
 <li>Find the probability of at least 2 calls in that hour.</li>
 <li>Let <span class="math inline">\(Y\)</span> be the number of calls between 19:00 and 19:30. Write <span class="math inline">\(Y\sim\dots\)</span> and find the probability of no call in those 30 minutes.</li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><em>The variable:</em> <span class="math inline">\(X\)</span> = the number of calls in one hour, 19:00 to 20:00. Number of trials fixed? No, and there is no upper limit. One call at a time, independent of each other, a steady average of 5 per hour. So <span class="math inline">\(X\sim\operatorname{Pois}(5)\)</span> (<a href="../lectures/L04-poisson-and-continuous.html#def-poisson" class="quarto-xref">Definition&nbsp;<span>4.3</span></a>), with <span class="math inline">\(\lambda=5\)</span>.</p>
+<ol type="a">
+<li><p>On the calculator, <span class="math inline">\(e^{-5}\approx0.006738\)</span>. By <a href="../lectures/L04-poisson-and-continuous.html#eq-pois-pmf" class="quarto-xref">Equation&nbsp;<span>4.2</span></a> with <span class="math inline">\(\lambda=5\)</span> and <span class="math inline">\(k=1\)</span>: <span class="math display">\[
+\Prob(X=1)=e^{-5}\cdot\frac{5^1}{1!}=e^{-5}\cdot\frac51=5\cdot0.006738\approx0.034 .
+\]</span></p></li>
+<li><p>“At least 2” means 2, 3, 4, … with no last value, so use the complement rule (<a href="../lectures/L01-probability-basics.html#thm-consequences" class="quarto-xref">Theorem&nbsp;<span>1.2</span></a>). The opposite of “at least 2” is “0 or 1”. With <span class="math inline">\(5^0=1\)</span> and <span class="math inline">\(0!=1\)</span>, <span class="math display">\[
+\Prob(X=0)=e^{-5}\cdot\frac{5^0}{0!}=e^{-5}\approx0.0067,
+\]</span> and so <span class="math display">\[
+\Prob(X\ge2)=1-\big[\Prob(X=0)+\Prob(X=1)\big]=1-e^{-5}(1+5)=1-6\cdot0.006738\approx1-0.040=0.960 .
+\]</span></p></li>
+<li><p><span class="math inline">\(\lambda\)</span> goes with the interval. 5 calls per hour is <span class="math inline">\(5/2=2.5\)</span> calls per 30 minutes, so <span class="math inline">\(Y\sim\operatorname{Pois}(2.5)\)</span>. Then <span class="math display">\[
+\Prob(Y=0)=e^{-2.5}\cdot\frac{2.5^0}{0!}=e^{-2.5}\approx0.082 .
+\]</span> If you keep <span class="math inline">\(\lambda=5\)</span> for the half hour, you get <span class="math inline">\(e^{-5}\approx0.0067\)</span>, more than ten times too small.</p></li>
+</ol>
+<div id="3f8420b0" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>calls_hour <span class="op">=</span> stats.poisson(<span class="dv">5</span>)        <span class="co"># X ~ Pois(5), one hour</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>calls_half <span class="op">=</span> stats.poisson(<span class="fl">2.5</span>)      <span class="co"># Y ~ Pois(2.5), 30 minutes</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(X = 1)  = </span><span class="sc">{</span>calls_hour<span class="sc">.</span>pmf(<span class="dv">1</span>)<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(X &gt;= 2) = </span><span class="sc">{</span><span class="dv">1</span> <span class="op">-</span> calls_hour<span class="sc">.</span>cdf(<span class="dv">1</span>)<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(Y = 0)  = </span><span class="sc">{</span>calls_half<span class="sc">.</span>pmf(<span class="dv">0</span>)<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>P(X = 1)  = 0.034
+P(X &gt;= 2) = 0.960
+P(Y = 0)  = 0.082</code></pre>
+</div>
+</div>
+</div>
+</div>
 <!-- built on sources/Модули_1_2_новые.md, task 3.8, line 930 -->
 </section>
 <section id="problem-3" class="level2 unnumbered">
@@ -347,6 +472,35 @@ window.Quarto = {
 <li>Find the two mistakes in his expected value.</li>
 <li>Give the correct answer, one number. Is the last sentence of his answer a good argument?</li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li><p>The success is the event we wait for: a defective charger. “Success” is only a label and does not mean good news. So <span class="math inline">\(p=0.05\)</span> and <span class="math inline">\(X\sim\operatorname{Geom}(0.05)\)</span> (<a href="../lectures/L04-poisson-and-continuous.html#def-geom-dist" class="quarto-xref">Definition&nbsp;<span>4.1</span></a>).</p></li>
+<li><p><span class="math inline">\(X=1\)</span> means the first charger is defective, so <span class="math inline">\(\Prob(X=1)\)</span> should be <span class="math inline">\(0.05\)</span>. Kirill’s formula gives <span class="math inline">\((1-0.05)^1=0.95\)</span>. He dropped the success: the PMF is <span class="math inline">\((1-p)^{k-1}p\)</span>, that is <span class="math inline">\(k-1\)</span> failures and then one success (<a href="../lectures/L04-poisson-and-continuous.html#eq-geom-pmf" class="quarto-xref">Equation&nbsp;<span>4.1</span></a>). His <span class="math inline">\((1-p)^k\)</span> is a different number, <span class="math inline">\(\Prob(X&gt;k)\)</span>, the probability that the first <span class="math inline">\(k\)</span> chargers are all good.</p></li>
+<li><p>First mistake: the mean of <span class="math inline">\(\operatorname{Geom}(p)\)</span> is <span class="math inline">\(1/p\)</span>, not <span class="math inline">\(p\)</span> (<a href="../lectures/L04-poisson-and-continuous.html#thm-geom-moments" class="quarto-xref">Theorem&nbsp;<span>4.1</span></a>). Second mistake: when the answer looked strange, he changed the model to get a nicer number. With <span class="math inline">\(p=0.95\)</span> he computed the average wait for the first <em>good</em> charger, which answers a different question. A strange answer is a signal to check the formula, not to change the data.</p></li>
+<li><p><span class="math inline">\(\E[X]=1/0.05=20\)</span> chargers. The last sentence mixes up the most likely value with the mean. <span class="math inline">\(X=1\)</span> is indeed the most likely value, since every bar of the PMF is 0.95 times the one before it (as in <a href="../lectures/L04-poisson-and-continuous.html#fig-geom-pmf" class="quarto-xref">Figure&nbsp;<span>4.1</span></a>). But the bars fall slowly, and the long waits pull the mean up to 20. In the lecture, Marat’s most likely value was also 1 and his mean was 2.5.</p></li>
+</ol>
+<div id="66c13dd0" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>first_defect <span class="op">=</span> stats.geom(<span class="fl">0.05</span>)                  <span class="co"># X ~ Geom(0.05)</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(X = 1) = </span><span class="sc">{</span>first_defect<span class="sc">.</span>pmf(<span class="dv">1</span>)<span class="sc">:.2f}</span><span class="ss">, Kirill's formula gives </span><span class="sc">{</span><span class="fl">0.95</span><span class="op">**</span><span class="dv">1</span><span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"E[X] = </span><span class="sc">{</span>first_defect<span class="sc">.</span>mean()<span class="sc">:.0f}</span><span class="ss"> chargers"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>P(X = 1) = 0.05, Kirill's formula gives 0.95
+E[X] = 20 chargers</code></pre>
+</div>
+</div>
+</div>
+</div>
 <!-- adapted from sources/Модули_1_2_новые.md, line 4034 (Poisson, from one to four events) and task 3.11, line 957 -->
 </section>
 <section id="problem-4" class="level2 unnumbered">
@@ -363,6 +517,54 @@ window.Quarto = {
 <li>The probability of no order in 10 minutes is <span class="math inline">\(e^{-6}\approx0.0025\)</span>.</li>
 <li>The probability of no order in 10 minutes is <span class="math inline">\(2e^{-3}\approx0.100\)</span>, twice the probability of no order in 5 minutes.</li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><em>The variable:</em> <span class="math inline">\(X\)</span> = the number of orders in one 5-minute stretch. No fixed number of trials; one at a time, independent, on average 3 per 5 minutes. So <span class="math inline">\(X\sim\operatorname{Pois}(3)\)</span>, <span class="math inline">\(\lambda=3\)</span>.</p>
+<ol type="a">
+<li><p>“From 1 to 4, both ends included” is the event <span class="math inline">\(\{1\le X\le4\}\)</span>. It contains the values 1, 2, 3 and 4, but not 0 and not 5. By <a href="../lectures/L04-poisson-and-continuous.html#eq-pois-pmf" class="quarto-xref">Equation&nbsp;<span>4.2</span></a> with <span class="math inline">\(\lambda=3\)</span>: <span class="math display">\[
+\begin{aligned}
+\Prob(X=1)&amp;=e^{-3}\cdot\frac{3^1}{1!}=e^{-3}\cdot\frac31=3e^{-3},\\
+\Prob(X=2)&amp;=e^{-3}\cdot\frac{3^2}{2!}=e^{-3}\cdot\frac92=4.5e^{-3},\\
+\Prob(X=3)&amp;=e^{-3}\cdot\frac{3^3}{3!}=e^{-3}\cdot\frac{27}6=4.5e^{-3},\\
+\Prob(X=4)&amp;=e^{-3}\cdot\frac{3^4}{4!}=e^{-3}\cdot\frac{81}{24}=3.375e^{-3}.
+\end{aligned}
+\]</span> Add them, taking <span class="math inline">\(e^{-3}\)</span> out of the sum: <span class="math display">\[
+\Prob(1\le X\le4)=(3+4.5+4.5+3.375)\,e^{-3}=15.375\,e^{-3}\approx15.375\cdot0.04979\approx0.7655 .
+\]</span> So about 77% of Friday 5-minute stretches bring 1 to 4 orders. (With <span class="math inline">\(e^{-3}\)</span> rounded to 0.0498 you get 0.766; the last digit depends on how much you round.) Watch the ends: leaving out <span class="math inline">\(X=1\)</span> would lose <span class="math inline">\(3e^{-3}\approx0.149\)</span>, and leaving out <span class="math inline">\(X=4\)</span> would lose <span class="math inline">\(3.375e^{-3}\approx0.168\)</span>.</p></li>
+<li></li>
+</ol>
+<ol type="1">
+<li>True. 15 minutes is three 5-minute stretches, so the count in 15 minutes is <span class="math inline">\(\operatorname{Pois}(3\cdot3)=\operatorname{Pois}(9)\)</span>, and its mean is <span class="math inline">\(\lambda=9\)</span> (<a href="../lectures/L04-poisson-and-continuous.html#thm-poisson-moments" class="quarto-xref">Theorem&nbsp;<span>4.3</span></a>).</li>
+<li>False. For <span class="math inline">\(\operatorname{Pois}(3)\)</span> the variance is <span class="math inline">\(\lambda=3\)</span> as well (<a href="../lectures/L04-poisson-and-continuous.html#thm-poisson-moments" class="quarto-xref">Theorem&nbsp;<span>4.3</span></a>). 9 is <span class="math inline">\(3^2\)</span>, the square of the mean. The SD is <span class="math inline">\(\sqrt3\approx1.73\)</span> orders.</li>
+<li>True. In 10 minutes <span class="math inline">\(\lambda=2\cdot3=6\)</span>, and <span class="math inline">\(\Prob(\text{no order})=e^{-6}\cdot6^0/0!=e^{-6}\approx0.0025\)</span>.</li>
+<li>False. Doubling the interval doubles <span class="math inline">\(\lambda\)</span>, from 3 to 6; it does not double the probability. Statement 3 has the right number, and 0.100 is forty times too big. The same method for 105 minutes (21 stretches of 5) would give <span class="math inline">\(21\cdot0.0498\approx1.05\)</span>, more than 1, which no probability can be. (No order in 10 minutes means no order in the first 5 and none in the next 5; these are independent, so the probabilities multiply: <span class="math inline">\(e^{-3}\cdot e^{-3}=e^{-6}\)</span>, as in statement 3.)</li>
+</ol>
+<div id="896611e3" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>orders_5 <span class="op">=</span> stats.poisson(<span class="dv">3</span>)                      <span class="co"># X ~ Pois(3), 5 minutes</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co"># cdf(4) - cdf(0) is P(0 &lt; X &lt;= 4), the same event as 1 &lt;= X &lt;= 4</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(1 &lt;= X &lt;= 4) = </span><span class="sc">{</span>orders_5<span class="sc">.</span>cdf(<span class="dv">4</span>) <span class="op">-</span> orders_5<span class="sc">.</span>cdf(<span class="dv">0</span>)<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"mean in 15 min = </span><span class="sc">{</span>stats<span class="sc">.</span>poisson(<span class="dv">9</span>)<span class="sc">.</span>mean()<span class="sc">:.0f}</span><span class="ss">, variance in 5 min = </span><span class="sc">{</span>orders_5<span class="sc">.</span>var()<span class="sc">:.0f}</span><span class="ss">"</span>)</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(no order in 10 min) = </span><span class="sc">{</span>stats<span class="sc">.</span>poisson(<span class="dv">6</span>)<span class="sc">.</span>pmf(<span class="dv">0</span>)<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"2 * P(no order in 5 min) = </span><span class="sc">{</span><span class="dv">2</span> <span class="op">*</span> orders_5<span class="sc">.</span>pmf(<span class="dv">0</span>)<span class="sc">:.4f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>P(1 &lt;= X &lt;= 4) = 0.7655
+mean in 15 min = 9, variance in 5 min = 3
+P(no order in 10 min) = 0.0025
+2 * P(no order in 5 min) = 0.0996</code></pre>
+</div>
+</div>
+</div>
+</div>
 <!-- L04 Exercise 3 (Krasnodar bookshop), same data; part (c) is new -->
 </section>
 <section id="problem-5" class="level2 unnumbered">
@@ -374,6 +576,48 @@ window.Quarto = {
 <li>Find, approximately, the probability that no parcel is lost in a week, and the probability that at most 2 parcels are lost.</li>
 <li>The shop tries a cheaper courier firm, which loses each parcel with probability 0.03, ten times as often. With 1,000 parcels a week, is the rule of thumb still met?</li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><em>The variable:</em> <span class="math inline">\(X\)</span> = the number of the 1,000 parcels that are lost in a week. Number of trials fixed? Yes, <span class="math inline">\(n=1000\)</span>. Each parcel is lost or not, with the same <span class="math inline">\(p=0.003\)</span>, independently. So <span class="math inline">\(X\sim\operatorname{Bin}(1000,\,0.003)\)</span> exactly (<a href="../lectures/L03-discrete-random-variables.html#def-binomial" class="quarto-xref">Definition&nbsp;<span>3.7</span></a>).</p>
+<ol type="a">
+<li>The rule of <a href="../lectures/L04-poisson-and-continuous.html#thm-poisson-approx" class="quarto-xref">Theorem&nbsp;<span>4.2</span></a>: <span class="math inline">\(n=1000\ge100\)</span>, yes; <span class="math inline">\(np=1000\cdot0.003=3\le10\)</span>, yes. So <span class="math inline">\(X\approx\operatorname{Pois}(3)\)</span>, with <span class="math inline">\(\lambda=np=3\)</span>.</li>
+</ol>
+<p>Why bother? The exact binomial needs numbers like <span class="math inline">\(0.997^{1000}\)</span>, and for <span class="math inline">\(k=2\)</span> also <span class="math inline">\(\binom{1000}{2}=499{,}500\)</span>. The Poisson needs only <span class="math inline">\(e^{-3}\approx0.0498\)</span> and small factorials.</p>
+<ol start="2" type="a">
+<li><p>By <a href="../lectures/L04-poisson-and-continuous.html#eq-pois-pmf" class="quarto-xref">Equation&nbsp;<span>4.2</span></a> with <span class="math inline">\(\lambda=3\)</span>: <span class="math display">\[
+\Prob(X=0)\approx e^{-3}\cdot\frac{3^0}{0!}=e^{-3}\approx0.050 .
+\]</span> “At most 2” is <span class="math inline">\(\{X\le2\}\)</span>, the values 0, 1 and 2: <span class="math display">\[
+\Prob(X\le2)\approx e^{-3}\Big(\frac{3^0}{0!}+\frac{3^1}{1!}+\frac{3^2}{2!}\Big)=e^{-3}(1+3+4.5)=8.5\cdot0.0498\approx0.423 .
+\]</span> The exact binomial values (from Python) are 0.0496 and 0.4229, so the shortcut is off by less than 0.001. In about one week in 20 no parcel is lost, and in about 42% of weeks at most 2 are lost.</p></li>
+<li><p>Now <span class="math inline">\(np=1000\cdot0.03=30\)</span>, which is more than 10. The rule is not met, so we don’t use the Poisson shortcut here; Python computes the binomial exactly if we need it. With 30 lost parcels a week, losing a parcel is no longer a rare event. The shop has a courier problem before it has a probability problem.</p></li>
+</ol>
+<div id="3ec54152" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>n_parcels, p_lost <span class="op">=</span> <span class="dv">1000</span>, <span class="fl">0.003</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>exact <span class="op">=</span> stats.binom(n_parcels, p_lost)           <span class="co"># X ~ Bin(1000, 0.003)</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>approx <span class="op">=</span> stats.poisson(n_parcels <span class="op">*</span> p_lost)       <span class="co"># Pois(3)</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"n*p = </span><span class="sc">{</span>n_parcels <span class="op">*</span> p_lost<span class="sc">:.0f}</span><span class="ss">"</span>)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(X = 0):  binomial </span><span class="sc">{</span>exact<span class="sc">.</span>pmf(<span class="dv">0</span>)<span class="sc">:.4f}</span><span class="ss">, Poisson </span><span class="sc">{</span>approx<span class="sc">.</span>pmf(<span class="dv">0</span>)<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(X &lt;= 2): binomial </span><span class="sc">{</span>exact<span class="sc">.</span>cdf(<span class="dv">2</span>)<span class="sc">:.4f}</span><span class="ss">, Poisson </span><span class="sc">{</span>approx<span class="sc">.</span>cdf(<span class="dv">2</span>)<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"cheaper courier: n*p = </span><span class="sc">{</span>n_parcels <span class="op">*</span> <span class="fl">0.03</span><span class="sc">:.0f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>n*p = 3
+P(X = 0):  binomial 0.0496, Poisson 0.0498
+P(X &lt;= 2): binomial 0.4229, Poisson 0.4232
+cheaper courier: n*p = 30</code></pre>
+</div>
+</div>
+</div>
+</div>
 <!-- adapted from sources/Модули_1_2_новые.md, task 6.2, line 4576 -->
 </section>
 <section id="problem-6" class="level2 unnumbered">
@@ -404,6 +648,47 @@ window.Quarto = {
 <li>Name the distribution of <span class="math inline">\(X\)</span>. Find <span class="math inline">\(\E[X]\)</span>, <span class="math inline">\(\Var(X)\)</span> and <span class="math inline">\(\operatorname{SD}(X)\)</span>.</li>
 <li>Yegor’s manager asks: “On average, how many lights does he get through before his first stop?” Find this number. Does the variance change if we count the lights he gets through instead of <span class="math inline">\(X\)</span>?</li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li><p>Yegor’s arrival moment can be anywhere in the 60-second cycle, all moments with the same chance. That is Lecture 1’s geometric probability on a segment (<a href="../lectures/L01-probability-basics.html#def-geometric" class="quarto-xref">Definition&nbsp;<span>1.9</span></a>): the probability is the length of the “stop” part divided by 60. The stop part is the yellow after green (3 s) plus the red (12 s), <span class="math inline">\(3+12=15\)</span> seconds; the yellow after red does not count. So <span class="math display">\[
+p=\frac{15}{60}=0.25 .
+\]</span> Careful with the name. The “geometric” in (a) is about lengths (<a href="../lectures/L01-probability-basics.html#def-geometric" class="quarto-xref">Definition&nbsp;<span>1.9</span></a>). The geometric <em>distribution</em> in (b) is about waiting for a first success (<a href="../lectures/L04-poisson-and-continuous.html#def-geom-dist" class="quarto-xref">Definition&nbsp;<span>4.1</span></a>). Same word, two different things, as Lecture 4 warned.</p></li>
+<li><p><em>The variable:</em> <span class="math inline">\(X\)</span> = the number of the light at which Yegor first stops. Number of trials fixed? No: he drives on until the first stop. Each light is a trial, a stop is the success (not good news for Yegor), with the same <span class="math inline">\(p=0.25\)</span> at every light, independently. So <span class="math inline">\(X\sim\operatorname{Geom}(0.25)\)</span>. By <a href="../lectures/L04-poisson-and-continuous.html#thm-geom-moments" class="quarto-xref">Theorem&nbsp;<span>4.1</span></a>, <span class="math display">\[
+\E[X]=\frac1{0.25}=4,\qquad \Var(X)=\frac{1-0.25}{0.25^2}=\frac{0.75}{0.0625}=12,\qquad \operatorname{SD}(X)=\sqrt{12}\approx3.46\text{ lights}.
+\]</span> The SD is almost as large as the mean: some mornings Yegor stops at the first light, some mornings he gets through ten.</p></li>
+<li><p>If the first stop is at light number <span class="math inline">\(X\)</span>, Yegor got through the <span class="math inline">\(X-1\)</span> lights before it. So the manager is asking for <span class="math inline">\(\E[X-1]\)</span>. By <a href="../lectures/L03-discrete-random-variables.html#thm-linear" class="quarto-xref">Theorem&nbsp;<span>3.3</span></a> with <span class="math inline">\(a=1\)</span> and <span class="math inline">\(b=-1\)</span>, <span class="math display">\[
+\E[X-1]=\E[X]-1=4-1=3\text{ lights},\qquad \Var(X-1)=1^2\cdot\Var(X)=12 .
+\]</span> The variance stays 12, because subtracting 1 moves every value by the same amount. This is the “count the failures” convention that some books use (Lecture 4, after <a href="../lectures/L04-poisson-and-continuous.html#eq-geom-pmf" class="quarto-xref">Equation&nbsp;<span>4.1</span></a>). We count trials including the success, so read the question: “the light where he stops” has mean 4, “the lights he gets through” has mean 3.</p></li>
+</ol>
+<p>The simulation picks 100,000 random arrival moments in the cycle to check <span class="math inline">\(p\)</span>.</p>
+<div id="e7db2952" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">2026</span>)</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>arrival <span class="op">=</span> rng.uniform(<span class="dv">0</span>, <span class="dv">60</span>, size<span class="op">=</span><span class="dv">100_000</span>)       <span class="co"># moment in the cycle, seconds</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>stops <span class="op">=</span> (arrival <span class="op">&gt;=</span> <span class="dv">42</span>) <span class="op">&amp;</span> (arrival <span class="op">&lt;</span> <span class="dv">57</span>)         <span class="co"># yellow after green (42-45) or red (45-57)</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"share of stops = </span><span class="sc">{</span>stops<span class="sc">.</span>mean()<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>first_stop <span class="op">=</span> stats.geom(<span class="dv">15</span> <span class="op">/</span> <span class="dv">60</span>)                 <span class="co"># X ~ Geom(0.25)</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"E[X] = </span><span class="sc">{</span>first_stop<span class="sc">.</span>mean()<span class="sc">:.0f}</span><span class="ss">, Var(X) = </span><span class="sc">{</span>first_stop<span class="sc">.</span>var()<span class="sc">:.0f}</span><span class="ss">, SD(X) = </span><span class="sc">{</span>first_stop<span class="sc">.</span>std()<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"lights before the first stop, on average: </span><span class="sc">{</span>first_stop<span class="sc">.</span>mean() <span class="op">-</span> <span class="dv">1</span><span class="sc">:.0f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>share of stops = 0.249
+E[X] = 4, Var(X) = 12, SD(X) = 3.46
+lights before the first stop, on average: 3</code></pre>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="problem-7" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="problem-7">Problem 7</h2>
@@ -465,6 +750,118 @@ window.Quarto = {
 <li>Add a column <span class="math inline">\(\Prob(X\le k)\)</span> for <span class="math inline">\(k=0,1,\dots,9\)</span>, adding the probabilities from the top.</li>
 <li>What is the smallest number of cars Kamila should keep so that, with probability at least 0.95, every walk-in customer on a day gets a car?</li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><em>The variable:</em> <span class="math inline">\(X\)</span> = the number of walk-in requests on one day. No fixed number of trials and no upper limit; one at a time, independent, on average 4 per day. So <span class="math inline">\(X\sim\operatorname{Pois}(4)\)</span>, <span class="math inline">\(\lambda=4\)</span>.</p>
+<ol type="a">
+<li><p>By <a href="../lectures/L04-poisson-and-continuous.html#eq-pois-pmf" class="quarto-xref">Equation&nbsp;<span>4.2</span></a>, with <span class="math inline">\(e^{-4}\approx0.01832\)</span>, <span class="math inline">\(4^4=256\)</span> and <span class="math inline">\(4!=24\)</span>: <span class="math display">\[
+\Prob(X=4)=e^{-4}\cdot\frac{4^4}{4!}=0.01832\cdot\frac{256}{24}\approx0.01832\cdot10.667\approx0.1954 .
+\]</span> It is the same as <span class="math inline">\(\Prob(X=3)=0.1954\)</span>, and that is no accident. Going from <span class="math inline">\(k=3\)</span> to <span class="math inline">\(k=4\)</span> multiplies <span class="math inline">\(\lambda^k\)</span> by 4 and <span class="math inline">\(k!\)</span> by 4, so the value does not change. (Dina’s <span class="math inline">\(\operatorname{Pois}(3)\)</span> in Lecture 4 had the same thing at 2 and 3.)</p></li>
+<li><p>Each entry is the one before it plus the next probability. For example, <span class="math inline">\(\Prob(X\le1)=0.0183+0.0733=0.0916\)</span> and <span class="math inline">\(\Prob(X\le2)=0.0916+0.1465=0.2381\)</span>.</p></li>
+</ol>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(k\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(\Prob(X=k)\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(\Prob(X\le k)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0.0183</td>
+<td style="text-align: center;">0.0183</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0.0733</td>
+<td style="text-align: center;">0.0916</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">0.1465</td>
+<td style="text-align: center;">0.2381</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">0.1954</td>
+<td style="text-align: center;">0.4335</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">0.1954</td>
+<td style="text-align: center;">0.6289</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">0.1563</td>
+<td style="text-align: center;">0.7852</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">0.1042</td>
+<td style="text-align: center;">0.8894</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">0.0595</td>
+<td style="text-align: center;">0.9489</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">0.0298</td>
+<td style="text-align: center;">0.9787</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">0.0132</td>
+<td style="text-align: center;">0.9919</td>
+</tr>
+</tbody>
+</table>
+<p>Python’s exact values differ from these by 0.0001 in a few places, because the table entries were rounded before adding.</p>
+<ol start="3" type="a">
+<li>With <span class="math inline">\(c\)</span> cars, every walk-in customer gets a car exactly when there are at most <span class="math inline">\(c\)</span> requests, <span class="math inline">\(\{X\le c\}\)</span>. So we need the smallest <span class="math inline">\(c\)</span> with <span class="math inline">\(\Prob(X\le c)\ge0.95\)</span>. From the table: <span class="math display">\[
+\Prob(X\le7)=0.9489&lt;0.95,\qquad \Prob(X\le8)=0.9787\ge0.95 .
+\]</span> So Kamila needs 8 cars. The trap is 7: to two decimals 0.9489 looks like 0.95, but it is below 0.95. With 7 cars, at least one walk-in customer is turned away with probability <span class="math inline">\(1-0.9489=0.0511\)</span>, slightly more than one day in 20. Whether the eighth car pays for itself is a business question; the 95% target is Kamila’s answer to it.</li>
+</ol>
+<div id="807f615f" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>walk_ins <span class="op">=</span> stats.poisson(<span class="dv">4</span>)                      <span class="co"># X ~ Pois(4), one day</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(X = 4) = </span><span class="sc">{</span>walk_ins<span class="sc">.</span>pmf(<span class="dv">4</span>)<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">10</span>):</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"P(X &lt;= </span><span class="sc">{</span>k<span class="sc">}</span><span class="ss">) = </span><span class="sc">{</span>walk_ins<span class="sc">.</span>cdf(k)<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>n_cars <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> walk_ins.cdf(n_cars) <span class="op">&lt;</span> <span class="fl">0.95</span>:               <span class="co"># add cars until P(X &lt;= n_cars) &gt;= 0.95</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>    n_cars <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"smallest number of cars: </span><span class="sc">{</span>n_cars<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>P(X = 4) = 0.1954
+P(X &lt;= 0) = 0.0183
+P(X &lt;= 1) = 0.0916
+P(X &lt;= 2) = 0.2381
+P(X &lt;= 3) = 0.4335
+P(X &lt;= 4) = 0.6288
+P(X &lt;= 5) = 0.7851
+P(X &lt;= 6) = 0.8893
+P(X &lt;= 7) = 0.9489
+P(X &lt;= 8) = 0.9786
+P(X &lt;= 9) = 0.9919
+smallest number of cars: 8</code></pre>
+</div>
+</div>
+</div>
+</div>
 <!-- adapted from sources/Модули_1_2_новые.md, task 6.3, line 4584 -->
 </section>
 <section id="problem-8" class="level2 unnumbered">
@@ -476,6 +873,45 @@ window.Quarto = {
 <li>On Monday the plant makes two batches. Find the probability that both are rejected.</li>
 <li>Let <span class="math inline">\(Y\)</span> be the number of the batch, counting from Monday’s first, at which the first accepted batch appears. Name the distribution of <span class="math inline">\(Y\)</span> with its parameter, and find <span class="math inline">\(\E[Y]\)</span>.</li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li><p>Let <span class="math inline">\(D\)</span> be the number of critical defects in one batch, <span class="math inline">\(D\sim\operatorname{Pois}(0.8)\)</span>. “Rejected” is <span class="math inline">\(\{D\ge1\}\)</span>, and its complement is <span class="math inline">\(\{D=0\}\)</span>. By <a href="../lectures/L04-poisson-and-continuous.html#eq-pois-pmf" class="quarto-xref">Equation&nbsp;<span>4.2</span></a>, <span class="math display">\[
+\Prob(D=0)=e^{-0.8}\cdot\frac{0.8^0}{0!}=e^{-0.8}\approx0.4493,
+\]</span> and by the complement rule (<a href="../lectures/L01-probability-basics.html#thm-consequences" class="quarto-xref">Theorem&nbsp;<span>1.2</span></a>), <span class="math display">\[
+\Prob(\text{rejected})=1-0.4493=0.5507\approx0.551 .
+\]</span> Where could 0.8 come from? If a batch has on average 4 defects of any kind and each is critical with probability 0.2, then on average <span class="math inline">\(4\cdot0.2=0.8\)</span> of them are critical. (The original version of this problem started there. That the critical ones are again Poisson is true, but we don’t prove it in this course.)</p></li>
+<li><p>The two batches are independent (<a href="../lectures/L02-conditional-probability.html#def-independent" class="quarto-xref">Definition&nbsp;<span>2.2</span></a>), so <span class="math display">\[
+\Prob(\text{both rejected})=0.5507\cdot0.5507\approx0.303 .
+\]</span></p></li>
+<li><p><em>The variable:</em> <span class="math inline">\(Y\)</span> = the number of the batch at which the first accepted batch appears. Number of trials fixed? No: we wait for the first accepted batch. Each batch is a trial, and the success here is <em>accepted</em>, with probability <span class="math inline">\(p=\Prob(D=0)=e^{-0.8}\approx0.4493\)</span>, the same for every batch, independently. So <span class="math inline">\(Y\sim\operatorname{Geom}(0.4493)\)</span>, and by <a href="../lectures/L04-poisson-and-continuous.html#thm-geom-moments" class="quarto-xref">Theorem&nbsp;<span>4.1</span></a> <span class="math display">\[
+\E[Y]=\frac1{0.4493}\approx2.23\text{ batches}.
+\]</span> A common slip is to use <span class="math inline">\(p=0.551\)</span>, the probability of a rejection. That gives <span class="math inline">\(1/0.551\approx1.82\)</span>, the average wait for the first <em>rejected</em> batch, which is a different question.</p></li>
+</ol>
+<div id="9caacda3" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>defects <span class="op">=</span> stats.poisson(<span class="fl">0.8</span>)                     <span class="co"># D ~ Pois(0.8), one batch</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>p_accept <span class="op">=</span> defects.pmf(<span class="dv">0</span>)</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>p_reject <span class="op">=</span> <span class="dv">1</span> <span class="op">-</span> p_accept</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(rejected) = </span><span class="sc">{</span>p_reject<span class="sc">:.3f}</span><span class="ss">, P(both rejected) = </span><span class="sc">{</span>p_reject<span class="op">**</span><span class="dv">2</span><span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>first_accepted <span class="op">=</span> stats.geom(p_accept)            <span class="co"># Y ~ Geom(0.449)</span></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"p = </span><span class="sc">{</span>p_accept<span class="sc">:.3f}</span><span class="ss">, E[Y] = </span><span class="sc">{</span>first_accepted<span class="sc">.</span>mean()<span class="sc">:.2f}</span><span class="ss"> batches"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>P(rejected) = 0.551, P(both rejected) = 0.303
+p = 0.449, E[Y] = 2.23 batches</code></pre>
+</div>
+</div>
+</div>
+</div>
 
 
 </section>

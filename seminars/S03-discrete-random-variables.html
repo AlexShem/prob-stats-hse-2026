@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -191,6 +226,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Counting events and measuring time</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L05-exponential-and-normal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Waiting times and the normal curve</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -243,6 +284,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Schedule</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../normal-table.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Normal table</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
     </ul>
@@ -290,7 +337,7 @@ window.Quarto = {
 
 
 <div class="chapter-downloads">
-<p><a href="../pdf/S03-discrete-random-variables.pdf">PDF</a> · Solutions appear here after the seminar.</p>
+<p><a href="../pdf/S03-discrete-random-variables.pdf">PDF</a></p>
 </div>
 <!-- Math macros for HTML/revealjs (MathJax). PDF gets the same ones from _shared/preamble.tex. Keep both in sync. -->
 <div class="hidden">
@@ -333,6 +380,48 @@ window.Quarto = {
 <li>Find <span class="math inline">\(\E[X]\)</span>. Write the sum out before you add.</li>
 <li>Find <span class="math inline">\(\Var(X)\)</span> with the shortcut formula, and <span class="math inline">\(\operatorname{SD}(X)\)</span>. Give the units.</li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(X\)</span> = how many days one parcel takes to arrive.</p>
+<ol type="a">
+<li><p><span class="math inline">\(x_1=2\)</span>, <span class="math inline">\(x_2=5\)</span>, <span class="math inline">\(x_3=7\)</span>, and <span class="math inline">\(p(x_1)=p(2)=0.5\)</span>, <span class="math inline">\(p(x_2)=p(5)=0.3\)</span>, <span class="math inline">\(p(x_3)=p(7)=0.2\)</span>. Then <span class="math display">\[
+\sum_{i=1}^{3}p(x_i)=p(x_1)+p(x_2)+p(x_3)=0.5+0.3+0.2=1,
+\]</span> as <a href="../lectures/L03-discrete-random-variables.html#thm-pmf" class="quarto-xref">Theorem&nbsp;<span>3.1</span></a> says it must.</p></li>
+<li><p>By <a href="../lectures/L03-discrete-random-variables.html#def-cdf" class="quarto-xref">Definition&nbsp;<span>3.3</span></a>, <span class="math inline">\(F(4)=\Prob(X\le4)\)</span>. The only value of <span class="math inline">\(X\)</span> that is at most 4 is 2, so <span class="math inline">\(F(4)=p(2)=0.5\)</span>: half of Pavel’s parcels arrive within 4 days. All three values are at most 7, so <span class="math inline">\(F(7)=0.5+0.3+0.2=1\)</span>.</p></li>
+<li><p>By <a href="../lectures/L03-discrete-random-variables.html#def-expectation" class="quarto-xref">Definition&nbsp;<span>3.4</span></a>, <span class="math display">\[
+\E[X]=2\cdot p(2)+5\cdot p(5)+7\cdot p(7)=2\cdot0.5+5\cdot0.3+7\cdot0.2=1+1.5+1.4=3.9\text{ days}.
+\]</span> No parcel takes 3.9 days. It is the long-run average: 100 parcels take about 390 days in total.</p></li>
+<li><p>First <span class="math inline">\(\E[X^2]\)</span>, by <a href="../lectures/L03-discrete-random-variables.html#eq-lotus" class="quarto-xref">Equation&nbsp;<span>3.2</span></a> with <span class="math inline">\(g(x)=x^2\)</span>: <span class="math display">\[
+\E[X^2]=2^2\cdot0.5+5^2\cdot0.3+7^2\cdot0.2=4\cdot0.5+25\cdot0.3+49\cdot0.2=2+7.5+9.8=19.3 .
+\]</span> By <a href="../lectures/L03-discrete-random-variables.html#thm-var-shortcut" class="quarto-xref">Theorem&nbsp;<span>3.2</span></a>, <span class="math display">\[
+\Var(X)=\E[X^2]-\mu^2=19.3-3.9^2=19.3-15.21=4.09\text{ days}^2,
+\]</span> and <span class="math inline">\(\operatorname{SD}(X)=\sqrt{4.09}\approx2.02\)</span> days. Careful: <span class="math inline">\(\mu^2\)</span> is the square of the mean, <span class="math inline">\(3.9^2\)</span>, and has nothing to do with <span class="math inline">\(\E[X^2]\)</span>.</p></li>
+</ol>
+<div id="6dfde7a7" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>days <span class="op">=</span> [<span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">7</span>]</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>p_days <span class="op">=</span> [<span class="fl">0.5</span>, <span class="fl">0.3</span>, <span class="fl">0.2</span>]</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>delivery <span class="op">=</span> stats.rv_discrete(values<span class="op">=</span>(days, p_days))  <span class="co"># X from its table</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"F(4) = </span><span class="sc">{</span>delivery<span class="sc">.</span>cdf(<span class="dv">4</span>)<span class="sc">:.2f}</span><span class="ss">, F(7) = </span><span class="sc">{</span>delivery<span class="sc">.</span>cdf(<span class="dv">7</span>)<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"E[X] = </span><span class="sc">{</span>delivery<span class="sc">.</span>mean()<span class="sc">:.2f}</span><span class="ss"> days"</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Var(X) = </span><span class="sc">{</span>delivery<span class="sc">.</span>var()<span class="sc">:.2f}</span><span class="ss"> days^2, SD(X) = </span><span class="sc">{</span>delivery<span class="sc">.</span>std()<span class="sc">:.2f}</span><span class="ss"> days"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>F(4) = 0.50, F(7) = 1.00
+E[X] = 3.90 days
+Var(X) = 4.09 days^2, SD(X) = 2.02 days</code></pre>
+</div>
+</div>
+</div>
+</div>
 <!-- adapted from sources/Модули_1_2_новые.md, lines 391, 413 and 421 (tasks 2.2, 2.4, 2.5) -->
 </section>
 <section id="problem-2" class="level2 unnumbered">
@@ -371,6 +460,100 @@ window.Quarto = {
 <li>Find <span class="math inline">\(\E[X]\)</span>.</li>
 <li>Find <span class="math inline">\(\E[X^2]\)</span>, <span class="math inline">\(\Var(X)\)</span> and <span class="math inline">\(\operatorname{SD}(X)\)</span>.</li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(X\)</span> = the number of orders Madina gets on one day, with values <span class="math inline">\(0,1,2,3,4,5\)</span>.</p>
+<ol type="a">
+<li><p>By <a href="../lectures/L03-discrete-random-variables.html#thm-pmf" class="quarto-xref">Theorem&nbsp;<span>3.1</span></a>: every <span class="math inline">\(p(x)\)</span> is non-negative (yes, the smallest is 0.09), and they add up to 1: <span class="math display">\[
+0.23+0.20+0.18+0.17+0.13+0.09=1.00 .
+\]</span></p></li>
+<li><p>Add the probabilities from the left (<a href="../lectures/L03-discrete-random-variables.html#def-cdf" class="quarto-xref">Definition&nbsp;<span>3.3</span></a>):</p></li>
+</ol>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span class="math inline">\(x\)</span></th>
+<th style="text-align: center;">0</th>
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">3</th>
+<th style="text-align: center;">4</th>
+<th style="text-align: center;">5</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(F(x)=\Prob(X\le x)\)</span></td>
+<td style="text-align: center;">0.23</td>
+<td style="text-align: center;">0.43</td>
+<td style="text-align: center;">0.61</td>
+<td style="text-align: center;">0.78</td>
+<td style="text-align: center;">0.91</td>
+<td style="text-align: center;">1.00</td>
+</tr>
+</tbody>
+</table>
+<p>For example, <span class="math inline">\(F(2)=0.23+0.20+0.18=0.61\)</span>. Now <span class="math inline">\(F(2.5)=\Prob(X\le2.5)\)</span>, and the values of <span class="math inline">\(X\)</span> that are at most 2.5 are 0, 1 and 2 (there is no value between 2 and 2.5). So <span class="math inline">\(F(2.5)=F(2)=0.61\)</span>: on 61% of days Madina gets at most 2 orders.</p>
+<ol start="3" type="a">
+<li>“More than 1 but at most 4” is <span class="math inline">\(\{1&lt;X\le4\}\)</span>, and it contains the values 2, 3 and 4, but not 1. By <a href="../lectures/L03-discrete-random-variables.html#eq-cdf-interval" class="quarto-xref">Equation&nbsp;<span>3.1</span></a>, <span class="math display">\[
+\Prob(1&lt;X\le4)=F(4)-F(1)=0.91-0.43=0.48 .
+\]</span> Check with the PMF: <span class="math inline">\(p(2)+p(3)+p(4)=0.18+0.17+0.13=0.48\)</span>.</li>
+</ol>
+<p>“1 to 4, both included” is <span class="math inline">\(\{1\le X\le4\}\)</span>, which contains 1, 2, 3 and 4. Now we have to subtract <span class="math inline">\(F(0)\)</span>, not <span class="math inline">\(F(1)\)</span>: <span class="math display">\[
+\Prob(1\le X\le4)=F(4)-F(0)=0.91-0.23=0.68,
+\]</span> which is <span class="math inline">\(0.48+p(1)=0.48+0.20\)</span>. With a discrete <span class="math inline">\(X\)</span>, always ask which boundary values are in the event.</p>
+<ol start="4" type="a">
+<li><p>By <a href="../lectures/L03-discrete-random-variables.html#def-expectation" class="quarto-xref">Definition&nbsp;<span>3.4</span></a>, one term per value: <span class="math display">\[
+\begin{aligned}
+\E[X]&amp;=0\cdot0.23+1\cdot0.20+2\cdot0.18+3\cdot0.17+4\cdot0.13+5\cdot0.09\\
+&amp;=0+0.20+0.36+0.51+0.52+0.45=2.04 .
+\end{aligned}
+\]</span> Over 100 days, Madina can expect about 204 orders.</p></li>
+<li><p>By <a href="../lectures/L03-discrete-random-variables.html#eq-lotus" class="quarto-xref">Equation&nbsp;<span>3.2</span></a> with <span class="math inline">\(g(x)=x^2\)</span>: <span class="math display">\[
+\begin{aligned}
+\E[X^2]&amp;=0\cdot0.23+1\cdot0.20+4\cdot0.18+9\cdot0.17+16\cdot0.13+25\cdot0.09\\
+&amp;=0+0.20+0.72+1.53+2.08+2.25=6.78 .
+\end{aligned}
+\]</span> By <a href="../lectures/L03-discrete-random-variables.html#thm-var-shortcut" class="quarto-xref">Theorem&nbsp;<span>3.2</span></a>, <span class="math inline">\(\Var(X)=6.78-2.04^2=6.78-4.1616=2.6184\approx2.62\)</span>, and <span class="math inline">\(\operatorname{SD}(X)=\sqrt{2.6184}\approx1.62\)</span> orders. Keep the unrounded 2.6184 if you use it again (Problem 3 does).</p></li>
+</ol>
+<div id="1dfc2eda" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>orders <span class="op">=</span> [<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>]</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>p_orders <span class="op">=</span> [<span class="fl">0.23</span>, <span class="fl">0.20</span>, <span class="fl">0.18</span>, <span class="fl">0.17</span>, <span class="fl">0.13</span>, <span class="fl">0.09</span>]</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>soap <span class="op">=</span> stats.rv_discrete(values<span class="op">=</span>(orders, p_orders))</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"sum of p(x) = </span><span class="sc">{</span><span class="bu">sum</span>(p_orders)<span class="sc">:.2f}</span><span class="ss">, F(2.5) = </span><span class="sc">{</span>soap<span class="sc">.</span>cdf(<span class="fl">2.5</span>)<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(1 &lt; X &lt;= 4) = </span><span class="sc">{</span>soap<span class="sc">.</span>cdf(<span class="dv">4</span>) <span class="op">-</span> soap<span class="sc">.</span>cdf(<span class="dv">1</span>)<span class="sc">:.2f}</span><span class="ss">, "</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"P(1 &lt;= X &lt;= 4) = </span><span class="sc">{</span>soap<span class="sc">.</span>cdf(<span class="dv">4</span>) <span class="op">-</span> soap<span class="sc">.</span>cdf(<span class="dv">0</span>)<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"E[X] = </span><span class="sc">{</span>soap<span class="sc">.</span>mean()<span class="sc">:.2f}</span><span class="ss">, Var(X) = </span><span class="sc">{</span>soap<span class="sc">.</span>var()<span class="sc">:.4f}</span><span class="ss">, SD(X) = </span><span class="sc">{</span>soap<span class="sc">.</span>std()<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>plt.bar(orders, p_orders, width<span class="op">=</span><span class="fl">0.5</span>)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"x = orders on one day"</span>)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"p(x)"</span>)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>sum of p(x) = 1.00, F(2.5) = 0.61
+P(1 &lt; X &lt;= 4) = 0.48, P(1 &lt;= X &lt;= 4) = 0.68
+E[X] = 2.04, Var(X) = 2.6184, SD(X) = 1.62</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="S03-discrete-random-variables_files/figure-html/cell-4-output-2.png" width="824" height="514" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="problem-3" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="problem-3">Problem 3</h2>
@@ -409,6 +592,51 @@ Y=450X-600 .
 <li>Where did the 600 rubles go in <span class="math inline">\(\Var(Y)\)</span>? Explain in one or two sentences.</li>
 <li>On what share of days does Madina lose money?</li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(Y\)</span> = Madina’s profit on one day, in rubles. It is of the form <span class="math inline">\(aX+b\)</span> with <span class="math inline">\(a=450\)</span> and <span class="math inline">\(b=-600\)</span>.</p>
+<ol type="a">
+<li><p>No orders: <span class="math inline">\(Y=450\cdot0-600=-600\)</span> rubles, a loss. Five orders: <span class="math inline">\(Y=450\cdot5-600=2250-600=1650\)</span> rubles.</p></li>
+<li><p>By <a href="../lectures/L03-discrete-random-variables.html#thm-linear" class="quarto-xref">Theorem&nbsp;<span>3.3</span></a>, <span class="math display">\[
+\begin{aligned}
+\E[Y]&amp;=450\cdot\E[X]-600=450\cdot2.04-600=918-600=318\text{ rubles},\\
+\Var(Y)&amp;=450^2\cdot\Var(X)=202{,}500\cdot2.6184\approx530{,}226\text{ rubles}^2,\\
+\operatorname{SD}(Y)&amp;=450\cdot\operatorname{SD}(X)\approx450\cdot1.618\approx728\text{ rubles}.
+\end{aligned}
+\]</span> An average day earns 318 rubles, and a typical day lands about 728 rubles away from that. The swing is more than twice the mean.</p></li>
+<li><p>The 600 rubles are paid every day, whatever happens, so they move every profit down by the same amount. That moves the mean down by 600 but does not change how spread out the profits are. In <a href="../lectures/L03-discrete-random-variables.html#thm-linear" class="quarto-xref">Theorem&nbsp;<span>3.3</span></a>, <span class="math inline">\(b\)</span> appears in <span class="math inline">\(\E[aX+b]\)</span> and not in <span class="math inline">\(\Var(aX+b)\)</span>.</p></li>
+<li><p><span class="math inline">\(Y&lt;0\)</span> means <span class="math inline">\(450X&lt;600\)</span>, that is <span class="math inline">\(X&lt;600/450\approx1.33\)</span>. The values of <span class="math inline">\(X\)</span> below 1.33 are 0 and 1, so <span class="math display">\[
+\Prob(Y&lt;0)=\Prob(X\le1)=F(1)=0.23+0.20=0.43 .
+\]</span> On 43% of days the platform fee is more than the orders bring in. With one order she is still 150 rubles short.</p></li>
+</ol>
+<p>The check below computes <span class="math inline">\(\E[Y]\)</span> and <span class="math inline">\(\Var(Y)\)</span> straight from the definitions, one value of <span class="math inline">\(Y\)</span> at a time, without <a href="../lectures/L03-discrete-random-variables.html#thm-linear" class="quarto-xref">Theorem&nbsp;<span>3.3</span></a>.</p>
+<div id="21bbcdf4" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>orders <span class="op">=</span> np.array([<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>])</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>p_orders <span class="op">=</span> np.array([<span class="fl">0.23</span>, <span class="fl">0.20</span>, <span class="fl">0.18</span>, <span class="fl">0.17</span>, <span class="fl">0.13</span>, <span class="fl">0.09</span>])</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>profit <span class="op">=</span> <span class="dv">450</span> <span class="op">*</span> orders <span class="op">-</span> <span class="dv">600</span>                       <span class="co"># the value of Y for each x</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>mean_profit <span class="op">=</span> np.<span class="bu">sum</span>(profit <span class="op">*</span> p_orders)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>var_profit <span class="op">=</span> np.<span class="bu">sum</span>((profit <span class="op">-</span> mean_profit) <span class="op">**</span> <span class="dv">2</span> <span class="op">*</span> p_orders)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"E[Y] = </span><span class="sc">{</span>mean_profit<span class="sc">:.0f}</span><span class="ss"> rubles"</span>)</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Var(Y) = </span><span class="sc">{</span>var_profit<span class="sc">:,.0f}</span><span class="ss"> rubles^2, SD(Y) = </span><span class="sc">{</span>np<span class="sc">.</span>sqrt(var_profit)<span class="sc">:.0f}</span><span class="ss"> rubles"</span>)</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(Y &lt; 0) = </span><span class="sc">{</span>p_orders[profit <span class="op">&lt;</span> <span class="dv">0</span>]<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">:.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>E[Y] = 318 rubles
+Var(Y) = 530,226 rubles^2, SD(Y) = 728 rubles
+P(Y &lt; 0) = 0.43</code></pre>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="problem-4" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="problem-4">Problem 4</h2>
@@ -428,6 +656,45 @@ Y=450X-600 .
 <li>Why can a variance never be negative? Answer from the definition, in one sentence.</li>
 <li>Give the correct variance and standard deviation.</li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li>The first line is right: by <a href="../lectures/L03-discrete-random-variables.html#thm-linear" class="quarto-xref">Theorem&nbsp;<span>3.3</span></a>, <span class="math inline">\(\E[aW+b]=a\E[W]+b\)</span> with <span class="math inline">\(a=300\)</span>, <span class="math inline">\(b=-4000\)</span>.</li>
+</ol>
+<p>The second line treats the variance like the expected value and keeps <span class="math inline">\(b\)</span> (squared, too). But <span class="math inline">\(b\)</span> does not enter the variance at all: <span class="math inline">\(\Var(aW+b)=a^2\Var(W)\)</span> (<a href="../lectures/L03-discrete-random-variables.html#thm-linear" class="quarto-xref">Theorem&nbsp;<span>3.3</span></a>). The 4,000 rubles for the spot are paid every day, so they shift every profit by the same amount and do not change the spread.</p>
+<p>The third line hides the mistake instead of finding it. A negative variance is a signal that something above is wrong, never something to fix by deleting a sign.</p>
+<ol start="2" type="a">
+<li><p>By <a href="../lectures/L03-discrete-random-variables.html#def-variance" class="quarto-xref">Definition&nbsp;<span>3.5</span></a>, <span class="math inline">\(\Var(W)=\sum_i(w_i-\mu)^2p(w_i)\)</span>: every square is at least 0 and every probability is at least 0, so the sum is at least 0.</p></li>
+<li><p><span class="math display">\[
+\Var(300W-4000)=300^2\cdot16=90{,}000\cdot16=1{,}440{,}000\text{ rubles}^2,
+\]</span> <span class="math display">\[
+\operatorname{SD}(300W-4000)=300\cdot\sqrt{16}=300\cdot4=1{,}200\text{ rubles}.
+\]</span> So the truck earns 11,000 rubles on an average day, give or take about 1,200. Dmitri’s 3,816 was more than three times too big.</p></li>
+</ol>
+<div id="9f11aab6" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>var_customers <span class="op">=</span> <span class="dv">16</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>a, b <span class="op">=</span> <span class="dv">300</span>, <span class="op">-</span><span class="dv">4000</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>var_dmitri <span class="op">=</span> a<span class="op">**</span><span class="dv">2</span> <span class="op">*</span> var_customers <span class="op">-</span> b<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>var_profit <span class="op">=</span> a<span class="op">**</span><span class="dv">2</span> <span class="op">*</span> var_customers                 <span class="co"># b drops out</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Dmitri's variance: </span><span class="sc">{</span>var_dmitri<span class="sc">:,}</span><span class="ss">"</span>)</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Correct: Var = </span><span class="sc">{</span>var_profit<span class="sc">:,}</span><span class="ss"> rubles^2, SD = </span><span class="sc">{</span>np<span class="sc">.</span>sqrt(var_profit)<span class="sc">:,.0f}</span><span class="ss"> rubles"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Dmitri's variance: -14,560,000
+Correct: Var = 1,440,000 rubles^2, SD = 1,200 rubles</code></pre>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="problem-5" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="problem-5">Problem 5</h2>
@@ -438,6 +705,55 @@ Y=450X-600 .
 <li>Find <span class="math inline">\(\E[X]\)</span>, <span class="math inline">\(\E[X^2]\)</span>, <span class="math inline">\(\Var(X)\)</span> and <span class="math inline">\(\operatorname{SD}(X)\)</span> from the definitions. Check <span class="math inline">\(\Var(X)\)</span> with the formula <span class="math inline">\(p(1-p)\)</span>.</li>
 <li>What does <span class="math inline">\(\E[X]=0.9\)</span> mean for 1,000 customers?</li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(X\)</span> = 1 if the customer accepts the card, 0 if not. <span class="math inline">\(X\)</span> is Bernoulli(0.9) (<a href="../lectures/L03-discrete-random-variables.html#def-bernoulli" class="quarto-xref">Definition&nbsp;<span>3.6</span></a>).</p>
+<ol type="a">
+<li></li>
+</ol>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span class="math inline">\(x\)</span></th>
+<th style="text-align: center;">0</th>
+<th style="text-align: center;">1</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(p(x)\)</span></td>
+<td style="text-align: center;">0.1</td>
+<td style="text-align: center;">0.9</td>
+</tr>
+</tbody>
+</table>
+<ol start="2" type="a">
+<li><p>By <a href="../lectures/L03-discrete-random-variables.html#def-expectation" class="quarto-xref">Definition&nbsp;<span>3.4</span></a> and <a href="../lectures/L03-discrete-random-variables.html#eq-lotus" class="quarto-xref">Equation&nbsp;<span>3.2</span></a>, <span class="math display">\[
+\E[X]=0\cdot0.1+1\cdot0.9=0.9,\qquad \E[X^2]=0^2\cdot0.1+1^2\cdot0.9=0.9 .
+\]</span> <span class="math inline">\(\E[X^2]=\E[X]\)</span> here because <span class="math inline">\(0^2=0\)</span> and <span class="math inline">\(1^2=1\)</span>. By <a href="../lectures/L03-discrete-random-variables.html#thm-var-shortcut" class="quarto-xref">Theorem&nbsp;<span>3.2</span></a>, <span class="math inline">\(\Var(X)=0.9-0.9^2=0.9-0.81=0.09\)</span>, and the formula gives the same: <span class="math inline">\(p(1-p)=0.9\cdot0.1=0.09\)</span>. Then <span class="math inline">\(\operatorname{SD}(X)=\sqrt{0.09}=0.3\)</span>.</p></li>
+<li><p>Of 1,000 customers, about 900 take the card. The expected value of a 0/1 variable is the probability of the 1.</p></li>
+</ol>
+<div id="d8ef1586" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>card <span class="op">=</span> stats.bernoulli(<span class="fl">0.9</span>)                       <span class="co"># X ~ Bernoulli(0.9)</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"p(0) = </span><span class="sc">{</span>card<span class="sc">.</span>pmf(<span class="dv">0</span>)<span class="sc">:.1f}</span><span class="ss">, p(1) = </span><span class="sc">{</span>card<span class="sc">.</span>pmf(<span class="dv">1</span>)<span class="sc">:.1f}</span><span class="ss">"</span>)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"E[X] = </span><span class="sc">{</span>card<span class="sc">.</span>mean()<span class="sc">:.2f}</span><span class="ss">, Var(X) = </span><span class="sc">{</span>card<span class="sc">.</span>var()<span class="sc">:.2f}</span><span class="ss">, SD(X) = </span><span class="sc">{</span>card<span class="sc">.</span>std()<span class="sc">:.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>p(0) = 0.1, p(1) = 0.9
+E[X] = 0.90, Var(X) = 0.09, SD(X) = 0.30</code></pre>
+</div>
+</div>
+</div>
+</div>
 <!-- adapted from sources/Модули_1_2_новые.md, line 85 (task 1.7) -->
 </section>
 <section id="problem-6" class="level2 unnumbered">
@@ -450,6 +766,53 @@ Y=450X-600 .
 <li>Find the probability that at most 8 accept. Use (b).</li>
 <li>Find <span class="math inline">\(\E[X]\)</span>, <span class="math inline">\(\Var(X)\)</span> and <span class="math inline">\(\operatorname{SD}(X)\)</span>.</li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(X\)</span> = the number of the 10 customers who accept the card; <span class="math inline">\(X\sim\operatorname{Bin}(10,\,0.9)\)</span>, so <span class="math inline">\(n=10\)</span> and <span class="math inline">\(p=0.9\)</span> in <a href="../lectures/L03-discrete-random-variables.html#eq-binom-pmf" class="quarto-xref">Equation&nbsp;<span>3.3</span></a>.</p>
+<ol type="a">
+<li><p>80% of 10 customers is 8, so we need <span class="math inline">\(\Prob(X=8)\)</span>. Take one particular order first, say the first two customers refuse and the other eight accept. By independence its probability is <span class="math inline">\(0.1^2\cdot0.9^8\)</span>. The two refusals can sit in any 2 of the 10 places. Choosing the 8 customers who accept is the same as choosing the 2 who refuse, and by <a href="../lectures/L01-probability-basics.html#eq-binom" class="quarto-xref">Equation&nbsp;<span>1.2</span></a> the number of ways is <span class="math display">\[
+\binom{10}{8}=\frac{10!}{8!\,2!}=\frac{10\cdot9}{2\cdot1}=45 .
+\]</span> So by <a href="../lectures/L03-discrete-random-variables.html#eq-binom-pmf" class="quarto-xref">Equation&nbsp;<span>3.3</span></a>, <span class="math display">\[
+\Prob(X=8)=\binom{10}{8}0.9^8\cdot0.1^2=45\cdot0.4305\cdot0.01\approx0.194 .
+\]</span> (<span class="math inline">\(0.9^8\approx0.4305\)</span> on a calculator.) Exactly 8 out of 10 happens on about one Monday in five.</p></li>
+<li><p>“At least 9” means <span class="math inline">\(X=9\)</span> or <span class="math inline">\(X=10\)</span>: <span class="math display">\[
+\begin{aligned}
+\Prob(X=9)&amp;=\binom{10}{9}0.9^9\cdot0.1^1=10\cdot0.3874\cdot0.1\approx0.387,\\
+\Prob(X=10)&amp;=\binom{10}{10}0.9^{10}\cdot0.1^0=1\cdot0.3487\cdot1\approx0.349,
+\end{aligned}
+\]</span> so <span class="math inline">\(\Prob(X\ge9)\approx0.387+0.349=0.736\)</span>.</p></li>
+<li><p><span class="math inline">\(\{X\le8\}\)</span> is the complement of <span class="math inline">\(\{X\ge9\}\)</span>: every value from 0 to 10 is in exactly one of them. So <span class="math display">\[
+\Prob(X\le8)=1-\Prob(X\ge9)\approx1-0.736=0.264 .
+\]</span> Adding <span class="math inline">\(\Prob(X=0)+\Prob(X=1)+\dots+\Prob(X=8)\)</span> directly would take nine terms.</p></li>
+<li><p>By <a href="../lectures/L03-discrete-random-variables.html#thm-binomial-moments" class="quarto-xref">Theorem&nbsp;<span>3.4</span></a>, <span class="math display">\[
+\E[X]=np=10\cdot0.9=9,\qquad \Var(X)=np(1-p)=10\cdot0.9\cdot0.1=0.9,\qquad \operatorname{SD}(X)=\sqrt{0.9}\approx0.95 .
+\]</span> So Ravil should expect 9 cards per 10 customers, and with an SD under one card, 8 is already a slightly weak morning.</p></li>
+</ol>
+<div id="c25b5b34" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>card <span class="op">=</span> stats.binom(<span class="dv">10</span>, <span class="fl">0.9</span>)                       <span class="co"># X ~ Bin(10, 0.9)</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(X = 8)  = </span><span class="sc">{</span>card<span class="sc">.</span>pmf(<span class="dv">8</span>)<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(X &gt;= 9) = </span><span class="sc">{</span>card<span class="sc">.</span>pmf(<span class="dv">9</span>) <span class="op">+</span> card<span class="sc">.</span>pmf(<span class="dv">10</span>)<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(X &lt;= 8) = </span><span class="sc">{</span>card<span class="sc">.</span>cdf(<span class="dv">8</span>)<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"E[X] = </span><span class="sc">{</span>card<span class="sc">.</span>mean()<span class="sc">:.0f}</span><span class="ss">, Var(X) = </span><span class="sc">{</span>card<span class="sc">.</span>var()<span class="sc">:.1f}</span><span class="ss">, SD(X) = </span><span class="sc">{</span>card<span class="sc">.</span>std()<span class="sc">:.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>P(X = 8)  = 0.194
+P(X &gt;= 9) = 0.736
+P(X &lt;= 8) = 0.264
+E[X] = 9, Var(X) = 0.9, SD(X) = 0.95</code></pre>
+</div>
+</div>
+</div>
+</div>
 <!-- rewritten from sources/Модули_1_2_новые.md, line 880 (task 3.3) -->
 </section>
 <section id="problem-7" class="level2 unnumbered">
@@ -461,6 +824,49 @@ Y=450X-600 .
 <li>Find <span class="math inline">\(\E[X]\)</span>, <span class="math inline">\(\Var(X)\)</span> and <span class="math inline">\(\operatorname{SD}(X)\)</span>. What do they say to Alina?</li>
 <li>Find the probability that none of the 100 reminders leads to a purchase. If that happened one Tuesday, what would you tell Alina?</li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li><span class="math inline">\(X\)</span> = the number of the 100 reminder e-mails that lead to a purchase. The conditions of <a href="../lectures/L03-discrete-random-variables.html#def-binomial" class="quarto-xref">Definition&nbsp;<span>3.7</span></a>:</li>
+</ol>
+<ol type="1">
+<li>the number of trials is fixed in advance: 100 e-mails;</li>
+<li>each trial ends in success (a purchase) or failure (no purchase);</li>
+<li>every e-mail has the same probability of success, 0.25;</li>
+<li>the e-mails work independently (the problem says so).</li>
+</ol>
+<p>So <span class="math inline">\(n=100\)</span>, <span class="math inline">\(p=0.25\)</span> and <span class="math inline">\(X\sim\operatorname{Bin}(100,\,0.25)\)</span>.</p>
+<ol start="2" type="a">
+<li><p>By <a href="../lectures/L03-discrete-random-variables.html#thm-binomial-moments" class="quarto-xref">Theorem&nbsp;<span>3.4</span></a>, <span class="math display">\[
+\E[X]=100\cdot0.25=25,\qquad \Var(X)=100\cdot0.25\cdot0.75=18.75,\qquad \operatorname{SD}(X)=\sqrt{18.75}\approx4.33 .
+\]</span> Alina can expect about 25 purchases, and a typical Tuesday lands within about 4 of that.</p></li>
+<li><p>By <a href="../lectures/L03-discrete-random-variables.html#eq-binom-pmf" class="quarto-xref">Equation&nbsp;<span>3.3</span></a> with <span class="math inline">\(k=0\)</span>: <span class="math display">\[
+\Prob(X=0)=\binom{100}{0}0.25^0\cdot0.75^{100}=1\cdot1\cdot0.75^{100}\approx0.00000000000032 .
+\]</span> That is 12 zeros after the decimal point, about 3 chances in 10 trillion. Under the model it essentially never happens. So if no reminder at all led to a purchase, I would not call it bad luck: I would ask whether the e-mails were sent, or whether they all went to spam.</p></li>
+</ol>
+<div id="88babf4d" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>purchases <span class="op">=</span> stats.binom(<span class="dv">100</span>, <span class="fl">0.25</span>)                <span class="co"># X ~ Bin(100, 0.25)</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"E[X] = </span><span class="sc">{</span>purchases<span class="sc">.</span>mean()<span class="sc">:.0f}</span><span class="ss">, Var(X) = </span><span class="sc">{</span>purchases<span class="sc">.</span>var()<span class="sc">:.2f}</span><span class="ss">, "</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"SD(X) = </span><span class="sc">{</span>purchases<span class="sc">.</span>std()<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(X = 0) = </span><span class="sc">{</span>purchases<span class="sc">.</span>pmf(<span class="dv">0</span>)<span class="sc">:.14f}</span><span class="ss">"</span>)</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Python may also show it as 3.2e-13, which means 3.2 divided by 10 thirteen times</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>E[X] = 25, Var(X) = 18.75, SD(X) = 4.33
+P(X = 0) = 0.00000000000032</code></pre>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="problem-8" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="problem-8">Problem 8</h2>
@@ -473,6 +879,47 @@ Y=450X-600 .
 <li><span class="math inline">\(X\)</span> = the number of visitors to Madina’s soap shop website between 8 and 9 pm tonight.</li>
 <li>A team of 12 sales consultants in a furniture store in Voronezh can get a quarterly bonus. The team lead decides once, for the whole team: either all 12 get it or nobody does, with probability 0.5 each way. <span class="math inline">\(X\)</span> = the number of consultants who get a bonus.</li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The four conditions of <a href="../lectures/L03-discrete-random-variables.html#def-binomial" class="quarto-xref">Definition&nbsp;<span>3.7</span></a>: fixed <span class="math inline">\(n\)</span>; success or failure; the same <span class="math inline">\(p\)</span>; independent trials.</p>
+<ol type="a">
+<li><p>Binomial: <span class="math inline">\(X\sim\operatorname{Bin}(20,\,0.1)\)</span>. Fixed <span class="math inline">\(n=20\)</span>, late or on time, the same <span class="math inline">\(p=0.1\)</span>, independent.</p></li>
+<li><p>Not binomial: the trials are not independent, because the cards are dealt without putting them back. The first card is a heart with probability <span class="math inline">\(13/52=0.25\)</span>. If it was a heart, the second is a heart with probability <span class="math inline">\(12/51\approx0.235\)</span>; if not, <span class="math inline">\(13/51\approx0.255\)</span>. This is the hypergeometric distribution of Lecture 4 (<a href="../lectures/L04-poisson-and-continuous.html#def-hypergeometric" class="quarto-xref">Definition&nbsp;<span>4.2</span></a>).</p></li>
+<li><p>Not binomial: the probability of success is not the same for every customer.</p></li>
+<li><p>Not binomial: there is no fixed number of trials. Nobody can say in advance how many people might visit. Counts of events in an interval of time are usually modelled by the Poisson distribution of Lecture 4 (<a href="../lectures/L04-poisson-and-continuous.html#def-poisson" class="quarto-xref">Definition&nbsp;<span>4.3</span></a>).</p></li>
+<li><p>Not binomial: the consultants are not independent, since one decision covers all twelve. <span class="math inline">\(X\)</span> can only be 0 or 12, each with probability 0.5. If <span class="math inline">\(X\)</span> were <span class="math inline">\(\operatorname{Bin}(12,\,0.5)\)</span>, the chance that all twelve get a bonus would be <span class="math inline">\(0.5^{12}\approx0.0002\)</span>, not 0.5.</p></li>
+</ol>
+<p>The simulation deals 5 cards from a pack 100,000 times for (b). The shares come close to <span class="math inline">\(\operatorname{Bin}(5,\,0.25)\)</span>, but not close enough: for 0 hearts, for example, about 0.22 against 0.237.</p>
+<div id="782d4fda" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">2026</span>)</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>pack <span class="op">=</span> np.array([<span class="dv">1</span>] <span class="op">*</span> <span class="dv">13</span> <span class="op">+</span> [<span class="dv">0</span>] <span class="op">*</span> <span class="dv">39</span>)              <span class="co"># 1 = heart, 0 = other card</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>n_deals <span class="op">=</span> <span class="dv">100_000</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>hearts <span class="op">=</span> np.array([rng.permutation(pack)[:<span class="dv">5</span>].<span class="bu">sum</span>() <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(n_deals)])</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">6</span>):</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"P(X = </span><span class="sc">{</span>k<span class="sc">}</span><span class="ss">): dealt </span><span class="sc">{</span>np<span class="sc">.</span>mean(hearts <span class="op">==</span> k)<span class="sc">:.3f}</span><span class="ss">, "</span></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"Bin(5, 0.25) </span><span class="sc">{</span>stats<span class="sc">.</span>binom(<span class="dv">5</span>, <span class="fl">0.25</span>)<span class="sc">.</span>pmf(k)<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>P(X = 0): dealt 0.220, Bin(5, 0.25) 0.237
+P(X = 1): dealt 0.413, Bin(5, 0.25) 0.396
+P(X = 2): dealt 0.274, Bin(5, 0.25) 0.264
+P(X = 3): dealt 0.082, Bin(5, 0.25) 0.088
+P(X = 4): dealt 0.011, Bin(5, 0.25) 0.015
+P(X = 5): dealt 0.001, Bin(5, 0.25) 0.001</code></pre>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="problem-9" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="problem-9">Problem 9*</h2>
@@ -484,6 +931,93 @@ Y=450X-600 .
 <li>Find the expected bonus.</li>
 <li>A colleague says: “She expects <span class="math inline">\(\E[X]=1.2\)</span> contracts, so her expected bonus is <span class="math inline">\(5000\cdot1.2=6000\)</span> rubles.” What did the colleague leave out? How much does the extra 10,000 rubles cost the firm per month, on average?</li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(X\)</span> = the number of contracts Nargiz signs, <span class="math inline">\(X\sim\operatorname{Bin}(4,\,0.3)\)</span>.</p>
+<ol type="a">
+<li><p>By <a href="../lectures/L03-discrete-random-variables.html#eq-binom-pmf" class="quarto-xref">Equation&nbsp;<span>3.3</span></a> with <span class="math inline">\(n=4\)</span>, <span class="math inline">\(p=0.3\)</span>: <span class="math display">\[
+\begin{aligned}
+\Prob(X=0)&amp;=\tbinom40\,0.3^0\,0.7^4=1\cdot1\cdot0.2401=0.2401,\\
+\Prob(X=1)&amp;=\tbinom41\,0.3^1\,0.7^3=4\cdot0.3\cdot0.343=0.4116,\\
+\Prob(X=2)&amp;=\tbinom42\,0.3^2\,0.7^2=6\cdot0.09\cdot0.49=0.2646,\\
+\Prob(X=3)&amp;=\tbinom43\,0.3^3\,0.7^1=4\cdot0.027\cdot0.7=0.0756,\\
+\Prob(X=4)&amp;=\tbinom44\,0.3^4\,0.7^0=1\cdot0.0081\cdot1=0.0081 .
+\end{aligned}
+\]</span> They add up to 1.</p></li>
+<li><p>Write <span class="math inline">\(g(x)\)</span> for the bonus when <span class="math inline">\(X=x\)</span>:</p></li>
+</ol>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span class="math inline">\(x\)</span></th>
+<th style="text-align: center;">0</th>
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">3</th>
+<th style="text-align: center;">4</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(p(x)\)</span></td>
+<td style="text-align: center;">0.2401</td>
+<td style="text-align: center;">0.4116</td>
+<td style="text-align: center;">0.2646</td>
+<td style="text-align: center;">0.0756</td>
+<td style="text-align: center;">0.0081</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(g(x)\)</span>, rubles</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">5,000</td>
+<td style="text-align: center;">10,000</td>
+<td style="text-align: center;">15,000</td>
+<td style="text-align: center;">30,000</td>
+</tr>
+</tbody>
+</table>
+<p>From 0 to 3 contracts the bonus goes up by 5,000 per contract, but from 3 to 4 it jumps by 15,000. No single pair of numbers <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span> gives <span class="math inline">\(g(x)=ax+b\)</span> for all five values, so <a href="../lectures/L03-discrete-random-variables.html#thm-linear" class="quarto-xref">Theorem&nbsp;<span>3.3</span></a> does not apply.</p>
+<ol start="3" type="a">
+<li><p>Use <a href="../lectures/L03-discrete-random-variables.html#eq-lotus" class="quarto-xref">Equation&nbsp;<span>3.2</span></a>, <span class="math inline">\(\E[g(X)]=\sum_i g(x_i)p(x_i)\)</span>, one term per value: <span class="math display">\[
+\begin{aligned}
+\E[g(X)]&amp;=0\cdot0.2401+5000\cdot0.4116+10{,}000\cdot0.2646\\
+&amp;\quad+15{,}000\cdot0.0756+30{,}000\cdot0.0081\\
+&amp;=0+2058+2646+1134+243=6081\text{ rubles}.
+\end{aligned}
+\]</span></p></li>
+<li><p>The colleague computed <span class="math inline">\(5000\cdot\E[X]=5000\cdot(0.3\cdot4)=6000\)</span> and forgot the extra 10,000 rubles. Split the last term of the sum in (c): <span class="math inline">\(30{,}000=5000\cdot4+10{,}000\)</span>. The “5,000 per contract” parts add up to <span class="math inline">\(5000\cdot\E[X]=6000\)</span>, and the extra adds <span class="math inline">\(10{,}000\cdot\Prob(X=4)=10{,}000\cdot0.0081=81\)</span>. So <span class="math display">\[
+\E[g(X)]=6000+81=6081\text{ rubles},
+\]</span> and the extra costs the firm 81 rubles a month on average. It sounds generous, but all 4 contracts happen less than once in a hundred months.</p></li>
+</ol>
+<div id="eb2ebc04" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>contracts <span class="op">=</span> np.arange(<span class="dv">5</span>)                          <span class="co"># x = 0, 1, 2, 3, 4</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>p_contracts <span class="op">=</span> stats.binom(<span class="dv">4</span>, <span class="fl">0.3</span>).pmf(contracts)</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>bonus <span class="op">=</span> <span class="dv">5000</span> <span class="op">*</span> contracts <span class="op">+</span> <span class="dv">10000</span> <span class="op">*</span> (contracts <span class="op">==</span> <span class="dv">4</span>)   <span class="co"># extra if x = 4</span></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> x, p, b <span class="kw">in</span> <span class="bu">zip</span>(contracts, p_contracts, bonus):</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"x = </span><span class="sc">{</span>x<span class="sc">}</span><span class="ss">: p(x) = </span><span class="sc">{</span>p<span class="sc">:.4f}</span><span class="ss">, bonus = </span><span class="sc">{</span>b<span class="sc">:,}</span><span class="ss"> rubles"</span>)</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"E[bonus] = </span><span class="sc">{</span>np<span class="sc">.</span><span class="bu">sum</span>(bonus <span class="op">*</span> p_contracts)<span class="sc">:,.0f}</span><span class="ss"> rubles"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>x = 0: p(x) = 0.2401, bonus = 0 rubles
+x = 1: p(x) = 0.4116, bonus = 5,000 rubles
+x = 2: p(x) = 0.2646, bonus = 10,000 rubles
+x = 3: p(x) = 0.0756, bonus = 15,000 rubles
+x = 4: p(x) = 0.0081, bonus = 30,000 rubles
+E[bonus] = 6,081 rubles</code></pre>
+</div>
+</div>
+</div>
+</div>
 
 
 </section>
