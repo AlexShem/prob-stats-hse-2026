@@ -10,34 +10,65 @@
 
 Dina's parcel pickup point in Perm, from Lecture 4, gets on average 3 customers per 10 minutes on weekday afternoons. They come one at a time and don't coordinate. The key-cutting man who shares the room has offered Dina a coffee from the café across the road, and she wants to step out for 5 minutes. What is the chance that nobody comes while she is away?
 
-Lecture 4 can already answer that: the count in 5 minutes is $\operatorname{Pois}(1.5)$, and "nobody" has probability $e^{-1.5}\approx0.223$. But behind it sits a question about time: *how long* until the next customer walks in? That is a measurement, so it needs a density.
+Lecture 4 can already answer that: the count in 5 minutes is $\operatorname{Pois}(1.5)$, and "nobody" has probability $e^{-1.5}\approx0.223$. But behind it sits a question about time: *how long* until the next customer walks in? That is a measurement, so it needs a density, and the density will have $e$ in it.
 
 ::: lecturer
-Timing. Slot 1: 0:00–0:15 Dina, from the count to the wait; 0:15–0:35 the $e^{ax}$ row, Def 5.1, Ex 5.1 with Fig 5.1; 0:35–0:50 Thm 5.1; 0:50–1:15 memorylessness, Ex 5.2, gambler's fallacy; 5 min slack. Break. Slot 2: 0:00–0:15 Zhanna, Def 5.2, Fig 5.2; 0:15–0:45 $Z$, $\Phi$, the table, Thm 5.4, Ex 5.3; 0:45–1:05 quantiles, Ex 5.4; 1:05–1:20 3σ rule.
-Board: side strip "Dina: 3 customers per 10 min = 0.3 per minute". After the break: "Zhanna: $X\sim\operatorname{N}(256,\,4^2)$ grams, label 250 g", kept to the end.
-Ask first: "Dina has waited 5 minutes and nobody came. Is a customer now *more* likely to come soon?" Count the hands for yes.
+Timing. Slot 1: 0:00–0:05 Dina's question; 0:05–0:25 $e^{ax}$ row, product rule, by parts on $\int_0^2xe^{-x}\,dx$; 0:25–0:35 Def 5.1, area 1; 0:35–0:47 Thm 5.1; 0:47–0:55 Thm 5.2; 0:55–1:05 Ex 5.1, Ex 5.2; 1:05–1:20 Zhanna, Def 5.2, Fig 5.2, Thm 5.3 stated (proof book only). If behind: only $\E[T]$ at the board, $\E[T^2]$ "in the book". Break after Sec 5.2. Slot 2: 0:00–0:30 $Z$, $\Phi$, table, Thm 5.4, Ex 5.3; 0:30–0:55 quantiles, Ex 5.4; 0:55–1:15 $3\sigma$ rule; 5 min slack.
+Board: @eq-by-parts boxed on the left through Thm 5.1. Side strips: "Dina: 3 customers per 10 min = 0.3 per minute"; from Sec 5.2 "Zhanna: $X\sim\operatorname{N}(256,\,4^2)$ grams, label 250 g".
+Ask first: "Dina has waited 5 minutes and nobody came. Is a customer now *more* likely to come soon?" Count the hands for yes; leave it open until Thm 5.2.
 :::
 
 ## The exponential distribution {#sec-L05-exponential}
 
-Let $T$ be the time, in minutes, from now until the next customer comes in. Dina's rate is 3 customers per 10 minutes, $0.3$ per minute, and the Poisson parameter belongs to the interval (Lecture 4): in $t$ minutes the count is $\operatorname{Pois}(0.3t)$, for $t=5$ it is $\operatorname{Pois}(1.5)$. The one idea of this section: "the wait is longer than $t$ minutes" and "no customer comes in the next $t$ minutes" are the same event. So, by @eq-pois-pmf with $\lambda=0.3t$ and $k=0$,
-$$
-\Prob(T>t)=\Prob(\text{no customer in } t \text{ minutes})=e^{-0.3t}\,\frac{(0.3t)^0}{0!}=e^{-0.3t},\qquad t\ge0 .
-$$
-By the complement rule, the CDF of $T$ is $F(t)=\Prob(T\le t)=1-e^{-0.3t}$. No integral was needed.
+### Two more calculus tools {.unnumbered}
 
-::: {.callout-note title="How to read $e^{-0.3t}$"}
-$e^{-0.3t}$ reads "e to the minus nought point three t". It is a function of $t$: put in a number of minutes, multiply it by $-0.3$, and raise $e\approx2.718$ to that power (the $e^x$ key, as in Lecture 4). For $t=0,\ 5,\ 10$ minutes: $e^{0}=1$, $e^{-1.5}\approx0.223$, $e^{-3}\approx0.050$ (Lecture 4's $\Prob(X=0)$ for 10 minutes). It falls towards 0 as $t$ grows, but never reaches 0. One more school rule we use: $e^{a+b}=e^a\cdot e^b$, for example $e^{-1.5-0.6}=e^{-1.5}\cdot e^{-0.6}$.
-:::
-
-To get the density we take the slope of $F$ (@def-cdf-continuous: $f=F'$). Lecture 4's derivative table has no row for $e^x$, so here is the one row we need, with its integral partner:
+Lecture 4's derivative table has no row for $e^x$. Here is the one row we need, with its integral partner ($a$ is a number, not 0):
 
 | Function | Derivative | $G$ with $G'=$ the function |
 |:---|:---|:---|
 | $e^{ax}$, $a\ne0$ | $a\,e^{ax}$ | $e^{ax}/a$ |
-| $e^{-0.3t}$ | $-0.3\,e^{-0.3t}$ | $-e^{-0.3t}/0.3$ |
 
-The second row is the first with $a=-0.3$. With the other rules of Lecture 4, $F'(t)=(1-e^{-0.3t})'=0-(-0.3\,e^{-0.3t})=0.3\,e^{-0.3t}$. That is Dina's density: $f(t)=0.3\,e^{-0.3t}$ for $t\ge0$, and 0 for $t<0$ (a wait is never negative).
+For example, with $a=-1$: $(e^{-x})'=-e^{-x}$, and $G(x)=-e^{-x}$ has $G'(x)=e^{-x}$. To check the last column, take its derivative: $\big(e^{ax}/a\big)'=\frac1a\cdot a\,e^{ax}=e^{ax}$.
+
+::: {.callout-note title="How to read $e^{-\lambda x}$"}
+$e^{-\lambda x}$ reads "e to the minus lambda x". It is a function of $x$: put in a number, multiply it by $-\lambda$, and raise $e\approx2.718$ to that power (the $e^x$ key, as in Lecture 4). For $\lambda=0.3$ and $x=0,\ 5,\ 10$: $e^{0}=1$, $e^{-1.5}\approx0.223$, $e^{-3}\approx0.050$. It falls towards 0 as $x$ grows, but never reaches 0. One more school rule we use: $e^{a+b}=e^a\cdot e^b$, for example $e^{-1.5-0.6}=e^{-1.5}\cdot e^{-0.6}$.
+:::
+
+The second tool is for integrals of a product, such as $x\,e^{-x}$, which neither table of Lecture 4 can do. It starts from the **product rule** for derivatives: for two functions $u$ and $v$ of $x$,
+$$
+(u\,v)'=u'\,v+u\,v' .
+$$
+In words: the derivative of the first times the second, plus the first times the derivative of the second. It is *not* $u'\cdot v'$, which is the usual slip. Check it on a product we know: $x^3=x\cdot x^2$, and the rule gives $(x\cdot x^2)'=1\cdot x^2+x\cdot2x=3x^2$, the same as Lecture 4's table.
+
+Now integrate both sides from $a$ to $b$. On the left, $u\,v$ is a function whose derivative is $(u\,v)'$, so by @eq-integral-rule the integral is $\big[u\,v\big]_a^b$. On the right, the integral of a sum is the sum of the integrals. So $\big[u\,v\big]_a^b=\int_a^b u'\,v\,dx+\int_a^b u\,v'\,dx$, and moving the first integral to the other side gives
+$$
+\int_a^b u\,v'\,dx=\big[u\,v\big]_a^b-\int_a^b u'\,v\,dx .
+$$ {#eq-by-parts}
+This is **integration by parts**. It swaps one integral for another, and it helps when the new one is easier. For "a power of $x$ times an exponential", the choice is always the same. Take $u$ = the power of $x$, because differentiating makes it simpler ($x$ becomes 1, $x^2$ becomes $2x$). Take $v'$ = the exponential, because its $v$ comes straight from the $e^{ax}$ row and is again an exponential.
+
+::: {.callout-note title="How to read integration by parts"}
+@eq-by-parts reads "the integral of u times v-prime equals u v from a to b, minus the integral of u-prime times v". You split the function under the integral into two factors and decide which one is $u$ and which one is $v'$. Then you need $u'$ (differentiate $u$) and $v$ (a function whose derivative is $v'$, from a $G$ column). One instance, $\int_0^2 x\,e^{-x}\,dx$:
+
+- $u=x$, so $u'=1$;
+- $v'=e^{-x}$, so $v=-e^{-x}$ (the $e^{ax}$ row with $a=-1$).
+
+Then
+$$
+\begin{aligned}
+\int_0^2 x\,e^{-x}\,dx&=\big[-x\,e^{-x}\big]_0^2-\int_0^2 1\cdot\big(-e^{-x}\big)\,dx=\big(-2e^{-2}-0\big)+\int_0^2 e^{-x}\,dx\\
+&=-2e^{-2}+\big[-e^{-x}\big]_0^2=-2e^{-2}+\big(1-e^{-2}\big)=1-3e^{-2}\approx0.594 .
+\end{aligned}
+$$
+Watch the two minus signs in the first line: minus the integral of $-e^{-x}$ is plus the integral of $e^{-x}$. The other choice, $u=e^{-x}$ and $v'=x$, leaves $\int x^2e^{-x}/2\,dx$, worse than the start.
+:::
+
+### Waiting for the next event {.unnumbered}
+
+Take events that come one at a time, independently, at a steady rate of $\lambda$ per unit of time: customers, calls, breakdowns, under the conditions of the Poisson distribution (@def-poisson). The Poisson parameter belongs to the interval (Lecture 4), so the number of events in $x$ units of time is $\operatorname{Pois}(\lambda x)$. Let $T$ be the time from now until the next event. The one idea of this section: "the wait is longer than $x$" and "no event comes in the next $x$ units" are the same event. So, by @eq-pois-pmf with parameter $\lambda x$ and $k=0$,
+$$
+\Prob(T>x)=\Prob(\text{no event in } x \text{ units})=e^{-\lambda x}\,\frac{(\lambda x)^0}{0!}=e^{-\lambda x},\qquad x\ge0 .
+$$
+By the complement rule the CDF is $F(x)=\Prob(T\le x)=1-e^{-\lambda x}$, and the density is its slope (@def-cdf-continuous). By the $e^{ax}$ row with $a=-\lambda$, $f(x)=F'(x)=0-\big(-\lambda e^{-\lambda x}\big)=\lambda e^{-\lambda x}$. A wait is never negative, so both are 0 for $x<0$.
 
 ::: {#def-exponential}
 ## Exponential distribution
@@ -45,32 +76,87 @@ Let $\lambda>0$. A random variable $T$ has the **exponential distribution** with
 $$
 f(x)=\lambda e^{-\lambda x},\qquad F(x)=1-e^{-\lambda x}\qquad\text{for }x\ge0,
 $$
-and $f(x)=F(x)=0$ for $x<0$. Then $\Prob(T>x)=e^{-\lambda x}$ for $x\ge0$. It is the waiting time to the next event when events come one at a time, independently, at a steady rate of $\lambda$ per unit of time (the Poisson conditions of @def-poisson).
+and $f(x)=F(x)=0$ for $x<0$. Then $\Prob(T>x)=e^{-\lambda x}$ for $x\ge0$. It is the waiting time to the next event when events come one at a time, independently, at a steady rate of $\lambda$ per unit of time.
 :::
 
 ::: {.callout-note title="How to read $\operatorname{Exp}(\lambda)$, $\infty$ and $\int_0^\infty$"}
-$T\sim\operatorname{Exp}(\lambda)$ reads "T is exponential with rate lambda". The rate is in events per unit of time: Dina's $T$ is $\operatorname{Exp}(0.3)$, 0.3 customers per minute. Watch the units. The same customers are $\operatorname{Exp}(3)$ if you measure $T$ in tens of minutes, and $\operatorname{Exp}(18)$ in hours.
+$T\sim\operatorname{Exp}(\lambda)$ reads "T is exponential with rate lambda". The rate is in events per unit of time. Watch the units: 3 events per 10 minutes is $\operatorname{Exp}(0.3)$ with $T$ in minutes, $\operatorname{Exp}(3)$ with $T$ in tens of minutes, and $\operatorname{Exp}(18)$ with $T$ in hours.
 
 $\infty$ reads "infinity". It is not a number; $x\to\infty$ means "$x$ grows without end". A wait has no upper limit, so the right end of the values is $d=\infty$ in Lecture 4's "from $c$ to $d$" (@def-continuous). $\int_0^\infty f(x)\,dx$ reads "the integral from 0 to infinity" and means the whole area to the right of 0, all the way out. To compute it, take $\big[G(x)\big]_0^b$ and see what happens as $b$ grows. For $\operatorname{Exp}(\lambda)$, with $G(x)=-e^{-\lambda x}$:
 $$
 \int_0^\infty \lambda e^{-\lambda x}\,dx=\big[-e^{-\lambda x}\big]_0^\infty=0-(-e^{0})=1 ,
 $$
-because $e^{-\lambda b}$ gets as close to 0 as we like when $b$ grows (for Dina, $e^{-0.3\cdot50}\approx0.0000003$). So the total area is 1, as a density needs.
+because $e^{-\lambda b}$ gets as close to 0 as we like when $b$ grows (for $\lambda=0.3$, $e^{-0.3\cdot50}\approx0.0000003$). So the total area is 1, as a density needs.
 :::
+
+::: {#thm-exp-moments}
+## Mean and variance of the exponential distribution
+If $T\sim\operatorname{Exp}(\lambda)$, then
+$$
+\E[T]=\frac1\lambda,\qquad \Var(T)=\frac1{\lambda^2},\qquad \operatorname{SD}(T)=\frac1\lambda .
+$$
+:::
+
+::: proof
+By @def-moments-continuous with $c=0$ and $d=\infty$, $\E[T]=\int_0^\infty x\,\lambda e^{-\lambda x}\,dx$. Integrate by parts (@eq-by-parts) with
+$$
+u=x,\quad u'=1;\qquad v'=\lambda e^{-\lambda x},\quad v=-e^{-\lambda x}
+$$
+(check: $\big(-e^{-\lambda x}\big)'=-(-\lambda)\,e^{-\lambda x}=\lambda e^{-\lambda x}$). As with every integral to $\infty$, work from 0 to $b$ and let $b$ grow. Then
+$$
+\E[T]=\big[-x\,e^{-\lambda x}\big]_0^\infty-\int_0^\infty 1\cdot\big(-e^{-\lambda x}\big)\,dx=\big[-x\,e^{-\lambda x}\big]_0^\infty+\int_0^\infty e^{-\lambda x}\,dx .
+$$
+The bracket is $0-0=0$. At $x=0$ it is $-0\cdot e^{0}=0$. Far out, $x$ grows but $e^{-\lambda x}$ shrinks much faster, so $x\,e^{-\lambda x}$ goes to 0: for $\lambda=0.3$, at $x=50$ it is $50\,e^{-15}\approx0.000015$, and at $x=100$ about $10^{-11}$. The integral that is left is the total area of the callout divided by $\lambda$: $\int_0^\infty e^{-\lambda x}\,dx=\frac1\lambda\int_0^\infty\lambda e^{-\lambda x}\,dx=\frac1\lambda\cdot1$. So $\E[T]=\frac1\lambda$.
+
+For the variance we first need $\E[T^2]=\int_0^\infty x^2\,\lambda e^{-\lambda x}\,dx$. By parts again, now with $u=x^2$, $u'=2x$, and the same $v'$ and $v$:
+$$
+\E[T^2]=\big[-x^2e^{-\lambda x}\big]_0^\infty+\int_0^\infty 2x\,e^{-\lambda x}\,dx=0+\frac2\lambda\int_0^\infty x\,\lambda e^{-\lambda x}\,dx=\frac2\lambda\,\E[T]=\frac2{\lambda^2}.
+$$
+This bracket is 0 too: for $\lambda=0.3$, at $x=50$ it is $2500\,e^{-15}\approx0.00077$, and at $x=100$ about $10^{-9}$. In the middle step we multiplied and divided by $\lambda$ to get back the integral of $\E[T]$. Finally, by the shortcut (@thm-var-shortcut, which holds for continuous variables too, Lecture 4),
+$$
+\Var(T)=\E[T^2]-\big(\E[T]\big)^2=\frac2{\lambda^2}-\frac1{\lambda^2}=\frac1{\lambda^2},\qquad \operatorname{SD}(T)=\sqrt{\frac1{\lambda^2}}=\frac1\lambda .
+$$
+:::
+
+::: {#thm-memoryless}
+## Memorylessness
+If $T\sim\operatorname{Exp}(\lambda)$, then for any $s\ge0$ and $t\ge0$,
+$$
+\Prob(T>s+t\mid T>s)=\Prob(T>t).
+$$
+:::
+
+::: proof
+By the definition of conditional probability (@def-conditional),
+$\Prob(T>s+t\mid T>s)=\Prob(T>s+t\text{ and }T>s)/\Prob(T>s)$. A wait longer than $s+t$ is automatically longer than $s$, so the event in the numerator is just $\{T>s+t\}$. Then, with $e^{a+b}=e^a e^b$,
+$$
+\Prob(T>s+t\mid T>s)=\frac{e^{-\lambda(s+t)}}{e^{-\lambda s}}=\frac{e^{-\lambda s}\,e^{-\lambda t}}{e^{-\lambda s}}=e^{-\lambda t}=\Prob(T>t).
+$$
+:::
+
+In words: given that you have already waited $s$ units of time, the chance of waiting $t$ more is the same as if you had just started. The time already spent tells you nothing.
+
+### Dina's wait {.unnumbered}
 
 ::: {#exm-dina-wait}
 ## How long until the next customer?
-*Given:* Dina's pickup point gets on average 3 customers per 10 minutes, one at a time, independently, at a steady rate: $0.3$ customers per minute.
+*Given:* Dina's pickup point gets on average 3 customers per 10 minutes, one at a time, independently, at a steady rate: $0.3$ customers per minute. She wants to step out for 5 minutes.
 
-*The variable:* $T$ = the time in minutes from now to the next customer. A count or a measurement? A measurement, any number from 0 up. Steady rate? Yes. So $T\sim\operatorname{Exp}(0.3)$.
+*The variable:* $T$ = the time in minutes from now to the next customer. A count or a measurement? A measurement, any number from 0 up. Steady rate? Yes. So $T\sim\operatorname{Exp}(0.3)$, with density $f(t)=0.3\,e^{-0.3t}$ for $t\ge0$.
 
-Find the probability that nobody comes during Dina's 5 minutes out.
+Find (a) the probability that nobody comes during Dina's 5 minutes out, and (b) the mean and the SD of the wait.
 
-**Solution.** "Nobody in 5 minutes" is $T>5$:
+**Solution.** (a) "Nobody in 5 minutes" is $T>5$. By @def-exponential with $\lambda=0.3$ and $x=5$:
 $$
 \Prob(T>5)=e^{-0.3\cdot5}=e^{-1.5}\approx0.223 .
 $$
-The same number as the Poisson count in the opening, as it must be. With the density instead, by @eq-integral-rule and $G(t)=-e^{-0.3t}$ (the table, times 0.3): $\Prob(T\le5)=\int_0^5 0.3\,e^{-0.3t}\,dt=\big[-e^{-0.3t}\big]_0^5=1-e^{-1.5}\approx0.777$, the complement. So Dina's coffee break is quiet with probability 22%.
+The same number as the Poisson count in the opening, as it must be. With the density instead: the $e^{ax}$ row with $a=-0.3$, times 0.3, gives $G(t)=0.3\cdot e^{-0.3t}/(-0.3)=-e^{-0.3t}$, and by @eq-integral-rule
+$$
+\Prob(T\le5)=\int_0^5 0.3\,e^{-0.3t}\,dt=\big[-e^{-0.3t}\big]_0^5=-e^{-1.5}-\big(-e^{0}\big)=1-e^{-1.5}\approx0.777,
+$$
+the complement. So Dina's coffee break is quiet with probability 22% (@fig-exp-density).
+
+(b) By @thm-exp-moments with $\lambda=0.3$: $\E[T]=1/0.3=10/3\approx3.33$ minutes, and $\operatorname{SD}(T)=1/0.3\approx3.33$ minutes as well. That matches the rate: 3 customers per 10 minutes is one customer every $10/3$ minutes on average. A common mistake is to write $\operatorname{Exp}(10/3)$, the mean in place of the rate. (SciPy does describe the exponential by its mean, `scale`$=1/\lambda$, which doesn't help.)
 :::
 
 ```{python}
@@ -98,51 +184,17 @@ plt.tight_layout()
 plt.show()
 ```
 
-::: {#thm-exp-moments}
-## Mean and variance of the exponential distribution
-If $T\sim\operatorname{Exp}(\lambda)$, then
-$$
-\E[T]=\frac1\lambda,\qquad \Var(T)=\frac1{\lambda^2},\qquad \operatorname{SD}(T)=\frac1\lambda .
-$$
-:::
-
-::: proof-fold
-Idea. The direct integral $\int_0^\infty x\,\lambda e^{-\lambda x}\,dx$ needs integration by parts, which we don't do. A route through Lecture 4 instead: cut time into short steps of length $h$ minutes, say $h=1/60$ of a minute (one second), each with a customer with probability about $\lambda h$, independently. The number of steps until the first customer is $\operatorname{Geom}(\lambda h)$, with mean $1/(\lambda h)$ and variance $(1-\lambda h)/(\lambda h)^2$ (@thm-geom-moments). Multiply by the step length $h$ to get minutes (@thm-linear): the mean wait is $h\cdot\frac1{\lambda h}=\frac1\lambda$ and the variance is $h^2\cdot\frac{1-\lambda h}{(\lambda h)^2}=\frac{1-\lambda h}{\lambda^2}$, which gets closer and closer to $\frac1{\lambda^2}$ as the steps get shorter.
-:::
-
-For Dina, $\lambda=0.3$: $\E[T]=1/0.3=10/3\approx3.33$ minutes, and the SD is also $3.33$ minutes. That matches the rate: 3 customers per 10 minutes is one customer every $10/3$ minutes on average. A common mistake is to write $\operatorname{Exp}(10/3)$, the mean in place of the rate. (SciPy does describe the exponential by its mean, `scale`$=1/\lambda$, which doesn't help.)
-
-### No memory {.unnumbered}
-
 Back to the question for the room. Dina has been waiting for 5 minutes and nobody has come. Is a customer "due"?
-
-::: {#thm-memoryless}
-## Memorylessness
-If $T\sim\operatorname{Exp}(\lambda)$, then for any $s\ge0$ and $t\ge0$,
-$$
-\Prob(T>s+t\mid T>s)=\Prob(T>t).
-$$
-:::
-
-::: proof
-By the definition of conditional probability (@def-conditional),
-$\Prob(T>s+t\mid T>s)=\Prob(T>s+t\text{ and }T>s)/\Prob(T>s)$. A wait longer than $s+t$ is automatically longer than $s$, so the event in the numerator is just $\{T>s+t\}$. Then, with $e^{a+b}=e^a e^b$,
-$$
-\Prob(T>s+t\mid T>s)=\frac{e^{-\lambda(s+t)}}{e^{-\lambda s}}=\frac{e^{-\lambda s}\,e^{-\lambda t}}{e^{-\lambda s}}=e^{-\lambda t}=\Prob(T>t).
-$$
-:::
-
-In words: given that you have already waited $s$ minutes, the chance of waiting $t$ more is the same as if you had just started. The time already spent tells you nothing.
 
 ::: {#exm-dina-memory}
 ## Dina after five quiet minutes
-*Given:* Dina's customers come at $0.3$ per minute, one at a time, independently; her wait $T$ for the next customer is $\operatorname{Exp}(0.3)$. Nobody has come in the last 5 minutes.
+*Given:* Dina's customers come at $0.3$ per minute, one at a time, independently; her wait $T$ for the next customer is $\operatorname{Exp}(0.3)$, in minutes. Nobody has come in the last 5 minutes.
 
 *The variable:* still $T\sim\operatorname{Exp}(0.3)$, in minutes, and we know that $T>5$.
 
 Find the probability that it stays quiet for at least 2 more minutes, and compare it with the same question at the start.
 
-**Solution.** "At least 2 more minutes" given $T>5$ is $T>7$ given $T>5$. By @thm-memoryless with $s=5$, $t=2$:
+**Solution.** "At least 2 more minutes" given $T>5$ is $T>7$ given $T>5$. By @thm-memoryless with $s=5$, $t=2$, and @def-exponential with $\lambda=0.3$:
 $$
 \Prob(T>7\mid T>5)=\Prob(T>2)=e^{-0.3\cdot2}=e^{-0.6}\approx0.549 .
 $$
@@ -152,7 +204,7 @@ Exactly the chance of two quiet minutes from the start: the five quiet minutes c
 This is the gambler's fallacy of Lecture 2 (@exm-gambler) in continuous time: after five tails a coin is not "due" for heads, and after five quiet minutes Dina is not "due" a customer. A real shop can break the model (a rush after work changes the rate), but while the rate is steady, the wait has no memory. The geometric distribution of Lecture 4 (@def-geom-dist) is the same for trials: after three customers without an order, Marat's wait for the first order starts afresh.
 
 ::: lecturer
-Before the break, back to the opening question and the hands. Lesson: "no memory" is a property of the model, not a law of shops. Break (80 min).
+Back to the opening question and the hands. Lesson: "no memory" is a property of the model, not a law of shops.
 :::
 
 ## The normal distribution {#sec-L05-normal}
@@ -170,7 +222,7 @@ $$
 ::: {.callout-note title="How to read $\operatorname{N}(\mu,\sigma^2)$ and the bell formula"}
 $X\sim\operatorname{N}(\mu,\sigma^2)$ reads "X is normal with mean mu and variance sigma squared". The second number is the *variance*, not the SD. Zhanna's fill weight is $X\sim\operatorname{N}(256,\,4^2)$, which can also be written $\operatorname{N}(256,\,16)$: mean 256 g, SD $\sigma=\sqrt{16}=4$ g. Taking $\operatorname{N}(256,16)$ to mean "SD 16" is the classic mistake. (Some books and SciPy put the SD second. In this course it is always the variance.)
 
-The formula is only there to be recognised; we never integrate it by hand. Its parts: $\pi\approx3.1416$ as at school, $\sqrt{2\pi}\approx2.5066$, and $e$ to the power $-\frac{(x-\mu)^2}{2\sigma^2}$, which is 1 at $x=\mu$ and falls towards 0 on both sides. One instance: Zhanna's density at its peak $x=256$ is $f(256)=\frac{1}{4\cdot2.5066}\cdot e^{0}\approx0.0997$ per gram.
+The formula is mostly there to be recognised: we never compute its areas by hand. Its parts: $\pi\approx3.1416$ as at school, $\sqrt{2\pi}\approx2.5066$, and $e$ to the power $-\frac{(x-\mu)^2}{2\sigma^2}$, which is 1 at $x=\mu$ and falls towards 0 on both sides. One instance: Zhanna's density at its peak $x=256$ is $f(256)=\frac{1}{4\cdot2.5066}\cdot e^{0}\approx0.0997$ per gram.
 :::
 
 ```{python}
@@ -210,7 +262,32 @@ If $X\sim\operatorname{N}(\mu,\sigma^2)$, then $\E[X]=\mu$, $\Var(X)=\sigma^2$ a
 :::
 
 ::: proof-fold
-Idea. The density depends on $x$ only through $(x-\mu)^2$, so it has the same height at $\mu+d$ and at $\mu-d$: the bell is symmetric about $\mu$. Values above the centre balance values equally far below it, so the mean is $\mu$. The variance integral needs integration by parts; we take it on trust. On the graph, $\sigma$ is the distance from the centre to the two points where the curve stops bending down and starts bending up.
+First the slope of the bell. We need one more derivative row, and the $e^{ax}$ row is the case $g(x)=ax$ of it:
+$$
+\big(e^{g(x)}\big)'=g'(x)\,e^{g(x)}
+$$
+(the derivative of the power, times $e$ to the same power; with $g(x)=ax$ it gives $(e^{ax})'=a\,e^{ax}$, the row we had). For the bell the power is $g(x)=-\frac{(x-\mu)^2}{2\sigma^2}=-\frac{x^2-2\mu x+\mu^2}{2\sigma^2}$, so $g'(x)=-\frac{2x-2\mu}{2\sigma^2}=-\frac{x-\mu}{\sigma^2}$. The number $\frac1{\sigma\sqrt{2\pi}}$ in front stays, so
+$$
+f'(x)=-\frac{x-\mu}{\sigma^2}\,f(x),\qquad\text{that is,}\qquad \big(-\sigma^2f(x)\big)'=(x-\mu)\,f(x).
+$$
+
+*Mean.* By the last formula, $G(x)=-\sigma^2f(x)$ has derivative $(x-\mu)f(x)$. So, by @eq-integral-rule,
+$$
+\E[X]-\mu=\int_{-\infty}^{\infty}(x-\mu)\,f(x)\,dx=\big[-\sigma^2f(x)\big]_{-\infty}^{\infty}=0-0=0,
+$$
+because the bell falls to 0 on both sides. (The first step is $\int x f(x)\,dx-\mu\int f(x)\,dx=\E[X]-\mu\cdot1$.) So $\E[X]=\mu$: the symmetric bell balances at its centre.
+
+*Variance.* $\Var(X)=\int_{-\infty}^{\infty}(x-\mu)\cdot(x-\mu)f(x)\,dx$. By parts (@eq-by-parts) with $u=x-\mu$, $u'=1$, $v'=(x-\mu)f(x)$ and $v=-\sigma^2f(x)$:
+$$
+\Var(X)=\big[-(x-\mu)\,\sigma^2f(x)\big]_{-\infty}^{\infty}+\sigma^2\int_{-\infty}^{\infty}f(x)\,dx=0+\sigma^2\cdot1=\sigma^2 .
+$$
+The bracket is 0 because far from $\mu$ the bell falls much faster than $x-\mu$ grows: for $\operatorname{N}(256,\,4^2)$ at $x=296$, ten SDs out, $(x-\mu)\,\sigma^2f(x)=40\cdot16\cdot0.0997\,e^{-50}\approx10^{-20}$. The last integral is 1 because $f$ is a density.
+
+On the graph, $\sigma$ is the distance from the centre to the two points where the curve stops bending down and starts bending up.
+:::
+
+::: lecturer
+Break (80 min). Leave Def 5.2 and the Zhanna strip on the board; slot 2 opens with Sec 5.3.
 :::
 
 ## The standard normal and the $\Phi$ table {#sec-L05-standard}
@@ -275,7 +352,7 @@ plt.tight_layout()
 plt.show()
 ```
 
-Now the link between Zhanna's bell and the standard one. Lecture 3 promised that its rule for $aX+b$ (@thm-linear) would come back here.
+Now the link between any normal bell and the standard one. Lecture 3 promised that its rule for $aX+b$ (@thm-linear) would come back here.
 
 ::: {#thm-normal-linear}
 ## Linear transformation of a normal variable
@@ -290,7 +367,15 @@ $$ {#eq-standardize}
 :::
 
 ::: proof
-The mean and variance come from @thm-linear, which holds for any random variable: $\E[aX+b]=a\mu+b$ and $\Var(aX+b)=a^2\sigma^2$. That $aX+b$ is again *normal* is the new part: multiplying by $a$ stretches the number line (and flips it if $a<0$), adding $b$ shifts it, and a stretched, shifted bell is still a bell (the full check needs the chain rule, which we skip). For $Z$, take $a=1/\sigma$ and $b=-\mu/\sigma$: then $Z=aX+b$ has mean $\mu/\sigma-\mu/\sigma=0$ and variance $\sigma^2/\sigma^2=1$. Finally, since $\sigma>0$, subtracting $\mu$ and dividing by $\sigma$ on both sides of $X\le x$ does not change the direction of the inequality, so
+Take $a>0$; for $a<0$ the same steps work, with the line flipped and $|a|$ in place of $a$. Multiplying by $a$ stretches the number line $a$ times, and adding $b$ shifts it. So the density of $Y=aX+b$ is the bell of $X$ stretched $a$ times sideways and moved along, and to keep the total area 1 it must also be $a$ times lower:
+$$
+h(y)=\frac1a\,f\Big(\frac{y-b}{a}\Big),
+$$
+where $h$ is the density of $Y$, $f$ the density of $X$, and $\frac{y-b}{a}$ is the value of $X$ that gives $Y=y$. Put in the bell formula of @def-normal and use $\frac{y-b}{a}-\mu=\frac{y-(a\mu+b)}{a}$:
+$$
+h(y)=\frac{1}{a\sigma\sqrt{2\pi}}\;e^{-\frac{(y-(a\mu+b))^2}{2a^2\sigma^2}} .
+$$
+This is @def-normal again, with $a\mu+b$ in place of $\mu$ and $a\sigma$ in place of $\sigma$. So $aX+b\sim\operatorname{N}(a\mu+b,\,a^2\sigma^2)$, and its mean and variance agree with @thm-linear. For $Z$, take $a=1/\sigma$ and $b=-\mu/\sigma$: then $Z=aX+b$ has mean $\mu/\sigma-\mu/\sigma=0$ and variance $\sigma^2/\sigma^2=1$. Finally, since $\sigma>0$, subtracting $\mu$ and dividing by $\sigma$ on both sides of $X\le x$ does not change the direction of the inequality, so
 $\Prob(X\le x)=\Prob\big(\frac{X-\mu}{\sigma}\le\frac{x-\mu}{\sigma}\big)=\Phi\big(\frac{x-\mu}{\sigma}\big)$.
 :::
 
@@ -403,6 +488,8 @@ The answer does not depend on $\mu$ or $\sigma$. With the table:
 
 (A computer with more digits gives 0.6827, 0.9545 and 0.9973.) The last row is the **three-sigma rule**: a normal variable almost never lands more than $3\sigma$ from its mean, about 3 times in 1,000.
 
+Now Zhanna. *Given:* her fill weight is $X\sim\operatorname{N}(256,\,4^2)$ grams, so $\mu=256$ g and $\sigma=4$ g. The three-sigma band is $256\pm3\cdot4$, from 244 g to 268 g (@fig-three-sigma). While the machine works as usual, only about 3 bags in 1,000 fall outside it. A 242 g bag is a signal to stop and check the machine; quality-control charts in factories are built on this band.
+
 ```{python}
 #| label: fig-three-sigma
 #| fig-pos: "H"
@@ -438,8 +525,6 @@ ax.set_ylabel("$f(x)$")
 plt.tight_layout()
 plt.show()
 ```
-
-For Zhanna, $\mu=256$ g and $\sigma=4$ g, so the three-sigma band is $256\pm3\cdot4$, from 244 g to 268 g. While the machine works as usual, only about 3 bags in 1,000 fall outside it. A 242 g bag is a signal to stop and check the machine; quality-control charts in factories are built on this band.
 
 The rule is only as good as the normal model. Dina's $\operatorname{Exp}(0.3)$ wait has mean and SD both $3.33$ minutes, so $\mu-3\sigma$ is negative and the band is useless there. Check that a bell is plausible first.
 
