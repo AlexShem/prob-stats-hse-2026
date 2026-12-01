@@ -1,0 +1,1901 @@
+---
+title: "Waiting times and the normal curve"
+subtitle: "Lecture 5 · Probability Theory and Mathematical Statistics"
+date: "2026-12-02"
+---
+
+{{< include ../_shared/_macros.qmd >}}
+{{< include ../_shared/_setup.qmd >}}
+
+<!--
+PLAN  NN (slide number = PDF page - 1) | title | pattern | chapter item | visual
+01 | Dina's coffee break | hook | intro | time line: 5 minutes away, next customer at T
+02 | The e^(ax) row | item | Sec 5.1 table row, check, a = -1 | e^-x and its slope -e^-x
+03 | How to read e^(-lambda x) | notation | callout 1 | table x / -0.3x / value + curve with 3 points
+04 | Product rule | item | product rule, check x * x^2, "not u'v'" | rectangle u*v growing by two strips
+05 | Integration by parts | item | Eq 5.1 derivation, choice rule | choice table
+06 | How to read integration by parts | notation | callout 2 (reading, u, u', v', v) | choose/find table
+07 | One integral by parts | worked | callout 2 instance, 1 - 3e^-2 = 0.594 | shaded area under x e^-x
+08 | Pitfall: two minus signs, and the other choice | pitfall | callout 2 last lines | two boxes, wrong vs right
+09 | Waiting for the next event | explain | Sec 5.1 "Waiting", P(T > x), F, f | time line: no event in [0, x]
+10 | Exponential distribution | item | Def 5.1 | f and F panels
+11 | How to read Exp(lambda): a rate | notation | callout 3 (units) | units table
+12 | How to read infinity and int_0^inf | notation | callout 3 (total area) | area from 0 to b as b grows
+13 | Mean and variance of the exponential | item | Thm 5.1 | density with 1/lambda marked
+14 | E[T] by parts | worked (proof) | Thm 5.1 proof, part 1 | x e^-0.3x going to 0
+15 | E[T^2] and the variance | worked (proof) | Thm 5.1 proof, part 2 | x^2 e^-0.3x going to 0
+16 | Memorylessness | item | Thm 5.2 + proof | survival curve and its copy started at s
+17 | Dina: nobody in 5 minutes | worked | Ex 5.1 (a), Fig 5.1 | Fig 5.1
+18 | Dina: the same from the density | worked | Ex 5.1 (a), integral | density, 0.777 and 0.223
+19 | Dina: mean and SD of the wait | worked | Ex 5.1 (b) | density with mean and SD
+20 | Pitfall: the rate, not the mean | pitfall | Ex 5.1 (b) named mistake | Exp(0.3) vs Exp(10/3) panels
+21 | Dina after five quiet minutes | worked | Ex 5.2 | two time lines, both e^-0.6
+22 | Nobody is "due" | compare | after Ex 5.2 (Ex 2.4, Def 4.1) | coin / Marat / Dina table
+23 | Your turn: Leyla's regular customer | your turn | Exercise 1 | none
+24 | Zhanna's roastery | hook | Sec 5.2 intro | simulated histogram of 1,000 bags
+25 | Normal distribution | item | Def 5.2 | generic bell, mu +- sigma ticks
+26 | How to read N(mu, sigma^2): variance second | notation + pitfall | callout 4 (part 1) | SD 4 vs "SD 16" bells
+27 | How to read the bell formula | notation | callout 4 (part 2), f(256) | bell with peak 0.0997
+28 | Moving and stretching the bell | picture | Fig 5.2 | Fig 5.2
+29 | No left end, and no formula for F | explain | after Fig 5.2, CLT promise | area from -inf to x
+30 | Mean and variance of the normal | item | Thm 5.3 (proof: book) | bell with inflection points
+31 | Break | break | cue after Sec 5.2 |
+32 | Standard normal distribution | item | Sec 5.3 intro, Def 5.3 | bell, Phi(z) shaded
+33 | How to read Phi(z) | notation | callout 5 (part 1) | Phi(0) and Phi(1.5) panels
+34 | Reading the normal table | notation | callout 5 (part 2) | table excerpt
+35 | Negative z and intervals | item | Eq 5.2, Eq 5.3, Fig 5.3 | Fig 5.3
+36 | Linear transformation of a normal | item | Thm 5.4, Eq 5.4 | X, X - mu, Z bells
+37 | Why aX + b is still a bell | worked (proof) | Thm 5.4 proof | bell and stretched bell
+38 | How to read the z-score | notation | callout 6 | grams line over z line
+39 | Underweight bags | worked | Ex 5.3 (a) | bell, left tail 0.0668
+40 | Bags between 250 g and 262 g | worked | Ex 5.3 (b) | bell, middle 0.8664
+41 | Pitfall: divide by sigma, not sigma^2 | pitfall | lecturer cue after Ex 5.3 | wrong/right table
+42 | Your turn: Artyom's cabinets | your turn | Exercise 3 | none
+43 | Quantile | item | Sec 5.4 intro, Def 5.4 | CDF read backwards at height p
+44 | How to read x_p and z_p | notation | callout 7 | bell, 0.975 left of 1.96
+45 | The table backwards | picture | reverse lookup, z_p table, z_(1-p) = -z_p | table + bell with +-1.645
+46 | Quantile of a normal | item | Eq 5.5 | z line over x line
+47 | The lightest 5% of bags | worked | Ex 5.4 (a) | bell, 5% tail at 249.42
+48 | Where to set the machine | worked | Ex 5.4 (b) | bells at 256 and 259.3
+49 | Your turn: Saida's bad days | your turn | Exercise 4 | none
+50 | Within k standard deviations | item | Eq 5.6 | bell, band -k to k
+51 | The three-sigma rule | picture | table after Eq 5.6 | table
+52 | Zhanna's three-sigma band | picture | Fig 5.4, 242 g | Fig 5.4
+53 | Pitfall: the rule needs a bell | pitfall | end of Sec 5.5 | Exp(0.3) with a band below 0
+54 | Your turn: Nikita's flagged days | your turn | Exercise 5 | none
+
+Sections: 5.1 has slides 1-23 (23), 5.2-5.5 have 24-54 (30 + break). Break at 31, after Thm 5.3.
+Visuals: 49 of 54 slides have a figure, a table or a diagram (text-only: 23, 31, 42, 49, 54).
+
+CUT: Thm 5.3 proof (proof-fold in the chapter): statement, the inflection-point remark and one
+line of idea, "Proof: see the book, Section 5.2". Thm 5.1 proof kept as its key steps over two
+slides (it is the by-parts method of the lecture). Thm 5.4 proof kept in three steps for a > 0.
+Exercise 2 (Bogdan's card terminal) is left to S05: Ex 5.1 works the same steps. The SciPy
+remarks are one muted line each. Lecturer cues go to speaker notes.
+-->
+
+```{python}
+#| include: false
+import math
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.patches import Rectangle
+plt.rcParams.update({"font.size": 14, "axes.titlesize": 14})
+BLUE, LIGHT, ORANGE, GREY, INK, MUTED, SOFT, PALE = (
+    "#1f5c99", "#9bb8d6", "#b4542a", "#c9d6e3", "#1d2733", "#5b6b7c", "#eaf1f8", "#e8b9a3")
+
+def npdf(x, mu=0.0, sd=1.0):
+    return np.exp(-((x - mu) ** 2) / (2 * sd ** 2)) / (sd * np.sqrt(2 * np.pi))
+
+def Phi(z):
+    return 0.5 * (1 + math.erf(z / math.sqrt(2)))
+
+def bell(ax, mu=0.0, sd=1.0, lo=None, hi=None, shade=(), color=BLUE, lw=2.5, ytop=1.18):
+    """Normal density from lo to hi; shade = [(a, b, colour, alpha), ...]."""
+    lo = mu - 3.6 * sd if lo is None else lo
+    hi = mu + 3.6 * sd if hi is None else hi
+    x = np.linspace(lo, hi, 500)
+    y = npdf(x, mu, sd)
+    for a, b, c, al in shade:
+        m = (x >= a) & (x <= b)
+        ax.fill_between(x[m], y[m], color=c, alpha=al, lw=0)
+    ax.plot(x, y, color=color, lw=lw)
+    ax.set_xlim(lo, hi)
+    ax.set_ylim(0, npdf(mu, mu, sd) * ytop)
+    ax.grid(False)
+    return x, y
+
+def timeline(ax, y, x0, x1, label=None, fc=GREY, txt="", txtc=INK, h=0.5):
+    ax.add_patch(Rectangle((x0, y), x1 - x0, h, fc=fc, ec=INK, lw=1))
+    if txt:
+        ax.text((x0 + x1) / 2, y + h / 2, txt, ha="center", va="center", fontsize=13, color=txtc)
+```
+
+## Dina's coffee break
+
+:::: {.columns}
+::: {.column width="52%"}
+Dina's pickup point in Perm (Lecture 4): 3 customers per 10 minutes, one at a time, independently.
+
+. . .
+
+The key-cutting man offers her a coffee. She wants to step out for 5 minutes. What is the chance that nobody comes?
+
+. . .
+
+Lecture 4: the count in 5 minutes is $\operatorname{Pois}(1.5)$, so $e^{-1.5}\approx0.223$. Today: the wait itself. A measurement, so a density.
+:::
+::: {.column width="48%"}
+```{python}
+#| fig-width: 5
+#| fig-height: 3.2
+fig, ax = plt.subplots(figsize=(5, 3.2))
+ax.axvspan(0, 5, ymin=0.18, ymax=0.62, color=SOFT)
+ax.text(2.5, 1.2, "Dina away\n5 minutes", ha="center", va="center", fontsize=14, color=BLUE)
+ax.plot([0, 12], [0.55, 0.55], color=INK, lw=1.5)
+ax.plot(7.2, 0.55, "o", color=ORANGE, ms=13)
+ax.text(7.2, 0.0, "next\ncustomer", ha="center", va="top", fontsize=13, color=ORANGE)
+ax.annotate("", xy=(7.2, 2.25), xytext=(0, 2.25), arrowprops=dict(arrowstyle="<->", color=ORANGE, lw=2))
+ax.text(3.6, 2.45, "T = how long?", ha="center", fontsize=15, color=ORANGE, fontweight="bold")
+for t in (0, 5, 10):
+    ax.plot([t, t], [0.45, 0.65], color=INK, lw=1.5)
+    ax.text(t, 0.25, str(t), ha="center", va="top", fontsize=13)
+ax.text(12.2, 0.85, "minutes from now", ha="right", va="bottom", fontsize=12, color=MUTED)
+ax.set_xlim(-0.5, 12.3)
+ax.set_ylim(-0.9, 3.0)
+ax.axis("off")
+plt.tight_layout()
+```
+:::
+::::
+
+::: {.notes}
+Timing. Slot 1: 0:00-0:05 Dina's question; 0:05-0:25 e^(ax) row, product rule, by parts on the integral of x e^-x from 0 to 2; 0:25-0:35 Def 5.1, area 1; 0:35-0:47 Thm 5.1; 0:47-0:55 Thm 5.2; 0:55-1:05 Ex 5.1, Ex 5.2; 1:05-1:20 Zhanna, Def 5.2, Fig 5.2, Thm 5.3 stated (proof book only). If behind: only E[T] at the board, E[T^2] "in the book". Break after Sec 5.2. Slot 2: 0:00-0:30 Z, Phi, table, Thm 5.4, Ex 5.3; 0:30-0:55 quantiles, Ex 5.4; 0:55-1:15 three-sigma rule; 5 min slack.
+
+Board: Eq 5.1 boxed on the left through Thm 5.1. Side strips: "Dina: 3 customers per 10 min = 0.3 per minute"; from Sec 5.2 "Zhanna: X ~ N(256, 4^2) grams, label 250 g".
+
+Ask first: "Dina has waited 5 minutes and nobody came. Is a customer now more likely to come soon?" Count the hands for yes; leave it open until Thm 5.2.
+:::
+
+## The $e^{ax}$ row [Sec 5.1]{.tag}
+
+:::: {.columns}
+::: {.column width="56%"}
+Lecture 4's table has no row for $e^x$. The one row we need ($a$ a number, not 0):
+
+| Function | Derivative | $G$ with $G'=$ it |
+|:---|:---|:---|
+| $e^{ax}$ | $a\,e^{ax}$ | $e^{ax}/a$ |
+
+. . .
+
+With $a=-1$: $(e^{-x})'=-e^{-x}$, and $G(x)=-e^{-x}$.
+
+. . .
+
+Check the last column: $\big(e^{ax}/a\big)'=\frac1a\cdot a\,e^{ax}=e^{ax}$.
+:::
+::: {.column width="44%"}
+```{python}
+#| fig-width: 4.6
+#| fig-height: 3.2
+fig, ax = plt.subplots(figsize=(4.6, 3.2))
+x = np.linspace(0, 3, 200)
+ax.axhline(0, color=MUTED, lw=1)
+ax.plot(x, np.exp(-x), color=BLUE, lw=2.5)
+ax.plot(x, -np.exp(-x), color=ORANGE, lw=2.5, ls="--")
+ax.text(1.0, 0.5, r"$e^{-x}$", fontsize=17, color=BLUE)
+ax.text(1.0, -0.62, r"$-e^{-x}$, its slope", fontsize=15, color=ORANGE)
+ax.set_xlim(0, 3)
+ax.set_ylim(-1.1, 1.1)
+ax.set_xlabel("x")
+plt.tight_layout()
+```
+:::
+::::
+
+## How to read $e^{-\lambda x}$ [Sec 5.1]{.tag}
+
+:::: {.columns}
+::: {.column width="52%"}
+"e to the minus lambda x". Take $x$, multiply by $-\lambda$, raise $e\approx2.718$ to that power (the $e^x$ key). For $\lambda=0.3$:
+
+| $x$ | $-0.3x$ | $e^{-0.3x}$ |
+|:-:|:-:|:-:|
+| 0 | 0 | 1 |
+| 5 | $-1.5$ | 0.223 |
+| 10 | $-3$ | 0.050 |
+
+It falls towards 0, never reaching it.
+:::
+::: {.column width="48%"}
+```{python}
+#| fig-width: 5
+#| fig-height: 2.4
+fig, ax = plt.subplots(figsize=(5, 2.4))
+x = np.linspace(0, 20, 300)
+ax.plot(x, np.exp(-0.3 * x), color=BLUE, lw=2.5)
+for xx, lab in ((0, "1"), (5, "0.223"), (10, "0.050")):
+    yy = math.exp(-0.3 * xx)
+    ax.plot(xx, yy, "o", color=ORANGE, ms=9, zorder=3)
+    ax.text(xx + 0.6, yy + 0.05, lab, fontsize=14, color=ORANGE, fontweight="bold")
+ax.set_xticks([0, 5, 10, 15, 20])
+ax.set_xlim(-0.5, 20)
+ax.set_ylim(0, 1.15)
+ax.set_xlabel("x")
+ax.set_ylabel(r"$e^{-0.3x}$")
+plt.tight_layout()
+```
+
+One more school rule: $\;e^{a+b}=e^a\cdot e^b$.
+
+[For example, $e^{-1.5-0.6}=e^{-1.5}\cdot e^{-0.6}$.]{.muted .small}
+:::
+::::
+
+## Product rule [Sec 5.1]{.tag}
+
+:::: {.columns}
+::: {.column width="55%"}
+::: {.box-thm}
+For two functions $u$ and $v$ of $x$:
+$$(u\,v)'=u'\,v+u\,v'$$
+:::
+
+Derivative of the first times the second, plus the first times the derivative of the second.
+
+. . .
+
+Check: $(x\cdot x^2)'=1\cdot x^2+x\cdot2x=3x^2$, as in Lecture 4's table.
+
+. . .
+
+[It is **not** $u'\cdot v'$]{.answer}: that gives $1\cdot2x=2x$.
+:::
+::: {.column width="45%"}
+```{python}
+#| fig-width: 4.8
+#| fig-height: 3.2
+fig, ax = plt.subplots(figsize=(4.8, 3.2))
+ax.add_patch(Rectangle((0, 0), 3, 2, fc=LIGHT, ec=INK, lw=1.2))
+ax.add_patch(Rectangle((3, 0), 0.55, 2, fc=ORANGE, ec=INK, lw=1.2, alpha=0.85))
+ax.add_patch(Rectangle((0, 2), 3, 0.45, fc=BLUE, ec=INK, lw=1.2, alpha=0.85))
+ax.add_patch(Rectangle((3, 2), 0.55, 0.45, fc=GREY, ec=INK, lw=1.2))
+ax.text(1.5, 1.0, "area u · v", ha="center", va="center", fontsize=16, fontweight="bold")
+ax.text(1.5, 2.22, "u · (change in v)", ha="center", va="center", fontsize=12, color="white")
+ax.text(3.3, 1.0, "(change in u) · v", ha="center", va="center", fontsize=12, color="white", rotation=90)
+ax.text(1.5, -0.25, "u", ha="center", va="top", fontsize=16)
+ax.text(-0.15, 1.0, "v", ha="right", va="center", fontsize=16)
+ax.text(1.8, 3.0, "u and v grow a little:\nthe area grows by two strips", ha="center", fontsize=12, color=MUTED)
+ax.set_xlim(-0.5, 4.0)
+ax.set_ylim(-0.7, 3.6)
+ax.set_aspect("equal")
+ax.axis("off")
+plt.tight_layout()
+```
+[The corner is tiny next to the strips.]{.muted .small}
+:::
+::::
+
+## Integration by parts [Eq 5.1]{.tag}
+
+:::: {.columns}
+::: {.column width="55%"}
+Integrate the product rule from $a$ to $b$ (Eq 4.3 on the left):
+$$\big[u\,v\big]_a^b=\int_a^b u'\,v\,dx+\int_a^b u\,v'\,dx$$
+
+. . .
+
+Move one integral across:
+
+::: {.box-thm}
+$$\int_a^b u\,v'\,dx=\big[u\,v\big]_a^b-\int_a^b u'\,v\,dx$$
+:::
+:::
+::: {.column width="45%"}
+. . .
+
+It swaps one integral for another, and helps when the new one is easier. For "a power of $x$ times an exponential":
+
+| | take | why |
+|:---|:---|:---|
+| $u$ | power of $x$ | gets simpler: $x\to1$ |
+| $v'$ | exponential | $v$ is again an exponential |
+:::
+::::
+
+## How to read integration by parts [Eq 5.1]{.tag}
+
+$$\int_a^b u\,v'\,dx=\big[u\,v\big]_a^b-\int_a^b u'\,v\,dx$$
+
+"The integral of u times v-prime equals u v from a to b, minus the integral of u-prime times v."
+
+. . .
+
+Split the function under the integral into two factors. Decide which one is $u$ and which one is $v'$. Then find $u'$ and $v$. For $\int_0^2 x\,e^{-x}\,dx$:
+
+| | you choose | then you find |
+|:---|:---|:---|
+| $u$ | $x$ | $u'=1$ (differentiate) |
+| $v'$ | $e^{-x}$ | $v=-e^{-x}$ (the $e^{ax}$ row with $a=-1$) |
+
+## One integral by parts [Eq 5.1]{.tag}
+
+::: {.muted .small}
+Given: find $\int_0^2 x\,e^{-x}\,dx$ with $u=x$, $u'=1$; $v'=e^{-x}$, $v=-e^{-x}$
+:::
+
+:::: {.columns}
+::: {.column width="64%"}
+$$\int_0^2 x\,e^{-x}\,dx=\big[-x\,e^{-x}\big]_0^2-\int_0^2 1\cdot\big(-e^{-x}\big)\,dx$$
+
+. . .
+
+$$=\big(-2e^{-2}-0\big)+\int_0^2 e^{-x}\,dx$$
+
+. . .
+
+$$
+\begin{aligned}
+&=-2e^{-2}+\big[-e^{-x}\big]_0^2\\
+&=-2e^{-2}+\big(1-e^{-2}\big)=1-3e^{-2}\approx0.594
+\end{aligned}
+$$
+:::
+::: {.column width="36%"}
+```{python}
+#| fig-width: 4.0
+#| fig-height: 3.0
+fig, ax = plt.subplots(figsize=(4.0, 3.0))
+x = np.linspace(0, 5, 300)
+y = x * np.exp(-x)
+ax.plot(x, y, color=BLUE, lw=2.5)
+m = x <= 2
+ax.fill_between(x[m], y[m], color=LIGHT, alpha=0.9)
+ax.text(1.05, 0.12, "area\n0.594", ha="center", fontsize=15, fontweight="bold")
+ax.set_xticks([0, 1, 2, 3, 4, 5])
+ax.set_xlim(0, 5)
+ax.set_ylim(0, 0.45)
+ax.set_xlabel("x")
+ax.set_ylabel(r"$x\,e^{-x}$")
+plt.tight_layout()
+```
+:::
+::::
+
+## Pitfall: two minus signs, and the other choice [Sec 5.1]{.tag}
+
+::: {.muted .small}
+Given: $\int_0^2 x\,e^{-x}\,dx$; $(e^{-x})'=-e^{-x}$; Eq 5.1: $\int u\,v'=[u\,v]-\int u'\,v$
+:::
+
+:::: {.columns}
+::: {.column width="50%"}
+::: {.box-ex}
+**The signs.** $v=-e^{-x}$, and Eq 5.1 subtracts:
+$$-\int 1\cdot\big(-e^{-x}\big)\,dx=+\int e^{-x}\,dx$$
+Minus the integral of a minus is a plus. Dropping one of them gives a wrong answer.
+:::
+:::
+::: {.column width="50%"}
+::: {.box-def}
+**The choice.** Try it the other way: $u=e^{-x}$, $v'=x$. Then $u'=-e^{-x}$, $v=x^2/2$, and the new integral is
+$$\int x^2e^{-x}/2\;dx,$$
+with a higher power of $x$: worse than the start.
+:::
+:::
+::::
+
+. . .
+
+[The power of $x$ is $u$. The exponential is $v'$.]{.answer}
+
+## Waiting for the next event [Sec 5.1]{.tag}
+
+:::: {.columns}
+::: {.column width="55%"}
+Events at a steady rate $\lambda$ per unit of time, as in Def 4.3: the count in $x$ units is $\operatorname{Pois}(\lambda x)$. $T$ = time to the next event.
+
+. . .
+
+"$T>x$" and "no event in $x$ units" are the **same event**. Eq 4.2, $k=0$:
+$$\Prob(T>x)=e^{-\lambda x}\frac{(\lambda x)^0}{0!}=e^{-\lambda x}$$
+
+. . .
+
+So $F(x)=1-e^{-\lambda x}$ and $f(x)=F'(x)=\lambda e^{-\lambda x}$ ($e^{ax}$ row, $a=-\lambda$).
+:::
+::: {.column width="45%"}
+```{python}
+#| fig-width: 4.8
+#| fig-height: 2.7
+fig, ax = plt.subplots(figsize=(4.8, 2.7))
+ax.axvspan(0, 6, ymin=0.25, ymax=0.6, color=GREY, alpha=0.6)
+ax.text(3, 1.0, "no event\nin x units", ha="center", va="center", fontsize=14)
+ax.plot([0, 10], [0.7, 0.7], color=INK, lw=1.5)
+ax.plot(8.0, 0.7, "o", color=ORANGE, ms=13)
+ax.text(8.0, 0.25, "next event", ha="center", va="top", fontsize=13, color=ORANGE)
+ax.annotate("", xy=(8.0, 2.0), xytext=(0, 2.0), arrowprops=dict(arrowstyle="<->", color=ORANGE, lw=2))
+ax.text(4, 2.2, "T > x", ha="center", fontsize=16, color=ORANGE, fontweight="bold")
+for t, lab in ((0, "now"), (6, "x")):
+    ax.plot([t, t], [0.6, 0.8], color=INK, lw=1.5)
+    ax.text(t, 0.35, lab, ha="center", va="top", fontsize=14)
+ax.set_xlim(-0.6, 10.3)
+ax.set_ylim(-0.4, 2.7)
+ax.axis("off")
+plt.tight_layout()
+```
+[A wait is never negative: $f$ and $F$ are 0 for $x<0$.]{.muted .small}
+:::
+::::
+
+## Exponential distribution [Def 5.1]{.tag}
+
+::: {.box-def}
+Let $\lambda>0$. $T$ has the **exponential distribution** with rate $\lambda$, $T\sim\operatorname{Exp}(\lambda)$, if
+$$f(x)=\lambda e^{-\lambda x},\qquad F(x)=1-e^{-\lambda x}\qquad\text{for }x\ge0,$$
+and $f(x)=F(x)=0$ for $x<0$. Then $\Prob(T>x)=e^{-\lambda x}$ for $x\ge0$: the wait for the next event at a steady rate $\lambda$.
+:::
+
+```{python}
+#| fig-width: 10
+#| fig-height: 1.75
+lam = 0.3
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 1.75))
+x = np.linspace(0, 15, 300)
+for ax, y, top, lab in ((a1, lam * np.exp(-lam * x), lam, "density f(x)"),
+                        (a2, 1 - np.exp(-lam * x), 1, "CDF F(x)")):
+    ax.plot([-2, 0], [0, 0], color=BLUE, lw=2.5)
+    ax.plot(x, y, color=BLUE, lw=2.5)
+    ax.set_xlim(-2, 15)
+    ax.set_ylim(0, top * 1.15)
+    ax.set_xticks([0], ["0"])
+    ax.text(7, top * (0.75 if top < 1 else 0.45), lab, fontsize=14, color=INK)
+a1.set_yticks([0, lam], ["0", r"$\lambda$"])
+a2.set_yticks([0, 1], ["0", "1"])
+a2.text(14.8, 0.12, r"drawn for $\lambda=0.3$; x on the axis", ha="right", fontsize=12, color=MUTED)
+plt.tight_layout()
+```
+
+## How to read $\operatorname{Exp}(\lambda)$: a rate [Def 5.1]{.tag}
+
+$T\sim\operatorname{Exp}(\lambda)$ reads "T is exponential with rate lambda". The rate is in **events per unit of time**, so it depends on the unit you measure $T$ in.
+
+. . .
+
+Dina's 3 customers per 10 minutes, three ways:
+
+| $T$ measured in | rate $\lambda$ | written |
+|:---|:---|:---|
+| minutes | 0.3 per minute | $T\sim\operatorname{Exp}(0.3)$ |
+| tens of minutes | 3 per 10 minutes | $T\sim\operatorname{Exp}(3)$ |
+| hours | 18 per hour | $T\sim\operatorname{Exp}(18)$ |
+
+. . .
+
+Same customers, same wait. [Say the unit every time.]{.answer}
+
+## How to read $\infty$ and $\int_0^\infty$ [Sec 5.1]{.tag}
+
+:::: {.columns}
+::: {.column width="55%"}
+$\infty$ reads "infinity", not a number: $x\to\infty$ means "$x$ grows without end". A wait has no upper limit: $d=\infty$ in Lecture 4's "from $c$ to $d$" (Def 4.4).
+
+. . .
+
+$\int_0^\infty f(x)\,dx$, "the integral from 0 to infinity", is the whole area right of 0. Take $\big[G(x)\big]_0^b$ and let $b$ grow:
+$$
+\begin{aligned}
+\int_0^\infty \lambda e^{-\lambda x}\,dx&=\big[-e^{-\lambda x}\big]_0^\infty\\
+&=0-(-e^{0})=1
+\end{aligned}
+$$
+:::
+::: {.column width="45%"}
+```{python}
+#| fig-width: 4.8
+#| fig-height: 3.0
+fig, ax = plt.subplots(figsize=(4.8, 3.0))
+b = np.linspace(0, 25, 300)
+ax.plot(b, 1 - np.exp(-0.3 * b), color=BLUE, lw=2.5)
+ax.axhline(1, color=ORANGE, lw=1.5, ls="--")
+ax.text(24.5, 1.03, "1", ha="right", va="bottom", fontsize=14, color=ORANGE, fontweight="bold")
+for bb in (5, 10):
+    v = 1 - math.exp(-0.3 * bb)
+    ax.plot(bb, v, "o", color=ORANGE, ms=8, zorder=3)
+    ax.text(bb + 0.8, v - 0.1, f"{v:.3f}", fontsize=13)
+ax.set_xlim(0, 25)
+ax.set_ylim(0, 1.15)
+ax.set_xlabel("b = right end")
+ax.set_ylabel("area from 0 to b")
+ax.set_title(r"$\lambda = 0.3$", fontsize=13, loc="left")
+plt.tight_layout()
+```
+[$e^{-\lambda b}$ gets as close to 0 as we like: $e^{-0.3\cdot50}\approx0.0000003$.]{.muted .small}
+:::
+::::
+
+## Mean and variance of the exponential [Thm 5.1]{.tag}
+
+::: {.box-thm}
+If $T\sim\operatorname{Exp}(\lambda)$, then
+$$\E[T]=\frac1\lambda,\qquad \Var(T)=\frac1{\lambda^2},\qquad \operatorname{SD}(T)=\frac1\lambda .$$
+:::
+
+:::: {.columns}
+::: {.column width="50%"}
+A higher rate means a shorter wait on average.
+
+The mean and the SD are the same number.
+
+[Proof by parts, on the next two slides.]{.muted}
+:::
+::: {.column width="50%"}
+```{python}
+#| fig-width: 5.2
+#| fig-height: 1.9
+lam = 0.3
+fig, ax = plt.subplots(figsize=(5.2, 1.9))
+x = np.linspace(0, 16, 300)
+ax.plot(x, lam * np.exp(-lam * x), color=BLUE, lw=2.5)
+ax.fill_between(x, lam * np.exp(-lam * x), color=SOFT)
+ax.axvline(1 / lam, color=ORANGE, lw=2.5)
+ax.text(1 / lam + 0.4, 0.22, r"$\mathrm{E}[T] = 1/\lambda$", fontsize=15, color=ORANGE)
+ax.set_xticks([0, 1 / lam], ["0", r"$1/\lambda$"])
+ax.set_yticks([0, lam], ["0", r"$\lambda$"])
+ax.set_xlim(0, 16)
+ax.set_ylim(0, 0.33)
+ax.set_xlabel("x")
+ax.set_ylabel("f(x)")
+plt.tight_layout()
+```
+:::
+::::
+
+## $\E[T]$ by parts [Thm 5.1]{.tag}
+
+::: {.muted .small}
+Given: $f(x)=\lambda e^{-\lambda x}$, $x\ge0$; Eq 5.1; total area $\int_0^\infty\lambda e^{-\lambda x}\,dx=1$
+:::
+
+:::: {.columns}
+::: {.column width="62%"}
+$\E[T]=\int_0^\infty x\,\lambda e^{-\lambda x}\,dx$ (Def 4.6). Take $u=x$, $u'=1$; $v'=\lambda e^{-\lambda x}$, $v=-e^{-\lambda x}$:
+
+. . .
+
+$$\E[T]=\big[-x\,e^{-\lambda x}\big]_0^\infty+\int_0^\infty e^{-\lambda x}\,dx$$
+
+. . .
+
+Bracket: $0-0$, as $e^{-\lambda x}$ shrinks much faster than $x$ grows. The rest is the total area over $\lambda$:
+$$\E[T]=\frac1\lambda\cdot1=\frac1\lambda$$
+:::
+::: {.column width="38%"}
+```{python}
+#| fig-width: 4.2
+#| fig-height: 2.8
+fig, ax = plt.subplots(figsize=(4.2, 2.8))
+x = np.linspace(0, 40, 400)
+ax.plot(x, x * np.exp(-0.3 * x), color=BLUE, lw=2.5)
+ax.set_xlim(0, 40)
+ax.set_ylim(0, 1.4)
+ax.set_xlabel("x")
+ax.set_ylabel(r"$x\,e^{-0.3x}$")
+ax.set_title(r"$\lambda = 0.3$", fontsize=13, loc="left")
+plt.tight_layout()
+```
+[At $x=50$: $50\,e^{-15}\approx0.000015$.]{.muted .small}
+:::
+::::
+
+## $\E[T^2]$ and the variance [Thm 5.1]{.tag}
+
+::: {.muted .small}
+Given: $v'=\lambda e^{-\lambda x}$, $v=-e^{-\lambda x}$; $\E[T]=\int_0^\infty x\,\lambda e^{-\lambda x}\,dx=\frac1\lambda$
+:::
+
+:::: {.columns}
+::: {.column width="66%"}
+$\E[T^2]=\int_0^\infty x^2\lambda e^{-\lambda x}\,dx$. By parts, $u=x^2$, $u'=2x$:
+$$
+\begin{aligned}
+\E[T^2]&=\big[-x^2e^{-\lambda x}\big]_0^\infty+\int_0^\infty 2x\,e^{-\lambda x}\,dx\\
+&=0+\frac2\lambda\int_0^\infty x\,\lambda e^{-\lambda x}\,dx=\frac2{\lambda^2}
+\end{aligned}
+$$
+
+. . .
+
+Shortcut (Thm 3.2):
+$$\Var(T)=\frac2{\lambda^2}-\frac1{\lambda^2}=\frac1{\lambda^2},\quad\operatorname{SD}(T)=\frac1\lambda$$
+:::
+::: {.column width="34%"}
+```{python}
+#| fig-width: 4.2
+#| fig-height: 2.3
+fig, ax = plt.subplots(figsize=(4.2, 2.3))
+x = np.linspace(0, 40, 400)
+ax.plot(x, x ** 2 * np.exp(-0.3 * x), color=BLUE, lw=2.5)
+ax.set_xlim(0, 40)
+ax.set_ylim(0, 6.5)
+ax.set_xlabel("x")
+ax.set_ylabel(r"$x^2 e^{-0.3x}$")
+ax.set_title(r"$\lambda = 0.3$", fontsize=13, loc="left")
+plt.tight_layout()
+```
+[Bracket 0 again: at $x=50$, $2500\,e^{-15}\approx0.00077$.]{.muted .small}
+:::
+::::
+
+::: {.notes}
+If behind: only E[T] at the board, E[T^2] "in the book".
+:::
+
+## Memorylessness [Thm 5.2]{.tag}
+
+:::: {.columns}
+::: {.column width="56%"}
+::: {.box-thm}
+If $T\sim\operatorname{Exp}(\lambda)$ and $s,t\ge0$:
+$$\Prob(T>s+t\mid T>s)=\Prob(T>t)$$
+:::
+
+. . .
+
+Proof (Def 2.1; $T>s+t$ already means $T>s$):
+$$\frac{\Prob(T>s+t)}{\Prob(T>s)}=\frac{e^{-\lambda s}\,e^{-\lambda t}}{e^{-\lambda s}}=e^{-\lambda t}$$
+
+. . .
+
+[The time already waited tells you nothing.]{.answer}
+:::
+::: {.column width="44%"}
+```{python}
+#| fig-width: 4.7
+#| fig-height: 2.6
+fig, ax = plt.subplots(figsize=(4.7, 2.6))
+x = np.linspace(0, 16, 300)
+ax.plot(x, np.exp(-0.3 * x), color=BLUE, lw=2.5, label=r"$\mathrm{P}(T > x)$")
+s = 5
+xs = np.linspace(s, 16, 200)
+ax.plot(xs, np.exp(-0.3 * (xs - s)), color=ORANGE, lw=2.5, ls="--",
+        label=r"$\mathrm{P}(T > x \mid T > s)$")
+ax.axvline(s, color=MUTED, lw=1, ls=":")
+ax.set_xticks([0, s], ["0", "s"])
+ax.set_yticks([0, 1])
+ax.set_xlim(0, 16)
+ax.set_ylim(0, 1.25)
+ax.set_xlabel("x")
+ax.legend(loc="upper right", fontsize=12, frameon=False)
+plt.tight_layout()
+```
+[Orange: the blue curve again, started at $s$.]{.muted .small}
+:::
+::::
+
+## Dina: nobody in 5 minutes [Ex 5.1]{.tag}
+
+::: {.muted .small}
+Given: 3 customers per 10 minutes, one at a time, independently, steady rate: 0.3 per minute. Dina steps out for 5 minutes.
+:::
+
+:::: {.columns}
+::: {.column width="52%"}
+$T$ = minutes to the next customer. A measurement, steady rate, so $T\sim\operatorname{Exp}(0.3)$.
+
+. . .
+
+"Nobody in 5 minutes" is $T>5$. Def 5.1 with $\lambda=0.3$, $x=5$:
+$$\Prob(T>5)=e^{-0.3\cdot5}=e^{-1.5}\approx0.223$$
+
+. . .
+
+The same as Lecture 4's Poisson count. [A quiet coffee break: 22%.]{.answer}
+:::
+::: {.column width="48%"}
+```{python}
+#| fig-width: 5
+#| fig-height: 3.1
+fig, ax = plt.subplots(figsize=(5, 3.1))
+t = np.linspace(0, 20, 300)
+f = 0.3 * np.exp(-0.3 * t)
+ax.plot([-2, 0], [0, 0], color=BLUE, lw=2.5)
+ax.plot(t, f, color=BLUE, lw=2.5)
+m = t >= 5
+ax.fill_between(t[m], f[m], color=ORANGE, alpha=0.6)
+ax.text(8.5, 0.07, "area 0.223", fontsize=15, color=ORANGE, fontweight="bold")
+ax.set_xticks([0, 5, 10, 15, 20])
+ax.set_xlim(-2, 20)
+ax.set_ylim(0, 0.33)
+ax.set_xlabel("t = minutes until the next customer")
+ax.set_ylabel("f(t)")
+plt.tight_layout()
+```
+:::
+::::
+
+## Dina: the same from the density [Ex 5.1]{.tag}
+
+::: {.muted .small}
+Given: $T\sim\operatorname{Exp}(0.3)$, minutes; $f(t)=0.3\,e^{-0.3t}$ for $t\ge0$; $\Prob(T>5)=e^{-1.5}\approx0.223$
+:::
+
+:::: {.columns}
+::: {.column width="56%"}
+$G$: the $e^{ax}$ row with $a=-0.3$, times 0.3:
+$$G(t)=0.3\cdot\frac{e^{-0.3t}}{-0.3}=-e^{-0.3t}$$
+
+. . .
+
+By Eq 4.3:
+$$
+\begin{aligned}
+\Prob(T\le5)&=\int_0^5 0.3\,e^{-0.3t}\,dt=\big[-e^{-0.3t}\big]_0^5\\
+&=-e^{-1.5}-\big(-e^{0}\big)=1-e^{-1.5}\approx0.777
+\end{aligned}
+$$
+
+. . .
+
+[The complement of 0.223.]{.answer} Both routes agree.
+:::
+::: {.column width="44%"}
+```{python}
+#| fig-width: 4.7
+#| fig-height: 3.3
+fig, ax = plt.subplots(figsize=(4.7, 3.3))
+t = np.linspace(0, 20, 300)
+f = 0.3 * np.exp(-0.3 * t)
+ax.plot([-2, 0], [0, 0], color=BLUE, lw=2.5)
+ax.plot(t, f, color=BLUE, lw=2.5)
+m = t <= 5
+ax.fill_between(t[m], f[m], color=LIGHT, alpha=0.9)
+ax.fill_between(t[~m], f[~m], color=ORANGE, alpha=0.35)
+ax.text(2.0, 0.035, "0.777", ha="center", fontsize=15, fontweight="bold")
+ax.text(9.5, 0.06, "0.223", fontsize=15, color=ORANGE, fontweight="bold")
+ax.set_xticks([0, 5, 10, 15, 20])
+ax.set_xlim(-2, 20)
+ax.set_ylim(0, 0.33)
+ax.set_xlabel("t, minutes")
+ax.set_ylabel("f(t)")
+plt.tight_layout()
+```
+:::
+::::
+
+## Dina: mean and SD of the wait [Ex 5.1]{.tag}
+
+::: {.muted .small}
+Given: $T\sim\operatorname{Exp}(0.3)$, minutes to the next customer; Thm 5.1: $\E[T]=\operatorname{SD}(T)=1/\lambda$
+:::
+
+:::: {.columns}
+::: {.column width="50%"}
+By Thm 5.1 with $\lambda=0.3$:
+$$\E[T]=\frac1{0.3}=\frac{10}3\approx3.33\text{ minutes}$$
+$$\operatorname{SD}(T)=\frac1{0.3}\approx3.33\text{ minutes}$$
+
+. . .
+
+That matches the rate: 3 customers per 10 minutes is [one customer every $10/3$ minutes]{.answer} on average.
+:::
+::: {.column width="50%"}
+```{python}
+#| fig-width: 5
+#| fig-height: 3.4
+fig, ax = plt.subplots(figsize=(5, 3.4))
+t = np.linspace(0, 20, 300)
+f = 0.3 * np.exp(-0.3 * t)
+ax.plot([-2, 0], [0, 0], color=BLUE, lw=2.5)
+ax.plot(t, f, color=BLUE, lw=2.5)
+ax.fill_between(t, f, color=SOFT)
+ax.axvline(10 / 3, color=ORANGE, lw=2.5)
+ax.text(10 / 3 + 0.4, 0.25, "mean 3.33 min", fontsize=14, color=ORANGE, fontweight="bold")
+ax.annotate("", xy=(20 / 3, 0.14), xytext=(10 / 3, 0.14),
+            arrowprops=dict(arrowstyle="<->", color=BLUE, lw=1.8))
+ax.text(7.0, 0.14, "SD 3.33", ha="left", va="center", fontsize=13, color=BLUE)
+ax.set_xticks([0, 5, 10, 15, 20])
+ax.set_xlim(-2, 20)
+ax.set_ylim(0, 0.33)
+ax.set_xlabel("t = minutes until the next customer")
+ax.set_ylabel("f(t)")
+plt.tight_layout()
+```
+:::
+::::
+
+## Pitfall: the rate, not the mean [Ex 5.1]{.tag}
+
+::: {.muted .small}
+Given: Dina's customers come at 0.3 per minute; mean wait $10/3\approx3.33$ minutes
+:::
+
+:::: {.columns}
+::: {.column width="50%"}
+The parameter of $\operatorname{Exp}(\lambda)$ is the **rate**, events per unit of time.
+
+. . .
+
+[Wrong:]{.answer} $\operatorname{Exp}(10/3)$. That is 3.33 customers *per minute*, a mean wait of $1/3.33=0.3$ minutes: 18 seconds.
+
+. . .
+
+Right: $\operatorname{Exp}(0.3)$, mean wait $1/0.3\approx3.33$ minutes.
+
+[SciPy describes the exponential by its mean, `scale` $=1/\lambda$, which doesn't help.]{.muted .small}
+:::
+::: {.column width="50%"}
+```{python}
+#| fig-width: 5
+#| fig-height: 3.8
+fig, (a1, a2) = plt.subplots(2, 1, figsize=(5, 3.8), sharex=True)
+t = np.linspace(0, 15, 400)
+a1.plot(t, 0.3 * np.exp(-0.3 * t), color=BLUE, lw=2.5)
+a1.axvline(10 / 3, color=BLUE, lw=1.5, ls="--")
+a1.set_title("right: Exp(0.3), mean 3.33 min", fontsize=13, loc="left", color=BLUE)
+a1.set_ylim(0, 0.35)
+a2.plot(t, (10 / 3) * np.exp(-(10 / 3) * t), color=ORANGE, lw=2.5)
+a2.axvline(0.3, color=ORANGE, lw=1.5, ls="--")
+a2.set_title("wrong: Exp(10/3), mean 0.3 min", fontsize=13, loc="left", color=ORANGE)
+a2.set_ylim(0, 3.7)
+a2.set_xlabel("t, minutes")
+for a in (a1, a2):
+    a.set_ylabel("f(t)")
+plt.tight_layout()
+```
+:::
+::::
+
+## Dina after five quiet minutes [Ex 5.2]{.tag}
+
+::: {.muted .small}
+Given: customers at 0.3 per minute, one at a time, independently; $T\sim\operatorname{Exp}(0.3)$, minutes; nobody in the last 5 minutes, so $T>5$
+:::
+
+:::: {.columns}
+::: {.column width="56%"}
+Chance of at least 2 more quiet minutes? Compare with the start.
+
+. . .
+
+That is $T>7$ given $T>5$. Thm 5.2, $s=5$, $t=2$:
+$$
+\begin{aligned}
+\Prob(T>7\mid T>5)&=\Prob(T>2)\\
+&=e^{-0.3\cdot2}=e^{-0.6}\approx0.549
+\end{aligned}
+$$
+
+. . .
+
+[The same as two quiet minutes from the start.]{.answer} Five quiet minutes changed nothing.
+:::
+::: {.column width="44%"}
+```{python}
+#| fig-width: 4.8
+#| fig-height: 2.8
+fig, ax = plt.subplots(figsize=(4.8, 2.8))
+timeline(ax, 2.0, 0, 2, fc=LIGHT, txt="2 quiet")
+ax.text(0, 2.75, "at the start", fontsize=13, color=MUTED)
+ax.text(7.6, 2.25, "0.549", fontsize=15, color=ORANGE, fontweight="bold", va="center")
+timeline(ax, 0.4, 0, 5, fc=GREY, txt="5 quiet (known)")
+timeline(ax, 0.4, 5, 7, fc=LIGHT, txt="2 more")
+ax.text(0, 1.15, "after five quiet minutes", fontsize=13, color=MUTED)
+ax.text(7.6, 0.65, "0.549", fontsize=15, color=ORANGE, fontweight="bold", va="center")
+for t in (0, 2, 5, 7):
+    ax.text(t, 0.25, str(t), ha="center", va="top", fontsize=12)
+ax.set_xlim(-0.3, 9.2)
+ax.set_ylim(-0.4, 3.1)
+ax.axis("off")
+plt.tight_layout()
+```
+:::
+::::
+
+::: {.notes}
+Back to the opening question and the hands. Lesson: "no memory" is a property of the model, not a law of shops.
+:::
+
+## Nobody is "due" [Ex 5.2]{.tag}
+
+This is the gambler's fallacy of Lecture 2 (Ex 2.4), now in continuous time.
+
+| | what has happened | what comes next |
+|:---|:---|:---|
+| a fair coin (Ex 2.4) | five tails | heads is not "due" |
+| Marat, geometric (Def 4.1) | three customers without an order | the wait for the first order starts afresh |
+| Dina, $\operatorname{Exp}(0.3)$ | five quiet minutes | the wait starts afresh: $e^{-0.6}$ for 2 more |
+
+. . .
+
+A real shop can break the model: a rush after work changes the rate. But while the rate is steady, [the wait has no memory]{.answer}.
+
+## Your turn: Leyla's regular customer [Exercise 1]{.tag} {.yourturn}
+
+Leyla runs an online houseplant shop in Saratov. A regular customer buys on average once every 5 days. The time $T$ between purchases, in days, is exponential. She has not bought anything for 7 days.
+
+Find the probability that she buys within the next 3 days. Would the answer change if she had bought something yesterday?
+
+. . .
+
+Rate: $\lambda=1/5=0.2$ per day. By Thm 5.2:
+$$\Prob(T\le10\mid T>7)=\Prob(T\le3)=1-e^{-0.2\cdot3}=1-e^{-0.6}\approx0.451$$
+[About 45%.]{.answer}
+
+. . .
+
+No: [the same 0.451]{.answer}. The exponential has no memory.
+
+## Zhanna's roastery [Sec 5.2]{.tag}
+
+:::: {.columns}
+::: {.column width="50%"}
+Zhanna roasts coffee in Tver and sells it in bags labelled 250 g.
+
+. . .
+
+Her filling machine never puts in exactly the same amount: bean sizes vary, the scale vibrates, a bean sticks to the funnel.
+
+. . .
+
+She sets it a little high: **256 g on average**, with a **standard deviation of 4 g**.
+
+[A made-up firm, but a histogram of real fill weights looks like this: a bell.]{.muted .small}
+:::
+::: {.column width="50%"}
+```{python}
+#| fig-width: 5
+#| fig-height: 3.6
+rng = np.random.default_rng(2026)
+w = rng.normal(256, 4, 1000)
+fig, ax = plt.subplots(figsize=(5, 3.6))
+edges = np.arange(242, 271, 1)
+ax.hist(w, bins=edges, color=LIGHT, ec="white", zorder=2)
+x = np.linspace(242, 270, 300)
+ax.plot(x, 1000 * npdf(x, 256, 4), color=BLUE, lw=2.5, zorder=3)
+ax.axvline(250, color=ORANGE, lw=2)
+ax.text(249.6, 108, "label\n250 g", ha="right", va="top", fontsize=13, color=ORANGE)
+ax.set_xlim(242, 270)
+ax.set_ylim(0, 112)
+ax.set_xlabel("fill weight, grams")
+ax.set_ylabel("number of bags")
+ax.set_title("1,000 bags, simulated", fontsize=13, loc="left", color=MUTED)
+ax.grid(axis="x", visible=False)
+plt.tight_layout()
+```
+:::
+::::
+
+::: {.notes}
+Side strip on the board from here: "Zhanna: X ~ N(256, 4^2) grams, label 250 g".
+:::
+
+## Normal distribution [Def 5.2]{.tag}
+
+::: {.box-def}
+Let $\mu$ be a number and $\sigma>0$. $X$ has the **normal distribution** with parameters $\mu$ and $\sigma^2$, written $X\sim\operatorname{N}(\mu,\sigma^2)$, if its density is
+$$f(x)=\frac{1}{\sigma\sqrt{2\pi}}\;e^{-\frac{(x-\mu)^2}{2\sigma^2}}\qquad\text{for every number }x .$$
+:::
+
+:::: {.columns}
+::: {.column width="40%"}
+A bell: symmetric about $\mu$, highest at $\mu$, positive for every $x$. It never touches the axis.
+:::
+::: {.column width="60%"}
+```{python}
+#| fig-width: 6.4
+#| fig-height: 1.7
+fig, ax = plt.subplots(figsize=(6.4, 1.7))
+bell(ax, 0, 1, -3.6, 3.6, shade=[(-3.6, 3.6, SOFT, 1)])
+ax.set_xticks([-2, -1, 0, 1, 2],
+              [r"$\mu-2\sigma$", r"$\mu-\sigma$", r"$\mu$", r"$\mu+\sigma$", r"$\mu+2\sigma$"])
+ax.set_yticks([])
+ax.set_ylabel("f(x)")
+plt.tight_layout()
+```
+:::
+::::
+
+## How to read $\operatorname{N}(\mu,\sigma^2)$: the variance comes second [Def 5.2]{.tag}
+
+:::: {.columns}
+::: {.column width="52%"}
+$X\sim\operatorname{N}(\mu,\sigma^2)$ reads "X is normal with mean mu and variance sigma squared".
+
+. . .
+
+Zhanna's fill weight:
+$$X\sim\operatorname{N}(256,\,4^2)=\operatorname{N}(256,\,16)$$
+mean 256 g, SD $\sigma=\sqrt{16}=$ [4 g]{.answer}.
+
+. . .
+
+Reading $\operatorname{N}(256,16)$ as "SD 16" is the classic mistake: a bell four times wider.
+
+[Some books and SciPy put the SD second. Here it is always the variance.]{.muted .small}
+:::
+::: {.column width="48%"}
+```{python}
+#| fig-width: 5
+#| fig-height: 3.2
+fig, ax = plt.subplots(figsize=(5, 3.2))
+x = np.linspace(200, 312, 500)
+ax.plot(x, npdf(x, 256, 4), color=BLUE, lw=2.5)
+ax.plot(x, npdf(x, 256, 16), color=ORANGE, lw=2.5, ls="--")
+ax.text(262, 0.085, "N(256, 16):\nSD 4", fontsize=14, color=BLUE, fontweight="bold")
+ax.text(280, 0.03, 'wrong: "SD 16"', fontsize=14, color=ORANGE)
+ax.set_xlim(200, 312)
+ax.set_ylim(0, 0.115)
+ax.set_xlabel("fill weight, grams")
+ax.set_ylabel("f(x)")
+plt.tight_layout()
+```
+:::
+::::
+
+## How to read the bell formula [Def 5.2]{.tag}
+
+:::: {.columns}
+::: {.column width="55%"}
+$$f(x)=\frac{1}{\sigma\sqrt{2\pi}}\;e^{-\frac{(x-\mu)^2}{2\sigma^2}}$$
+
+There to be recognised: we never compute its areas by hand.
+
+| part | what it is |
+|:---|:---|
+| $\pi$ | $\approx3.1416$, as at school |
+| $\sqrt{2\pi}$ | $\approx2.5066$ |
+| $e$ to the power | 1 at $x=\mu$, falls to 0 on both sides |
+:::
+::: {.column width="45%"}
+```{python}
+#| fig-width: 4.8
+#| fig-height: 2.3
+fig, ax = plt.subplots(figsize=(4.8, 2.3))
+bell(ax, 256, 4, 242, 270, ytop=1.3)
+pk = npdf(256, 256, 4)
+ax.plot(256, pk, "o", color=ORANGE, ms=9, zorder=3)
+ax.text(257, pk + 0.006, "f(256) ≈ 0.0997", fontsize=14, color=ORANGE, fontweight="bold")
+ax.set_xticks([244, 250, 256, 262, 268])
+ax.set_xlabel("fill weight, grams")
+ax.set_ylabel("f(x)")
+plt.tight_layout()
+```
+
+Zhanna's peak, per gram:
+$$f(256)=\frac{1}{4\cdot2.5066}\cdot e^{0}\approx0.0997$$
+:::
+::::
+
+## Moving and stretching the bell [Fig 5.2]{.tag}
+
+```{python}
+#| fig-width: 10
+#| fig-height: 3.1
+fig, ax = plt.subplots(figsize=(10, 3.1))
+x = np.linspace(240, 278, 400)
+ax.plot(x, npdf(x, 256, 4), color=BLUE, lw=2.8, label="N(256, 4²): Zhanna's machine")
+ax.plot(x, npdf(x, 256, 2), color=ORANGE, lw=2.2, ls="--", label="N(256, 2²): a steadier machine")
+ax.plot(x, npdf(x, 262, 4), color=MUTED, lw=2.2, ls=":", label="N(262, 4²): set higher")
+ax.axvline(250, color=GREY, lw=1.5)
+ax.text(250.3, 0.185, "label 250 g", fontsize=13, color=MUTED)
+ax.set_xlim(240, 278)
+ax.set_ylim(0, 0.21)
+ax.set_xlabel("x = fill weight, grams")
+ax.set_ylabel("f(x)")
+ax.legend(loc="upper right", fontsize=13, frameon=False)
+plt.tight_layout()
+```
+
+Changing $\mu$ **moves** the bell (6 g to the right). Changing $\sigma$ **stretches** it: SD 2 is twice as tall, half as wide.
+
+## No left end, and no formula for $F$ [Sec 5.2]{.tag}
+
+:::: {.columns}
+::: {.column width="52%"}
+Two things are new compared with Lecture 4.
+
+. . .
+
+The density is positive for **every** $x$: no left end. In "from $c$ to $d$" (Def 4.4) now $c=-\infty$, $d=\infty$, and $F(x)$ is the area from $-\infty$ up to $x$.
+
+. . .
+
+That area has **no formula** built from functions you know. So we read $F$ from a table, or from a computer.
+:::
+::: {.column width="48%"}
+```{python}
+#| fig-width: 5
+#| fig-height: 2.5
+fig, ax = plt.subplots(figsize=(5, 2.5))
+bell(ax, 0, 1, -3.6, 3.6, shade=[(-3.6, 0.7, LIGHT, 0.9)])
+ax.text(-0.6, 0.12, "F(x)", ha="center", fontsize=16, fontweight="bold")
+ax.annotate("", xy=(-3.5, 0.03), xytext=(-2.0, 0.03), arrowprops=dict(arrowstyle="-|>", color=ORANGE, lw=2))
+ax.text(-2.7, 0.07, r"to $-\infty$", ha="center", fontsize=14, color=ORANGE)
+ax.set_xticks([0.7], ["x"])
+ax.set_yticks([])
+ax.set_ylabel("f")
+plt.tight_layout()
+```
+[Why the normal is everywhere: a fill weight is a sum of many small independent pushes. Lecture 7 shows such a sum is close to normal (the central limit theorem).]{.muted .small}
+:::
+::::
+
+## Mean and variance of the normal [Thm 5.3]{.tag}
+
+::: {.box-thm}
+If $X\sim\operatorname{N}(\mu,\sigma^2)$, then $\;\E[X]=\mu,\quad\Var(X)=\sigma^2,\quad\operatorname{SD}(X)=\sigma.$
+:::
+
+:::: {.columns}
+::: {.column width="52%"}
+The two parameters *are* the mean and the variance. Zhanna: mean 256 g, SD 4 g.
+
+. . .
+
+On the graph, $\sigma$ is the distance from the centre to the points where the curve stops bending down and starts bending up.
+
+[Idea: the symmetric bell balances at $\mu$; the variance is by parts. Proof: see the book, Section 5.2.]{.muted .small}
+:::
+::: {.column width="48%"}
+```{python}
+#| fig-width: 5
+#| fig-height: 3.0
+fig, ax = plt.subplots(figsize=(5, 3.0))
+bell(ax, 0, 1, -3.6, 3.6, ytop=1.3)
+for s in (-1, 1):
+    ax.plot(s, npdf(s), "o", color=ORANGE, ms=10, zorder=3)
+ax.axvline(0, color=MUTED, lw=1, ls=":")
+ax.annotate("", xy=(1, 0.18), xytext=(0, 0.18), arrowprops=dict(arrowstyle="<->", color=ORANGE, lw=2))
+ax.text(0.5, 0.2, r"$\sigma$", ha="center", fontsize=18, color=ORANGE)
+ax.text(1.15, npdf(1) + 0.03, "bend\nchanges", fontsize=12, color=ORANGE)
+ax.set_xticks([-1, 0, 1], [r"$\mu-\sigma$", r"$\mu$", r"$\mu+\sigma$"])
+ax.set_yticks([])
+ax.set_ylabel("f(x)")
+plt.tight_layout()
+```
+:::
+::::
+
+## Break
+
+Back in 10 minutes.
+
+::: {.notes}
+Break (80 min). Leave Def 5.2 and the Zhanna strip on the board; slot 2 opens with Sec 5.3.
+:::
+
+## Standard normal distribution [Def 5.3]{.tag}
+
+As many bells as pairs $(\mu,\sigma^2)$: no book can tabulate them all. We tabulate one.
+
+::: {.box-def}
+The normal distribution with mean 0 and variance 1, $\operatorname{N}(0,1)$, is the **standard normal distribution**. A standard normal variable is written $Z$, and its CDF is written $\Phi$:
+$$\Phi(z)=\Prob(Z\le z),\qquad Z\sim\operatorname{N}(0,1).$$
+:::
+
+```{python}
+#| fig-width: 10
+#| fig-height: 1.6
+fig, ax = plt.subplots(figsize=(10, 1.6))
+bell(ax, 0, 1, -3.6, 3.6, shade=[(-3.6, 0.8, LIGHT, 0.9)])
+ax.text(-0.5, 0.12, r"area $\Phi(z)$", ha="center", fontsize=16, fontweight="bold")
+ax.set_xticks([-3, -2, -1, 0, 0.8, 2, 3], ["-3", "-2", "-1", "0", "z", "2", "3"])
+ax.set_yticks([])
+ax.set_xlabel("z")
+plt.tight_layout()
+```
+
+## How to read $\Phi(z)$ [Def 5.3]{.tag}
+
+$\Phi$ is the capital Greek letter phi ("fye" or "fee"). $\Phi(z)$ reads "phi of z": the **area under the standard bell to the left of $z$**, the probability that $Z$ is at most $z$.
+
+. . .
+
+It is a CDF, so it is between 0 and 1. And $\Phi(0)=0.5$: half of the symmetric bell lies left of 0.
+
+```{python}
+#| fig-width: 10
+#| fig-height: 2.4
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 2.4))
+for ax, z, lab in ((a1, 0.0, r"$\Phi(0) = 0.5$"), (a2, 1.5, r"$\Phi(1.5) = 0.9332$")):
+    bell(ax, 0, 1, -3.6, 3.6, shade=[(-3.6, z, LIGHT, 0.9)])
+    ax.set_title(lab, fontsize=16, loc="left")
+    ax.set_xticks([-3, -1.5, 0, 1.5, 3])
+    ax.set_yticks([])
+    ax.set_xlabel("z")
+plt.tight_layout()
+```
+
+## Reading the normal table [Appendix B]{.tag}
+
+The table (Appendix B of the book) gives $\Phi(z)$ for $z$ from 0.00 to 3.49. The **row** gives $z$ to one decimal, the **column** adds the second decimal.
+
+| $z$ | 0.00 | 0.01 | 0.02 | 0.03 | 0.04 | 0.05 |
+|:---|:-:|:-:|:-:|:-:|:-:|:-:|
+| 1.4 | 0.9192 | 0.9207 | 0.9222 | 0.9236 | 0.9251 | 0.9265 |
+| 1.5 | [0.9332]{.answer} | 0.9345 | 0.9357 | 0.9370 | 0.9382 | 0.9394 |
+| 1.6 | 0.9452 | 0.9463 | 0.9474 | 0.9484 | [0.9495]{.answer} | 0.9505 |
+
+. . .
+
+$\Phi(1.64)$: row 1.6, column 0.04, read [0.9495]{.answer}.
+
+$\Phi(1.50)$: row 1.5, column 0.00, read [0.9332]{.answer}.
+
+## Negative $z$ and intervals [Eq 5.2, Eq 5.3, Fig 5.3]{.tag}
+
+:::: {.columns}
+::: {.column width="50%"}
+The table has only $z\ge0$. By symmetry, left of $-z$ = right of $z$:
+
+::: {.box-thm}
+$\Phi(-z)=1-\Phi(z)$
+:::
+
+$\Phi(-1.5)=1-0.9332=0.0668$.
+
+. . .
+
+An interval is a difference (Eq 3.1); the ends don't matter:
+
+::: {.box-thm}
+$\Prob(a\le Z\le b)=\Phi(b)-\Phi(a)$
+:::
+:::
+::: {.column width="50%"}
+```{python}
+#| fig-width: 5
+#| fig-height: 3.0
+fig, ax = plt.subplots(figsize=(5, 3.0))
+bell(ax, 0, 1, -3.5, 3.5, shade=[(-3.5, -1.5, ORANGE, 0.55), (1.5, 3.5, ORANGE, 0.55)], ytop=1.12)
+ax.text(-2.5, 0.09, "0.0668", ha="center", fontsize=14, color=ORANGE, fontweight="bold")
+ax.text(2.5, 0.09, "0.0668", ha="center", fontsize=14, color=ORANGE, fontweight="bold")
+ax.text(0, 0.15, "0.8664", ha="center", fontsize=15, fontweight="bold")
+ax.set_xticks([-3, -1.5, 0, 1.5, 3])
+ax.set_yticks([])
+ax.set_xlabel("z")
+ax.set_ylabel("density of Z")
+plt.tight_layout()
+```
+[Middle: $\Phi(1.5)-\Phi(-1.5)=0.9332-0.0668=0.8664$.]{.muted .small}
+:::
+::::
+
+## Linear transformation of a normal [Thm 5.4, Eq 5.4]{.tag}
+
+::: {.box-thm}
+If $X\sim\operatorname{N}(\mu,\sigma^2)$ and $a\ne0$, $b$ are numbers, then $\;aX+b\sim\operatorname{N}(a\mu+b,\;a^2\sigma^2)$.
+
+In particular, the **standardized** variable $Z=\dfrac{X-\mu}{\sigma}$ is standard normal, and
+$$F(x)=\Prob(X\le x)=\Phi\Big(\frac{x-\mu}{\sigma}\Big).$$
+:::
+
+:::: {.columns}
+::: {.column width="42%"}
+Lecture 3 (Thm 3.3) gave the mean and the variance of $aX+b$. New: the result is **again a bell**.
+:::
+::: {.column width="58%"}
+```{python}
+#| fig-width: 6.2
+#| fig-height: 1.5
+fig, ax = plt.subplots(figsize=(6.2, 1.5))
+x = np.linspace(-7, 13, 600)
+ax.plot(x, npdf(x, 6, 2), color=BLUE, lw=2.5)
+ax.plot(x, npdf(x, 0, 2), color=LIGHT, lw=2.5, ls="--")
+ax.plot(x, npdf(x, 0, 1), color=ORANGE, lw=2.5)
+ax.text(6, 0.215, "X", ha="center", fontsize=15, color=BLUE, fontweight="bold")
+ax.text(-3.6, 0.13, r"$X-\mu$", ha="center", fontsize=14, color=BLUE)
+ax.text(1.0, 0.36, r"$Z = (X-\mu)/\sigma$", fontsize=14, color=ORANGE, fontweight="bold")
+ax.set_xticks([0, 6], ["0", r"$\mu$"])
+ax.set_yticks([])
+ax.set_xlim(-7, 13)
+ax.set_ylim(0, 0.45)
+ax.grid(False)
+plt.tight_layout()
+```
+:::
+::::
+
+## Why $aX+b$ is still a bell [Thm 5.4]{.tag}
+
+:::: {.columns}
+::: {.column width="62%"}
+Take $a>0$. $Y=aX+b$: the bell gets $a$ times wider and shifts, so it is **$a$ times lower** (area 1):
+$$h(y)=\frac1a\,f\Big(\frac{y-b}{a}\Big)$$
+
+. . .
+
+Put in the bell formula:
+$$h(y)=\frac{1}{a\sigma\sqrt{2\pi}}\;e^{-\frac{(y-(a\mu+b))^2}{2a^2\sigma^2}}$$
+[Def 5.2 with mean $a\mu+b$ and SD $a\sigma$.]{.answer}
+:::
+::: {.column width="38%"}
+```{python}
+#| fig-width: 4.2
+#| fig-height: 2.6
+fig, ax = plt.subplots(figsize=(4.2, 2.6))
+x = np.linspace(-4, 10, 500)
+ax.plot(x, npdf(x, 0, 1), color=BLUE, lw=2.5)
+ax.plot(x, npdf(x, 3, 2), color=ORANGE, lw=2.5)
+ax.text(-0.3, 0.42, "X", ha="center", fontsize=15, color=BLUE, fontweight="bold")
+ax.text(5.6, 0.18, "Y = 2X + 3:\ntwice as wide,\nhalf as high", fontsize=12, color=ORANGE)
+ax.set_xlim(-4, 10)
+ax.set_ylim(0, 0.47)
+ax.set_yticks([])
+ax.grid(False)
+plt.tight_layout()
+```
+[Drawn for $a=2$, $b=3$. For $Z$: $a=1/\sigma$, $b=-\mu/\sigma$, so mean 0, variance 1. For $a<0$ the line is also flipped (Section 5.3).]{.muted .small}
+:::
+::::
+
+## How to read the z-score [Thm 5.4]{.tag}
+
+$z=\dfrac{x-\mu}{\sigma}$ reads "x minus mu, over sigma". It is the **z-score** of the value $x$: how many standard deviations $x$ is away from the mean, with a minus sign if it is below the mean.
+
+:::: {.columns}
+::: {.column width="45%"}
+Zhanna, $\mu=256$, $\sigma=4$:
+$$z=\frac{250-256}{4}=\frac{-6}{4}=-1.5$$
+A 250 g bag is 1.5 SDs below the mean.
+
+[No units: grams over grams.]{.muted .small}
+:::
+::: {.column width="55%"}
+```{python}
+#| fig-width: 5.8
+#| fig-height: 2.6
+fig, ax = plt.subplots(figsize=(5.8, 2.6))
+for y, lab in ((1.6, "grams"), (0.3, "z")):
+    ax.plot([-3.3, 3.3], [y, y], color=INK, lw=1.5)
+    ax.text(3.5, y, lab, va="center", fontsize=13, color=MUTED)
+for k, g in ((-3, 244), (3, 268)):
+    for y in (1.6, 0.3):
+        ax.plot([k, k], [y - 0.08, y + 0.08], color=INK, lw=1.2)
+    ax.text(k, 1.75, str(g), ha="center", va="bottom", fontsize=13)
+    ax.text(k, 0.15, str(k), ha="center", va="top", fontsize=13)
+for g, z in ((250, -1.5), (256, 0), (262, 1.5)):
+    ax.plot([z, z], [0.3, 1.6], color=ORANGE, lw=1.8, ls="--")
+    ax.text(z, 0.15, f"{z:+.1f}" if z else "0", ha="center", va="top", fontsize=14, color=ORANGE, fontweight="bold")
+    ax.text(z, 1.75, f"{g}", ha="center", va="bottom", fontsize=14, color=ORANGE, fontweight="bold")
+ax.set_xlim(-3.5, 4.2)
+ax.set_ylim(-0.5, 2.4)
+ax.axis("off")
+plt.tight_layout()
+```
+:::
+::::
+
+## Underweight bags [Ex 5.3]{.tag}
+
+::: {.muted .small}
+Given: bags labelled 250 g; fill weight in grams normal, mean 256 g, SD 4 g. Table: $\Phi(1.5)=0.9332$
+:::
+
+:::: {.columns}
+::: {.column width="58%"}
+$X$ = fill weight of one bag, a measurement: $X\sim\operatorname{N}(256,\,4^2)$. (a) Find $\Prob(X<250)$.
+
+. . .
+
+Standardize (Eq 5.4), then symmetry (Eq 5.2):
+$$
+\begin{aligned}
+\Prob(X<250)&=\Phi\Big(\frac{250-256}{4}\Big)=\Phi(-1.5)\\
+&=1-0.9332=0.0668
+\end{aligned}
+$$
+
+. . .
+
+[About 67 bags in 1,000 are underweight]{.answer}, although the machine is set 6 g above the label.
+:::
+::: {.column width="42%"}
+```{python}
+#| fig-width: 4.6
+#| fig-height: 3.1
+fig, ax = plt.subplots(figsize=(4.6, 3.1))
+bell(ax, 256, 4, 242, 270, shade=[(242, 250, ORANGE, 0.6)])
+ax.axvline(250, color=ORANGE, lw=1.5)
+ax.annotate("0.0668", xy=(248.5, 0.008), xytext=(243, 0.05), fontsize=15, color=ORANGE,
+            fontweight="bold", arrowprops=dict(arrowstyle="-|>", color=ORANGE))
+ax.set_xticks([244, 250, 256, 262, 268])
+ax.set_yticks([])
+ax.set_xlabel("fill weight, grams")
+ax.set_ylabel("f(x)")
+plt.tight_layout()
+```
+:::
+::::
+
+::: {.notes}
+Students forget to divide by sigma, or divide by sigma^2 = 16: write z = (250 - 256)/4 in full every time. Ask: "Is 6.7% underweight acceptable for Zhanna?" Lead into quantiles: she should decide the share first and then set the machine.
+:::
+
+## Bags between 250 g and 262 g [Ex 5.3]{.tag}
+
+::: {.muted .small}
+Given: $X\sim\operatorname{N}(256,\,4^2)$ grams: $\mu=256$, $\sigma=4$. Table: $\Phi(1.5)=0.9332$, so $\Phi(-1.5)=0.0668$
+:::
+
+:::: {.columns}
+::: {.column width="58%"}
+(b) Find $\Prob(250\le X\le262)$. Standardize both ends, then Eq 5.3:
+
+. . .
+
+$$
+\begin{aligned}
+&\Phi\Big(\frac{262-256}{4}\Big)-\Phi\Big(\frac{250-256}{4}\Big)\\
+&=\Phi(1.5)-\Phi(-1.5)=0.9332-0.0668\\
+&=0.8664
+\end{aligned}
+$$
+
+. . .
+
+[About 87% of bags]{.answer} land between 250 g and 262 g: Fig 5.3 in grams.
+:::
+::: {.column width="42%"}
+```{python}
+#| fig-width: 4.6
+#| fig-height: 3.1
+fig, ax = plt.subplots(figsize=(4.6, 3.1))
+bell(ax, 256, 4, 242, 270, shade=[(250, 262, LIGHT, 0.95)])
+ax.text(256, 0.035, "0.8664", ha="center", fontsize=16, fontweight="bold")
+ax.set_xticks([250, 256, 262], ["250\nz = -1.5", "256\nz = 0", "262\nz = 1.5"])
+ax.set_yticks([])
+ax.set_xlabel("fill weight, grams")
+ax.set_ylabel("f(x)")
+plt.tight_layout()
+```
+:::
+::::
+
+## Pitfall: divide by $\sigma$, not by $\sigma^2$ [Ex 5.3]{.tag}
+
+::: {.muted .small}
+Given: $X\sim\operatorname{N}(256,\,4^2)$ grams, so $\sigma=4$ and $\sigma^2=16$. Table: $\Phi(1.5)=0.9332$, $\Phi(0.38)=0.6480$
+:::
+
+The z-score of a 250 g bag, three ways:
+
+| | z-score of 250 g | share underweight |
+|:---|:---|:---|
+| right: divide by $\sigma=4$ | $\dfrac{250-256}{4}=-1.5$ | $\Phi(-1.5)=$ [0.0668]{.answer} |
+| wrong: divide by $\sigma^2=16$ | $\dfrac{250-256}{16}=-0.375$ | $\Phi(-0.38)\approx0.35$: a third of all bags? |
+| wrong: forget $\sigma$ | $250-256=-6$ | far off the table: almost none? |
+
+. . .
+
+The z-score counts standard deviations, and the SD is 4 g. [Write $z=(250-256)/4$ in full every time.]{.answer}
+
+## Your turn: Artyom's kitchen cabinets [Exercise 3]{.tag} {.yourturn}
+
+In Artyom's furniture workshop in Barnaul, the time to assemble one kitchen cabinet is normal with mean 4 hours and SD 1 hour. What share of cabinets take more than 4.5 hours? What share take less than 2.5 hours?
+
+[Table: $\Phi(0.5)=0.6915$, $\Phi(1.5)=0.9332$.]{.muted .small}
+
+. . .
+
+$\Prob(X>4.5)=1-\Phi\big(\frac{4.5-4}{1}\big)=1-\Phi(0.5)=1-0.6915=0.3085$, [about 31%]{.answer}
+
+. . .
+
+$\Prob(X<2.5)=\Phi\big(\frac{2.5-4}{1}\big)=\Phi(-1.5)=1-0.9332=0.0668$, [about 7%]{.answer}
+
+## Quantile [Def 5.4]{.tag}
+
+So far: given a weight, what share? Now the reverse: **given a share, which weight?**
+
+:::: {.columns}
+::: {.column width="60%"}
+::: {.box-def}
+$X$ continuous with CDF $F$, $0<p<1$. The **quantile** of level $p$ is the number $x_p$ with $\;F(x_p)=\Prob(X\le x_p)=p$.
+
+For $Z\sim\operatorname{N}(0,1)$ it is written $z_p$: $\Phi(z_p)=p$. Level 0.5 gives the **median**.
+:::
+
+[One such number for every distribution in this course: where the density is positive, $F$ keeps rising, so it reaches height $p$ once.]{.muted .small}
+:::
+::: {.column width="40%"}
+```{python}
+#| fig-width: 4.4
+#| fig-height: 2.7
+fig, ax = plt.subplots(figsize=(4.4, 2.7))
+z = np.linspace(-3.5, 3.5, 300)
+ax.plot(z, [Phi(v) for v in z], color=BLUE, lw=2.5)
+p, zp = 0.8, 0.8416
+ax.plot([-3.5, zp], [p, p], color=ORANGE, lw=1.8, ls="--")
+ax.annotate("", xy=(zp, 0), xytext=(zp, p), arrowprops=dict(arrowstyle="-|>", color=ORANGE, lw=1.8))
+ax.set_xticks([zp], [r"$x_p$"])
+ax.set_yticks([0, p, 1], ["0", "p", "1"])
+ax.set_xlim(-3.5, 3.5)
+ax.set_ylim(0, 1.05)
+ax.set_xlabel("x")
+ax.set_ylabel("F(x)")
+plt.tight_layout()
+```
+[From height $p$ across, then down.]{.muted .small}
+:::
+::::
+
+## How to read $x_p$ and $z_p$ [Def 5.4]{.tag}
+
+:::: {.columns}
+::: {.column width="52%"}
+$x_p$ reads "x sub p" or "the p-quantile of X": the value with a share $p$ of the probability to its **left**.
+
+. . .
+
+$z_{0.975}$ reads "z sub nought point nine seven five": area 0.975 to its left, 0.025 to its right. Table: $\Phi(1.96)=0.9750$, so $z_{0.975}=$ [1.96]{.answer}.
+
+[Some books use the area on the right. Here the subscript is always the area on the left.]{.muted .small}
+:::
+::: {.column width="48%"}
+```{python}
+#| fig-width: 5
+#| fig-height: 3.2
+fig, ax = plt.subplots(figsize=(5, 3.2))
+bell(ax, 0, 1, -3.6, 3.6, shade=[(-3.6, 1.96, LIGHT, 0.9), (1.96, 3.6, ORANGE, 0.6)])
+ax.text(-0.3, 0.14, "0.975", ha="center", fontsize=16, fontweight="bold")
+ax.annotate("0.025", xy=(2.3, 0.01), xytext=(2.4, 0.12), fontsize=14, color=ORANGE,
+            fontweight="bold", arrowprops=dict(arrowstyle="-|>", color=ORANGE))
+ax.set_xticks([-3, -2, -1, 0, 1, 1.96, 3], ["-3", "-2", "-1", "0", "1", "1.96", "3"])
+ax.set_yticks([])
+ax.set_xlabel("z")
+plt.tight_layout()
+```
+:::
+::::
+
+## The table backwards [Sec 5.4]{.tag}
+
+:::: {.columns}
+::: {.column width="56%"}
+Look for $p$ **inside** the table, read off the row and column. For $p=0.90$: $\Phi(1.28)=0.8997$ and $\Phi(1.29)=0.9015$, so $z_{0.90}\approx1.28$.
+
+The values used most often:
+
+| $p$ | 0.90 | 0.95 | 0.975 | 0.99 |
+|:---|:-:|:-:|:-:|:-:|
+| $z_p$ | 1.282 | 1.645 | 1.960 | 2.326 |
+
+[For 0.95: $\Phi(1.64)=0.9495$, $\Phi(1.65)=0.9505$; 1.645 is halfway.]{.muted .small}
+:::
+::: {.column width="44%"}
+. . .
+
+Below 0.5, use symmetry:
+$$z_{1-p}=-z_p$$
+$z_{0.05}=-1.645$, $\;z_{0.01}=-2.326$.
+
+```{python}
+#| fig-width: 4.6
+#| fig-height: 2.4
+fig, ax = plt.subplots(figsize=(4.6, 2.4))
+bell(ax, 0, 1, -3.6, 3.6, shade=[(-3.6, -1.645, ORANGE, 0.6), (1.645, 3.6, ORANGE, 0.6)])
+ax.text(-2.6, 0.1, "0.05", ha="center", fontsize=14, color=ORANGE, fontweight="bold")
+ax.text(2.6, 0.1, "0.05", ha="center", fontsize=14, color=ORANGE, fontweight="bold")
+ax.set_xticks([-1.645, 0, 1.645], ["-1.645", "0", "1.645"])
+ax.set_yticks([])
+ax.set_xlabel("z")
+plt.tight_layout()
+```
+:::
+::::
+
+## Quantile of a normal [Eq 5.5]{.tag}
+
+::: {.muted .small}
+Given: $X\sim\operatorname{N}(\mu,\sigma^2)$; Eq 5.4: $F(x)=\Phi\big(\frac{x-\mu}{\sigma}\big)$; $z_p$ with $\Phi(z_p)=p$
+:::
+
+:::: {.columns}
+::: {.column width="50%"}
+$F(x_p)=p$ means $\Phi\big(\frac{x_p-\mu}{\sigma}\big)=p$. So $\frac{x_p-\mu}{\sigma}=z_p$, and
+
+::: {.box-thm}
+$$x_p=\mu+z_p\,\sigma$$
+:::
+
+The standard quantile turned back into units: start at the mean, go $z_p$ standard deviations.
+:::
+::: {.column width="50%"}
+```{python}
+#| fig-width: 5.2
+#| fig-height: 2.8
+fig, ax = plt.subplots(figsize=(5.2, 2.8))
+for y, labs, name in ((1.7, [r"$\mu-2\sigma$", r"$\mu$", r"$\mu+2\sigma$"], "x"),
+                      (0.3, ["-2", "0", "2"], "z")):
+    ax.plot([-3, 3], [y, y], color=INK, lw=1.5)
+    for k, lab in zip((-2, 0, 2), labs):
+        ax.plot([k, k], [y - 0.08, y + 0.08], color=INK, lw=1.2)
+        ax.text(k, y - 0.15, lab, ha="center", va="top", fontsize=13)
+    ax.text(3.2, y, name, va="center", fontsize=14, color=MUTED)
+zp = 1.2
+ax.plot([zp, zp], [0.3, 1.7], color=ORANGE, lw=2, ls="--")
+ax.plot([zp], [0.3], "o", color=ORANGE, ms=9)
+ax.plot([zp], [1.7], "o", color=ORANGE, ms=9)
+ax.text(zp + 0.15, 0.45, r"$z_p$", ha="left", va="bottom", fontsize=16, color=ORANGE, fontweight="bold")
+ax.text(zp, 1.85, r"$x_p=\mu+z_p\sigma$", ha="center", va="bottom", fontsize=15, color=ORANGE, fontweight="bold")
+ax.set_xlim(-3.2, 3.6)
+ax.set_ylim(-0.3, 2.4)
+ax.axis("off")
+plt.tight_layout()
+```
+:::
+::::
+
+## The lightest 5% of bags [Ex 5.4]{.tag}
+
+::: {.muted .small}
+Given: fill weight $X\sim\operatorname{N}(256,\,4^2)$ grams: mean 256 g, SD 4 g; label 250 g. Quantile: $z_{0.05}=-1.645$
+:::
+
+:::: {.columns}
+::: {.column width="55%"}
+(a) Below which weight are the lightest 5% of bags? We need $x_{0.05}$.
+
+. . .
+
+By Eq 5.5:
+$$
+\begin{aligned}
+x_{0.05}&=256+z_{0.05}\cdot4=256-1.645\cdot4\\
+&=256-6.58=249.42\text{ g}
+\end{aligned}
+$$
+
+. . .
+
+[The lightest 5% of bags weigh less than about 249.4 g]{.answer}, just under the label.
+:::
+::: {.column width="45%"}
+```{python}
+#| fig-width: 4.8
+#| fig-height: 3.3
+fig, ax = plt.subplots(figsize=(4.8, 3.3))
+bell(ax, 256, 4, 242, 270, shade=[(242, 249.42, ORANGE, 0.6)])
+ax.axvline(249.42, color=ORANGE, lw=1.5)
+ax.annotate("5%", xy=(247.8, 0.008), xytext=(243, 0.05), fontsize=16, color=ORANGE,
+            fontweight="bold", arrowprops=dict(arrowstyle="-|>", color=ORANGE))
+ax.set_xticks([249.42, 256, 262], ["249.42", "256", "262"])
+ax.set_yticks([])
+ax.set_xlabel("fill weight, grams")
+ax.set_ylabel("f(x)")
+plt.tight_layout()
+```
+:::
+::::
+
+## Where to set the machine [Ex 5.4]{.tag}
+
+::: {.muted .small}
+Given: $\sigma=4$ g stays; label 250 g; target 1% underweight; $z_{0.01}=-2.326$; $\Phi(2.33)=0.9901$
+:::
+
+:::: {.columns}
+::: {.column width="60%"}
+(b) Which $\mu$? 250 g must be the 1% quantile (Eq 5.5):
+$$
+\begin{aligned}
+250&=\mu+z_{0.01}\cdot4=\mu-2.326\cdot4\\
+&=\mu-9.30\\
+\mu&=250+9.30\approx259.3\text{ g}
+\end{aligned}
+$$
+
+. . .
+
+Check: $\Phi\big(\frac{250-259.3}{4}\big)=\Phi(-2.33)=1-0.9901=0.0099$.
+
+. . .
+
+[3.3 g more per bag: 6.7% down to 1%.]{.answer} A steadier machine (smaller $\sigma$) would be cheaper.
+:::
+::: {.column width="40%"}
+```{python}
+#| fig-width: 4.4
+#| fig-height: 2.9
+fig, ax = plt.subplots(figsize=(4.4, 2.9))
+x = np.linspace(240, 276, 500)
+ax.plot(x, npdf(x, 256, 4), color=LIGHT, lw=2.2, ls="--")
+ax.plot(x, npdf(x, 259.3, 4), color=BLUE, lw=2.5)
+m = x <= 250
+ax.fill_between(x[m], npdf(x[m], 259.3, 4), color=ORANGE, alpha=0.8)
+ax.axvline(250, color=ORANGE, lw=1.5)
+ax.text(250.4, 0.115, "250 g", ha="left", fontsize=13, color=ORANGE)
+ax.text(264, 0.07, "μ = 259.3:\n1% below\n250 g", fontsize=13, color=BLUE)
+ax.text(240.5, 0.085, "dashed:\nμ = 256", fontsize=12, color=MUTED)
+ax.set_xticks([250, 259.3, 268], ["250", "259.3", "268"])
+ax.set_yticks([])
+ax.set_xlim(240, 276)
+ax.set_ylim(0, 0.125)
+ax.set_xlabel("fill weight, grams")
+ax.grid(False)
+plt.tight_layout()
+```
+:::
+::::
+
+## Your turn: Saida's bad days [Exercise 4]{.tag} {.yourturn}
+
+Daily revenue at Saida's restaurant in Astrakhan is normal with mean 120,000 rubles and SD 15,000 rubles. She calls a day "bad" if its revenue is among the lowest 10% of days. Below which revenue is a day bad? Above which revenue is a day among the best 10%?
+
+[Quantile: $z_{0.90}=1.282$, so $z_{0.10}=-1.282$.]{.muted .small}
+
+. . .
+
+$x_{0.10}=120{,}000-1.282\cdot15{,}000=$ [100,770 rubles]{.answer}
+
+. . .
+
+$x_{0.90}=120{,}000+1.282\cdot15{,}000=$ [139,230 rubles]{.answer}
+
+## Within $k$ standard deviations [Eq 5.6]{.tag}
+
+:::: {.columns}
+::: {.column width="64%"}
+How much of a normal distribution lies within $k$ SDs of the mean? Standardize: $\mu-k\sigma\le X\le\mu+k\sigma$ is the same event as $-k\le Z\le k$.
+
+. . .
+
+By Eq 5.3 and Eq 5.2:
+$$
+\begin{aligned}
+\Prob(\mu-k\sigma\le X\le\mu+k\sigma)&=\Phi(k)-\Phi(-k)\\
+&=\Phi(k)-\big(1-\Phi(k)\big)\\
+&=2\Phi(k)-1
+\end{aligned}
+$$
+
+. . .
+
+[The answer does not depend on $\mu$ or $\sigma$.]{.answer}
+:::
+::: {.column width="36%"}
+```{python}
+#| fig-width: 4.0
+#| fig-height: 3.0
+fig, ax = plt.subplots(figsize=(4.0, 3.0))
+bell(ax, 0, 1, -3.6, 3.6, shade=[(-1.4, 1.4, LIGHT, 0.95)])
+ax.text(0, 0.13, r"$2\Phi(k)-1$", ha="center", fontsize=16, fontweight="bold")
+ax.set_xticks([-1.4, 0, 1.4], [r"$\mu-k\sigma$", r"$\mu$", r"$\mu+k\sigma$"])
+ax.set_yticks([])
+ax.set_xlabel("x")
+plt.tight_layout()
+```
+:::
+::::
+
+## The three-sigma rule [Eq 5.6]{.tag}
+
+::: {.muted .small}
+Given: Eq 5.6, the share within $k$ SDs is $2\Phi(k)-1$. Table: $\Phi(1)=0.8413$, $\Phi(2)=0.9772$, $\Phi(3)=0.9987$
+:::
+
+| $k$ | $\Phi(k)$ | $2\Phi(k)-1$ | |
+|:-:|:-:|:-:|:---|
+| 1 | 0.8413 | 0.6826 | about 68.3% within one SD |
+| 2 | 0.9772 | 0.9544 | about 95.4% within two SDs |
+| 3 | 0.9987 | [0.9974]{.answer} | about 99.7% within three SDs |
+
+. . .
+
+::: {.box-thm}
+**Three-sigma rule**: a normal variable almost never lands more than $3\sigma$ from its mean, about 3 times in 1,000.
+:::
+
+[A computer with more digits gives 0.6827, 0.9545 and 0.9973.]{.muted .small}
+
+## Zhanna's three-sigma band [Fig 5.4]{.tag}
+
+::: {.muted .small}
+Given: fill weight $X\sim\operatorname{N}(256,\,4^2)$ grams, so $\mu=256$ g, $\sigma=4$ g
+:::
+
+:::: {.columns}
+::: {.column width="38%"}
+The band is $256\pm3\cdot4$: [from 244 g to 268 g]{.answer}.
+
+. . .
+
+While the machine works as usual, only about 3 bags in 1,000 fall outside it.
+
+. . .
+
+A 242 g bag is a signal to stop and check the machine. Quality-control charts in factories are built on this band.
+:::
+::: {.column width="62%"}
+```{python}
+#| fig-width: 6.6
+#| fig-height: 3.9
+mu, sd = 256, 4
+fig, ax = plt.subplots(figsize=(6.6, 3.9))
+x = np.linspace(240, 274, 500)
+f = npdf(x, mu, sd)
+ax.plot(x, f, color=BLUE, lw=2.5)
+for k, a in ((3, 0.25), (2, 0.45), (1, 0.75)):
+    m = (x >= mu - k * sd) & (x <= mu + k * sd)
+    ax.fill_between(x[m], f[m], color=LIGHT, alpha=a, lw=0)
+for k, lab, y in ((1, "68.3%", 0.075), (2, "95.4%", 0.045), (3, "99.7%", 0.016)):
+    ax.annotate("", xy=(mu - k * sd, y), xytext=(mu + k * sd, y),
+                arrowprops=dict(arrowstyle="<->", color=INK, lw=1))
+    ax.text(mu + k * sd + 0.3, y, lab, fontsize=13, va="center")
+ax.plot(242, 0.003, "x", color=ORANGE, ms=11, mew=3)
+ax.text(242, 0.012, "242", color=ORANGE, fontsize=13, ha="center", fontweight="bold")
+ticks = [mu + k * sd for k in range(-3, 4)]
+ax.set_xticks(ticks, [str(t) for t in ticks])
+ax.set_xlim(240, 276)
+ax.set_ylim(0, 0.105)
+ax.set_yticks([])
+ax.set_xlabel("fill weight, grams")
+ax.set_ylabel("f(x)")
+ax.grid(False)
+plt.tight_layout()
+```
+:::
+::::
+
+::: {.notes}
+Short of time: give the 68.3/95.4/99.7 table without the derivation, then the 242 g bag. Ask: "One 242 g bag. Stop the line?"
+:::
+
+## Pitfall: the rule needs a bell [Sec 5.5]{.tag}
+
+::: {.muted .small}
+Given: Dina's wait $T\sim\operatorname{Exp}(0.3)$, minutes: mean $=$ SD $=10/3\approx3.33$ minutes
+:::
+
+:::: {.columns}
+::: {.column width="48%"}
+The rule is only as good as the normal model.
+
+. . .
+
+For Dina's wait, $\mu-3\sigma=3.33-3\cdot3.33=-6.67$ minutes: [a negative wait]{.answer}. The band says nothing useful here, and the curve is not a bell at all.
+
+. . .
+
+Check that a bell is plausible first.
+:::
+::: {.column width="52%"}
+```{python}
+#| fig-width: 5.2
+#| fig-height: 3.4
+fig, ax = plt.subplots(figsize=(5.2, 3.4))
+t = np.linspace(0, 16, 300)
+ax.axvspan(-20 / 3, 40 / 3, color=SOFT, zorder=0)
+ax.axvspan(-20 / 3, 0, color=PALE, alpha=0.7, zorder=0)
+ax.plot([-8, 0], [0, 0], color=BLUE, lw=2.5)
+ax.plot(t, 0.3 * np.exp(-0.3 * t), color=BLUE, lw=2.5)
+ax.text(-3.3, 0.2, "waits\nbelow 0?", ha="center", fontsize=13, color=ORANGE, fontweight="bold")
+ax.text(6.7, 0.25, r"$\mu\pm3\sigma$ band", ha="center", fontsize=13, color=MUTED)
+ax.set_xticks([-20 / 3, 0, 10 / 3, 40 / 3], ["-6.67", "0", "3.33", "13.33"])
+ax.set_xlim(-8, 16)
+ax.set_ylim(0, 0.33)
+ax.set_xlabel("t, minutes")
+ax.set_ylabel("f(t)")
+plt.tight_layout()
+```
+:::
+::::
+
+## Your turn: Nikita's flagged days [Exercise 5]{.tag} {.yourturn}
+
+The daily number of orders on a farm-produce marketplace in Kostroma is approximately normal with mean 1,000 and SD 100. Nikita, the analyst, flags a day for checking if its count is outside the three-sigma band. Find the band. Are days with 1,250 and with 1,340 orders flagged?
+
+. . .
+
+Band: $1000\pm3\cdot100$, [from 700 to 1,300 orders]{.answer}.
+
+. . .
+
+1,250 is inside: not flagged. 1,340 is outside: [flagged]{.answer}.
+
+::: {.notes}
+Seminar 5 practises densities, the uniform and the exponential distribution; Seminar 6 practises the normal. Exercise 2 (Bogdan's card terminal) is left for Seminar 5.
+:::
