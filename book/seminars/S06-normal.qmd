@@ -262,7 +262,7 @@ Matvey runs a lunch delivery service in Smolensk: soup, a main course and a brea
 $$
 T=x_{0.95}=35+1.645\cdot6=35+9.87=44.87\text{ minutes}.
 $$
-Round *up*, to 45 minutes. A longer promise means fewer late lunches: $\Prob(X>45)=1-\Phi\big(\frac{45-35}6\big)=1-\Phi(1.67)=1-0.9525=0.0475$, under 5%. Rounding down to 44 would give $\Prob(X>44)=1-\Phi(1.5)=1-0.9332=0.0668$, more than 5%.
+Round *up*, to 45 minutes. A longer promise means fewer late lunches: $\Prob(X>45)=1-\Phi\big(\frac{45-35}6\big)=1-\Phi(1.67)=1-0.9525=0.0475$, under 5% (the computer, with the unrounded z-score, gives 0.0478). Rounding down to 44 would give $\Prob(X>44)=1-\Phi(1.5)=1-0.9332=0.0668$, more than 5%.
 
 (b) We need $x_{0.10}$. By symmetry $z_{0.10}=-z_{0.90}\approx-1.28$, so
 $$
