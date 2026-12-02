@@ -42,4 +42,4 @@ Seminar activity counts the problems you solve at the board during seminars. The
 
 Attendance is taken at the start of every seminar. Your attendance grade is the share of seminars you attended, times 10: 9 seminars out of 14 gives $9/14\cdot 10\approx 6.43$.
 
-If the course grade is below 3.5, you take a retake. The retake covers the whole course, probability and statistics.
+If the course grade is below 3.5, you retake the final exam. It is the only part that can be retaken.

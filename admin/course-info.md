@@ -15,7 +15,7 @@
 
 ## Grading
 
-Official formula from the programme (ПУД), module 3 2026/27 interim assessment, which is also the final grade. HSE 10-point scale. Public: the book front page and L00 show the weights, how each part is graded and the retake rule.
+Formula approved by the programme (ПУД), module 3 2026/27 interim assessment (recorded 2 Dec 2026), which is also the final grade. HSE 10-point scale. Public: the book front page and L00 show the weights, how each part is graded and the retake rule.
 
 | Element | Weight | Module | Format |
 |---|---|---|---|
@@ -25,7 +25,7 @@ Official formula from the programme (ПУД), module 3 2026/27 interim assessmen
 | Quiz in Mathematical Statistics | 0.05 | 3 | 4 quizzes, online, no proctoring |
 | Seminar activity (module 3) | 0.05 | 3 | 6 controls |
 | Attendance | 0.10 | 2–3, graded in 3 | recorded at the start of each seminar |
-| Final exam | 0.45 | 3, exam session | written, offline; blocking element ("блокирует все") |
+| Final exam | 0.45 | 3, exam session | written, offline; the only element that can be retaken |
 
 Weights sum to 1.
 
@@ -33,7 +33,7 @@ Weights sum to 1.
 - **Seminar activity.** Counts problems a student presents at seminars. The official wording also mentions regular homework; this course has **no homework**, so activity = board presentations only.
 - **Attendance.** Share of seminars attended × 10 (e.g. 9 of 14 → 6.43).
 - **Midterm, final exam.** Each task has points; the total is converted to 0–10. The final exam score is not rounded.
-- **Retake.** If the total is below 3.5. The retake covers the whole course (probability and statistics).
+- **Retake.** If the total grade is below 3.5 (ПУД: "If the total grade is less then 3.5"). In the programme only the final exam has "Пересдача: Да", so the retake is a retake of the final exam. Open: what the retake paper covers, and how its mark enters the total.
 - Rounding of the final grade: TODO (HSE default unless Aleksandr says otherwise).
 
 Example tasks listed in the programme (for reference, not for reuse as-is in the book):
