@@ -27,6 +27,7 @@ book:
         - seminars/S02-conditional-probability.qmd
         - seminars/S03-discrete-random-variables.qmd
         - seminars/S04-geometric-poisson.qmd
+        - seminars/S05-densities-uniform-exponential.qmd
   appendices:
     - schedule.qmd
     - normal-table.qmd
