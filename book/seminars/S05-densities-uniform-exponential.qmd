@@ -8,7 +8,7 @@ execute:
 {{< include ../../_shared/_macros.qmd >}}
 {{< include ../../_shared/_setup.qmd >}}
 
-Material from Lecture 4 (@sec-L04), Sections 4.5–4.7, and Lecture 5 (@sec-L05), Section 5.1, with quantiles (@def-quantile) from Section 5.4. We start with integrals, because everything after them is an area. Then the sheet goes in pairs: first a problem with only the formula, then the same idea in a business story (densities in Problems 2–3, the uniform in 4–5, the exponential in 6–7), and three short problems tie the exponential to the Poisson count and to its lack of memory. The firms and people are made up, and so are their numbers. In a story, start the way the lectures did: write "$X$ = …" in words, then name the distribution. You need the $e^x$ and $\ln$ keys on your calculator. Problem 10\* is for the end of the class if there is time, or to take home.
+Material from Lecture 4 (@sec-L04), Sections 4.5–4.7, and Lecture 5 (@sec-L05), Section 5.1, with quantiles (@def-quantile) from Section 5.4. We start with integrals, because everything after them is an area. Then the sheet goes in pairs: first a problem with only the formula, then the same idea in a business story (densities in Problems 2–3, the uniform in 4–5, the exponential in 6–7), and Problems 8 and 9 tie the exponential to the Poisson count and to its lack of memory. The firms and people are made up, and so are their numbers. In a story, start the way the lectures did: write "$X$ = …" in words, then name the distribution. You need the $e^x$ and $\ln$ keys on your calculator. Problem 10\* is for the end of the class if there is time, or to take home.
 
 ::: lecturer
 80 minutes. Planned: 1 (8 min), 2 (8), 3 (10), 4 (7), 5 (9), 6 (8), 7 (9), 8 (8), 9 (6). That is 73 minutes for the core, Problems 1–9. Problem 10\* (10 min) only if time allows, otherwise take home. If behind: in Problem 1 do (a), (b), (d) at the board and only say the answers of (c) and (e); do 4(e) by @thm-uniform-moments without the integral; 8(c) orally.
@@ -255,12 +255,10 @@ def f(x):                                  # Elvira's density on [0, 4]
 def F(x):                                  # its CDF on [0, 4]
     return x / 2 - x**2 / 16
 
-total, _ = quad(f, 0, 4)
 mean, _ = quad(lambda x: x * f(x), 0, 4)
-mean_sq, _ = quad(lambda x: x**2 * f(x), 0, 4)
-var = mean_sq - mean**2
+var = quad(lambda x: x**2 * f(x), 0, 4)[0] - mean**2    # shortcut E[X^2] - mean^2
 median = 4 - 2 * np.sqrt(2)
-print(f"total area = {total:.3f}, P(X <= 1) = {F(1):.4f}, P(X > 2) = {1 - F(2):.2f}")
+print(f"P(X <= 1) = {F(1):.4f}, P(X > 2) = {1 - F(2):.2f}")
 print(f"median = {median:.3f} h, and F(median) = {F(median):.3f}")
 print(f"E[X] = {mean:.3f} h, Var(X) = {var:.3f}, SD(X) = {np.sqrt(var):.3f} h = {60 * np.sqrt(var):.0f} min")
 ```
