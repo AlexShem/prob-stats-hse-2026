@@ -585,7 +585,7 @@ $$
 
 Whether the model fits is a separate question. The exponential suits breakdowns caused by random shocks: a power surge, a stone in the beans, a jug dropped on the steam wand. It is a bad model for wear: seals dry out and heating elements burn out with age, and then an old machine *is* more likely to break than a new one. If Ruslan's machine fails from wear, he has a point, but because of the wear and not because it is "due". The supplier's exponential model leaves wear out.
 
-The simulation draws 100,000 breakdown times from the model, keeps the machines that ran more than 150 days, and counts how many of them broke by day 180.
+The simulation draws 100,000 breakdown times from the model, keeps the machines that ran more than 150 days, and counts how many of them broke by day 180. Expect about 0.14 rather than exactly 0.139: a simulation always wobbles a little.
 
 ```{python}
 import numpy as np
