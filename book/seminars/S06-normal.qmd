@@ -346,7 +346,7 @@ Multiplying both sides by $-1$ turns $\le$ into $\ge$; then multiply by $\sigma$
 $$
 990=\mu-2.33\cdot5=\mu-11.65\quad\Longrightarrow\quad\mu=990+11.65=1001.65\text{ ml}.
 $$
-Here the safe direction is *up*: a lower mean puts more than 1% of cartons under 990 ml. So she sets the mean at about 1,001.7 ml (the computer, with $z_{0.99}=2.326$, gives 1,001.63 ml). Compare with (a): the steadier machine lets her fill every carton about 3 ml less and still have fewer short cartons.
+Here the safe direction is *up*: a lower mean puts more than 1% of cartons under 990 ml. So she sets the mean at about 1,001.7 ml (the computer, with $z_{0.99}=2.326$, gives 1,001.63 ml). Compare with (a): the steadier machine lets her fill every carton about 3.3 ml less and still have fewer short cartons.
 
 ```{python}
 from scipy import stats
@@ -468,7 +468,7 @@ Only the 98.4 g bar is flagged. The 98.5 g bar is exactly three SDs below the me
 $$
 \mu+3\sigma=\frac1\lambda+\frac3\lambda=\frac4\lambda,\qquad \Prob\Big(T>\frac4\lambda\Big)=e^{-\lambda\cdot\frac4\lambda}=e^{-4}\approx0.0183 .
 $$
-For a normal $X$, by the symmetry of the bell,
+For a normal $X$, by @eq-standardize and the complement rule,
 $$
 \Prob(X>\mu+3\sigma)=1-\Phi(3)=1-0.9987=0.0013 .
 $$
