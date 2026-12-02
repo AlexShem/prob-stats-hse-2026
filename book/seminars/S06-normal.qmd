@@ -370,9 +370,9 @@ Let $X\sim\operatorname{N}(3,\,2^2)$ and $Y=5-2X$.
 (a) Find the distribution of $Y$, with both parameters.
 (b) Find $\Prob(Y>3)$ in two ways: from the distribution of $Y$, and by turning the event $\{Y>3\}$ into an event about $X$.
 
-From here on, $X$ and $Y$ are new. Efim owns a small café in Pskov. On Mondays a chess club meets there and orders one pot of tea for six people; Efim lets them stay anyway. The daily revenue $X$, in rubles, is normal with mean 80,000 and standard deviation 12,000. After food and drinks, 30% of the revenue is left, and every day 15,000 rubles go to rent and wages. So the daily profit is $Y=0.3X-15\,000$ rubles.
+Efim owns a small café in Pskov. On Mondays a chess club meets there and orders one pot of tea for six people; Efim lets them stay anyway. Let $R$ be the daily revenue and $G$ the daily profit (G for gain), both in rubles. The revenue $R$ is normal with mean 80,000 and standard deviation 12,000. After food and drinks, 30% of the revenue is left, and every day 15,000 rubles go to rent and wages. So the profit is $G=0.3R-15\,000$.
 
-(c) Find the distribution of the profit $Y$.
+(c) Find the distribution of the profit $G$.
 (d) Find the probability that a day ends with a loss.
 (e) Find the expected daily profit.
 
@@ -397,21 +397,21 @@ $$
 $$
 The same answer, as it must be: $\{Y>3\}$ and $\{X<1\}$ are the same event.
 
-*The variables from (c) on:* $X$ = the revenue of one day in rubles, a measurement, $X\sim\operatorname{N}(80\,000,\,12\,000^2)$; $Y$ = the profit of that day, $Y=0.3X-15\,000$.
+*The variables from (c) on:* $R$ = the revenue of one day in rubles, a measurement, $R\sim\operatorname{N}(80\,000,\,12\,000^2)$; $G$ = the profit of that day, $G=0.3R-15\,000$.
 
 (c) By @thm-normal-linear with $a=0.3$ and $b=-15\,000$:
 $$
-\E[Y]=0.3\cdot80\,000-15\,000=24\,000-15\,000=9\,000,\qquad \Var(Y)=0.3^2\cdot12\,000^2=(0.3\cdot12\,000)^2=3\,600^2 .
+\E[G]=0.3\cdot80\,000-15\,000=24\,000-15\,000=9\,000,\qquad \Var(G)=0.3^2\cdot12\,000^2=(0.3\cdot12\,000)^2=3\,600^2 .
 $$
-So $Y\sim\operatorname{N}(9\,000,\,3\,600^2)$: the SD of the profit is $0.3\cdot12\,000=3\,600$ rubles. The fixed costs move the bell but do not widen it.
+So $G\sim\operatorname{N}(9\,000,\,3\,600^2)$: the SD of the profit is $0.3\cdot12\,000=3\,600$ rubles. The fixed costs move the bell but do not widen it.
 
-(d) A loss is $Y<0$. The z-score of 0 is $\frac{0-9000}{3600}=-2.5$, so
+(d) A loss is $G<0$. The z-score of 0 is $\frac{0-9000}{3600}=-2.5$, so
 $$
-\Prob(Y<0)=\Phi(-2.5)=1-\Phi(2.5)=1-0.9938=0.0062 .
+\Prob(G<0)=\Phi(-2.5)=1-\Phi(2.5)=1-0.9938=0.0062 .
 $$
-Check through $X$: $0.3X-15\,000<0$ means $X<50\,000$, and $\Phi\big(\frac{50\,000-80\,000}{12\,000}\big)=\Phi(-2.5)$, the same. About 6 days in 1,000 end with a loss, roughly two days a year.
+Check through $R$: $0.3R-15\,000<0$ means $R<50\,000$, and $\Phi\big(\frac{50\,000-80\,000}{12\,000}\big)=\Phi(-2.5)$, the same. About 6 days in 1,000 end with a loss, roughly two days a year.
 
-(e) By @thm-normal-moments, $\E[Y]=9\,000$ rubles per day.
+(e) By @thm-normal-moments, $\E[G]=9\,000$ rubles per day.
 
 The simulation draws 100,000 values of $X\sim\operatorname{N}(3,\,2^2)$, computes $Y=5-2X$ for each, and looks at the mean and the SD of the results.
 
@@ -425,9 +425,10 @@ rng = np.random.default_rng(2026)
 y_sim = 5 - 2 * rng.normal(loc=3, scale=2, size=100_000)
 print(f"(a) simulated Y: mean {y_sim.mean():.2f}, SD {y_sim.std():.2f}")
 print(f"(b) P(Y > 3) = {Y.sf(3):.4f}, P(X < 1) = {X.cdf(1):.4f}")
-profit = stats.norm(loc=0.3 * 80_000 - 15_000, scale=0.3 * 12_000)
+revenue = stats.norm(loc=80_000, scale=12_000)  # R ~ N(80 000, 12 000^2)
+profit = stats.norm(loc=0.3 * 80_000 - 15_000, scale=0.3 * 12_000)   # G = 0.3R - 15 000
 print(f"(c) profit: mean {profit.mean():.0f} rubles, SD {profit.std():.0f} rubles")
-print(f"(d) P(loss) = {profit.cdf(0):.4f}")
+print(f"(d) P(G < 0) = {profit.cdf(0):.4f}, P(R < 50 000) = {revenue.cdf(50_000):.4f}")
 ```
 :::
 
