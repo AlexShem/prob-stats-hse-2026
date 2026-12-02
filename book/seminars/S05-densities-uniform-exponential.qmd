@@ -466,7 +466,7 @@ print(f"P(X > 1.5 | X > 0.5) = {X.sf(1.5) / X.sf(0.5):.4f}")
 
 *The exponential distribution, a business case.*
 
-A bakery in Kaluga takes orders through its website: pies, cakes for birthdays, now and then a box of eclairs. Stepan, the owner, says half of the orders are for the same cherry pie. On Saturday mornings the orders come one at a time, independently of each other, on average 12 per hour. Let $T$ be the time in minutes between two orders that follow each other.
+A pharmacy in Kaluga takes orders through its website for pickup: cold remedies, vitamins, now and then a blood-pressure monitor. Stepan, the manager, says that in December half of the orders contain the same throat lozenges. On weekday evenings the orders come one at a time, independently of each other, on average 12 per hour. Let $T$ be the time in minutes between two orders that follow each other.
 
 (a) Find the rate $\lambda$ per minute and name the distribution of $T$. What is the mean gap?
 (b) Find the probability that a gap lasts from 3 to 6 minutes.
