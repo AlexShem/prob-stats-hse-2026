@@ -14,7 +14,7 @@
     "href": "index.html#sec-grading",
     "title": "Probability Theory and Mathematical Statistics",
     "section": "Grading",
-    "text": "Grading\nThe course grade is on the HSE 10-point scale. Each part below is marked out of 10, and the grade is their weighted sum.\n\n\n\nPart\nWhen\nWeight\n\n\n\n\nFinal exam (written, all of module 3)\nmodule 3, exam session\n45%\n\n\nMidterm in probability (written)\nmodule 2\n25%\n\n\nAttendance at seminars\nmodules 2 and 3\n10%\n\n\nQuizzes in probability (4 online quizzes)\nmodule 2\n5%\n\n\nQuizzes in statistics (4 online quizzes)\nmodule 3\n5%\n\n\nSeminar activity\nmodule 2\n5%\n\n\nSeminar activity\nmodule 3\n5%\n\n\n\nThe two exams are written in class. Each task has its points, and the total is converted to the 0–10 scale. The final exam score is not rounded.\nA quiz takes 10–15 minutes from the moment you open it and covers the topics just before it. Questions are multiple choice, a short answer, or a photo of a handwritten solution. A photo is marked for whether the solution is correct and whether it is consistent and well organised, so write it the way you would at the exam. Each quiz is out of 10, and harder quizzes may count for more in the quiz grade.\nSeminar activity counts the problems you solve at the board during seminars. There is no homework.\nAttendance is taken at the start of every seminar. Your attendance grade is the share of seminars you attended, times 10: 9 seminars out of 14 gives \\(9/14\\cdot 10\\approx 6.43\\).\nIf the course grade is below 3.5, you take a retake. The retake covers the whole course, probability and statistics.",
+    "text": "Grading\nThe course grade is on the HSE 10-point scale. Each part below is marked out of 10, and the grade is their weighted sum.\n\n\n\nPart\nWhen\nWeight\n\n\n\n\nFinal exam (written, all of module 3)\nmodule 3, exam session\n45%\n\n\nMidterm in probability (written)\nmodule 2\n25%\n\n\nAttendance at seminars\nmodules 2 and 3\n10%\n\n\nQuizzes in probability (4 online quizzes)\nmodule 2\n5%\n\n\nQuizzes in statistics (4 online quizzes)\nmodule 3\n5%\n\n\nSeminar activity\nmodule 2\n5%\n\n\nSeminar activity\nmodule 3\n5%\n\n\n\nThe two exams are written in class. Each task has its points, and the total is converted to the 0–10 scale. The final exam score is not rounded.\nA quiz takes 10–15 minutes from the moment you open it and covers the topics just before it. Questions are multiple choice, a short answer, or a photo of a handwritten solution. A photo is marked for whether the solution is correct and whether it is consistent and well organised, so write it the way you would at the exam. Each quiz is out of 10, and harder quizzes may count for more in the quiz grade.\nSeminar activity counts the problems you solve at the board during seminars. There is no homework.\nAttendance is taken at the start of every seminar. Your attendance grade is the share of seminars you attended, times 10: 9 seminars out of 14 gives \\(9/14\\cdot 10\\approx 6.43\\).\nIf the course grade is below 3.5, you retake the final exam. It is the only part that can be retaken.",
     "crumbs": [
       "About this book"
     ]
@@ -1040,6 +1040,248 @@
     "crumbs": [
       "Seminars",
       "Seminar 4: the geometric and Poisson distributions"
+    ]
+  },
+  {
+    "objectID": "seminars/S05-densities-uniform-exponential.html",
+    "href": "seminars/S05-densities-uniform-exponential.html",
+    "title": "Seminar 5: densities, the uniform and the exponential distribution",
+    "section": "",
+    "text": "Problem 1\nMaterial from Lecture 4 (4  Counting events and measuring time), Sections 4.5–4.7, and Lecture 5 (5  Waiting times and the normal curve), Section 5.1, with quantiles (Definition 5.4) from Section 5.4. We start with integrals, because everything after them is an area. Then the sheet goes in pairs: first a problem with only the formula, then the same idea in a business story (densities in Problems 2–3, the uniform in 4–5, the exponential in 6–7), and Problems 8 and 9 tie the exponential to the Poisson count and to its lack of memory. The firms and people are made up, and so are their numbers. In a story, start the way the lectures did: write “\\(X\\) = …” in words, then name the distribution. You need the \\(e^x\\) and \\(\\ln\\) keys on your calculator. Problem 10* is for the end of the class if there is time, or to take home.\nWarm-up: integrals.\nCompute the integrals. For (a)–(c) you need the tables of Lecture 4 and the \\(e^{ax}\\) row of Lecture 5, with Equation 4.3. For (d) and (e) use integration by parts (Equation 5.1).",
+    "crumbs": [
+      "Seminars",
+      "Seminar 5: densities, the uniform and the exponential distribution"
+    ]
+  },
+  {
+    "objectID": "seminars/S05-densities-uniform-exponential.html#problem-1",
+    "href": "seminars/S05-densities-uniform-exponential.html#problem-1",
+    "title": "Seminar 5: densities, the uniform and the exponential distribution",
+    "section": "",
+    "text": "\\(\\displaystyle\\int_0^2(3x^2-x)\\,dx\\)\n\\(\\displaystyle\\int_1^2 e^{-0.5x}\\,dx\\)\n\\(\\displaystyle\\int_0^\\infty 2e^{-2x}\\,dx\\)\n\\(\\displaystyle\\int_0^1 x\\,e^{x}\\,dx\\)\n\\(\\displaystyle\\int_0^\\infty x\\cdot3e^{-3x}\\,dx\\)",
+    "crumbs": [
+      "Seminars",
+      "Seminar 5: densities, the uniform and the exponential distribution"
+    ]
+  },
+  {
+    "objectID": "seminars/S05-densities-uniform-exponential.html#problem-2",
+    "href": "seminars/S05-densities-uniform-exponential.html#problem-2",
+    "title": "Seminar 5: densities, the uniform and the exponential distribution",
+    "section": "Problem 2",
+    "text": "Problem 2\nDensities, plain maths.\nA random variable \\(X\\) has the density \\[\nf(x)=c\\,x^2\\quad\\text{for }0\\le x\\le2,\\qquad f(x)=0\\ \\text{otherwise},\n\\] where \\(c\\) is a number.\n\nFind \\(c\\).\nFind the CDF \\(F(x)\\). Write all three pieces: \\(x&lt;0\\), \\(0\\le x\\le2\\) and \\(x&gt;2\\).\nFind \\(\\Prob(1\\le X\\le2)\\) using \\(F\\).\nFind the median of \\(X\\), the number \\(m\\) with \\(F(m)=0.5\\). You will need a cube root: \\(\\sqrt[3]{4}\\) is the number whose cube is 4. On a calculator, use the \\(\\sqrt[3]{\\ }\\) key or type \\(4^{1/3}\\) as 4 ^ (1 ÷ 3).\nFind \\(\\E[X]\\), \\(\\E[X^2]\\) and \\(\\Var(X)\\).",
+    "crumbs": [
+      "Seminars",
+      "Seminar 5: densities, the uniform and the exponential distribution"
+    ]
+  },
+  {
+    "objectID": "seminars/S05-densities-uniform-exponential.html#problem-3",
+    "href": "seminars/S05-densities-uniform-exponential.html#problem-3",
+    "title": "Seminar 5: densities, the uniform and the exponential distribution",
+    "section": "Problem 3",
+    "text": "Problem 3\nDensities, a business case.\nElvira runs the IT helpdesk of a logistics firm in Penza. A ticket is one request from an employee: a VPN that will not connect, a forgotten password, and very often the colour printer on the second floor, which jams on the firm’s own letterhead paper. Let \\(X\\) be the time in hours from the moment a ticket comes in to the moment it is closed. Over the last year no ticket took longer than 4 hours, and short tickets were much more common than long ones. Elvira’s model is the density \\[\nf(x)=c\\,(4-x)\\quad\\text{for }0\\le x\\le4,\\qquad f(x)=0\\ \\text{otherwise}.\n\\]\n\nFind \\(c\\).\nFind the CDF \\(F(x)\\) for \\(0\\le x\\le4\\), and say what it is for \\(x&lt;0\\) and for \\(x&gt;4\\).\nFind the probability that a ticket is closed within 1 hour, and the probability that it takes more than 2 hours.\nBy what time after it comes in is half of the tickets closed? You will get a quadratic equation. Pick the root that lies between 0 and 4.\nFind \\(\\E[X]\\), \\(\\Var(X)\\) and \\(\\operatorname{SD}(X)\\). Give the mean and the SD in hours and in minutes.",
+    "crumbs": [
+      "Seminars",
+      "Seminar 5: densities, the uniform and the exponential distribution"
+    ]
+  },
+  {
+    "objectID": "seminars/S05-densities-uniform-exponential.html#problem-4",
+    "href": "seminars/S05-densities-uniform-exponential.html#problem-4",
+    "title": "Seminar 5: densities, the uniform and the exponential distribution",
+    "section": "Problem 4",
+    "text": "Problem 4\nThe uniform distribution, plain maths.\nLet \\(X\\sim\\operatorname{U}(-1,3)\\).\n\nWrite the density \\(f(x)\\) and sketch it.\nWrite the CDF \\(F(x)\\) with all its pieces.\nFind \\(\\Prob(0\\le X\\le2)\\) and \\(\\Prob(X&gt;2.5)\\).\nFind the quantile \\(x_p\\) as a formula in \\(p\\), for \\(0&lt;p&lt;1\\). Then find \\(x_{0.9}\\).\nFind \\(\\E[X]\\) from the integral of Definition 4.6, and check it with Theorem 4.4. Find \\(\\Var(X)\\).\nFind \\(\\Prob(X&gt;2\\mid X&gt;0)\\).",
+    "crumbs": [
+      "Seminars",
+      "Seminar 5: densities, the uniform and the exponential distribution"
+    ]
+  },
+  {
+    "objectID": "seminars/S05-densities-uniform-exponential.html#problem-5",
+    "href": "seminars/S05-densities-uniform-exponential.html#problem-5",
+    "title": "Seminar 5: densities, the uniform and the exponential distribution",
+    "section": "Problem 5",
+    "text": "Problem 5\nThe uniform distribution, a business case.\nKseniya has bought a washing machine from a building-materials store in Orenburg. The store’s text message says: “Delivery tomorrow between 10:00 and 14:00. The courier will call you 30 minutes before arrival.” (Daniyar, the courier, never calls.) From experience, he always comes inside the window, and every moment of it is equally likely. Let \\(X\\) be the arrival time in hours after 10:00.\n\nExplain why \\(X\\sim\\operatorname{U}(0,4)\\). Find the probability that the courier comes after 13:00.\nFind the probability that he comes between 11:30 and 12:15.\nAt what time does he come on average? Find the SD of the arrival time in hours and in minutes.\nKseniya has to tell her manager when she will be back at work. By what time has the courier come with probability 0.9?\nOne-word answer: what is the probability that he comes at exactly 12:00?\nIt is 12:00, and Daniyar has not come yet. What is now the probability that he comes by 13:00? Compare it with the probability, as seen at 10:00, that he comes between 12:00 and 13:00.",
+    "crumbs": [
+      "Seminars",
+      "Seminar 5: densities, the uniform and the exponential distribution"
+    ]
+  },
+  {
+    "objectID": "seminars/S05-densities-uniform-exponential.html#problem-6",
+    "href": "seminars/S05-densities-uniform-exponential.html#problem-6",
+    "title": "Seminar 5: densities, the uniform and the exponential distribution",
+    "section": "Problem 6",
+    "text": "Problem 6\nThe exponential distribution, plain maths.\nTwo parts of this problem need the natural logarithm, \\(\\ln\\).\n\n\n\n\n\n\nNoteHow to read \\(\\ln\\)\n\n\n\n\\(\\ln y\\) reads “the natural logarithm of y” or “log y”, and it is the \\(\\ln\\) key on the calculator. It undoes \\(e\\): \\(\\ln y\\) is the power to which you raise \\(e\\) to get \\(y\\). So \\(e^{\\ln y}=y\\) and \\(\\ln\\big(e^{a}\\big)=a\\). It exists only for \\(y&gt;0\\). Some values: \\(\\ln1=0\\), \\(\\ln2\\approx0.693\\), \\(\\ln10\\approx2.303\\). For a number between 0 and 1 the logarithm is negative: \\(\\ln0.25\\approx-1.386\\).\nOne instance. To solve \\(e^{-3x}=0.25\\), take \\(\\ln\\) of both sides: \\(-3x=\\ln0.25\\approx-1.386\\), so \\(x\\approx\\frac{1.386}3\\approx0.462\\). Check: \\(e^{-3\\cdot0.462}=e^{-1.386}\\approx0.250\\).\n\n\nLet \\(X\\sim\\operatorname{Exp}(2)\\).\n\nWrite the density \\(f(x)\\), the CDF \\(F(x)\\) and \\(\\Prob(X&gt;x)\\).\nFind \\(\\Prob(X&gt;1)\\).\nFind \\(\\Prob(0.5\\le X\\le1)\\). Then write a general formula for \\(\\Prob(a\\le X\\le b)\\) when \\(X\\sim\\operatorname{Exp}(\\lambda)\\) and \\(0\\le a\\le b\\).\nFind the median of \\(X\\) and compare it with the mean.\nFind the quantile \\(x_{0.9}\\).\nFind \\(\\Prob(X&gt;1.5\\mid X&gt;0.5)\\) directly from the definition of conditional probability, and compare it with (b).",
+    "crumbs": [
+      "Seminars",
+      "Seminar 5: densities, the uniform and the exponential distribution"
+    ]
+  },
+  {
+    "objectID": "seminars/S05-densities-uniform-exponential.html#problem-7",
+    "href": "seminars/S05-densities-uniform-exponential.html#problem-7",
+    "title": "Seminar 5: densities, the uniform and the exponential distribution",
+    "section": "Problem 7",
+    "text": "Problem 7\nThe exponential distribution, a business case.\nA pharmacy in Kaluga takes orders through its website for pickup: cold remedies, vitamins, now and then a blood-pressure monitor. Stepan, the manager, says that in December half of the orders contain the same throat lozenges. On weekday evenings the orders come one at a time, independently of each other, on average 12 per hour. Let \\(T\\) be the time in minutes between two orders that follow each other.\n\nFind the rate \\(\\lambda\\) per minute and name the distribution of \\(T\\). What is the mean gap?\nFind the probability that a gap lasts from 3 to 6 minutes.\nFind the probability that a gap is longer than 15 minutes. Then do the same calculation in hours and check that you get the same answer.\nStepan says: “The typical gap is 5 minutes, so about half of the gaps are longer than 5 minutes.” Find the median gap, and the probability that a gap is longer than 5 minutes. Is he right?",
+    "crumbs": [
+      "Seminars",
+      "Seminar 5: densities, the uniform and the exponential distribution"
+    ]
+  },
+  {
+    "objectID": "seminars/S05-densities-uniform-exponential.html#problem-8",
+    "href": "seminars/S05-densities-uniform-exponential.html#problem-8",
+    "title": "Seminar 5: densities, the uniform and the exponential distribution",
+    "section": "Problem 8",
+    "text": "Problem 8\nThe Poisson count and the exponential wait.\nAsel manages an old office building in Arkhangelsk: two lifts, a heating system from the 1980s and a card reader at the entrance that does not like frost. Faults that need a technician happen one at a time, independently of each other, on average 0.4 per day. Let \\(N\\) be the number of faults in the next 3 days, and \\(T\\) the time in days from now to the next fault.\n\nName the distribution of \\(N\\) with its parameter. Use it to find the probability that there is no fault in the next 3 days.\nName the distribution of \\(T\\) with its parameter. Use it to find the same probability.\nFind the probability of at least 2 faults in the next 3 days.\nHow long, on average, does Asel wait for the next fault?",
+    "crumbs": [
+      "Seminars",
+      "Seminar 5: densities, the uniform and the exponential distribution"
+    ]
+  },
+  {
+    "objectID": "seminars/S05-densities-uniform-exponential.html#problem-9",
+    "href": "seminars/S05-densities-uniform-exponential.html#problem-9",
+    "title": "Seminar 5: densities, the uniform and the exponential distribution",
+    "section": "Problem 9",
+    "text": "Problem 9\nNo memory.\nA café in Vologda has one espresso machine. The supplier says the time \\(T\\) to its next breakdown is exponential with a mean of 200 days. The machine has now run 150 days without a breakdown (it makes a strange noise on Monday mornings, but the barista says it always has). Ruslan, the manager, says the machine is “due” for a breakdown and wants to call a technician.\n\nFind the rate \\(\\lambda\\) per day.\nFind the probability that the machine breaks down in the next 30 days, given that it has run 150 days without a breakdown.\nFind the probability that a brand-new machine of the same kind breaks down within its first 30 days. Compare with (b).\nIs Ruslan right? For the comparison: Kseniya’s courier comes at a uniform time between 10:00 and 14:00, and after two empty hours the chance that he comes in the next hour went up from \\(\\frac14\\) to \\(\\frac12\\). What is different here? When would the exponential be a bad model for an espresso machine?",
+    "crumbs": [
+      "Seminars",
+      "Seminar 5: densities, the uniform and the exponential distribution"
+    ]
+  },
+  {
+    "objectID": "seminars/S05-densities-uniform-exponential.html#problem-10",
+    "href": "seminars/S05-densities-uniform-exponential.html#problem-10",
+    "title": "Seminar 5: densities, the uniform and the exponential distribution",
+    "section": "Problem 10*",
+    "text": "Problem 10*\nIf time allows: integration by parts twice.\nA random variable \\(X\\) has the density \\[\nf(x)=x\\,e^{-x}\\quad\\text{for }x\\ge0,\\qquad f(x)=0\\ \\text{for }x&lt;0.\n\\]\n\nCheck that the total area under \\(f\\) is 1.\nFind \\(\\E[X]\\). Use your answer to (a) on the way.\nFind \\(\\Prob(X&gt;1)\\).",
+    "crumbs": [
+      "Seminars",
+      "Seminar 5: densities, the uniform and the exponential distribution"
+    ]
+  },
+  {
+    "objectID": "seminars/S06-normal.html",
+    "href": "seminars/S06-normal.html",
+    "title": "Seminar 6: the normal distribution",
+    "section": "",
+    "text": "Problem 1\nMaterial from Lecture 5 (5  Waiting times and the normal curve), Sections 5.2–5.5. Every problem needs the normal table at the end of the book (Appendix B — Normal table). It is not in this seminar’s PDF, so open it now, on paper or on a screen: a calculator has no \\(\\Phi\\) key. Problem 1 practises the table itself. After that the sheet goes in pairs, first a problem with only the formula and then the same idea in a business story: standardizing in Problems 2–3, quantiles in 4–5, finding \\(\\mu\\) or \\(\\sigma\\) in 6–7. Problems 8 and 9 have a plain part and a story part each. Two rules hold for the whole sheet. In \\(\\operatorname{N}(\\mu,\\sigma^2)\\) the second number is the variance. A quantile \\(z_p\\) or \\(x_p\\) has the area \\(p\\) to its left. By hand, round \\(z\\) to two decimals and take \\(\\Phi\\) from the table with four. The firms and people are made up, and so are their numbers. In a story, start the way the lectures did: write “\\(X\\) = …” in words, then name the distribution. Problem 10* is for the end of the class if there is time, or to take home.\nWarm-up: the normal table, forwards and backwards.\nLet \\(Z\\sim\\operatorname{N}(0,1)\\). Use the normal table (Appendix B — Normal table).",
+    "crumbs": [
+      "Seminars",
+      "Seminar 6: the normal distribution"
+    ]
+  },
+  {
+    "objectID": "seminars/S06-normal.html#problem-1",
+    "href": "seminars/S06-normal.html#problem-1",
+    "title": "Seminar 6: the normal distribution",
+    "section": "",
+    "text": "NoteHow to read \\(|Z|\\)\n\n\n\n\\(|Z|\\) reads “the absolute value of Z”: the number without its sign, its distance from 0. So \\(|3|=3\\) and \\(|-3|=3\\). An event with an absolute value is two-sided. \\(\\{|Z|\\le2\\}\\) means “Z is at most 2 away from 0”, that is \\(-2\\le Z\\le2\\). \\(\\{|X-10|&gt;3\\}\\) means “X is more than 3 away from 10”, that is \\(X&lt;7\\) or \\(X&gt;13\\).\n\n\n\n\nFind \\(\\Phi(1.25)\\).\nFind \\(\\Prob(Z&gt;0.84)\\).\nFind \\(\\Phi(-1.5)\\).\nFind \\(\\Prob(-0.5\\le Z\\le1.2)\\).\nFind \\(\\Prob(|Z|\\le2)\\).\nFind the number \\(z\\) with \\(\\Phi(z)=0.90\\). This is the quantile \\(z_{0.90}\\).\nFind \\(z_{0.05}\\).",
+    "crumbs": [
+      "Seminars",
+      "Seminar 6: the normal distribution"
+    ]
+  },
+  {
+    "objectID": "seminars/S06-normal.html#problem-2",
+    "href": "seminars/S06-normal.html#problem-2",
+    "title": "Seminar 6: the normal distribution",
+    "section": "Problem 2",
+    "text": "Problem 2\nStandardizing, plain maths.\nLet \\(X\\sim\\operatorname{N}(10,\\,4)\\).\n\nFind the standard deviation \\(\\sigma\\) of \\(X\\).\nFind \\(\\Prob(X\\le13)\\).\nFind \\(\\Prob(X&gt;7)\\). It comes out equal to (b). Explain why.\nFind \\(\\Prob(8\\le X\\le14)\\).\nFind \\(\\Prob(|X-10|&gt;3)\\), the probability that \\(X\\) is more than 3 away from 10, that is \\(X&lt;7\\) or \\(X&gt;13\\).",
+    "crumbs": [
+      "Seminars",
+      "Seminar 6: the normal distribution"
+    ]
+  },
+  {
+    "objectID": "seminars/S06-normal.html#problem-3",
+    "href": "seminars/S06-normal.html#problem-3",
+    "title": "Seminar 6: the normal distribution",
+    "section": "Problem 3",
+    "text": "Problem 3\nStandardizing, a business case.\n\nGulnara manages a home-goods store in Kursk: towels, frying pans, storage boxes, and in December half of the front hall is New Year garlands. (The printer at till 2 prints so faintly that she keeps a pen there to write the totals by hand.) The amount \\(X\\) of one receipt, in rubles, is normal with mean 2,400 rubles and standard deviation 600 rubles.\n\nWhat share of receipts are above 3,000 rubles?\nWhat share of receipts are between 1,500 and 3,600 rubles?\nGulnara calls a receipt “small” if it is under 2,000 rubles. What share of receipts are small?",
+    "crumbs": [
+      "Seminars",
+      "Seminar 6: the normal distribution"
+    ]
+  },
+  {
+    "objectID": "seminars/S06-normal.html#problem-4",
+    "href": "seminars/S06-normal.html#problem-4",
+    "title": "Seminar 6: the normal distribution",
+    "section": "Problem 4",
+    "text": "Problem 4\nQuantiles, plain maths.\nLet \\(X\\sim\\operatorname{N}(50,\\,8^2)\\).\n\nFind the quantile \\(x_{0.90}\\).\nFind \\(x_{0.05}\\).\nFind the interval from \\(x_{0.025}\\) to \\(x_{0.975}\\). What share of the values of \\(X\\) lies in it?\nFind the median of \\(X\\) and compare it with the mean. For comparison: an exponential \\(T\\sim\\operatorname{Exp}(2)\\) has median \\(\\frac{\\ln2}2\\approx0.347\\) and mean \\(0.5\\), so its median is below its mean. Why is the normal different?",
+    "crumbs": [
+      "Seminars",
+      "Seminar 6: the normal distribution"
+    ]
+  },
+  {
+    "objectID": "seminars/S06-normal.html#problem-5",
+    "href": "seminars/S06-normal.html#problem-5",
+    "title": "Seminar 6: the normal distribution",
+    "section": "Problem 5",
+    "text": "Problem 5\nQuantiles, a business case.\nMatvey runs a lunch delivery service in Smolensk: soup, a main course and a bread roll, to offices. (Borscht sells best, and the drivers complain about the hills down to the Dnieper.) The time \\(X\\) from order to door, in minutes, is normal with mean 35 minutes and standard deviation 6 minutes.\n\nMatvey wants to advertise “Delivered within \\(T\\) minutes or the lunch is free”, and he can afford at most 5% of lunches for free. Find the smallest such \\(T\\), and round it to a whole number of minutes for the advertisement. Should he round up or down?\nThe fastest 10% of deliveries take less than how many minutes?\nFind the interval that holds the middle 90% of delivery times, with 5% cut off on each side.",
+    "crumbs": [
+      "Seminars",
+      "Seminar 6: the normal distribution"
+    ]
+  },
+  {
+    "objectID": "seminars/S06-normal.html#problem-6",
+    "href": "seminars/S06-normal.html#problem-6",
+    "title": "Seminar 6: the normal distribution",
+    "section": "Problem 6",
+    "text": "Problem 6\nFinding \\(\\mu\\) or \\(\\sigma\\), plain maths.\n\n\\(X\\sim\\operatorname{N}(\\mu,\\,4^2)\\), and \\(\\Prob(X\\le20)=0.9\\). Find \\(\\mu\\).\n\\(X\\sim\\operatorname{N}(100,\\,\\sigma^2)\\), and \\(\\Prob(X&gt;110)=0.05\\). Find \\(\\sigma\\).",
+    "crumbs": [
+      "Seminars",
+      "Seminar 6: the normal distribution"
+    ]
+  },
+  {
+    "objectID": "seminars/S06-normal.html#problem-7",
+    "href": "seminars/S06-normal.html#problem-7",
+    "title": "Seminar 6: the normal distribution",
+    "section": "Problem 7",
+    "text": "Problem 7\nFinding \\(\\mu\\) or \\(\\sigma\\), a business case.\nOlesya is the production engineer at a juice plant in Belgorod. This week the apple-juice line fills 1-litre cartons (the cherry nectar line is down for cleaning). The volume \\(X\\) in one carton, in ml, is normal. The contract with a supermarket chain says that at most 2% of cartons may hold less than 990 ml.\n\nThe machine’s mean is set at 1,005 ml. How large may the standard deviation \\(\\sigma\\) be?\nAfter a service the machine has \\(\\sigma=5\\) ml. Olesya now wants at most 1% of cartons under 990 ml, and as little extra juice as possible. Which mean \\(\\mu\\) should she set?",
+    "crumbs": [
+      "Seminars",
+      "Seminar 6: the normal distribution"
+    ]
+  },
+  {
+    "objectID": "seminars/S06-normal.html#problem-8",
+    "href": "seminars/S06-normal.html#problem-8",
+    "title": "Seminar 6: the normal distribution",
+    "section": "Problem 8",
+    "text": "Problem 8\nA linear function of a normal variable.\nLet \\(X\\sim\\operatorname{N}(3,\\,2^2)\\) and \\(Y=5-2X\\).\n\nFind the distribution of \\(Y\\), with both parameters.\nFind \\(\\Prob(Y&gt;3)\\) in two ways: from the distribution of \\(Y\\), and by turning the event \\(\\{Y&gt;3\\}\\) into an event about \\(X\\).\n\nEfim owns a small café in Pskov. On Mondays a chess club meets there and orders one pot of tea for six people; Efim lets them stay anyway. Let \\(R\\) be the daily revenue and \\(G\\) the daily profit (G for gain), both in rubles. The revenue \\(R\\) is normal with mean 80,000 and standard deviation 12,000. After food and drinks, 30% of the revenue is left, and every day 15,000 rubles go to rent and wages. So the profit is \\(G=0.3R-15\\,000\\).\n\nFind the distribution of the profit \\(G\\).\nFind the probability that a day ends with a loss.\nFind the expected daily profit.",
+    "crumbs": [
+      "Seminars",
+      "Seminar 6: the normal distribution"
+    ]
+  },
+  {
+    "objectID": "seminars/S06-normal.html#problem-9",
+    "href": "seminars/S06-normal.html#problem-9",
+    "title": "Seminar 6: the normal distribution",
+    "section": "Problem 9",
+    "text": "Problem 9\nThe three-sigma rule.\n\n\nLet \\(X\\sim\\operatorname{N}(\\mu,\\sigma^2)\\). Use the table to find \\(\\Prob(\\mu-k\\sigma\\le X\\le\\mu+k\\sigma)\\) for \\(k=1\\), 2 and 3.\nGalina is the quality engineer at a confectionery factory that makes 100 g chocolate bars. The weight of a bar, in grams, is normal with mean 100 g and standard deviation 0.5 g. The check on the line flags a bar if its weight is more than three standard deviations away from the mean. Find the band of weights that are not flagged. Which of these bars are flagged: 100.5 g, 98.4 g, 99.0 g, 98.5 g?\nA waiting time \\(T\\sim\\operatorname{Exp}(\\lambda)\\) has \\(\\E[T]=\\frac1\\lambda\\), \\(\\operatorname{SD}(T)=\\frac1\\lambda\\) and \\(\\Prob(T&gt;x)=e^{-\\lambda x}\\) for \\(x\\ge0\\). Find \\(\\mu+3\\sigma\\) for \\(T\\) and the probability \\(\\Prob(T&gt;\\mu+3\\sigma)\\). Compare it with \\(\\Prob(X&gt;\\mu+3\\sigma)\\) for a normal \\(X\\). What does this say about the three-sigma rule?",
+    "crumbs": [
+      "Seminars",
+      "Seminar 6: the normal distribution"
+    ]
+  },
+  {
+    "objectID": "seminars/S06-normal.html#problem-10",
+    "href": "seminars/S06-normal.html#problem-10",
+    "title": "Seminar 6: the normal distribution",
+    "section": "Problem 10*",
+    "text": "Problem 10*\nIf time allows: two quantiles, two unknowns.\nBair runs a drinking-water delivery in Chita: 19-litre bottles to offices and a few flats. The delivery time \\(X\\), in minutes, is normal, but he does not know its mean and SD. From his records, 10% of deliveries take less than 20 minutes and 5% take more than 50 minutes. Find \\(\\mu\\) and \\(\\sigma\\).",
+    "crumbs": [
+      "Seminars",
+      "Seminar 6: the normal distribution"
     ]
   },
   {
