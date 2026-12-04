@@ -1,6 +1,22 @@
 # Plan: running this repo in Claude Code cloud sessions
 
-Status: plan only, nothing implemented yet. Docs checked 2026-12-04:
+Status (2026-12-04, branch `infra/cloud-sessions`):
+
+- **Done in the repo:**
+  - Phase 1 scripts (`scripts/cloud/setup.sh`, the SessionStart hook)
+  - Phase 2 hooks and the CI alarm (`.github/workflows/leak-guard.yml`)
+  - Phase 3: `quarto-authoring` committed, memory moved to `.claude/rules/teaching-decisions.md`
+  - Phase 4 docs (CLAUDE.md "Cloud sessions", WORKFLOW.md "Working from the cloud")
+  - D1 is taken as (a): laptop only. D2 as "keep course branch names". D4 as "commit a copy". Revert the matching commit to choose otherwise.
+- **Still open, for Aleksandr:**
+  - Phase 0 smoke test. The TeX package list in `setup.sh` is untested in the cloud.
+  - Create the cloud environment.
+  - D3 GitHub ruleset.
+  - D5 `anti-ai` on the account.
+  - Phase 5 trial run.
+  - Push and merge this branch: cloud sessions only see what is on GitHub `main`.
+
+Docs checked 2026-12-04:
 [Claude Code on the web](https://code.claude.com/docs/en/claude-code-on-the-web.md),
 [cloud environments](https://code.claude.com/docs/en/cloud-environments.md),
 [hooks](https://code.claude.com/docs/en/hooks.md),
