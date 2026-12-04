@@ -148,7 +148,7 @@ $$
 $$
 the same as (a). (The means agree too: $\E[X]+\E[Y]=0.4+1.5=1.9$.)
 
-(c) Without the covariance term we would get $0.24+0.25=0.49$. The true value 0.69 is larger, because $\Cov(X,Y)=0.1>0$: the big value $x=1$ comes more often with the big value $y=2$ (0.3 against 0.1), so large values of $X$ and $Y$ tend to add up and the sum swings more. The rule "the variance of a sum is the sum of the variances" needs $\Cov=0$, for example independence (@cor-var-indep).
+(c) Without the covariance term we would get $0.24+0.25=0.49$. The true value 0.69 is larger, because $\Cov(X,Y)=0.1>0$: within the column $x=1$ the big value $y=2$ is three times as likely as $y=1$ (0.3 against 0.1), so large values of $X$ and $Y$ tend to add up and the sum swings more. The rule "the variance of a sum is the sum of the variances" needs $\Cov=0$, for example independence (@cor-var-indep).
 
 ```{python}
 import numpy as np
@@ -205,7 +205,7 @@ $$
 $$
 so by @thm-cov-shortcut $\Cov(X,Y)=-18-3\cdot7=-39$, and by @def-correlation
 $$
-\rho=\frac{-39}{4.58\cdot14.18}\approx\frac{-39}{64.97}\approx-0.60 .
+\rho=\frac{-39}{\sqrt{21\cdot201}}=\frac{-39}{\sqrt{4221}}\approx\frac{-39}{64.97}\approx-0.60 .
 $$
 Gold does well exactly when inflation hurts the deposit.
 
