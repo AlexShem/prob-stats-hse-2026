@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>6&nbsp; Two random variables at once – Probability Theory and Mathematical Statistics</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../seminars/S01-counting.html" rel="next">
+<link href="../lectures/L05-exponential-and-normal.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-fde786507b123b2ba480ba3caec7cd03.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../_shared/book.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lectures/L00-about-me.html">Lectures</a></li><li class="breadcrumb-item"><a href="../lectures/L06-joint-distributions.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Two random variables at once</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Probability Theory and Mathematical Statistics</a> 
+        <div class="sidebar-tools-main">
+    <a href="../Probability-Theory-and-Mathematical-Statistics.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About this book</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Lectures</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L00-about-me.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About the course and about me</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L01-probability-basics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Events, probability and counting</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L02-conditional-probability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Conditional probability and Bayes’ theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L03-discrete-random-variables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Discrete random variables</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L04-poisson-and-continuous.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Counting events and measuring time</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L05-exponential-and-normal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Waiting times and the normal curve</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L06-joint-distributions.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Two random variables at once</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Seminars</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../seminars/S01-counting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Seminar 1: events, counting, classical and geometric probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../seminars/S02-conditional-probability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Seminar 2: conditional probability, independence and Bayes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../seminars/S03-discrete-random-variables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Seminar 3: discrete random variables, expected value, variance and the binomial</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../seminars/S04-geometric-poisson.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Seminar 4: the geometric and Poisson distributions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../seminars/S05-densities-uniform-exponential.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Seminar 5: densities, the uniform and the exponential distribution</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../seminars/S06-normal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Seminar 6: the normal distribution</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../schedule.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Schedule</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../normal-table.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Normal table</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-L06-joint" id="toc-sec-L06-joint" class="nav-link active" data-scroll-target="#sec-L06-joint"><span class="header-section-number">6.1</span> Two variables in one table</a></li>
+  <li><a href="#sec-L06-conditional" id="toc-sec-L06-conditional" class="nav-link" data-scroll-target="#sec-L06-conditional"><span class="header-section-number">6.2</span> Conditional distributions and independence</a></li>
+  <li><a href="#sec-L06-linearity" id="toc-sec-L06-linearity" class="nav-link" data-scroll-target="#sec-L06-linearity"><span class="header-section-number">6.3</span> Expected values of sums</a></li>
+  <li><a href="#sec-L06-covariance" id="toc-sec-L06-covariance" class="nav-link" data-scroll-target="#sec-L06-covariance"><span class="header-section-number">6.4</span> Covariance</a></li>
+  <li><a href="#sec-L06-correlation" id="toc-sec-L06-correlation" class="nav-link" data-scroll-target="#sec-L06-correlation"><span class="header-section-number">6.5</span> Correlation</a></li>
+  <li><a href="#sec-L06-portfolio" id="toc-sec-L06-portfolio" class="nav-link" data-scroll-target="#sec-L06-portfolio"><span class="header-section-number">6.6</span> Variance of a sum: two funds</a></li>
+  <li><a href="#sec-L06-sample-mean" id="toc-sec-L06-sample-mean" class="nav-link" data-scroll-target="#sec-L06-sample-mean"><span class="header-section-number">6.7</span> Many independent variables and the sample mean</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises">Exercises</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lectures/L00-about-me.html">Lectures</a></li><li class="breadcrumb-item"><a href="../lectures/L06-joint-distributions.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Two random variables at once</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-L06" class="quarto-section-identifier"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Two random variables at once</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="chapter-downloads">
+<p><a href="../pdf/L06-joint-distributions.pdf">PDF</a> · <a href="../slides/L06-joint-distributions.html">Slides</a> (<a href="../slides/L06-joint-distributions.pdf">PDF</a>)</p>
+</div>
+<!-- Math macros for HTML/revealjs (MathJax). PDF gets the same ones from _shared/preamble.tex. Keep both in sync. -->
+<div class="hidden">
+<p><span class="math display">\[
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Corr}{\operatorname{Corr}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\]</span></p>
+</div>
+<!-- Written from scratch: the source (sources/Модули_1_2_новые.md) has only one paragraph on
+     joint distributions (lines 2785–3201) and nothing on covariance or portfolios. The numbers of
+     Veronika's table, Ulyana's funds and the exercises are made up for this course. -->
+<p>Veronika runs a small bike-rental point by the Volga embankment in Samara. She has two bikes. On a Saturday morning she rents out 0, 1 or 2 of them, and the weather decides a lot: when it rains, people stay at home or come for a rain cape and a coffee from the kiosk next door. Veronika looks at the forecast on Friday night. Her question: “If the forecast says rain, how many rentals should I expect?”</p>
+<p>Two numbers come out of the same morning: how many bikes go out, and whether it rains. Each one alone is a random variable of Lecture 3. What is new is that they are linked, and the link is what Veronika wants to know about.</p>
+<section id="sec-L06-joint" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="sec-L06-joint"><span class="header-section-number">6.1</span> Two variables in one table</h2>
+<p>For one discrete random variable, the PMF <span class="math inline">\(p(x)=\Prob(X=x)\)</span> of Lecture 3 (<a href="L03-discrete-random-variables.html#def-pmf" class="quarto-xref">Definition&nbsp;<span>3.2</span></a>) lists the values and their probabilities. For two, we list the <em>pairs</em> of values.</p>
+<div id="def-joint-pmf" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 6.1 (Joint PMF)</strong></span> Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be discrete random variables defined on the same experiment. Their <strong>joint probability mass function</strong> (joint PMF) is <span class="math display">\[
+p(x,y)=\Prob(X=x,\ Y=y),
+\]</span> for each value <span class="math inline">\(x\)</span> of <span class="math inline">\(X\)</span> and each value <span class="math inline">\(y\)</span> of <span class="math inline">\(Y\)</span>. It is usually written as a table, with one row for each value of <span class="math inline">\(Y\)</span> and one column for each value of <span class="math inline">\(X\)</span>.</p>
+</div>
+<p>The events <span class="math inline">\(\{X=x,\ Y=y\}\)</span> for all the pairs form a partition of <span class="math inline">\(\Omega\)</span> (<a href="L01-probability-basics.html#def-disjoint" class="quarto-xref">Definition&nbsp;<span>1.3</span></a>), exactly as <span class="math inline">\(\{X=x\}\)</span> did in Lecture 3. So, as in <a href="L03-discrete-random-variables.html#thm-pmf" class="quarto-xref">Theorem&nbsp;<span>3.1</span></a>, every cell is at least 0, and all the cells of the table add up to 1.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="How to read $p(x,y)$">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>How to read <span class="math inline">\(p(x,y)\)</span>
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(p(x,y)\)</span> reads “p of x, y”. The comma means “and”: <span class="math inline">\(p(x,y)\)</span> is the probability that <span class="math inline">\(X=x\)</span> <em>and</em> <span class="math inline">\(Y=y\)</span> on the same morning. In set language, <span class="math inline">\(\{X=x,\ Y=y\}=\{X=x\}\cap\{Y=y\}\)</span>, the intersection of Lecture 1.</p>
+<p>For Veronika, <span class="math inline">\(p(2,1)=\Prob(X=2,\ Y=1)\)</span> is the probability that both bikes go out <em>and</em> it rains. We will see in <a href="#exm-veronika-table" class="quarto-xref">Example&nbsp;<span>6.1</span></a> that <span class="math inline">\(p(2,1)=0.06\)</span>. The order matters: the first place is always the value of <span class="math inline">\(X\)</span>, the second the value of <span class="math inline">\(Y\)</span>, so <span class="math inline">\(p(1,2)\)</span> would mean “1 bike and <span class="math inline">\(Y=2\)</span>”, which cannot happen here: <span class="math inline">\(p(1,2)=0\)</span>.</p>
+</div>
+</div>
+<p>From the joint table we can get back each variable on its own.</p>
+<div id="def-marginal" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 6.2 (Marginal PMFs)</strong></span> Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> have joint PMF <span class="math inline">\(p(x,y)\)</span>. The PMF of <span class="math inline">\(X\)</span> alone and the PMF of <span class="math inline">\(Y\)</span> alone are <span class="math display">\[
+p_X(x)=\sum_y p(x,y),\qquad p_Y(y)=\sum_x p(x,y).
+\]</span> They are called the <strong>marginal PMFs</strong> of <span class="math inline">\(X\)</span> and of <span class="math inline">\(Y\)</span>.</p>
+</div>
+<p>The name comes from where they are written: <span class="math inline">\(p_X\)</span> is the column sums, written in an extra row under the table, and <span class="math inline">\(p_Y\)</span> is the row sums, written in an extra column on its right, in the margins. The reason the formula works: <span class="math inline">\(\{X=x\}\)</span> is the union of the mutually exclusive events <span class="math inline">\(\{X=x,\ Y=y\}\)</span> over all values <span class="math inline">\(y\)</span>, so their probabilities add (<a href="L01-probability-basics.html#def-probability" class="quarto-xref">Definition&nbsp;<span>1.4</span></a>).</p>
+<div class="callout callout-style-default callout-note callout-titled" title="How to read $p_X(x)$ and $\sum_y p(x,y)$">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>How to read <span class="math inline">\(p_X(x)\)</span> and <span class="math inline">\(\sum_y p(x,y)\)</span>
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>With two variables, one letter <span class="math inline">\(p\)</span> is not enough. The small <span class="math inline">\(X\)</span> in <span class="math inline">\(p_X(x)\)</span> (“p X of x”) says whose PMF it is: <span class="math inline">\(p_X(2)=\Prob(X=2)\)</span> and <span class="math inline">\(p_Y(1)=\Prob(Y=1)\)</span>. The joint PMF <span class="math inline">\(p(x,y)\)</span> needs no subscript, because it has two places.</p>
+<p>In <span class="math inline">\(\sum_y p(x,y)\)</span> (“the sum over y of p of x, y”) the index of the sum is <span class="math inline">\(y\)</span> itself: it runs over all values of <span class="math inline">\(Y\)</span>, while <span class="math inline">\(x\)</span> stays fixed. In Lecture 3 the index was <span class="math inline">\(i\)</span>, counting the values <span class="math inline">\(x_1,x_2,\dots\)</span> (<a href="L03-discrete-random-variables.html#thm-pmf" class="quarto-xref">Theorem&nbsp;<span>3.1</span></a>); here we let the value do the counting. For Veronika, <span class="math inline">\(Y\)</span> has the values 0 and 1, so for <span class="math inline">\(x=2\)</span>: <span class="math display">\[
+p_X(2)=\sum_y p(2,y)=p(2,0)+p(2,1)=0.42+0.06=0.48 .
+\]</span> That is one column of the table, added from top to bottom.</p>
+</div>
+</div>
+<div id="exm-veronika-table" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6.1 (Veronika’s Saturday morning)</strong></span> <em>Given:</em> Veronika has 2 bikes. It rains on a Saturday morning with probability 0.3. On a dry morning she rents out 0, 1 or 2 bikes with probabilities 0.1, 0.3, 0.6. On a rainy morning, with probabilities 0.5, 0.3, 0.2.</p>
+<p><em>The variable:</em> <span class="math inline">\(X\)</span> = the number of bikes rented out on Saturday morning, values 0, 1, 2. <span class="math inline">\(Y\)</span> = 1 if it rains that morning and 0 if not, so <span class="math inline">\(Y\)</span> is Bernoulli(0.3) (<a href="L03-discrete-random-variables.html#def-bernoulli" class="quarto-xref">Definition&nbsp;<span>3.6</span></a>). Both come from the same morning, so we need their joint PMF.</p>
+<p>Find the joint PMF and both marginal PMFs.</p>
+<p><strong>Solution.</strong> Each cell is “rain or not” followed by “how many bikes”, so by the multiplication rule (<a href="L02-conditional-probability.html#thm-multiplication" class="quarto-xref">Theorem&nbsp;<span>2.2</span></a>), <span class="math inline">\(p(x,y)=\Prob(Y=y)\cdot\Prob(X=x\mid Y=y)\)</span>. For example, <span class="math inline">\(p(0,0)=0.7\cdot0.1=0.07\)</span> and <span class="math inline">\(p(2,1)=0.3\cdot0.2=0.06\)</span>. All six:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;"><span class="math inline">\(x=0\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(x=1\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(x=2\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(p_Y(y)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(y=0\)</span> (dry)</td>
+<td style="text-align: center;">0.07</td>
+<td style="text-align: center;">0.21</td>
+<td style="text-align: center;">0.42</td>
+<td style="text-align: center;"><strong>0.70</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(y=1\)</span> (rain)</td>
+<td style="text-align: center;">0.15</td>
+<td style="text-align: center;">0.09</td>
+<td style="text-align: center;">0.06</td>
+<td style="text-align: center;"><strong>0.30</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(p_X(x)\)</span></td>
+<td style="text-align: center;"><strong>0.22</strong></td>
+<td style="text-align: center;"><strong>0.30</strong></td>
+<td style="text-align: center;"><strong>0.48</strong></td>
+<td style="text-align: center;">1</td>
+</tr>
+</tbody>
+</table>
+<p>The row sums give <span class="math inline">\(p_Y\)</span>: <span class="math inline">\(0.07+0.21+0.42=0.70\)</span> and <span class="math inline">\(0.15+0.09+0.06=0.30\)</span>, as given. The column sums give <span class="math inline">\(p_X\)</span>: <span class="math inline">\(p_X(0)=0.07+0.15=0.22\)</span>, <span class="math inline">\(p_X(1)=0.21+0.09=0.30\)</span>, <span class="math inline">\(p_X(2)=0.42+0.06=0.48\)</span>. Check: <span class="math inline">\(0.22+0.30+0.48=1\)</span> (<a href="#fig-veronika-table" class="quarto-xref">Figure&nbsp;<span>6.1</span></a>).</p>
+</div>
+<div id="cell-fig-veronika-table" class="cell" data-execution_count="2">
+<div class="cell-output cell-output-display">
+<div id="fig-veronika-table" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H" alt="A grid with two rows (y = 0 dry, y = 1 rain) and three columns (x = 0, 1, 2 bikes). Inner cells: 0.07, 0.21, 0.42 in the dry row and 0.15, 0.09, 0.06 in the rain row, shaded blue by size. An extra orange column on the right holds 0.70 and 0.30; an extra orange row at the bottom holds 0.22, 0.30, 0.48; the corner holds 1.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-veronika-table-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="L06-joint-distributions_files/figure-html/fig-veronika-table-output-1.png" data-fig-pos="H" alt="A grid with two rows (y = 0 dry, y = 1 rain) and three columns (x = 0, 1, 2 bikes). Inner cells: 0.07, 0.21, 0.42 in the dry row and 0.15, 0.09, 0.06 in the rain row, shaded blue by size. An extra orange column on the right holds 0.70 and 0.30; an extra orange row at the bottom holds 0.22, 0.30, 0.48; the corner holds 1." width="880" height="280" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-veronika-table-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.1: Veronika’s joint PMF as a grid. The six inner cells are <span class="math inline">\(p(x,y)\)</span>, darker for larger probabilities. The orange margins hold the marginal PMFs: the bottom row is <span class="math inline">\(p_X(x)\)</span> (column sums), the right column is <span class="math inline">\(p_Y(y)\)</span> (row sums). The corner is the total, 1.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-L06-conditional" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="sec-L06-conditional"><span class="header-section-number">6.2</span> Conditional distributions and independence</h2>
+<p>Veronika’s question is about one column of information: given rain, what happens to <span class="math inline">\(X\)</span>? That is the conditional probability of Lecture 2 (<a href="L02-conditional-probability.html#def-conditional" class="quarto-xref">Definition&nbsp;<span>2.1</span></a>), applied to every value of <span class="math inline">\(X\)</span> at once.</p>
+<div id="def-conditional-pmf" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 6.3 (Conditional PMF)</strong></span> Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> have joint PMF <span class="math inline">\(p(x,y)\)</span>, and let <span class="math inline">\(y\)</span> be a value with <span class="math inline">\(p_Y(y)&gt;0\)</span>. The <strong>conditional PMF</strong> of <span class="math inline">\(X\)</span> given <span class="math inline">\(Y=y\)</span> is <span class="math display">\[
+p(x\mid y)=\Prob(X=x\mid Y=y)=\frac{p(x,y)}{p_Y(y)} .
+\]</span> In this course <span class="math inline">\(p(x\mid y)\)</span> always means the PMF of <span class="math inline">\(X\)</span> given <span class="math inline">\(Y=y\)</span>. The other way round, <span class="math inline">\(Y\)</span> given <span class="math inline">\(X=x\)</span>, is defined the same way, <span class="math inline">\(\Prob(Y=y\mid X=x)=p(x,y)/p_X(x)\)</span>, and we always write it out in full like this.</p>
+</div>
+<p>In the table: take the row of <span class="math inline">\(y\)</span> and divide each cell by the row total. The new row adds up to 1, so it is a PMF in its own right, and it has an expected value like any other PMF (<a href="L03-discrete-random-variables.html#def-expectation" class="quarto-xref">Definition&nbsp;<span>3.4</span></a>).</p>
+<div class="callout callout-style-default callout-note callout-titled" title="How to read $p(x\mid y)$ and $\E[X\mid Y=1]$">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>How to read <span class="math inline">\(p(x\mid y)\)</span> and <span class="math inline">\(\E[X\mid Y=1]\)</span>
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The bar “<span class="math inline">\(\mid\)</span>” reads “given”, as in Lecture 2. <span class="math inline">\(p(x\mid y)\)</span> reads “p of x given y”. For Veronika, <span class="math inline">\(p(0\mid1)=\Prob(X=0\mid Y=1)\)</span> is the probability that no bike goes out, given that it rains. The first place is the value of <span class="math inline">\(X\)</span>, the place after the bar is the value of <span class="math inline">\(Y\)</span>, as in <span class="math inline">\(p(x,y)\)</span>.</p>
+<p><span class="math inline">\(\E[X\mid Y=1]\)</span> reads “the expected value of X given Y equals 1”. It is the mean of the conditional PMF: each value of <span class="math inline">\(X\)</span> times its conditional probability, added up. With Veronika’s rain row, <span class="math inline">\(0.15,\ 0.09,\ 0.06\)</span> out of <span class="math inline">\(0.30\)</span>: <span class="math display">\[
+\E[X\mid Y=1]=0\cdot\frac{0.15}{0.30}+1\cdot\frac{0.09}{0.30}+2\cdot\frac{0.06}{0.30}.
+\]</span></p>
+</div>
+</div>
+<p>When does knowing <span class="math inline">\(Y\)</span> tell us nothing about <span class="math inline">\(X\)</span>? When every conditional row looks like the marginal. In terms of the cells:</p>
+<div id="def-independent-rv" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 6.4 (Independent random variables)</strong></span> Discrete random variables <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are <strong>independent</strong> if <span class="math display">\[
+p(x,y)=p_X(x)\,p_Y(y)\qquad\text{for every value } x \text{ of } X \text{ and every value } y \text{ of } Y .
+\]</span></p>
+</div>
+<p>This is <a href="L02-conditional-probability.html#def-independent" class="quarto-xref">Definition&nbsp;<span>2.2</span></a> for the events <span class="math inline">\(\{X=x\}\)</span> and <span class="math inline">\(\{Y=y\}\)</span>, asked for every pair of values. So each cell must equal the product of its two margins. To show that <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are <em>dependent</em>, one cell where the product fails is enough. To show that they are independent, you have to check every cell.</p>
+<div id="exm-veronika-rain" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6.2 (A rainy morning)</strong></span> <em>Given:</em> Veronika’s joint table: dry row (<span class="math inline">\(y=0\)</span>) 0.07, 0.21, 0.42; rain row (<span class="math inline">\(y=1\)</span>) 0.15, 0.09, 0.06, for <span class="math inline">\(x=0,1,2\)</span> bikes. Margins: <span class="math inline">\(p_Y(0)=0.70\)</span>, <span class="math inline">\(p_Y(1)=0.30\)</span>; <span class="math inline">\(p_X(0)=0.22\)</span>, <span class="math inline">\(p_X(1)=0.30\)</span>, <span class="math inline">\(p_X(2)=0.48\)</span>.</p>
+<p><em>The variable:</em> <span class="math inline">\(X\)</span> = bikes rented out (0, 1, 2), <span class="math inline">\(Y\)</span> = 1 if it rains, 0 if not, as in <a href="#exm-veronika-table" class="quarto-xref">Example&nbsp;<span>6.1</span></a>.</p>
+<ol type="a">
+<li>Find the conditional PMF of <span class="math inline">\(X\)</span> given rain, and the expected number of rentals on a rainy morning. (b) Are <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> independent?</li>
+</ol>
+<p><strong>Solution.</strong> (a) By <a href="#def-conditional-pmf" class="quarto-xref">Definition&nbsp;<span>6.3</span></a>, divide the rain row by <span class="math inline">\(p_Y(1)=0.30\)</span>: <span class="math display">\[
+p(0\mid1)=\frac{0.15}{0.30}=0.5,\qquad p(1\mid1)=\frac{0.09}{0.30}=0.3,\qquad p(2\mid1)=\frac{0.06}{0.30}=0.2 .
+\]</span> These add up to 1, and they are the rainy-morning probabilities we started from. The expected number of rentals given rain is <span class="math display">\[
+\E[X\mid Y=1]=0\cdot0.5+1\cdot0.3+2\cdot0.2=0.7\text{ bikes}.
+\]</span> The same for a dry morning, dividing the dry row by 0.70, gives <span class="math inline">\(0.1,\ 0.3,\ 0.6\)</span> and <span class="math inline">\(\E[X\mid Y=0]=0.3+1.2=1.5\)</span> bikes. So the answer to Veronika: if the forecast says rain, expect 0.7 rentals, against 1.5 on a dry morning.</p>
+<ol start="2" type="a">
+<li>Take the cell <span class="math inline">\(x=0\)</span>, <span class="math inline">\(y=1\)</span> (no rentals, rain). The table says <span class="math inline">\(p(0,1)=0.15\)</span>. Independence would need <span class="math inline">\(p_X(0)\,p_Y(1)=0.22\cdot0.30=0.066\)</span>. Since <span class="math inline">\(0.15\ne0.066\)</span>, <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are dependent. “No rentals and rain” happens more than twice as often as it would if the weather didn’t matter.</li>
+</ol>
+</div>
+<p>You have already used independent random variables. The fourth condition of the binomial distribution (<a href="L03-discrete-random-variables.html#def-binomial" class="quarto-xref">Definition&nbsp;<span>3.7</span></a>), “the trials are independent”, says exactly this: if <span class="math inline">\(X_j=1\)</span> when trial <span class="math inline">\(j\)</span> is a success and <span class="math inline">\(X_j=0\)</span> if not, then <span class="math inline">\(X_1,\dots,X_n\)</span> are independent random variables. Section 6.7 uses this.</p>
+</section>
+<section id="sec-L06-linearity" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="sec-L06-linearity"><span class="header-section-number">6.3</span> Expected values of sums</h2>
+<p>Veronika earns money from bikes <em>and</em> from rain capes, so her revenue is a function of both <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>. (All random variables in this lecture have a finite mean and variance, and <span class="math inline">\(\sigma&gt;0\)</span> wherever we divide by <span class="math inline">\(\sigma\)</span>.) For one variable, Lecture 3 gave the rule <span class="math inline">\(\E[g(X)]=\sum_i g(x_i)\,p(x_i)\)</span> (<a href="L03-discrete-random-variables.html#eq-lotus" class="quarto-xref">Equation&nbsp;<span>3.2</span></a>). With two variables the rule is the same, one cell at a time: for any function <span class="math inline">\(g\)</span> of two numbers, <span id="eq-joint-lotus"><span class="math display">\[
+\E[g(X,Y)]=\sum_x\sum_y g(x,y)\,p(x,y).
+\tag{6.1}\]</span></span> The reason is the one from Lecture 3: <span class="math inline">\(g(X,Y)\)</span> is a new random variable, and it takes the value <span class="math inline">\(g(x,y)\)</span> when <span class="math inline">\(X=x\)</span> and <span class="math inline">\(Y=y\)</span>, which has probability <span class="math inline">\(p(x,y)\)</span>.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="How to read the double sum $\sum_x\sum_y$">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>How to read the double sum <span class="math inline">\(\sum_x\sum_y\)</span>
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\sum_x\sum_y g(x,y)\,p(x,y)\)</span> reads “the sum over x and over y of g of x, y times p of x, y”. Work from the inside out: fix <span class="math inline">\(x\)</span> and add over all <span class="math inline">\(y\)</span>, then add these results over all <span class="math inline">\(x\)</span>. In the end every cell of the table is used exactly once. Veronika’s table has <span class="math inline">\(3\times2=6\)</span> cells, so the double sum has six terms. For <span class="math inline">\(g(x,y)=x\cdot y\)</span>: <span class="math display">\[
+\begin{aligned}
+\sum_x\sum_y xy\,p(x,y)&amp;=\big(0\cdot0\cdot0.07+0\cdot1\cdot0.15\big)&amp;&amp;x=0\\
+&amp;+\big(1\cdot0\cdot0.21+1\cdot1\cdot0.09\big)&amp;&amp;x=1\\
+&amp;+\big(2\cdot0\cdot0.42+2\cdot1\cdot0.06\big)&amp;&amp;x=2\\
+&amp;=0+0.09+0.12=0.21 .
+\end{aligned}
+\]</span> So <span class="math inline">\(\E[XY]=0.21\)</span>. The order “first <span class="math inline">\(y\)</span>, then <span class="math inline">\(x\)</span>” doesn’t matter; adding row by row gives the same total.</p>
+</div>
+</div>
+<div id="thm-linearity" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 6.1 (Expected value of a sum)</strong></span> For any random variables <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>, <span class="math display">\[
+\E[X+Y]=\E[X]+\E[Y],
+\]</span> and, for any numbers <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span>, <span class="math inline">\(\E[aX+bY]=a\,\E[X]+b\,\E[Y]\)</span>. The same holds for any number of terms: <span class="math inline">\(\E[X_1+\dots+X_n]=\E[X_1]+\dots+\E[X_n]\)</span>. Independence is <em>not</em> needed.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Use <a href="#eq-joint-lotus" class="quarto-xref">Equation&nbsp;<span>6.1</span></a> with <span class="math inline">\(g(x,y)=x+y\)</span> and split the sum in two: <span class="math display">\[
+\E[X+Y]=\sum_x\sum_y (x+y)\,p(x,y)=\sum_x\sum_y x\,p(x,y)+\sum_x\sum_y y\,p(x,y).
+\]</span> In the first double sum, <span class="math inline">\(x\)</span> does not change while <span class="math inline">\(y\)</span> runs, so it comes out of the inner sum, and what is left inside is the marginal (<a href="#def-marginal" class="quarto-xref">Definition&nbsp;<span>6.2</span></a>): <span class="math display">\[
+\sum_x\sum_y x\,p(x,y)=\sum_x x\sum_y p(x,y)=\sum_x x\,p_X(x)=\E[X].
+\]</span> In the second, add over <span class="math inline">\(x\)</span> first (the order doesn’t matter): <span class="math inline">\(\sum_y y\sum_x p(x,y)=\sum_y y\,p_Y(y)=\E[Y]\)</span>. So <span class="math inline">\(\E[X+Y]=\E[X]+\E[Y]\)</span>. For <span class="math inline">\(aX+bY\)</span>, apply this to the two variables <span class="math inline">\(aX\)</span> and <span class="math inline">\(bY\)</span> and then <a href="L03-discrete-random-variables.html#thm-linear" class="quarto-xref">Theorem&nbsp;<span>3.3</span></a>: <span class="math inline">\(\E[aX]+\E[bY]=a\,\E[X]+b\,\E[Y]\)</span>. For <span class="math inline">\(n\)</span> terms, apply the rule again and again: <span class="math inline">\(\E[X_1+X_2+X_3]=\E[X_1+X_2]+\E[X_3]=\E[X_1]+\E[X_2]+\E[X_3]\)</span>, and so on.</p>
+</div>
+<p>Nowhere did the proof use <span class="math inline">\(p(x,y)=p_X(x)p_Y(y)\)</span>. This pays off two promises. Lecture 3 (<a href="L03-discrete-random-variables.html#thm-binomial-moments" class="quarto-xref">Theorem&nbsp;<span>3.4</span></a>) needed <span class="math inline">\(\E[X_1+\dots+X_n]=p+\dots+p=np\)</span> for a binomial count; that is now proved. Lecture 4 (<a href="L04-poisson-and-continuous.html#def-hypergeometric" class="quarto-xref">Definition&nbsp;<span>4.2</span></a>) gave the hypergeometric mean <span class="math inline">\(n\,M/N\)</span>: item <span class="math inline">\(j\)</span> of the sample is special with probability <span class="math inline">\(M/N\)</span> (by symmetry, each position in the sample is equally likely to hold any of the <span class="math inline">\(N\)</span> items), so with <span class="math inline">\(X_j=1\)</span> if it is special, <span class="math inline">\(\E[X]=\E[X_1]+\dots+\E[X_n]=n\cdot M/N\)</span>. The draws without putting back are <em>dependent</em>, and the rule still works. (Problem 9*(d) of Seminar 3 split <span class="math inline">\(\E[g(X)]\)</span> into two sums the same way, without the name.)</p>
+<p>For a product the rule is different: it needs independence.</p>
+<div id="thm-product" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 6.2 (Expected value of a product)</strong></span> If <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are independent, then <span class="math inline">\(\E[XY]=\E[X]\,\E[Y]\)</span>.</p>
+</div>
+<details class="proof-fold"><summary>Proof</summary><div class="proof-body">
+<p>By <a href="#eq-joint-lotus" class="quarto-xref">Equation&nbsp;<span>6.1</span></a> with <span class="math inline">\(g(x,y)=xy\)</span> and then <a href="#def-independent-rv" class="quarto-xref">Definition&nbsp;<span>6.4</span></a>, <span class="math display">\[
+\E[XY]=\sum_x\sum_y xy\,p_X(x)\,p_Y(y)=\sum_x x\,p_X(x)\sum_y y\,p_Y(y)=\E[X]\,\E[Y].
+\]</span> In the middle step, <span class="math inline">\(x\,p_X(x)\)</span> does not depend on <span class="math inline">\(y\)</span>, so it comes out of the inner sum, and what is left inside is <span class="math inline">\(\E[Y]\)</span>, the same number for every <span class="math inline">\(x\)</span>.</p>
+</div></details>
+<div id="exm-veronika-revenue" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6.3 (Veronika’s expected revenue)</strong></span> <em>Given:</em> Veronika’s joint table: dry row (<span class="math inline">\(y=0\)</span>) 0.07, 0.21, 0.42; rain row (<span class="math inline">\(y=1\)</span>) 0.15, 0.09, 0.06, for <span class="math inline">\(x=0,1,2\)</span> bikes; margins <span class="math inline">\(p_X\)</span>: 0.22, 0.30, 0.48 and <span class="math inline">\(p_Y\)</span>: 0.70, 0.30. A bike for the morning costs 500 rubles. On a rainy morning she also rents out rain capes, which bring 200 rubles in all.</p>
+<p><em>The variable:</em> the revenue in rubles, <span class="math inline">\(R=500X+200Y\)</span>, a function of <span class="math inline">\(X\)</span> = bikes rented out and <span class="math inline">\(Y\)</span> = 1 if it rains, 0 if not.</p>
+<p>Find <span class="math inline">\(\E[R]\)</span>.</p>
+<p><strong>Solution.</strong> First the two means, from the margins (<a href="L03-discrete-random-variables.html#def-expectation" class="quarto-xref">Definition&nbsp;<span>3.4</span></a>): <span class="math display">\[
+\E[X]=0\cdot0.22+1\cdot0.30+2\cdot0.48=1.26,\qquad \E[Y]=0\cdot0.70+1\cdot0.30=0.3 .
+\]</span> Then, by <a href="#thm-linearity" class="quarto-xref">Theorem&nbsp;<span>6.1</span></a> with <span class="math inline">\(a=500\)</span> and <span class="math inline">\(b=200\)</span>, <span class="math display">\[
+\E[R]=500\cdot1.26+200\cdot0.3=630+60=690\text{ rubles}.
+\]</span> This needs only the two margins, and it holds although <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are dependent (<a href="#exm-veronika-rain" class="quarto-xref">Example&nbsp;<span>6.2</span></a>).</p>
+</div>
+</section>
+<section id="sec-L06-covariance" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="sec-L06-covariance"><span class="header-section-number">6.4</span> Covariance</h2>
+<p>The conditional means 0.7 and 1.5 show that rain and rentals move in opposite directions. We want one number for this, built like the variance (<a href="L03-discrete-random-variables.html#def-variance" class="quarto-xref">Definition&nbsp;<span>3.5</span></a>) from deviations from the mean.</p>
+<div id="def-covariance" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 6.5 (Covariance)</strong></span> Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> have means <span class="math inline">\(\mu_X=\E[X]\)</span> and <span class="math inline">\(\mu_Y=\E[Y]\)</span>. The <strong>covariance</strong> of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> is <span class="math display">\[
+\Cov(X,Y)=\E\big[(X-\mu_X)(Y-\mu_Y)\big]=\sum_x\sum_y (x-\mu_X)(y-\mu_Y)\,p(x,y).
+\]</span></p>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="How to read $\Cov(X,Y)$, $\mu_X$ and $\sigma_X$">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>How to read <span class="math inline">\(\Cov(X,Y)\)</span>, <span class="math inline">\(\mu_X\)</span> and <span class="math inline">\(\sigma_X\)</span>
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\Cov(X,Y)\)</span> reads “the covariance of X and Y”. With two variables, the means get subscripts: <span class="math inline">\(\mu_X\)</span> (“mu X”) is the mean of <span class="math inline">\(X\)</span>, <span class="math inline">\(\mu_Y\)</span> the mean of <span class="math inline">\(Y\)</span>, and in the same way <span class="math inline">\(\sigma_X\)</span> and <span class="math inline">\(\sigma_Y\)</span> (“sigma X”, “sigma Y”) are their standard deviations. For Veronika, <span class="math inline">\(\mu_X=1.26\)</span> bikes and <span class="math inline">\(\mu_Y=0.3\)</span>.</p>
+<p><span class="math inline">\((X-\mu_X)(Y-\mu_Y)\)</span> is the product of the two deviations. In the cell <span class="math inline">\(x=0\)</span>, <span class="math inline">\(y=1\)</span> (no rentals, rain) it is <span class="math inline">\((0-1.26)(1-0.3)=(-1.26)\cdot0.7=-0.882\)</span>: <span class="math inline">\(X\)</span> below its mean, <span class="math inline">\(Y\)</span> above, product negative. The covariance is the probability-weighted average of these products over all cells.</p>
+<p>With <span class="math inline">\(Y=X\)</span> the definition gives <span class="math inline">\(\E[(X-\mu_X)^2]\)</span>, so <span class="math inline">\(\Cov(X,X)=\Var(X)\)</span>.</p>
+</div>
+</div>
+<p>The sign is what the covariance is for. Cut the plane at <span class="math inline">\(x=\mu_X\)</span> and <span class="math inline">\(y=\mu_Y\)</span> into four quadrants. A cell in the top-right or bottom-left quadrant (both above or both below their means) gives a positive product; a cell in the other two gives a negative one. If the probability sits mostly in the “positive” quadrants, <span class="math inline">\(\Cov&gt;0\)</span>: large <span class="math inline">\(X\)</span> tends to come with large <span class="math inline">\(Y\)</span>. If it sits mostly in the “negative” ones, <span class="math inline">\(\Cov&lt;0\)</span>: large <span class="math inline">\(X\)</span> comes with small <span class="math inline">\(Y\)</span>. <a href="#fig-cov-bubbles" class="quarto-xref">Figure&nbsp;<span>6.2</span></a> shows Veronika’s six cells this way.</p>
+<div id="cell-fig-cov-bubbles" class="cell" data-execution_count="3">
+<div class="cell-output cell-output-display">
+<div id="fig-cov-bubbles" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H" alt="Scatter of six bubbles at x = 0, 1, 2 and y = 0, 1, sized by probability. A vertical dashed line at x = 1.26 and a horizontal dashed line at y = 0.3 split the plane into four quadrants, marked plus (top right, bottom left) and minus (top left, bottom right). The large bubble at (2, 0) labelled 0.42 and the bubble at (0, 1) labelled 0.15 are red; the bubbles at (0, 0) 0.07, (1, 0) 0.21 and (2, 1) 0.06 are blue; the bubble at (1, 1) 0.09 is red.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cov-bubbles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="L06-joint-distributions_files/figure-html/fig-cov-bubbles-output-1.png" data-fig-pos="H" alt="Scatter of six bubbles at x = 0, 1, 2 and y = 0, 1, sized by probability. A vertical dashed line at x = 1.26 and a horizontal dashed line at y = 0.3 split the plane into four quadrants, marked plus (top right, bottom left) and minus (top left, bottom right). The large bubble at (2, 0) labelled 0.42 and the bubble at (0, 1) labelled 0.15 are red; the bubbles at (0, 0) 0.07, (1, 0) 0.21 and (2, 1) 0.06 are blue; the bubble at (1, 1) 0.09 is red." width="880" height="328" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cov-bubbles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.2: Veronika’s six cells as bubbles, area proportional to <span class="math inline">\(p(x,y)\)</span>. The dashed lines are the means <span class="math inline">\(\mu_X=1.26\)</span> and <span class="math inline">\(\mu_Y=0.3\)</span>. In the red cells <span class="math inline">\((x-\mu_X)(y-\mu_Y)\)</span> is negative, in the blue cells positive. The two largest red bubbles (0.42 dry with 2 bikes, 0.15 rain with none) outweigh the blue ones, so <span class="math inline">\(\Cov(X,Y)&lt;0\)</span>.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>As with the variance, there is a shortcut that is quicker by hand.</p>
+<div id="thm-cov-shortcut" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 6.3 (Shortcut formula for the covariance)</strong></span> <span class="math display">\[
+\Cov(X,Y)=\E[XY]-\E[X]\,\E[Y].
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Multiply out the product of the deviations: <span class="math display">\[
+(X-\mu_X)(Y-\mu_Y)=XY-\mu_Y X-\mu_X Y+\mu_X\mu_Y .
+\]</span> Take expected values. By <a href="#thm-linearity" class="quarto-xref">Theorem&nbsp;<span>6.1</span></a> the expected value of the sum is the sum of the expected values, and numbers come out in front (<a href="L03-discrete-random-variables.html#thm-linear" class="quarto-xref">Theorem&nbsp;<span>3.3</span></a>): <span class="math display">\[
+\begin{aligned}
+\Cov(X,Y)&amp;=\E[XY]-\mu_Y\,\E[X]-\mu_X\,\E[Y]+\mu_X\mu_Y\\
+&amp;=\E[XY]-\mu_Y\mu_X-\mu_X\mu_Y+\mu_X\mu_Y=\E[XY]-\mu_X\mu_Y .
+\end{aligned}
+\]</span> With <span class="math inline">\(Y=X\)</span> this is the variance shortcut of Lecture 3 (<a href="L03-discrete-random-variables.html#thm-var-shortcut" class="quarto-xref">Theorem&nbsp;<span>3.2</span></a>).</p>
+</div>
+<div id="cor-indep-cov" class="theorem corollary">
+<p><span class="theorem-title"><strong>Corollary 6.1 (Independent variables have zero covariance)</strong></span> If <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are independent, then <span class="math inline">\(\Cov(X,Y)=0\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>By <a href="#thm-product" class="quarto-xref">Theorem&nbsp;<span>6.2</span></a>, <span class="math inline">\(\E[XY]=\E[X]\,\E[Y]\)</span>, so <a href="#thm-cov-shortcut" class="quarto-xref">Theorem&nbsp;<span>6.3</span></a> gives <span class="math inline">\(\Cov(X,Y)=0\)</span>.</p>
+</div>
+<div id="exm-veronika-cov" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6.4 (Rain and rentals: the covariance)</strong></span> <em>Given:</em> Veronika’s joint table: dry row (<span class="math inline">\(y=0\)</span>) 0.07, 0.21, 0.42; rain row (<span class="math inline">\(y=1\)</span>) 0.15, 0.09, 0.06, for <span class="math inline">\(x=0,1,2\)</span> bikes. From <a href="#exm-veronika-revenue" class="quarto-xref">Example&nbsp;<span>6.3</span></a>: <span class="math inline">\(\E[X]=1.26\)</span>, <span class="math inline">\(\E[Y]=0.3\)</span>. From the double-sum callout: <span class="math inline">\(\E[XY]=0.21\)</span>.</p>
+<p><em>The variable:</em> <span class="math inline">\(X\)</span> = bikes rented out, <span class="math inline">\(Y\)</span> = 1 if it rains, 0 if not.</p>
+<p>Find <span class="math inline">\(\Cov(X,Y)\)</span>.</p>
+<p><strong>Solution.</strong> By <a href="#thm-cov-shortcut" class="quarto-xref">Theorem&nbsp;<span>6.3</span></a>, <span class="math display">\[
+\Cov(X,Y)=\E[XY]-\E[X]\,\E[Y]=0.21-1.26\cdot0.3=0.21-0.378=-0.168 .
+\]</span> The covariance is negative: rain comes with fewer rentals. In <a href="#fig-cov-bubbles" class="quarto-xref">Figure&nbsp;<span>6.2</span></a> the two big red bubbles, <span class="math inline">\((2,0)\)</span> with 0.42 and <span class="math inline">\((0,1)\)</span> with 0.15, outweigh the blue ones. Note also that <span class="math inline">\(\E[XY]=0.21\)</span> is not <span class="math inline">\(\E[X]\,\E[Y]=0.378\)</span>, as it would have to be for independent variables (<a href="#thm-product" class="quarto-xref">Theorem&nbsp;<span>6.2</span></a>).</p>
+</div>
+<p>The converse of <a href="#cor-indep-cov" class="quarto-xref">Corollary&nbsp;<span>6.1</span></a> is false: covariance 0 does <em>not</em> mean independent. The covariance only picks up a straight-line tendency (“large with large” or “large with small”). Two variables can be tied together in a way that has no such tendency, and then the positive and negative products cancel. Exercise 2 has a table with three non-zero cells where <span class="math inline">\(\Cov(X,Y)=0\)</span> although <span class="math inline">\(Y\)</span> is completely determined by <span class="math inline">\(X\)</span>.</p>
+</section>
+<section id="sec-L06-correlation" class="level2" data-number="6.5">
+<h2 data-number="6.5" class="anchored" data-anchor-id="sec-L06-correlation"><span class="header-section-number">6.5</span> Correlation</h2>
+<p>Is <span class="math inline">\(-0.168\)</span> a lot? The number alone can’t tell. Its units are “bikes times rain”, and counting the rentals in rubles instead of bikes would change it without anything changing in the world. We remove the units by dividing by both standard deviations.</p>
+<div id="def-correlation" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 6.6 (Correlation)</strong></span> Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> have standard deviations <span class="math inline">\(\sigma_X&gt;0\)</span> and <span class="math inline">\(\sigma_Y&gt;0\)</span>. The <strong>correlation</strong> of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> is <span class="math display">\[
+\rho=\Corr(X,Y)=\frac{\Cov(X,Y)}{\sigma_X\,\sigma_Y} .
+\]</span> If <span class="math inline">\(\rho=0\)</span>, <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are called <strong>uncorrelated</strong>.</p>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="How to read $\rho$">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>How to read <span class="math inline">\(\rho\)</span>
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\rho\)</span> is the small Greek letter rho, said “row” (as in “row a boat”). In this course <span class="math inline">\(\rho\)</span> always means the correlation, <span class="math inline">\(\rho=\Corr(X,Y)\)</span> (“the correlation of X and Y”). When there are several pairs we write <span class="math inline">\(\Corr(X,Y)\)</span> in full, to say which pair. For instance, a covariance of <span class="math inline">\(-6\)</span> with <span class="math inline">\(\sigma_X=2\)</span> and <span class="math inline">\(\sigma_Y=5\)</span> gives <span class="math inline">\(\rho=-6/(2\cdot5)=-6/10=-0.6\)</span>. It has no units: the units of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> cancel against those of <span class="math inline">\(\sigma_X\)</span> and <span class="math inline">\(\sigma_Y\)</span>.</p>
+</div>
+</div>
+<div id="thm-corr-bounds" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 6.4 (Correlation lies between <span class="math inline">\(-1\)</span> and <span class="math inline">\(1\)</span>)</strong></span> For any <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> with <span class="math inline">\(\sigma_X&gt;0\)</span>, <span class="math inline">\(\sigma_Y&gt;0\)</span>, <span class="math display">\[
+-1\le\rho\le1 .
+\]</span> Also, <span class="math inline">\(\rho=1\)</span> exactly when <span class="math inline">\(Y=aX+b\)</span> with <span class="math inline">\(a&gt;0\)</span>, and <span class="math inline">\(\rho=-1\)</span> exactly when <span class="math inline">\(Y=aX+b\)</span> with <span class="math inline">\(a&lt;0\)</span> (for some numbers <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>, with probability 1).</p>
+</div>
+<details class="proof-fold"><summary>Proof</summary><div class="proof-body">
+<p>Standardize both variables, as in Lecture 5: <span class="math inline">\(U=(X-\mu_X)/\sigma_X\)</span> and <span class="math inline">\(V=(Y-\mu_Y)/\sigma_Y\)</span>. Then <span class="math inline">\(\E[U^2]=\Var(X)/\sigma_X^2=1\)</span>, <span class="math inline">\(\E[V^2]=1\)</span>, and <span class="math inline">\(\E[UV]=\Cov(X,Y)/(\sigma_X\sigma_Y)=\rho\)</span>. A square is never negative, so its expected value is not negative either. By <a href="#thm-linearity" class="quarto-xref">Theorem&nbsp;<span>6.1</span></a>, <span class="math display">\[
+\begin{aligned}
+0&amp;\le\E\big[(U+V)^2\big]=\E[U^2]+2\,\E[UV]+\E[V^2]=2+2\rho,\\
+0&amp;\le\E\big[(U-V)^2\big]=\E[U^2]-2\,\E[UV]+\E[V^2]=2-2\rho .
+\end{aligned}
+\]</span> The first gives <span class="math inline">\(\rho\ge-1\)</span>, the second <span class="math inline">\(\rho\le1\)</span>. If <span class="math inline">\(\rho=-1\)</span>, then <span class="math inline">\(\E[(U+V)^2]=0\)</span>; a non-negative variable with mean 0 must be 0 (with probability 1), so <span class="math inline">\(V=-U\)</span>, which turns into <span class="math inline">\(Y=aX+b\)</span> with <span class="math inline">\(a=-\sigma_Y/\sigma_X&lt;0\)</span>. The case <span class="math inline">\(\rho=1\)</span> is the same with <span class="math inline">\(V=U\)</span>. In the other direction, if <span class="math inline">\(Y=aX+b\)</span>, then <span class="math inline">\(\Cov(X,Y)=\E[X(aX+b)]-\mu_X(a\mu_X+b)=a\Var(X)\)</span> and <span class="math inline">\(\sigma_Y=|a|\,\sigma_X\)</span> (<a href="L03-discrete-random-variables.html#thm-linear" class="quarto-xref">Theorem&nbsp;<span>3.3</span></a>), so <span class="math inline">\(\rho=a/|a|=\pm1\)</span>.</p>
+</div></details>
+<p>So <span class="math inline">\(\rho\)</span> is read on a fixed scale. Close to <span class="math inline">\(1\)</span> or <span class="math inline">\(-1\)</span>: the points lie close to a rising or a falling straight line. Close to 0: no straight-line tendency.</p>
+<div id="exm-veronika-corr" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6.5 (Rain and rentals: the correlation)</strong></span> <em>Given:</em> Veronika’s marginals <span class="math inline">\(p_X\)</span>: 0.22, 0.30, 0.48 for <span class="math inline">\(x=0,1,2\)</span> bikes, and <span class="math inline">\(p_Y\)</span>: 0.70, 0.30 for <span class="math inline">\(y=0,1\)</span>; <span class="math inline">\(\E[X]=1.26\)</span>, <span class="math inline">\(\E[Y]=0.3\)</span>, <span class="math inline">\(\Cov(X,Y)=-0.168\)</span>.</p>
+<p><em>The variable:</em> <span class="math inline">\(X\)</span> = bikes rented out, <span class="math inline">\(Y\)</span> = 1 if it rains, 0 if not, so <span class="math inline">\(Y\)</span> is Bernoulli(0.3).</p>
+<p>Find <span class="math inline">\(\rho\)</span>.</p>
+<p><strong>Solution.</strong> First the two variances, by the shortcut (<a href="L03-discrete-random-variables.html#thm-var-shortcut" class="quarto-xref">Theorem&nbsp;<span>3.2</span></a>): <span class="math display">\[
+\begin{aligned}
+\E[X^2]&amp;=0^2\cdot0.22+1^2\cdot0.30+2^2\cdot0.48=0.30+1.92=2.22,\\
+\Var(X)&amp;=2.22-1.26^2=2.22-1.5876=0.6324,
+\end{aligned}
+\]</span> so <span class="math inline">\(\sigma_X=\sqrt{0.6324}\approx0.795\)</span> bikes. <span class="math inline">\(Y\)</span> is Bernoulli(0.3), so <span class="math inline">\(\Var(Y)=0.3\cdot0.7=0.21\)</span> and <span class="math inline">\(\sigma_Y=\sqrt{0.21}\approx0.458\)</span>. Then <span class="math display">\[
+\rho=\frac{-0.168}{0.795\cdot0.458}\approx\frac{-0.168}{0.364}\approx-0.46 .
+\]</span> A clear negative link, but far from <span class="math inline">\(-1\)</span>: rain makes rentals less likely, and still some rainy mornings have two bikes out.</p>
+<p>Counted in rubles instead of bikes, the covariance would change, but <span class="math inline">\(\rho\)</span> would still be <span class="math inline">\(-0.46\)</span>: it has no units.</p>
+</div>
+</section>
+<section id="sec-L06-portfolio" class="level2" data-number="6.6">
+<h2 data-number="6.6" class="anchored" data-anchor-id="sec-L06-portfolio"><span class="header-section-number">6.6</span> Variance of a sum: two funds</h2>
+<p>The expected value of a sum is always the sum of the expected values (<a href="#thm-linearity" class="quarto-xref">Theorem&nbsp;<span>6.1</span></a>). For the variance, the covariance enters.</p>
+<div id="thm-var-sum" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 6.5 (Variance of <span class="math inline">\(aX+bY\)</span>)</strong></span> For any random variables <span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span> and numbers <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>, <span class="math display">\[
+\Var(aX+bY)=a^2\Var(X)+b^2\Var(Y)+2ab\,\Cov(X,Y).
+\]</span> In particular, <span class="math inline">\(\Var(X+Y)=\Var(X)+\Var(Y)+2\Cov(X,Y)\)</span> and <span class="math inline">\(\Var(X-Y)=\Var(X)+\Var(Y)-2\Cov(X,Y)\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>By <a href="#thm-linearity" class="quarto-xref">Theorem&nbsp;<span>6.1</span></a>, <span class="math inline">\(aX+bY\)</span> has mean <span class="math inline">\(a\mu_X+b\mu_Y\)</span>. Its deviation from the mean is <span class="math display">\[
+(aX+bY)-(a\mu_X+b\mu_Y)=a(X-\mu_X)+b(Y-\mu_Y).
+\]</span> Square it, as <span class="math inline">\((A+B)^2=A^2+B^2+2AB\)</span>: <span class="math display">\[
+a^2(X-\mu_X)^2+b^2(Y-\mu_Y)^2+2ab\,(X-\mu_X)(Y-\mu_Y).
+\]</span> The variance is the expected value of this square (<a href="L03-discrete-random-variables.html#def-variance" class="quarto-xref">Definition&nbsp;<span>3.5</span></a>). Take the expected value term by term (<a href="#thm-linearity" class="quarto-xref">Theorem&nbsp;<span>6.1</span></a>), with the numbers <span class="math inline">\(a^2\)</span>, <span class="math inline">\(b^2\)</span>, <span class="math inline">\(2ab\)</span> in front: <span class="math inline">\(a^2\Var(X)+b^2\Var(Y)+2ab\,\Cov(X,Y)\)</span>. For <span class="math inline">\(X+Y\)</span> take <span class="math inline">\(a=b=1\)</span>; for <span class="math inline">\(X-Y\)</span> take <span class="math inline">\(a=1\)</span>, <span class="math inline">\(b=-1\)</span>.</p>
+</div>
+<div id="cor-var-indep" class="theorem corollary">
+<p><span class="theorem-title"><strong>Corollary 6.2 (Variance of a sum of independent variables)</strong></span> If <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are independent, then <span class="math display">\[
+\Var(X+Y)=\Var(X)+\Var(Y)\qquad\text{and}\qquad\Var(X-Y)=\Var(X)+\Var(Y).
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>By <a href="#cor-indep-cov" class="quarto-xref">Corollary&nbsp;<span>6.1</span></a>, <span class="math inline">\(\Cov(X,Y)=0\)</span>, so the last term of <a href="#thm-var-sum" class="quarto-xref">Theorem&nbsp;<span>6.5</span></a> drops out.</p>
+</div>
+<p>Two traps. First, <span class="math inline">\(\Var(X-Y)\)</span> has a <em>plus</em>: <span class="math inline">\(b=-1\)</span> is squared. The difference of two independent quantities is more uncertain than either, never less. Second, for independent <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>, variances add, standard deviations do not: <span class="math inline">\(\operatorname{SD}(X+Y)=\sqrt{\sigma_X^2+\sigma_Y^2}\)</span>, which is smaller than <span class="math inline">\(\sigma_X+\sigma_Y\)</span>.</p>
+<p>The covariance term is what makes mixing investments useful.</p>
+<div id="exm-portfolio" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6.6 (Ulyana’s two funds)</strong></span> <em>Given:</em> Ulyana has 100,000 rubles to put away for a year, in a stock fund, a bond fund or both. Her bank’s analyst gives three scenarios for next year with these returns, in %:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">scenario</th>
+<th style="text-align: center;">probability</th>
+<th style="text-align: center;">stock fund <span class="math inline">\(X\)</span></th>
+<th style="text-align: center;">bond fund <span class="math inline">\(Y\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">recession</td>
+<td style="text-align: center;">0.2</td>
+<td style="text-align: center;"><span class="math inline">\(-10\)</span></td>
+<td style="text-align: center;">11</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">normal year</td>
+<td style="text-align: center;">0.6</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">boom</td>
+<td style="text-align: center;">0.2</td>
+<td style="text-align: center;">20</td>
+<td style="text-align: center;">0</td>
+</tr>
+</tbody>
+</table>
+<p>(In a recession the central bank usually cuts its rate, and bond prices go up; in a boom the opposite.)</p>
+<p><em>The variable:</em> <span class="math inline">\(X\)</span> = the return of the stock fund next year, <span class="math inline">\(Y\)</span> = the return of the bond fund, both in %. Both are decided by the same scenario, so <span class="math inline">\((X,Y)\)</span> has a joint PMF with three non-zero cells: <span class="math inline">\(p(-10,11)=0.2\)</span>, <span class="math inline">\(p(5,3)=0.6\)</span>, <span class="math inline">\(p(20,0)=0.2\)</span>; the other six cells of the <span class="math inline">\(3\times3\)</span> table are 0. If she puts a share <span class="math inline">\(w\)</span> of the money into stocks and <span class="math inline">\(1-w\)</span> into bonds, her return is <span class="math inline">\(R=wX+(1-w)Y\)</span>, in %.</p>
+<p>Find the mean and SD of each fund, <span class="math inline">\(\Cov(X,Y)\)</span>, and the mean and SD of <span class="math inline">\(R\)</span> for <span class="math inline">\(w=1\)</span>, <span class="math inline">\(w=0\)</span> and <span class="math inline">\(w=0.5\)</span>.</p>
+<p><strong>Solution.</strong> <em>Each fund.</em> By <a href="L03-discrete-random-variables.html#def-expectation" class="quarto-xref">Definition&nbsp;<span>3.4</span></a> and <a href="L03-discrete-random-variables.html#thm-var-shortcut" class="quarto-xref">Theorem&nbsp;<span>3.2</span></a>: <span class="math display">\[
+\begin{aligned}
+\E[X]&amp;=0.2\cdot(-10)+0.6\cdot5+0.2\cdot20=-2+3+4=5,\\
+\E[X^2]&amp;=0.2\cdot100+0.6\cdot25+0.2\cdot400=20+15+80=115,\\
+\E[Y]&amp;=0.2\cdot11+0.6\cdot3+0.2\cdot0=2.2+1.8+0=4,\\
+\E[Y^2]&amp;=0.2\cdot121+0.6\cdot9+0.2\cdot0=24.2+5.4+0=29.6 .
+\end{aligned}
+\]</span> So <span class="math inline">\(\Var(X)=115-5^2=90\)</span>, <span class="math inline">\(\sigma_X=\sqrt{90}\approx9.49\)</span>, and <span class="math inline">\(\Var(Y)=29.6-4^2=13.6\)</span>, <span class="math inline">\(\sigma_Y=\sqrt{13.6}\approx3.69\)</span>. Stocks pay more on average and swing much more.</p>
+<p><em>Covariance.</em> <span class="math inline">\(\E[XY]=0.2\cdot(-10)\cdot11+0.6\cdot5\cdot3+0.2\cdot20\cdot0=-22+9+0=-13\)</span>, so by <a href="#thm-cov-shortcut" class="quarto-xref">Theorem&nbsp;<span>6.3</span></a> <span class="math display">\[
+\Cov(X,Y)=-13-5\cdot4=-33,\qquad \rho=\frac{-33}{9.49\cdot3.69}\approx-0.94 .
+\]</span> <em>Portfolio.</em> <span class="math inline">\(w=1\)</span> is all stocks: mean 5%, SD 9.49%. <span class="math inline">\(w=0\)</span> is all bonds: mean 4%, SD 3.69%. For <span class="math inline">\(w=0.5\)</span>, by <a href="#thm-linearity" class="quarto-xref">Theorem&nbsp;<span>6.1</span></a> and <a href="#thm-var-sum" class="quarto-xref">Theorem&nbsp;<span>6.5</span></a> with <span class="math inline">\(a=b=0.5\)</span>, <span class="math display">\[
+\begin{aligned}
+\E[R]&amp;=0.5\cdot5+0.5\cdot4=4.5\%,\\
+\Var(R)&amp;=0.5^2\cdot90+0.5^2\cdot13.6+2\cdot0.5\cdot0.5\cdot(-33)=22.5+3.4-16.5=9.4,
+\end{aligned}
+\]</span> so <span class="math inline">\(\operatorname{SD}(R)=\sqrt{9.4}\approx3.07\%\)</span>. Half and half has a <em>smaller</em> SD than either fund alone, and a higher mean than bonds alone. On 100,000 rubles: an expected gain of 4,500 rubles with an SD of about 3,070 rubles, against 5,000 and 9,490 rubles for stocks only.</p>
+<p>Check by scenarios: the half-and-half return is <span class="math inline">\(0.5\cdot(-10)+0.5\cdot11=0.5\%\)</span> in a recession, <span class="math inline">\(0.5\cdot5+0.5\cdot3=4\%\)</span> in a normal year and <span class="math inline">\(10\%\)</span> in a boom. Its mean is <span class="math inline">\(0.2\cdot0.5+0.6\cdot4+0.2\cdot10=4.5\)</span>, as above. The worst case is <span class="math inline">\(+0.5\%\)</span>, against <span class="math inline">\(-10\%\)</span> for stocks alone.</p>
+</div>
+<p>The term <span class="math inline">\(-16.5\)</span> is the whole effect. If the two funds were independent, <span class="math inline">\(\Var(R)\)</span> would be <span class="math inline">\(22.5+3.4=25.9\)</span> and the SD about 5.09%. If they moved together perfectly (<span class="math inline">\(\rho=1\)</span>), the SD would be the plain average <span class="math inline">\(0.5\cdot9.49+0.5\cdot3.69\approx6.59\%\)</span>. A negative covariance pulls it down to 3.07%. <a href="#fig-portfolio" class="quarto-xref">Figure&nbsp;<span>6.3</span></a> shows all <span class="math inline">\(w\)</span> from 0 to 1 (Exercise 4 tries <span class="math inline">\(w=0.25\)</span>). This is the idea behind “don’t put all your eggs in one basket”, and behind Harry Markowitz’s portfolio theory of the 1950s.</p>
+<div id="cell-fig-portfolio" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-display">
+<div id="fig-portfolio" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H" alt="A curve in the plane with SD of return in percent on the horizontal axis (0 to 10) and expected return in percent on the vertical axis (3.8 to 5.2). It starts at the bond fund point (3.69, 4) for w = 0, bends left to about (0.9, 4.27) and then goes right and up to the stock fund point (9.49, 5) for w = 1. The point w = 0.5 at (3.07, 4.5) is marked. A dashed straight line joins the two fund points.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-portfolio-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="L06-joint-distributions_files/figure-html/fig-portfolio-output-1.png" data-fig-pos="H" alt="A curve in the plane with SD of return in percent on the horizontal axis (0 to 10) and expected return in percent on the vertical axis (3.8 to 5.2). It starts at the bond fund point (3.69, 4) for w = 0, bends left to about (0.9, 4.27) and then goes right and up to the stock fund point (9.49, 5) for w = 1. The point w = 0.5 at (3.07, 4.5) is marked. A dashed straight line joins the two fund points." width="880" height="325" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-portfolio-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.3: Ulyana’s portfolio <span class="math inline">\(R=wX+(1-w)Y\)</span> for every share <span class="math inline">\(w\)</span> of stocks from 0 to 1: standard deviation (horizontal) against expected return (vertical). The curve bends to the left of both funds because <span class="math inline">\(\Cov(X,Y)=-33&lt;0\)</span>. The dashed line is what mixing would give if the funds moved together perfectly (<span class="math inline">\(\rho=1\)</span>).
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-L06-sample-mean" class="level2" data-number="6.7">
+<h2 data-number="6.7" class="anchored" data-anchor-id="sec-L06-sample-mean"><span class="header-section-number">6.7</span> Many independent variables and the sample mean</h2>
+<p>Zhanna’s roastery in Tver (Lecture 5) fills 250 g bags and packs them 25 to a box for a café chain. The chain weighs whole boxes. To say anything about a box, we need sums of many random variables.</p>
+<p>First, what “independent” means for more than two. Random variables <span class="math inline">\(X_1,\dots,X_n\)</span> are <strong>independent</strong> if every event about them factorizes, as for mutually independent events (<a href="L02-conditional-probability.html#def-mutual" class="quarto-xref">Definition&nbsp;<span>2.3</span></a>): for discrete ones, <span class="math inline">\(\Prob(X_1=x_1,\dots,X_n=x_n)=\Prob(X_1=x_1)\cdots\Prob(X_n=x_n)\)</span> for all values. For continuous ones, such as weights, it means that events such as <span class="math inline">\(\{X_1\le255\}\)</span>, <span class="math inline">\(\{X_2&gt;250\}\)</span>, … are mutually independent. A sum of some of them is then independent of the rest; we use this without proof. The rules of this lecture (<a href="#thm-linearity" class="quarto-xref">Theorem&nbsp;<span>6.1</span></a> to <a href="#cor-var-indep" class="quarto-xref">Corollary&nbsp;<span>6.2</span></a>) also hold for continuous variables, with integrals in place of sums. We use them without proof, as Lecture 4 did for the rules of Lecture 3.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="How to read $X_1,\dots,X_n$ and $\bar X$">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>How to read <span class="math inline">\(X_1,\dots,X_n\)</span> and <span class="math inline">\(\bar X\)</span>
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(X_1,\dots,X_n\)</span> (“X one up to X n”) are <span class="math inline">\(n\)</span> random variables, one for each item: <span class="math inline">\(X_1\)</span> is the weight of bag 1, <span class="math inline">\(X_2\)</span> of bag 2, up to <span class="math inline">\(X_{25}\)</span> for a box of <span class="math inline">\(n=25\)</span>. They are capitals because they are random: the weights before anyone puts the bags on a scale. (In Lecture 3, small <span class="math inline">\(x_1,x_2,\dots\)</span> were the <em>values</em> of one variable. Here the index numbers the items.)</p>
+<p><span class="math inline">\(\bar X\)</span> reads “X bar”. It is the average of the <span class="math inline">\(n\)</span> variables, <span class="math inline">\(\bar X=(X_1+\dots+X_n)/n\)</span>. For <span class="math inline">\(n=3\)</span> bags weighing 254, 259 and 255 g, <span class="math inline">\(\bar X\)</span> takes the value <span class="math inline">\((254+259+255)/3=768/3=256\)</span> g. In module 3 the number computed from data gets a small letter, <span class="math inline">\(\bar x\)</span>.</p>
+<p><span class="math inline">\(\sigma/\sqrt n\)</span> reads “sigma over root n”. For <span class="math inline">\(\sigma=4\)</span> and <span class="math inline">\(n=25\)</span>: <span class="math inline">\(4/\sqrt{25}=4/5=0.8\)</span>.</p>
+</div>
+</div>
+<div id="thm-sum-iid" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 6.6 (Sum of <span class="math inline">\(n\)</span> independent variables)</strong></span> Let <span class="math inline">\(X_1,\dots,X_n\)</span> be independent, each with mean <span class="math inline">\(\mu\)</span> and variance <span class="math inline">\(\sigma^2\)</span>. Then <span class="math display">\[
+\E[X_1+\dots+X_n]=n\mu,\qquad \Var(X_1+\dots+X_n)=n\sigma^2,\qquad \operatorname{SD}(X_1+\dots+X_n)=\sigma\sqrt n .
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>The mean: by <a href="#thm-linearity" class="quarto-xref">Theorem&nbsp;<span>6.1</span></a>, <span class="math inline">\(\E[X_1+\dots+X_n]=\mu+\dots+\mu=n\mu\)</span>. The variance, one variable at a time with <a href="#cor-var-indep" class="quarto-xref">Corollary&nbsp;<span>6.2</span></a>: <span class="math inline">\(\Var(X_1+X_2)=\sigma^2+\sigma^2=2\sigma^2\)</span>. <span class="math inline">\(X_3\)</span> is independent of <span class="math inline">\(X_1+X_2\)</span>, so <span class="math inline">\(\Var(X_1+X_2+X_3)=2\sigma^2+\sigma^2=3\sigma^2\)</span>. Going on up to <span class="math inline">\(X_n\)</span> gives <span class="math inline">\(n\sigma^2\)</span>. The SD is <span class="math inline">\(\sqrt{n\sigma^2}=\sigma\sqrt n\)</span>.</p>
+</div>
+<p>Now Lecture 3’s binomial. If <span class="math inline">\(X\sim\operatorname{Bin}(n,p)\)</span>, then <span class="math inline">\(X=X_1+\dots+X_n\)</span>, where <span class="math inline">\(X_j\)</span> = 1 if trial <span class="math inline">\(j\)</span> is a success and 0 if not. The <span class="math inline">\(X_j\)</span> are independent (condition 4 of <a href="L03-discrete-random-variables.html#def-binomial" class="quarto-xref">Definition&nbsp;<span>3.7</span></a>), each Bernoulli(<span class="math inline">\(p\)</span>) with mean <span class="math inline">\(p\)</span> and variance <span class="math inline">\(p(1-p)\)</span>. By <a href="#thm-sum-iid" class="quarto-xref">Theorem&nbsp;<span>6.6</span></a>, <span class="math inline">\(\E[X]=np\)</span> and <span class="math inline">\(\Var(X)=np(1-p)\)</span>. This completes the proof of <a href="L03-discrete-random-variables.html#thm-binomial-moments" class="quarto-xref">Theorem&nbsp;<span>3.4</span></a>. For Marat’s 3 customers with <span class="math inline">\(p=0.4\)</span>: <span class="math inline">\(3\cdot0.4=1.2\)</span> and <span class="math inline">\(3\cdot0.4\cdot0.6=0.72\)</span>, the numbers Lecture 3 found from the PMF.</p>
+<div id="def-sample-mean" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 6.7 (Sample mean)</strong></span> Let <span class="math inline">\(X_1,\dots,X_n\)</span> be independent, each with the same distribution, with mean <span class="math inline">\(\mu\)</span> and variance <span class="math inline">\(\sigma^2\)</span>. Their <strong>sample mean</strong> is <span class="math display">\[
+\bar X=\frac{X_1+X_2+\dots+X_n}{n} .
+\]</span></p>
+</div>
+<div id="cor-sample-mean" class="theorem corollary">
+<p><span class="theorem-title"><strong>Corollary 6.3 (Mean and SD of the sample mean)</strong></span> Under the conditions of <a href="#def-sample-mean" class="quarto-xref">Definition&nbsp;<span>6.7</span></a>, <span class="math display">\[
+\E[\bar X]=\mu,\qquad \Var(\bar X)=\frac{\sigma^2}{n},\qquad \operatorname{SD}(\bar X)=\frac{\sigma}{\sqrt n} .
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><span class="math inline">\(\bar X=\frac1n(X_1+\dots+X_n)\)</span>. By <a href="L03-discrete-random-variables.html#thm-linear" class="quarto-xref">Theorem&nbsp;<span>3.3</span></a> with <span class="math inline">\(a=1/n\)</span> and <a href="#thm-sum-iid" class="quarto-xref">Theorem&nbsp;<span>6.6</span></a>: <span class="math inline">\(\E[\bar X]=\frac1n\cdot n\mu=\mu\)</span> and <span class="math inline">\(\Var(\bar X)=\frac1{n^2}\cdot n\sigma^2=\frac{\sigma^2}n\)</span>. The square root gives <span class="math inline">\(\sigma/\sqrt n\)</span>.</p>
+</div>
+<p>The average has the same mean as one item, and a smaller SD: <span class="math inline">\(\sqrt n\)</span> times smaller. Averages of more items wobble less. Module 3 is built on this.</p>
+<p>For normal variables there is one more fact: the sum keeps the bell shape.</p>
+<div id="thm-normal-sum" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 6.7 (Sum of independent normal variables)</strong></span> If <span class="math inline">\(X\sim\operatorname{N}(\mu_1,\sigma_1^2)\)</span> and <span class="math inline">\(Y\sim\operatorname{N}(\mu_2,\sigma_2^2)\)</span> are independent, then <span class="math display">\[
+X+Y\sim\operatorname{N}(\mu_1+\mu_2,\ \sigma_1^2+\sigma_2^2).
+\]</span> The same holds for <span class="math inline">\(n\)</span> independent normal variables: their sum is normal, the means add and the variances add. In particular, if <span class="math inline">\(X_1,\dots,X_n\)</span> are independent and each <span class="math inline">\(\operatorname{N}(\mu,\sigma^2)\)</span>, then <span class="math inline">\(X_1+\dots+X_n\sim\operatorname{N}(n\mu,\,n\sigma^2)\)</span> and <span class="math inline">\(\bar X\sim\operatorname{N}(\mu,\,\sigma^2/n)\)</span>.</p>
+</div>
+<details class="proof-fold"><summary>Proof</summary><div class="proof-body">
+<p>Idea. The mean and the variance of <span class="math inline">\(X+Y\)</span> are those of <a href="#thm-linearity" class="quarto-xref">Theorem&nbsp;<span>6.1</span></a> and <a href="#cor-var-indep" class="quarto-xref">Corollary&nbsp;<span>6.2</span></a>; that part is proved. What is new is the shape: that <span class="math inline">\(X+Y\)</span> is again a bell. The density of a sum is an integral over all the ways <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> can add up to a given number (a “convolution”), and for two bells that integral can be worked out to be another bell. The calculation is long and uses tools beyond this course, so we take this step on trust. The <span class="math inline">\(n\)</span>-term version follows by adding one variable at a time, as in <a href="#thm-sum-iid" class="quarto-xref">Theorem&nbsp;<span>6.6</span></a>. For <span class="math inline">\(\bar X\)</span>, multiply the sum by <span class="math inline">\(a=1/n\)</span> and use <a href="L05-exponential-and-normal.html#thm-normal-linear" class="quarto-xref">Theorem&nbsp;<span>5.4</span></a>.</p>
+</div></details>
+<div id="exm-roastery-box" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6.7 (A box of 25 bags)</strong></span> <em>Given:</em> the fill weight of one of Zhanna’s bags is normal with mean 256 g and SD 4 g, that is <span class="math inline">\(\operatorname{N}(256,\,4^2)\)</span> (Lecture 5). A box holds 25 bags, filled one after another, independently. The café chain complains if the coffee in a box weighs less than 6,370 g.</p>
+<p><em>The variable:</em> <span class="math inline">\(X_i\)</span> = the weight of bag <span class="math inline">\(i\)</span> in grams, <span class="math inline">\(i=1,\dots,25\)</span>, independent, each <span class="math inline">\(X_i\sim\operatorname{N}(256,\,4^2)\)</span>. <span class="math inline">\(S=X_1+\dots+X_{25}\)</span> = the coffee in one box; <span class="math inline">\(\bar X=S/25\)</span> = the average bag in the box.</p>
+<p>Find (a) the distribution of <span class="math inline">\(S\)</span> and <span class="math inline">\(\Prob(S&lt;6370)\)</span>; (b) the distribution of <span class="math inline">\(\bar X\)</span>, and compare <span class="math inline">\(\operatorname{SD}(\bar X)\)</span> with the SD of one bag.</p>
+<p><strong>Solution.</strong> (a) By <a href="#thm-sum-iid" class="quarto-xref">Theorem&nbsp;<span>6.6</span></a> with <span class="math inline">\(n=25\)</span>, <span class="math inline">\(\mu=256\)</span>, <span class="math inline">\(\sigma^2=16\)</span>: <span class="math display">\[
+\E[S]=25\cdot256=6400\text{ g},\qquad \Var(S)=25\cdot16=400,\qquad \operatorname{SD}(S)=\sqrt{400}=20\text{ g}.
+\]</span> By <a href="#thm-normal-sum" class="quarto-xref">Theorem&nbsp;<span>6.7</span></a>, <span class="math inline">\(S\sim\operatorname{N}(6400,\,20^2)\)</span>. Standardize (<a href="L05-exponential-and-normal.html#eq-standardize" class="quarto-xref">Equation&nbsp;<span>5.4</span></a>) and use the symmetry of <span class="math inline">\(\Phi\)</span> (<a href="L05-exponential-and-normal.html#eq-phi-symmetry" class="quarto-xref">Equation&nbsp;<span>5.2</span></a>): <span class="math display">\[
+\Prob(S&lt;6370)=\Phi\Big(\frac{6370-6400}{20}\Big)=\Phi(-1.5)=1-0.9332=0.0668 .
+\]</span> About 7 boxes in 100 bring a complaint.</p>
+<ol start="2" type="a">
+<li>By <a href="#cor-sample-mean" class="quarto-xref">Corollary&nbsp;<span>6.3</span></a> and <a href="#thm-normal-sum" class="quarto-xref">Theorem&nbsp;<span>6.7</span></a>, <span class="math inline">\(\bar X\sim\operatorname{N}(256,\,16/25)=\operatorname{N}(256,\,0.8^2)\)</span>. The SD of the average bag is <span class="math inline">\(4/\sqrt{25}=0.8\)</span> g, against 4 g for one bag. The complaint “<span class="math inline">\(S&lt;6370\)</span>” is the same event as “<span class="math inline">\(\bar X&lt;6370/25=254.8\)</span>”, and indeed <span class="math display">\[
+\Prob(\bar X&lt;254.8)=\Phi\Big(\frac{254.8-256}{0.8}\Big)=\Phi(-1.5)=0.0668 .
+\]</span> One single bag is below 254.8 g much more often: <span class="math display">\[
+\Prob(X_1&lt;254.8)=\Phi\Big(\frac{254.8-256}{4}\Big)=\Phi(-0.3)=1-0.6179=0.3821 .
+\]</span></li>
+</ol>
+</div>
+<p>The usual mistake in (a) is to add the SDs: <span class="math inline">\(25\cdot4=100\)</span> g. That gives <span class="math inline">\(\Phi(-30/100)=\Phi(-0.3)\approx0.38\)</span>, a complaint about every third box instead of every fifteenth. Variances add; SDs don’t. (The independence is an assumption: if the machine drifts during the day, neighbouring bags in a box are alike, and the box varies more.)</p>
+<div id="cell-fig-mean-vs-one" class="cell" data-execution_count="5">
+<div class="cell-output cell-output-display">
+<div id="fig-mean-vs-one" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H" alt="Two bell curves centred at 256 grams over the axis 244 to 268. A wide, low blue curve with peak about 0.10 and a narrow, tall red curve with peak about 0.50. A dashed vertical line at 254.8 grams.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mean-vs-one-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="L06-joint-distributions_files/figure-html/fig-mean-vs-one-output-1.png" data-fig-pos="H" alt="Two bell curves centred at 256 grams over the axis 244 to 268. A wide, low blue curve with peak about 0.10 and a narrow, tall red curve with peak about 0.50. A dashed vertical line at 254.8 grams." width="880" height="280" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mean-vs-one-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.4: Zhanna’s bags. The flat curve is the density of one bag, <span class="math inline">\(\operatorname{N}(256,\,4^2)\)</span>; the tall one is the density of the average of 25 bags, <span class="math inline">\(\bar X\sim\operatorname{N}(256,\,0.8^2)\)</span>. Same mean, SD five times smaller. The dashed line is at 254.8 g: below it lie 38% of single bags but only 6.7% of box averages.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>As <span class="math inline">\(n\)</span> grows, <span class="math inline">\(\sigma/\sqrt n\)</span> shrinks towards 0, and the sample mean settles down at <span class="math inline">\(\mu\)</span>. Lecture 7 turns this into the law of large numbers. It also keeps the promise of Lecture 5: a sum of many independent variables is close to normal <em>even when the variables themselves are not</em> (the central limit theorem). Here the bags were normal to begin with, so <a href="#thm-normal-sum" class="quarto-xref">Theorem&nbsp;<span>6.7</span></a> was enough.</p>
+</section>
+<section id="exercises" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="exercises">Exercises</h2>
+<ol type="1">
+<li>Rinat runs an online shoe shop in Tambov. For a random order, <span class="math inline">\(X\)</span> = the number of pairs in it (1 or 2) and <span class="math inline">\(Y\)</span> = 1 if the order is returned, 0 if not. The joint PMF: <span class="math inline">\(p(1,0)=0.50\)</span>, <span class="math inline">\(p(2,0)=0.25\)</span>, <span class="math inline">\(p(1,1)=0.10\)</span>, <span class="math inline">\(p(2,1)=0.15\)</span>. Find both marginal PMFs, <span class="math inline">\(\Prob(Y=1\mid X=2)\)</span> and <span class="math inline">\(\Prob(Y=1\mid X=1)\)</span>. Are <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> independent? Find <span class="math inline">\(\Cov(X,Y)\)</span>.</li>
+<li><span class="math inline">\(X\)</span> takes the values <span class="math inline">\(-1\)</span>, 0, 1 and <span class="math inline">\(Y\)</span> the values 0, 1, with joint PMF <span class="math inline">\(p(-1,1)=0.25\)</span>, <span class="math inline">\(p(0,0)=0.5\)</span>, <span class="math inline">\(p(1,1)=0.25\)</span> and all other cells 0. Show that <span class="math inline">\(\Cov(X,Y)=0\)</span>, but <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are not independent.</li>
+<li><span class="math inline">\(\Var(X)=4\)</span>, <span class="math inline">\(\Var(Y)=9\)</span> and <span class="math inline">\(\Cov(X,Y)=-2\)</span>. Find <span class="math inline">\(\Var(X+Y)\)</span>, <span class="math inline">\(\Var(X-Y)\)</span> and <span class="math inline">\(\rho\)</span>.</li>
+<li>Ulyana’s funds (<a href="#exm-portfolio" class="quarto-xref">Example&nbsp;<span>6.6</span></a>): stock fund <span class="math inline">\(X\)</span> with <span class="math inline">\(\E[X]=5\)</span>, <span class="math inline">\(\Var(X)=90\)</span>; bond fund <span class="math inline">\(Y\)</span> with <span class="math inline">\(\E[Y]=4\)</span>, <span class="math inline">\(\Var(Y)=13.6\)</span>; <span class="math inline">\(\Cov(X,Y)=-33\)</span> (returns in %). She puts a quarter of her money into stocks, <span class="math inline">\(w=0.25\)</span>. Find the expected return and the SD of her portfolio and compare them with <span class="math inline">\(w=0.5\)</span> (4.5% and 3.07%).</li>
+<li>Mansur packs gift boxes of honey in Ulyanovsk. Each box holds 4 jars; the honey in one jar weighs <span class="math inline">\(\operatorname{N}(500,\,10^2)\)</span> grams, independently of the other jars, and the box with its four empty jars weighs exactly 300 g. Find the distribution of the weight of a full box and the probability that it weighs more than 2,340 g. What is the SD of the average honey weight of the 4 jars?</li>
+</ol>
+<p>Answers: (1) <span class="math inline">\(p_X(1)=0.60\)</span>, <span class="math inline">\(p_X(2)=0.40\)</span>; <span class="math inline">\(p_Y(0)=0.75\)</span>, <span class="math inline">\(p_Y(1)=0.25\)</span>; <span class="math inline">\(\Prob(Y=1\mid X=2)=0.15/0.40=0.375\)</span>, <span class="math inline">\(\Prob(Y=1\mid X=1)=0.10/0.60\approx0.167\)</span>; not independent, since <span class="math inline">\(p(1,1)=0.10\ne0.60\cdot0.25=0.15\)</span>; <span class="math inline">\(\E[X]=1.4\)</span>, <span class="math inline">\(\E[Y]=0.25\)</span>, <span class="math inline">\(\E[XY]=1\cdot0.10+2\cdot0.15=0.40\)</span>, <span class="math inline">\(\Cov(X,Y)=0.40-0.35=0.05\)</span> (orders of two pairs are returned more often). (2) <span class="math inline">\(\E[X]=-0.25+0.25=0\)</span> and <span class="math inline">\(\E[XY]=(-1)\cdot0.25+1\cdot0.25=0\)</span>, so <span class="math inline">\(\Cov=0-0\cdot\E[Y]=0\)</span>; but <span class="math inline">\(p(0,1)=0\)</span> while <span class="math inline">\(p_X(0)\,p_Y(1)=0.5\cdot0.5=0.25\)</span>, so they are dependent (in fact <span class="math inline">\(Y=X^2\)</span>). (3) <span class="math inline">\(\Var(X+Y)=4+9-4=9\)</span>; <span class="math inline">\(\Var(X-Y)=4+9+4=17\)</span>; <span class="math inline">\(\rho=-2/(2\cdot3)=-1/3\)</span>. (4) <span class="math inline">\(\E[R]=0.25\cdot5+0.75\cdot4=4.25\%\)</span>; <span class="math inline">\(\Var(R)=0.0625\cdot90+0.5625\cdot13.6+2\cdot0.25\cdot0.75\cdot(-33)=5.625+7.65-12.375=0.9\)</span>, SD <span class="math inline">\(\approx0.95\%\)</span>: a little less return than half and half, and a much smaller SD. (5) <span class="math inline">\(300+X_1+\dots+X_4\sim\operatorname{N}(2300,\,400)\)</span>, SD 20 g (by <a href="#thm-normal-sum" class="quarto-xref">Theorem&nbsp;<span>6.7</span></a> and <a href="L05-exponential-and-normal.html#thm-normal-linear" class="quarto-xref">Theorem&nbsp;<span>5.4</span></a>); <span class="math inline">\(\Prob(&gt;2340)=1-\Phi(2)=1-0.9772=0.0228\)</span>; the average of 4 jars has SD <span class="math inline">\(10/\sqrt4=5\)</span> g. Seminar 7 (10 December) practises joint tables, conditional distributions, covariance and correlation; Seminar 8 (12 December) the variance of sums, portfolios and the sample mean.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../lectures/L05-exponential-and-normal.html" class="pagination-link" aria-label="Waiting times and the normal curve">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Waiting times and the normal curve</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../seminars/S01-counting.html" class="pagination-link" aria-label="Seminar 1: events, counting, classical and geometric probability">
+        <span class="nav-page-text">Seminar 1: events, counting, classical and geometric probability</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

@@ -72,7 +72,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
 <link href="../seminars/S02-conditional-probability.html" rel="next">
-<link href="../lectures/L05-exponential-and-normal.html" rel="prev">
+<link href="../lectures/L06-joint-distributions.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
@@ -230,6 +230,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../lectures/L05-exponential-and-normal.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Waiting times and the normal curve</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L06-joint-distributions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Two random variables at once</span></span></a>
   </div>
 </li>
       </ul>
@@ -412,7 +418,7 @@ window.Quarto = {
 <tr class="odd">
 <td>Product rule</td>
 <td><span class="math inline">\(k\)</span> stages with <span class="math inline">\(n_1,\dots,n_k\)</span> choices (each <span class="math inline">\(n_i\)</span> the same whatever happened before): <span class="math inline">\(n_1n_2\cdots n_k\)</span> ways</td>
-<td>Thm <a href="../lectures/L01-probability-basics.html#thm-product" class="quarto-xref"><span>1.3</span></a></td>
+<td>Thm <a href="../lectures/L06-joint-distributions.html#thm-product" class="quarto-xref"><span>6.2</span></a></td>
 </tr>
 <tr class="even">
 <td>Permutations of <span class="math inline">\(n\)</span></td>
@@ -653,7 +659,7 @@ P(sum = 12) = 1/36 = 0.028</code></pre>
 </div>
 <div class="callout-body-container callout-body">
 <ol type="a">
-<li><p>An outcome records which cashier each customer picks, in order: customer 1, customer 2, customer 3. For example, <span class="math inline">\((2,2,4)\)</span> means the first two go to cashier 2 and the third to cashier 4. Three stages with 4 choices each (<a href="../lectures/L01-probability-basics.html#thm-product" class="quarto-xref">Theorem&nbsp;<span>1.3</span></a>) give <span class="math inline">\(|\Omega|=4^3=64\)</span> ordered triples, all equally likely.</p></li>
+<li><p>An outcome records which cashier each customer picks, in order: customer 1, customer 2, customer 3. For example, <span class="math inline">\((2,2,4)\)</span> means the first two go to cashier 2 and the third to cashier 4. Three stages with 4 choices each (<a href="../lectures/L06-joint-distributions.html#thm-product" class="quarto-xref">Theorem&nbsp;<span>6.2</span></a>) give <span class="math inline">\(|\Omega|=4^3=64\)</span> ordered triples, all equally likely.</p></li>
 <li><p>All different: the three customers take an arrangement of 3 cashiers out of 4 (<a href="../lectures/L01-probability-basics.html#def-arrangement" class="quarto-xref">Definition&nbsp;<span>1.7</span></a>), <span class="math inline">\(4\cdot3\cdot2=24\)</span> outcomes, so <span class="math inline">\(\Prob=24/64=0.375\)</span>.</p></li>
 </ol>
 <p>All at the same cashier: 4 outcomes, one for each cashier, so <span class="math inline">\(\Prob=4/64=0.0625\)</span>.</p>
@@ -706,7 +712,7 @@ P(exactly two share) = 36/64 = 0.5625</code></pre>
 <li><p>All six go in a row and order matters: a permutation (<a href="../lectures/L01-probability-basics.html#def-permutation" class="quarto-xref">Definition&nbsp;<span>1.6</span></a>), <span class="math inline">\(6!=720\)</span>.</p></li>
 <li><p>Swap the chair and the treasurer and you get a different board, so order matters, and nobody holds two posts: an arrangement of 3 from 15 (<a href="../lectures/L01-probability-basics.html#def-arrangement" class="quarto-xref">Definition&nbsp;<span>1.7</span></a>), <span class="math inline">\(15\cdot14\cdot13=2730\)</span>.</p></li>
 <li><p>Swap two delegates and the delegation is the same group: a combination (<a href="../lectures/L01-probability-basics.html#def-combination" class="quarto-xref">Definition&nbsp;<span>1.8</span></a>), <span class="math inline">\(\binom{15}{3}=455\)</span>. Check with <a href="../lectures/L01-probability-basics.html#thm-counting" class="quarto-xref">Theorem&nbsp;<span>1.4</span></a>: <span class="math inline">\(2730/3!=455\)</span>, because each delegation can share out the three posts of (b) in <span class="math inline">\(3!=6\)</span> ways.</p></li>
-<li><p>Order matters (ABA is not AAB) and letters may repeat: three stages with 26 choices each (<a href="../lectures/L01-probability-basics.html#thm-product" class="quarto-xref">Theorem&nbsp;<span>1.3</span></a>), <span class="math inline">\(26^3=17\,576\)</span>.</p></li>
+<li><p>Order matters (ABA is not AAB) and letters may repeat: three stages with 26 choices each (<a href="../lectures/L06-joint-distributions.html#thm-product" class="quarto-xref">Theorem&nbsp;<span>6.2</span></a>), <span class="math inline">\(26^3=17\,576\)</span>.</p></li>
 </ol>
 <div id="a69e6c0b" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> factorial, perm, comb</span>
@@ -746,7 +752,7 @@ P(exactly two share) = 36/64 = 0.5625</code></pre>
 </div>
 <div class="callout-body-container callout-body">
 <ol type="a">
-<li><p>Eight stages with 36 choices each (<a href="../lectures/L01-probability-basics.html#thm-product" class="quarto-xref">Theorem&nbsp;<span>1.3</span></a>): <span class="math inline">\(36^8=2\,821\,109\,907\,456\)</span>.</p></li>
+<li><p>Eight stages with 36 choices each (<a href="../lectures/L06-joint-distributions.html#thm-product" class="quarto-xref">Theorem&nbsp;<span>6.2</span></a>): <span class="math inline">\(36^8=2\,821\,109\,907\,456\)</span>.</p></li>
 <li><p>“At least one” is a job for the complement. Passwords with no digit use only letters: <span class="math inline">\(26^8=208\,827\,064\,576\)</span>. So <span class="math inline">\(36^8-26^8=2\,612\,282\,842\,880\)</span>.</p></li>
 <li><p><span class="math inline">\(26^8/36^8=(26/36)^8\approx 0.074\)</span>.</p></li>
 </ol>
@@ -782,7 +788,7 @@ P(no digit) = 0.074</code></pre>
 <p>First way. If all 8 cakes were different, there would be <span class="math inline">\(8!=40\,320\)</span> rows (<a href="../lectures/L01-probability-basics.html#def-permutation" class="quarto-xref">Definition&nbsp;<span>1.6</span></a>). But swapping the three Napoleons among themselves does not change how the window looks, and the same holds for the medoviks and the cheesecakes. So each look is counted <span class="math inline">\(3!\cdot3!\cdot2!=72\)</span> times, the same argument as in the proof of <a href="../lectures/L01-probability-basics.html#thm-counting" class="quarto-xref">Theorem&nbsp;<span>1.4</span></a>, part 3: <span class="math display">\[
 \frac{8!}{3!\,3!\,2!}=\frac{40\,320}{72}=560 .
 \]</span></p>
-<p>Second way. A look is fixed once we know which places hold which kind. Choose the 3 places for the Napoleons out of 8: <span class="math inline">\(\binom83=56\)</span>. Then the 3 places for the medoviks out of the 5 left: <span class="math inline">\(\binom53=10\)</span>. The cheesecakes take the last 2 places. By <a href="../lectures/L01-probability-basics.html#thm-product" class="quarto-xref">Theorem&nbsp;<span>1.3</span></a>, <span class="math inline">\(56\cdot10=560\)</span>.</p>
+<p>Second way. A look is fixed once we know which places hold which kind. Choose the 3 places for the Napoleons out of 8: <span class="math inline">\(\binom83=56\)</span>. Then the 3 places for the medoviks out of the 5 left: <span class="math inline">\(\binom53=10\)</span>. The cheesecakes take the last 2 places. By <a href="../lectures/L06-joint-distributions.html#thm-product" class="quarto-xref">Theorem&nbsp;<span>6.2</span></a>, <span class="math inline">\(56\cdot10=560\)</span>.</p>
 <div id="2edd48c5" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> itertools <span class="im">import</span> permutations</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> comb</span>
@@ -1106,7 +1112,7 @@ simulation: 0.708</code></pre>
 </div>
 <div class="callout-body-container callout-body">
 <p>All three the same: choose the flavour, 5 cups.</p>
-<p>Two the same and one different: choose the flavour that appears twice (5 ways), then the single flavour from the other 4 (4 ways), <span class="math inline">\(5\cdot4=20\)</span> cups by <a href="../lectures/L01-probability-basics.html#thm-product" class="quarto-xref">Theorem&nbsp;<span>1.3</span></a>. Here the two choices play different roles, since two vanilla and one mango is not the same cup as two mango and one vanilla.</p>
+<p>Two the same and one different: choose the flavour that appears twice (5 ways), then the single flavour from the other 4 (4 ways), <span class="math inline">\(5\cdot4=20\)</span> cups by <a href="../lectures/L06-joint-distributions.html#thm-product" class="quarto-xref">Theorem&nbsp;<span>6.2</span></a>. Here the two choices play different roles, since two vanilla and one mango is not the same cup as two mango and one vanilla.</p>
 <p>All three different: a set of 3 flavours from 5, <span class="math inline">\(\binom53=10\)</span> cups (<a href="../lectures/L01-probability-basics.html#def-combination" class="quarto-xref">Definition&nbsp;<span>1.8</span></a>).</p>
 <p>The three types do not overlap, so there are <span class="math inline">\(5+20+10=35\)</span> cups. Other books give a shortcut for unordered choices with repetition, <span class="math inline">\(k\)</span> items from <span class="math inline">\(n\)</span> kinds: <span class="math inline">\(\binom{n+k-1}{k}\)</span>. Here it is <span class="math inline">\(\binom{7}{3}=35\)</span>.</p>
 <div id="9a3515da" class="cell" data-execution_count="23">
@@ -1536,8 +1542,8 @@ the first three:
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../lectures/L05-exponential-and-normal.html" class="pagination-link" aria-label="Waiting times and the normal curve">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Waiting times and the normal curve</span></span>
+      <a href="../lectures/L06-joint-distributions.html" class="pagination-link" aria-label="Two random variables at once">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Two random variables at once</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

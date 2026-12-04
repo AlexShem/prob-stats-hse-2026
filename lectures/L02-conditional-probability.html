@@ -197,6 +197,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Waiting times and the normal curve</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L06-joint-distributions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Two random variables at once</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -392,7 +398,7 @@ Figure&nbsp;2.1: Conditioning on <span class="math inline">\(B\)</span>. Left: t
 \Prob(\text{all different})=\frac{364}{365}\cdot\frac{363}{365}\cdots\frac{356}{365}\approx 0.883,
 \]</span> and two of the ten share a birthday with probability about <span class="math inline">\(0.117\)</span>.</p>
 </div>
-<p>Multiply out and the product is <span class="math inline">\(365\cdot364\cdots356/365^{10}\)</span>, exactly what counting ordered outcomes gives with <a href="L01-probability-basics.html#thm-product" class="quarto-xref">Theorem&nbsp;<span>1.3</span></a>. The chain rule and the counting are two readings of one fraction. I find the chain reading easier to set up, because you never have to decide what <span class="math inline">\(\Omega\)</span> is. Seminar 1 (Problem 16) asks about 30 people. For them “all different” has probability about 0.294, so the probability that at least two share a birthday is about 0.706.</p>
+<p>Multiply out and the product is <span class="math inline">\(365\cdot364\cdots356/365^{10}\)</span>, exactly what counting ordered outcomes gives with <a href="L06-joint-distributions.html#thm-product" class="quarto-xref">Theorem&nbsp;<span>6.2</span></a>. The chain rule and the counting are two readings of one fraction. I find the chain reading easier to set up, because you never have to decide what <span class="math inline">\(\Omega\)</span> is. Seminar 1 (Problem 16) asks about 30 people. For them “all different” has probability about 0.294, so the probability that at least two share a birthday is about 0.706.</p>
 <p>When an experiment happens in stages, draw it as a <strong>probability tree</strong>. Each branch carries the conditional probability of that step, given the path that leads to it. The probabilities on the branches leaving one node add up to 1 (that is <a href="#thm-conditional-axioms" class="quarto-xref">Theorem&nbsp;<span>2.1</span></a>). To get the probability of a whole path, multiply along it (the multiplication rule). To get the probability of an event, add the paths that make it up: different paths are mutually exclusive.</p>
 <div id="exm-two-faulty" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2.3 (Two faulty bulbs in a row)</strong></span> A hypothetical lighting wholesaler in Kazan ships LED bulbs in boxes of 12. One box has 3 faulty bulbs in it. Oksana, a buyer, tests two bulbs from this box, one after the other, and does not put the first one back. Find the probability that</p>

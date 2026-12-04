@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -197,6 +232,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Waiting times and the normal curve</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L06-joint-distributions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Two random variables at once</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -315,7 +356,7 @@ window.Quarto = {
 
 
 <div class="chapter-downloads">
-<p><a href="../pdf/S05-densities-uniform-exponential.pdf">PDF</a> · Solutions appear here after the seminar.</p>
+<p><a href="../pdf/S05-densities-uniform-exponential.pdf">PDF</a></p>
 </div>
 <!-- Math macros for HTML/revealjs (MathJax). PDF gets the same ones from _shared/preamble.tex. Keep both in sync. -->
 <div class="hidden">
@@ -340,6 +381,54 @@ window.Quarto = {
 <li><span class="math inline">\(\displaystyle\int_0^1 x\,e^{x}\,dx\)</span></li>
 <li><span class="math inline">\(\displaystyle\int_0^\infty x\cdot3e^{-3x}\,dx\)</span></li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li><p>By the table, <span class="math inline">\(3x^2\)</span> has <span class="math inline">\(G=3\cdot\frac{x^3}3=x^3\)</span> and <span class="math inline">\(x\)</span> has <span class="math inline">\(G=\frac{x^2}2\)</span>. So <span class="math inline">\(G(x)=x^3-\frac{x^2}2\)</span>; check: <span class="math inline">\(G'(x)=3x^2-x\)</span>. Then <span class="math display">\[
+\int_0^2(3x^2-x)\,dx=\Big[x^3-\frac{x^2}2\Big]_0^2=\Big(8-\frac42\Big)-(0-0)=6 .
+\]</span></p></li>
+<li><p>The <span class="math inline">\(e^{ax}\)</span> row with <span class="math inline">\(a=-0.5\)</span>: <span class="math inline">\(G(x)=\frac{e^{-0.5x}}{-0.5}=-2e^{-0.5x}\)</span>. Check: <span class="math inline">\(\big(-2e^{-0.5x}\big)'=-2\cdot(-0.5)\,e^{-0.5x}=e^{-0.5x}\)</span>. Then <span class="math display">\[
+\int_1^2 e^{-0.5x}\,dx=\big[-2e^{-0.5x}\big]_1^2=-2e^{-1}-\big(-2e^{-0.5}\big)=2\big(e^{-0.5}-e^{-1}\big)\approx2\,(0.6065-0.3679)\approx0.477 .
+\]</span> Watch the order: top number first, then minus the bottom number. The bottom term has a minus inside, so it turns into a plus.</p></li>
+<li><p><span class="math inline">\(G(x)=2\cdot\frac{e^{-2x}}{-2}=-e^{-2x}\)</span>. Work from 0 to <span class="math inline">\(b\)</span> and let <span class="math inline">\(b\)</span> grow: <span class="math display">\[
+\big[-e^{-2x}\big]_0^b=-e^{-2b}-\big(-e^{0}\big)=1-e^{-2b}.
+\]</span> As <span class="math inline">\(b\)</span> grows, <span class="math inline">\(e^{-2b}\)</span> goes to 0 (at <span class="math inline">\(b=10\)</span> it is <span class="math inline">\(e^{-20}\approx0.000000002\)</span>). So <span class="math inline">\(\int_0^\infty 2e^{-2x}\,dx=1\)</span>. The function <span class="math inline">\(2e^{-2x}\)</span> is the density of <span class="math inline">\(\operatorname{Exp}(2)\)</span> (<a href="../lectures/L05-exponential-and-normal.html#def-exponential" class="quarto-xref">Definition&nbsp;<span>5.1</span></a>), and a density has total area 1.</p></li>
+<li><p>A power of <span class="math inline">\(x\)</span> times an exponential, so <span class="math inline">\(u\)</span> = the power of <span class="math inline">\(x\)</span> and <span class="math inline">\(v'\)</span> = the exponential: <span class="math display">\[
+u=x,\quad u'=1;\qquad v'=e^{x},\quad v=e^{x}
+\]</span> (the <span class="math inline">\(e^{ax}\)</span> row with <span class="math inline">\(a=1\)</span>). By <a href="../lectures/L05-exponential-and-normal.html#eq-by-parts" class="quarto-xref">Equation&nbsp;<span>5.1</span></a>, <span class="math display">\[
+\int_0^1 x\,e^{x}\,dx=\big[x\,e^{x}\big]_0^1-\int_0^1 1\cdot e^{x}\,dx=(1\cdot e-0\cdot e^0)-\big[e^x\big]_0^1=e-(e-1)=1 .
+\]</span></p></li>
+<li><p>Again <span class="math inline">\(u=x\)</span>, <span class="math inline">\(u'=1\)</span>, and now <span class="math inline">\(v'=3e^{-3x}\)</span>, <span class="math inline">\(v=-e^{-3x}\)</span> (check: <span class="math inline">\(\big(-e^{-3x}\big)'=-(-3)\,e^{-3x}=3e^{-3x}\)</span>). By <a href="../lectures/L05-exponential-and-normal.html#eq-by-parts" class="quarto-xref">Equation&nbsp;<span>5.1</span></a>, <span class="math display">\[
+\int_0^\infty x\cdot3e^{-3x}\,dx=\big[-x\,e^{-3x}\big]_0^\infty-\int_0^\infty 1\cdot\big(-e^{-3x}\big)\,dx=\big[-x\,e^{-3x}\big]_0^\infty+\int_0^\infty e^{-3x}\,dx .
+\]</span> The bracket is <span class="math inline">\(0-0\)</span>: at <span class="math inline">\(x=0\)</span> it is <span class="math inline">\(-0\cdot e^0=0\)</span>, and far out <span class="math inline">\(x\,e^{-3x}\)</span> goes to 0 (at <span class="math inline">\(x=10\)</span> it is <span class="math inline">\(10\,e^{-30}\)</span>, less than <span class="math inline">\(0.000000000001\)</span>). For the integral that is left, <span class="math inline">\(G(x)=\frac{e^{-3x}}{-3}\)</span>: <span class="math display">\[
+\int_0^\infty e^{-3x}\,dx=\Big[-\frac{e^{-3x}}3\Big]_0^\infty=0-\Big(-\frac13\Big)=\frac13 .
+\]</span> So the answer is <span class="math inline">\(\frac13\)</span>. This integral is <span class="math inline">\(\E[T]\)</span> for <span class="math inline">\(T\sim\operatorname{Exp}(3)\)</span> by <a href="../lectures/L04-poisson-and-continuous.html#def-moments-continuous" class="quarto-xref">Definition&nbsp;<span>4.6</span></a>, and <a href="../lectures/L05-exponential-and-normal.html#thm-exp-moments" class="quarto-xref">Theorem&nbsp;<span>5.1</span></a> gives the same: <span class="math inline">\(\frac1\lambda=\frac13\)</span>.</p></li>
+</ol>
+<p><code>quad</code> from SciPy computes an area numerically. It returns two numbers, the area and an error estimate; <code>_</code> throws the second one away. <code>lambda x: ...</code> is Python’s short way to write a function of <span class="math inline">\(x\)</span>, and has nothing to do with the rate <span class="math inline">\(\lambda\)</span>.</p>
+<div id="5cf96800" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.integrate <span class="im">import</span> quad</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>part_a, _ <span class="op">=</span> quad(<span class="kw">lambda</span> x: <span class="dv">3</span> <span class="op">*</span> x<span class="op">**</span><span class="dv">2</span> <span class="op">-</span> x, <span class="dv">0</span>, <span class="dv">2</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>part_b, _ <span class="op">=</span> quad(<span class="kw">lambda</span> x: np.exp(<span class="op">-</span><span class="fl">0.5</span> <span class="op">*</span> x), <span class="dv">1</span>, <span class="dv">2</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>part_c, _ <span class="op">=</span> quad(<span class="kw">lambda</span> x: <span class="dv">2</span> <span class="op">*</span> np.exp(<span class="op">-</span><span class="dv">2</span> <span class="op">*</span> x), <span class="dv">0</span>, np.inf)   <span class="co"># np.inf is infinity</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>part_d, _ <span class="op">=</span> quad(<span class="kw">lambda</span> x: x <span class="op">*</span> np.exp(x), <span class="dv">0</span>, <span class="dv">1</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>part_e, _ <span class="op">=</span> quad(<span class="kw">lambda</span> x: x <span class="op">*</span> <span class="dv">3</span> <span class="op">*</span> np.exp(<span class="op">-</span><span class="dv">3</span> <span class="op">*</span> x), <span class="dv">0</span>, np.inf)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"(a) </span><span class="sc">{</span>part_a<span class="sc">:.3f}</span><span class="ss">  (b) </span><span class="sc">{</span>part_b<span class="sc">:.3f}</span><span class="ss">  (c) </span><span class="sc">{</span>part_c<span class="sc">:.3f}</span><span class="ss">  (d) </span><span class="sc">{</span>part_d<span class="sc">:.3f}</span><span class="ss">  (e) </span><span class="sc">{</span>part_e<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>(a) 6.000  (b) 0.477  (c) 1.000  (d) 1.000  (e) 0.333</code></pre>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="problem-2" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="problem-2">Problem 2</h2>
@@ -354,6 +443,61 @@ f(x)=c\,x^2\quad\text{for }0\le x\le2,\qquad f(x)=0\ \text{otherwise},
 <li>Find the median of <span class="math inline">\(X\)</span>, the number <span class="math inline">\(m\)</span> with <span class="math inline">\(F(m)=0.5\)</span>. You will need a cube root: <span class="math inline">\(\sqrt[3]{4}\)</span> is the number whose cube is 4. On a calculator, use the <span class="math inline">\(\sqrt[3]{\ }\)</span> key or type <span class="math inline">\(4^{1/3}\)</span> as <code>4 ^ (1 ÷ 3)</code>.</li>
 <li>Find <span class="math inline">\(\E[X]\)</span>, <span class="math inline">\(\E[X^2]\)</span> and <span class="math inline">\(\Var(X)\)</span>.</li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li><p>The total area under a density is 1 (<a href="../lectures/L04-poisson-and-continuous.html#def-continuous" class="quarto-xref">Definition&nbsp;<span>4.4</span></a>). With the table rule for <span class="math inline">\(x^2\)</span>, <span class="math display">\[
+\int_0^2 c\,x^2\,dx=c\Big[\frac{x^3}3\Big]_0^2=c\cdot\frac83 .
+\]</span> Setting <span class="math inline">\(c\cdot\frac83=1\)</span> gives <span class="math inline">\(c=\frac38\)</span>. Also <span class="math inline">\(f(x)=\frac38x^2\ge0\)</span>, so <span class="math inline">\(f\)</span> is a density.</p></li>
+<li><p>By <a href="../lectures/L04-poisson-and-continuous.html#def-cdf-continuous" class="quarto-xref">Definition&nbsp;<span>4.5</span></a> with left end 0, for <span class="math inline">\(0\le x\le2\)</span>: <span class="math display">\[
+F(x)=\int_0^x\frac38t^2\,dt=\frac38\Big[\frac{t^3}3\Big]_0^x=\frac38\cdot\frac{x^3}3=\frac{x^3}8 .
+\]</span> All three pieces: <span class="math display">\[
+F(x)=\begin{cases}0, &amp; x&lt;0,\\[2pt] \dfrac{x^3}8, &amp; 0\le x\le2,\\[4pt] 1, &amp; x&gt;2.\end{cases}
+\]</span> Checks: <span class="math inline">\(F(0)=0\)</span>, <span class="math inline">\(F(2)=\frac88=1\)</span>, and <span class="math inline">\(F'(x)=\frac{3x^2}8=f(x)\)</span>.</p></li>
+<li><p>The area from 1 to 2 is the area up to 2 minus the area up to 1: <span class="math display">\[
+\Prob(1\le X\le2)=F(2)-F(1)=1-\frac18=\frac78=0.875 .
+\]</span> (Whether the ends are included does not matter for a continuous <span class="math inline">\(X\)</span>: a single point has probability 0.)</p></li>
+<li><p>The median is <span class="math inline">\(x_{0.5}\)</span> (<a href="../lectures/L05-exponential-and-normal.html#def-quantile" class="quarto-xref">Definition&nbsp;<span>5.4</span></a>). Solve <span class="math display">\[
+\frac{m^3}8=0.5\quad\Longrightarrow\quad m^3=4\quad\Longrightarrow\quad m=\sqrt[3]{4}\approx1.587 .
+\]</span> Check: <span class="math inline">\(1.587\cdot1.587\cdot1.587\approx3.997\)</span>. The median is to the right of 1, the middle of <span class="math inline">\([0,2]\)</span>, because the density grows: most of the area sits on the right.</p></li>
+<li><p>By <a href="../lectures/L04-poisson-and-continuous.html#def-moments-continuous" class="quarto-xref">Definition&nbsp;<span>4.6</span></a>, multiply by <span class="math inline">\(x\)</span> first: <span class="math inline">\(x\,f(x)=\frac38x^3\)</span> and <span class="math inline">\(x^2f(x)=\frac38x^4\)</span>. Then <span class="math display">\[
+\begin{aligned}
+\E[X]&amp;=\int_0^2\frac38x^3\,dx=\frac38\Big[\frac{x^4}4\Big]_0^2=\frac38\cdot\frac{16}4=\frac38\cdot4=1.5,\\
+\E[X^2]&amp;=\int_0^2\frac38x^4\,dx=\frac38\Big[\frac{x^5}5\Big]_0^2=\frac38\cdot\frac{32}5=\frac{96}{40}=2.4 .
+\end{aligned}
+\]</span> By the shortcut (<a href="../lectures/L03-discrete-random-variables.html#thm-var-shortcut" class="quarto-xref">Theorem&nbsp;<span>3.2</span></a>), <span class="math inline">\(\Var(X)=2.4-1.5^2=2.4-2.25=0.15\)</span>, and <span class="math inline">\(\operatorname{SD}(X)=\sqrt{0.15}\approx0.387\)</span>.</p></li>
+</ol>
+<div id="940c5b52" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.integrate <span class="im">import</span> quad</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> f(x):                                  <span class="co"># the density on [0, 2], c = 3/8</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">3</span> <span class="op">/</span> <span class="dv">8</span> <span class="op">*</span> x<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>total, _ <span class="op">=</span> quad(f, <span class="dv">0</span>, <span class="dv">2</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>p_1_to_2, _ <span class="op">=</span> quad(f, <span class="dv">1</span>, <span class="dv">2</span>)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>mean, _ <span class="op">=</span> quad(<span class="kw">lambda</span> x: x <span class="op">*</span> f(x), <span class="dv">0</span>, <span class="dv">2</span>)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>mean_sq, _ <span class="op">=</span> quad(<span class="kw">lambda</span> x: x<span class="op">**</span><span class="dv">2</span> <span class="op">*</span> f(x), <span class="dv">0</span>, <span class="dv">2</span>)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>median <span class="op">=</span> <span class="dv">4</span> <span class="op">**</span> (<span class="dv">1</span> <span class="op">/</span> <span class="dv">3</span>)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"total area = </span><span class="sc">{</span>total<span class="sc">:.3f}</span><span class="ss">, P(1 &lt;= X &lt;= 2) = </span><span class="sc">{</span>p_1_to_2<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"median = </span><span class="sc">{</span>median<span class="sc">:.3f}</span><span class="ss">, and F(median) = </span><span class="sc">{</span>median<span class="op">**</span><span class="dv">3</span> <span class="op">/</span> <span class="dv">8</span><span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"E[X] = </span><span class="sc">{</span>mean<span class="sc">:.2f}</span><span class="ss">, E[X^2] = </span><span class="sc">{</span>mean_sq<span class="sc">:.2f}</span><span class="ss">, Var(X) = </span><span class="sc">{</span>mean_sq <span class="op">-</span> mean<span class="op">**</span><span class="dv">2</span><span class="sc">:.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>total area = 1.000, P(1 &lt;= X &lt;= 2) = 0.875
+median = 1.587, and F(median) = 0.500
+E[X] = 1.50, E[X^2] = 2.40, Var(X) = 0.15</code></pre>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="problem-3" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="problem-3">Problem 3</h2>
@@ -368,6 +512,78 @@ f(x)=c\,(4-x)\quad\text{for }0\le x\le4,\qquad f(x)=0\ \text{otherwise}.
 <li>By what time after it comes in is half of the tickets closed? You will get a quadratic equation. Pick the root that lies between 0 and 4.</li>
 <li>Find <span class="math inline">\(\E[X]\)</span>, <span class="math inline">\(\Var(X)\)</span> and <span class="math inline">\(\operatorname{SD}(X)\)</span>. Give the mean and the SD in hours and in minutes.</li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><em>The variable:</em> <span class="math inline">\(X\)</span> = the time in hours to close one ticket. A count or a measurement? A measurement, any number from 0 to 4. So <span class="math inline">\(X\)</span> is continuous with density <span class="math inline">\(f(x)=c\,(4-x)\)</span> on <span class="math inline">\([0,4]\)</span>.</p>
+<ol type="a">
+<li><p>Write <span class="math inline">\(c\,(4-x)=4c-c\,x\)</span>. The total area is 1 (<a href="../lectures/L04-poisson-and-continuous.html#def-continuous" class="quarto-xref">Definition&nbsp;<span>4.4</span></a>): <span class="math display">\[
+\int_0^4 c\,(4-x)\,dx=c\Big[4x-\frac{x^2}2\Big]_0^4=c\Big(16-\frac{16}2\Big)=8c=1,
+\]</span> so <span class="math inline">\(c=\frac18\)</span>. Check with geometry: the graph is a straight line from height <span class="math inline">\(4c\)</span> at <span class="math inline">\(x=0\)</span> down to 0 at <span class="math inline">\(x=4\)</span>, a triangle with area <span class="math inline">\(\frac12\cdot4\cdot4c=8c\)</span>.</p></li>
+<li><p>By <a href="../lectures/L04-poisson-and-continuous.html#def-cdf-continuous" class="quarto-xref">Definition&nbsp;<span>4.5</span></a> with left end 0, for <span class="math inline">\(0\le x\le4\)</span>: <span class="math display">\[
+F(x)=\int_0^x\frac{4-t}8\,dt=\frac18\Big[4t-\frac{t^2}2\Big]_0^x=\frac18\Big(4x-\frac{x^2}2\Big)=\frac x2-\frac{x^2}{16}.
+\]</span> <span class="math inline">\(F(x)=0\)</span> for <span class="math inline">\(x&lt;0\)</span> and <span class="math inline">\(F(x)=1\)</span> for <span class="math inline">\(x&gt;4\)</span>. Checks: <span class="math inline">\(F(4)=2-\frac{16}{16}=1\)</span>, and <span class="math inline">\(F'(x)=\frac12-\frac x8=\frac{4-x}8=f(x)\)</span>.</p></li>
+<li><p>Within 1 hour: <span class="math display">\[
+\Prob(X\le1)=F(1)=\frac12-\frac1{16}=\frac8{16}-\frac1{16}=\frac7{16}=0.4375 .
+\]</span> More than 2 hours, by the complement rule (<a href="../lectures/L01-probability-basics.html#thm-consequences" class="quarto-xref">Theorem&nbsp;<span>1.2</span></a>): <span class="math display">\[
+\Prob(X&gt;2)=1-F(2)=1-\Big(1-\frac4{16}\Big)=\frac14=0.25 .
+\]</span> So about 44% of tickets are closed within the first hour, and one in four takes more than 2 hours.</p></li>
+<li><p>We need the median <span class="math inline">\(m\)</span>, with <span class="math inline">\(F(m)=0.5\)</span> (<a href="../lectures/L05-exponential-and-normal.html#def-quantile" class="quarto-xref">Definition&nbsp;<span>5.4</span></a>): <span class="math display">\[
+\frac m2-\frac{m^2}{16}=\frac12 .
+\]</span> Multiply both sides by 16: <span class="math inline">\(8m-m^2=8\)</span>, that is <span class="math inline">\(m^2-8m+8=0\)</span>. By the school formula for a quadratic, <span class="math display">\[
+m=\frac{8\pm\sqrt{64-32}}2=\frac{8\pm\sqrt{32}}2=4\pm\sqrt8=4\pm2\sqrt2 .
+\]</span> The root <span class="math inline">\(4+2\sqrt2\approx6.83\)</span> is outside <span class="math inline">\([0,4]\)</span>, where <span class="math inline">\(F\)</span> is not given by this formula (it is 1 there). So <span class="math display">\[
+m=4-2\sqrt2\approx4-2.828=1.172\text{ hours}\approx70\text{ minutes}.
+\]</span> Check: <span class="math inline">\(F(1.172)=0.586-\frac{1.172^2}{16}\approx0.586-0.086=0.500\)</span>.</p></li>
+<li><p>Multiply out first: <span class="math inline">\(x\,f(x)=\frac{4x-x^2}8\)</span> and <span class="math inline">\(x^2f(x)=\frac{4x^2-x^3}8\)</span>. By <a href="../lectures/L04-poisson-and-continuous.html#def-moments-continuous" class="quarto-xref">Definition&nbsp;<span>4.6</span></a>, <span class="math display">\[
+\begin{aligned}
+\E[X]&amp;=\frac18\int_0^4(4x-x^2)\,dx=\frac18\Big[2x^2-\frac{x^3}3\Big]_0^4=\frac18\Big(32-\frac{64}3\Big)=\frac18\cdot\frac{32}3=\frac43,\\
+\E[X^2]&amp;=\frac18\int_0^4(4x^2-x^3)\,dx=\frac18\Big[\frac{4x^3}3-\frac{x^4}4\Big]_0^4=\frac18\Big(\frac{256}3-64\Big)=\frac18\cdot\frac{64}3=\frac83 .
+\end{aligned}
+\]</span> By the shortcut (<a href="../lectures/L03-discrete-random-variables.html#thm-var-shortcut" class="quarto-xref">Theorem&nbsp;<span>3.2</span></a>), <span class="math display">\[
+\Var(X)=\frac83-\Big(\frac43\Big)^2=\frac{24}9-\frac{16}9=\frac89\approx0.889\text{ hours}^2,\qquad \operatorname{SD}(X)=\sqrt{\frac89}\approx0.943\text{ hours}.
+\]</span> The mean is <span class="math inline">\(\frac43\)</span> hours, 80 minutes, and the SD about 57 minutes. The mean is 10 minutes above the median: a few long tickets (the printer again) pull the mean up, while half of the tickets are done in 70 minutes.</p></li>
+</ol>
+<div id="70c80ffd" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="S05-densities-uniform-exponential_files/figure-html/cell-5-output-1.png" alt="A straight line falling from height 0.5 at x = 0 to 0 at x = 4 hours. The area under it from 0 to 1 is shaded and labelled 0.4375. A dashed vertical line at x = 1.17 marks the median, and a dotted one at x = 1.33 marks the mean." width="879" height="235" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="28755b32" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.integrate <span class="im">import</span> quad</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> f(x):                                  <span class="co"># Elvira's density on [0, 4]</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (<span class="dv">4</span> <span class="op">-</span> x) <span class="op">/</span> <span class="dv">8</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> F(x):                                  <span class="co"># its CDF on [0, 4]</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> x <span class="op">/</span> <span class="dv">2</span> <span class="op">-</span> x<span class="op">**</span><span class="dv">2</span> <span class="op">/</span> <span class="dv">16</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>mean, _ <span class="op">=</span> quad(<span class="kw">lambda</span> x: x <span class="op">*</span> f(x), <span class="dv">0</span>, <span class="dv">4</span>)</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>var <span class="op">=</span> quad(<span class="kw">lambda</span> x: x<span class="op">**</span><span class="dv">2</span> <span class="op">*</span> f(x), <span class="dv">0</span>, <span class="dv">4</span>)[<span class="dv">0</span>] <span class="op">-</span> mean<span class="op">**</span><span class="dv">2</span>    <span class="co"># shortcut E[X^2] - mean^2</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>median <span class="op">=</span> <span class="dv">4</span> <span class="op">-</span> <span class="dv">2</span> <span class="op">*</span> np.sqrt(<span class="dv">2</span>)</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(X &lt;= 1) = </span><span class="sc">{</span>F(<span class="dv">1</span>)<span class="sc">:.4f}</span><span class="ss">, P(X &gt; 2) = </span><span class="sc">{</span><span class="dv">1</span> <span class="op">-</span> F(<span class="dv">2</span>)<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"median = </span><span class="sc">{</span>median<span class="sc">:.3f}</span><span class="ss"> h, and F(median) = </span><span class="sc">{</span>F(median)<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"E[X] = </span><span class="sc">{</span>mean<span class="sc">:.3f}</span><span class="ss"> h, Var(X) = </span><span class="sc">{</span>var<span class="sc">:.3f}</span><span class="ss">, SD(X) = </span><span class="sc">{</span>np<span class="sc">.</span>sqrt(var)<span class="sc">:.3f}</span><span class="ss"> h = </span><span class="sc">{</span><span class="dv">60</span> <span class="op">*</span> np<span class="sc">.</span>sqrt(var)<span class="sc">:.0f}</span><span class="ss"> min"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>P(X &lt;= 1) = 0.4375, P(X &gt; 2) = 0.25
+median = 1.172 h, and F(median) = 0.500
+E[X] = 1.333 h, Var(X) = 0.889, SD(X) = 0.943 h = 57 min</code></pre>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="problem-4" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="problem-4">Problem 4</h2>
@@ -381,6 +597,59 @@ f(x)=c\,(4-x)\quad\text{for }0\le x\le4,\qquad f(x)=0\ \text{otherwise}.
 <li>Find <span class="math inline">\(\E[X]\)</span> from the integral of <a href="../lectures/L04-poisson-and-continuous.html#def-moments-continuous" class="quarto-xref">Definition&nbsp;<span>4.6</span></a>, and check it with <a href="../lectures/L04-poisson-and-continuous.html#thm-uniform-moments" class="quarto-xref">Theorem&nbsp;<span>4.4</span></a>. Find <span class="math inline">\(\Var(X)\)</span>.</li>
 <li>Find <span class="math inline">\(\Prob(X&gt;2\mid X&gt;0)\)</span>.</li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li><p>Here <span class="math inline">\(a=-1\)</span> and <span class="math inline">\(b=3\)</span>, so <span class="math inline">\(b-a=3-(-1)=4\)</span> and, by <a href="../lectures/L04-poisson-and-continuous.html#def-uniform" class="quarto-xref">Definition&nbsp;<span>4.7</span></a>, <span class="math display">\[
+f(x)=\frac14\quad\text{for }-1\le x\le3,\qquad f(x)=0\ \text{otherwise}.
+\]</span> The sketch is a flat line at height <span class="math inline">\(\frac14\)</span> from <span class="math inline">\(-1\)</span> to 3 and 0 outside: a rectangle of width 4 and height <span class="math inline">\(\frac14\)</span>, area 1.</p></li>
+<li><p>By <a href="../lectures/L04-poisson-and-continuous.html#def-uniform" class="quarto-xref">Definition&nbsp;<span>4.7</span></a>, <span class="math inline">\(F(x)=\frac{x-(-1)}{3-(-1)}=\frac{x+1}4\)</span> on <span class="math inline">\([-1,3]\)</span>: <span class="math display">\[
+F(x)=\begin{cases}0, &amp; x&lt;-1,\\[2pt] \dfrac{x+1}4, &amp; -1\le x\le3,\\[4pt] 1, &amp; x&gt;3.\end{cases}
+\]</span> Checks: <span class="math inline">\(F(-1)=0\)</span>, <span class="math inline">\(F(3)=1\)</span>.</p></li>
+<li><p><span class="math display">\[
+\Prob(0\le X\le2)=F(2)-F(0)=\frac34-\frac14=\frac12,\qquad \Prob(X&gt;2.5)=1-F(2.5)=1-\frac{3.5}4=\frac{0.5}4=\frac18=0.125 .
+\]</span> As rectangles: width 2 times height <span class="math inline">\(\frac14\)</span>, and width <span class="math inline">\(0.5\)</span> times height <span class="math inline">\(\frac14\)</span>.</p></li>
+<li><p>By <a href="../lectures/L05-exponential-and-normal.html#def-quantile" class="quarto-xref">Definition&nbsp;<span>5.4</span></a>, <span class="math inline">\(x_p\)</span> solves <span class="math inline">\(F(x_p)=p\)</span>: <span class="math display">\[
+\frac{x_p+1}4=p\quad\Longrightarrow\quad x_p=-1+4p .
+\]</span> So <span class="math inline">\(x_{0.9}=-1+4\cdot0.9=2.6\)</span>. Check: <span class="math inline">\(F(2.6)=\frac{3.6}4=0.9\)</span>. (The median is <span class="math inline">\(x_{0.5}=-1+2=1\)</span>.)</p></li>
+<li><p>By <a href="../lectures/L04-poisson-and-continuous.html#def-moments-continuous" class="quarto-xref">Definition&nbsp;<span>4.6</span></a>, with the constant <span class="math inline">\(\frac14\)</span> taken out of the integral: <span class="math display">\[
+\E[X]=\int_{-1}^3x\cdot\frac14\,dx=\frac14\Big[\frac{x^2}2\Big]_{-1}^3=\frac14\Big(\frac92-\frac{(-1)^2}2\Big)=\frac14\Big(\frac92-\frac12\Big)=\frac14\cdot4=1 .
+\]</span> Careful with the bottom end: <span class="math inline">\((-1)^2=+1\)</span>. <a href="../lectures/L04-poisson-and-continuous.html#thm-uniform-moments" class="quarto-xref">Theorem&nbsp;<span>4.4</span></a> gives the same, <span class="math inline">\(\frac{a+b}2=\frac{-1+3}2=1\)</span>, the middle of the interval. For the variance, <a href="../lectures/L04-poisson-and-continuous.html#thm-uniform-moments" class="quarto-xref">Theorem&nbsp;<span>4.4</span></a> gives <span class="math display">\[
+\Var(X)=\frac{(b-a)^2}{12}=\frac{4^2}{12}=\frac{16}{12}=\frac43\approx1.333,\qquad \operatorname{SD}(X)\approx1.155 .
+\]</span> Check by the integral: <span class="math inline">\(\E[X^2]=\frac14\big[\frac{x^3}3\big]_{-1}^3=\frac1{12}\big(27-(-1)^3\big)=\frac1{12}(27+1)=\frac{28}{12}=\frac73\)</span>, because <span class="math inline">\(-(-1)^3=+1\)</span>. Then <span class="math inline">\(\Var(X)=\frac73-1^2=\frac43\)</span>.</p></li>
+<li><p>By the definition of conditional probability (<a href="../lectures/L02-conditional-probability.html#def-conditional" class="quarto-xref">Definition&nbsp;<span>2.1</span></a>), <span class="math display">\[
+\Prob(X&gt;2\mid X&gt;0)=\frac{\Prob(X&gt;2\text{ and }X&gt;0)}{\Prob(X&gt;0)} .
+\]</span> A value above 2 is automatically above 0, so the numerator is <span class="math inline">\(\Prob(X&gt;2)=1-F(2)=\frac14\)</span>. The denominator is <span class="math inline">\(\Prob(X&gt;0)=1-F(0)=\frac34\)</span>. So <span class="math display">\[
+\Prob(X&gt;2\mid X&gt;0)=\frac{1/4}{3/4}=\frac13 .
+\]</span> Another way to see it: once we know <span class="math inline">\(X&gt;0\)</span>, the values left are the interval <span class="math inline">\((0,3)\)</span>, and they are still all equally likely. So given <span class="math inline">\(X&gt;0\)</span>, <span class="math inline">\(X\)</span> is uniform on <span class="math inline">\((0,3)\)</span>, and the part above 2 is one third of it.</p></li>
+</ol>
+<div id="285d3197" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> stats.uniform(loc<span class="op">=-</span><span class="dv">1</span>, scale<span class="op">=</span><span class="dv">4</span>)     <span class="co"># U(-1, 3): loc = a, scale = b - a (the width, not b)</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(0 &lt;= X &lt;= 2) = </span><span class="sc">{</span>X<span class="sc">.</span>cdf(<span class="dv">2</span>) <span class="op">-</span> X<span class="sc">.</span>cdf(<span class="dv">0</span>)<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(X &gt; 2.5) = </span><span class="sc">{</span>X<span class="sc">.</span>sf(<span class="fl">2.5</span>)<span class="sc">:.3f}</span><span class="ss">"</span>)                 <span class="co"># sf(x) means P(X &gt; x)</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"x_0.9 = </span><span class="sc">{</span>X<span class="sc">.</span>ppf(<span class="fl">0.9</span>)<span class="sc">:.2f}</span><span class="ss">"</span>)                     <span class="co"># ppf(p) is the quantile x_p</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"E[X] = </span><span class="sc">{</span>X<span class="sc">.</span>mean()<span class="sc">:.2f}</span><span class="ss">, Var(X) = </span><span class="sc">{</span>X<span class="sc">.</span>var()<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(X &gt; 2 | X &gt; 0) = </span><span class="sc">{</span>X<span class="sc">.</span>sf(<span class="dv">2</span>) <span class="op">/</span> X<span class="sc">.</span>sf(<span class="dv">0</span>)<span class="sc">:.4f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>P(0 &lt;= X &lt;= 2) = 0.500
+P(X &gt; 2.5) = 0.125
+x_0.9 = 2.60
+E[X] = 1.00, Var(X) = 1.3333
+P(X &gt; 2 | X &gt; 0) = 0.3333</code></pre>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="problem-5" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="problem-5">Problem 5</h2>
@@ -394,6 +663,55 @@ f(x)=c\,(4-x)\quad\text{for }0\le x\le4,\qquad f(x)=0\ \text{otherwise}.
 <li>One-word answer: what is the probability that he comes at exactly 12:00?</li>
 <li>It is 12:00, and Daniyar has not come yet. What is now the probability that he comes by 13:00? Compare it with the probability, as seen at 10:00, that he comes between 12:00 and 13:00.</li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><em>The variable:</em> <span class="math inline">\(X\)</span> = the arrival time in hours after 10:00. A count or a measurement? A measurement, any number from 0 (10:00) to 4 (14:00). Every value equally likely? Yes. So <span class="math inline">\(X\sim\operatorname{U}(0,4)\)</span> (<a href="../lectures/L04-poisson-and-continuous.html#def-uniform" class="quarto-xref">Definition&nbsp;<span>4.7</span></a>), with <span class="math inline">\(f(x)=\frac14\)</span> and <span class="math inline">\(F(x)=\frac x4\)</span> for <span class="math inline">\(0\le x\le4\)</span>.</p>
+<ol type="a">
+<li><p>13:00 is <span class="math inline">\(x=3\)</span>. So <span class="math display">\[
+\Prob(X&gt;3)=1-F(3)=1-\frac34=\frac14=0.25 .
+\]</span></p></li>
+<li><p>Turn clock times into hours after 10:00: 11:30 is <span class="math inline">\(1.5\)</span> and 12:15 is <span class="math inline">\(2.25\)</span> (15 minutes is <span class="math inline">\(0.25\)</span> hours, not <span class="math inline">\(0.15\)</span>). So <span class="math display">\[
+\Prob(1.5\le X\le2.25)=F(2.25)-F(1.5)=\frac{2.25-1.5}4=\frac{0.75}4=0.1875 .
+\]</span></p></li>
+<li><p>By <a href="../lectures/L04-poisson-and-continuous.html#thm-uniform-moments" class="quarto-xref">Theorem&nbsp;<span>4.4</span></a>, <span class="math inline">\(\E[X]=\frac{0+4}2=2\)</span> hours after 10:00, that is 12:00. Then <span class="math display">\[
+\Var(X)=\frac{(4-0)^2}{12}=\frac{16}{12}=\frac43,\qquad \operatorname{SD}(X)=\frac4{\sqrt{12}}\approx1.155\text{ hours}\approx69\text{ minutes}.
+\]</span></p></li>
+<li><p>We need <span class="math inline">\(x_{0.9}\)</span> (<a href="../lectures/L05-exponential-and-normal.html#def-quantile" class="quarto-xref">Definition&nbsp;<span>5.4</span></a>): <span class="math inline">\(\frac{x}4=0.9\)</span>, so <span class="math inline">\(x=3.6\)</span> hours after 10:00. <span class="math inline">\(0.6\)</span> hours is <span class="math inline">\(0.6\cdot60=36\)</span> minutes, so the time is 13:36. (Not 13:60, and not 13:06.)</p></li>
+<li><p>Zero. A single moment has no width, so no area under the density (Lecture 4, Section 4.6). Daniyar still comes at <em>some</em> exact moment: probability 0 is not impossible.</p></li>
+<li><p>Given <span class="math inline">\(X&gt;2\)</span>, we want <span class="math inline">\(X\le3\)</span>. By <a href="../lectures/L02-conditional-probability.html#def-conditional" class="quarto-xref">Definition&nbsp;<span>2.1</span></a>, <span class="math display">\[
+\Prob(X\le3\mid X&gt;2)=\frac{\Prob(2&lt;X\le3)}{\Prob(X&gt;2)}=\frac{(3-2)/4}{(4-2)/4}=\frac{1/4}{2/4}=\frac12 .
+\]</span> Seen from 10:00, the hour 12:00–13:00 had probability <span class="math inline">\(\Prob(2&lt;X\le3)=\frac14\)</span>. After two empty hours it has <span class="math inline">\(\frac12\)</span>, twice as much. The window has an end: two of its four hours are gone, the courier must come in the two that are left, and each of those is now half of what remains. Waiting makes the uniform arrival <em>more</em> likely in the next hour. Keep this in mind for Problem 9.</p></li>
+</ol>
+<div id="57d6c619" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>arrival <span class="op">=</span> stats.uniform(loc<span class="op">=</span><span class="dv">0</span>, scale<span class="op">=</span><span class="dv">4</span>)          <span class="co"># X ~ U(0, 4), hours after 10:00</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(after 13:00) = </span><span class="sc">{</span>arrival<span class="sc">.</span>sf(<span class="dv">3</span>)<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(11:30 to 12:15) = </span><span class="sc">{</span>arrival<span class="sc">.</span>cdf(<span class="fl">2.25</span>) <span class="op">-</span> arrival<span class="sc">.</span>cdf(<span class="fl">1.5</span>)<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"E[X] = </span><span class="sc">{</span>arrival<span class="sc">.</span>mean()<span class="sc">:.1f}</span><span class="ss"> h after 10:00, SD = </span><span class="sc">{</span>arrival<span class="sc">.</span>std()<span class="sc">:.3f}</span><span class="ss"> h = </span><span class="sc">{</span><span class="dv">60</span> <span class="op">*</span> arrival<span class="sc">.</span>std()<span class="sc">:.0f}</span><span class="ss"> min"</span>)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>x_90 <span class="op">=</span> arrival.ppf(<span class="fl">0.9</span>)</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>hours, minutes <span class="op">=</span> <span class="bu">int</span>(x_90), <span class="bu">round</span>(<span class="dv">60</span> <span class="op">*</span> (x_90 <span class="op">-</span> <span class="bu">int</span>(x_90)))</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"x_0.9 = </span><span class="sc">{</span>x_90<span class="sc">:.1f}</span><span class="ss"> h after 10:00, that is </span><span class="sc">{</span><span class="dv">10</span> <span class="op">+</span> hours<span class="sc">}</span><span class="ss">:</span><span class="sc">{</span>minutes<span class="sc">:02d}</span><span class="ss">"</span>)</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>p_next_hour <span class="op">=</span> (arrival.cdf(<span class="dv">3</span>) <span class="op">-</span> arrival.cdf(<span class="dv">2</span>)) <span class="op">/</span> arrival.sf(<span class="dv">2</span>)</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(by 13:00 | not by 12:00) = </span><span class="sc">{</span>p_next_hour<span class="sc">:.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>P(after 13:00) = 0.2500
+P(11:30 to 12:15) = 0.1875
+E[X] = 2.0 h after 10:00, SD = 1.155 h = 69 min
+x_0.9 = 3.6 h after 10:00, that is 13:36
+P(by 13:00 | not by 12:00) = 0.50</code></pre>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="problem-6" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="problem-6">Problem 6</h2>
@@ -422,6 +740,57 @@ f(x)=c\,(4-x)\quad\text{for }0\le x\le4,\qquad f(x)=0\ \text{otherwise}.
 <li>Find the quantile <span class="math inline">\(x_{0.9}\)</span>.</li>
 <li>Find <span class="math inline">\(\Prob(X&gt;1.5\mid X&gt;0.5)\)</span> directly from the definition of conditional probability, and compare it with (b).</li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li><p>By <a href="../lectures/L05-exponential-and-normal.html#def-exponential" class="quarto-xref">Definition&nbsp;<span>5.1</span></a> with <span class="math inline">\(\lambda=2\)</span>: <span class="math display">\[
+f(x)=2e^{-2x},\qquad F(x)=1-e^{-2x},\qquad \Prob(X&gt;x)=e^{-2x}\qquad\text{for }x\ge0,
+\]</span> and <span class="math inline">\(f(x)=F(x)=0\)</span> for <span class="math inline">\(x&lt;0\)</span>.</p></li>
+<li><p><span class="math inline">\(\Prob(X&gt;1)=e^{-2\cdot1}=e^{-2}\approx0.135\)</span>.</p></li>
+<li><p><span class="math display">\[
+\Prob(0.5\le X\le1)=F(1)-F(0.5)=\big(1-e^{-2}\big)-\big(1-e^{-1}\big)=e^{-1}-e^{-2}\approx0.3679-0.1353=0.2325\approx0.233 .
+\]</span> The same steps with <span class="math inline">\(\lambda\)</span>, <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> in place of the numbers give the general formula: <span class="math display">\[
+\Prob(a\le X\le b)=F(b)-F(a)=\big(1-e^{-\lambda b}\big)-\big(1-e^{-\lambda a}\big)=e^{-\lambda a}-e^{-\lambda b},
+\]</span> the tail at <span class="math inline">\(a\)</span> minus the tail at <span class="math inline">\(b\)</span>. A frequent slip is to use only the length of the interval, <span class="math inline">\(1-e^{-2\cdot0.5}=1-e^{-1}\approx0.632\)</span>. That is <span class="math inline">\(\Prob(X\le0.5)\)</span>, an interval that starts at 0.</p></li>
+<li><p>The median <span class="math inline">\(m\)</span> solves <span class="math inline">\(F(m)=0.5\)</span> (<a href="../lectures/L05-exponential-and-normal.html#def-quantile" class="quarto-xref">Definition&nbsp;<span>5.4</span></a>): <span class="math display">\[
+1-e^{-2m}=0.5\quad\Longrightarrow\quad e^{-2m}=0.5\quad\Longrightarrow\quad -2m=\ln0.5\approx-0.693\quad\Longrightarrow\quad m\approx\frac{0.693}2\approx0.347 .
+\]</span> (Since <span class="math inline">\(\ln0.5=-\ln2\)</span>, this is <span class="math inline">\(m=\frac{\ln2}2\)</span>.) The mean is <span class="math inline">\(\E[X]=\frac1\lambda=\frac12=0.5\)</span> (<a href="../lectures/L05-exponential-and-normal.html#thm-exp-moments" class="quarto-xref">Theorem&nbsp;<span>5.1</span></a>). The median is below the mean: half of the values are below 0.347, and a few long values far to the right pull the mean up.</p></li>
+<li><p><span class="math inline">\(x_{0.9}\)</span> solves <span class="math inline">\(F(x)=0.9\)</span>: <span class="math display">\[
+1-e^{-2x}=0.9\quad\Longrightarrow\quad e^{-2x}=0.1\quad\Longrightarrow\quad -2x=\ln0.1\approx-2.303\quad\Longrightarrow\quad x\approx1.151 .
+\]</span> (This is <span class="math inline">\(\frac{\ln10}2\)</span>.) Check: <span class="math inline">\(e^{-2\cdot1.151}=e^{-2.302}\approx0.100\)</span>.</p></li>
+<li><p>By <a href="../lectures/L02-conditional-probability.html#def-conditional" class="quarto-xref">Definition&nbsp;<span>2.1</span></a>, <span class="math display">\[
+\Prob(X&gt;1.5\mid X&gt;0.5)=\frac{\Prob(X&gt;1.5\text{ and }X&gt;0.5)}{\Prob(X&gt;0.5)}=\frac{\Prob(X&gt;1.5)}{\Prob(X&gt;0.5)}=\frac{e^{-3}}{e^{-1}}=e^{-3+1}=e^{-2}\approx0.135,
+\]</span> because a value above 1.5 is automatically above 0.5. It equals <span class="math inline">\(\Prob(X&gt;1)\)</span> from (b). This is <a href="../lectures/L05-exponential-and-normal.html#thm-memoryless" class="quarto-xref">Theorem&nbsp;<span>5.2</span></a> with <span class="math inline">\(s=0.5\)</span> and <span class="math inline">\(t=1\)</span>: knowing that <span class="math inline">\(X&gt;0.5\)</span> changes nothing about the next 1.</p></li>
+</ol>
+<div id="75a0ab86" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>lam <span class="op">=</span> <span class="dv">2</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> stats.expon(scale<span class="op">=</span><span class="dv">1</span> <span class="op">/</span> lam)         <span class="co"># Exp(2): scipy wants scale = 1/lambda (the mean), not the rate</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(X &gt; 1) = </span><span class="sc">{</span>X<span class="sc">.</span>sf(<span class="dv">1</span>)<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(0.5 &lt;= X &lt;= 1) = </span><span class="sc">{</span>X<span class="sc">.</span>cdf(<span class="dv">1</span>) <span class="op">-</span> X<span class="sc">.</span>cdf(<span class="fl">0.5</span>)<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"median = </span><span class="sc">{</span>X<span class="sc">.</span>median()<span class="sc">:.4f}</span><span class="ss"> (ln 2 / 2 = </span><span class="sc">{</span>np<span class="sc">.</span>log(<span class="dv">2</span>) <span class="op">/</span> <span class="dv">2</span><span class="sc">:.4f}</span><span class="ss">), mean = </span><span class="sc">{</span>X<span class="sc">.</span>mean()<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"x_0.9 = </span><span class="sc">{</span>X<span class="sc">.</span>ppf(<span class="fl">0.9</span>)<span class="sc">:.4f}</span><span class="ss"> (ln 10 / 2 = </span><span class="sc">{</span>np<span class="sc">.</span>log(<span class="dv">10</span>) <span class="op">/</span> <span class="dv">2</span><span class="sc">:.4f}</span><span class="ss">)"</span>)</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(X &gt; 1.5 | X &gt; 0.5) = </span><span class="sc">{</span>X<span class="sc">.</span>sf(<span class="fl">1.5</span>) <span class="op">/</span> X<span class="sc">.</span>sf(<span class="fl">0.5</span>)<span class="sc">:.4f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>P(X &gt; 1) = 0.1353
+P(0.5 &lt;= X &lt;= 1) = 0.2325
+median = 0.3466 (ln 2 / 2 = 0.3466), mean = 0.50
+x_0.9 = 1.1513 (ln 10 / 2 = 1.1513)
+P(X &gt; 1.5 | X &gt; 0.5) = 0.1353</code></pre>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="problem-7" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="problem-7">Problem 7</h2>
@@ -433,6 +802,52 @@ f(x)=c\,(4-x)\quad\text{for }0\le x\le4,\qquad f(x)=0\ \text{otherwise}.
 <li>Find the probability that a gap is longer than 15 minutes. Then do the same calculation in hours and check that you get the same answer.</li>
 <li>Stepan says: “The typical gap is 5 minutes, so about half of the gaps are longer than 5 minutes.” Find the median gap, and the probability that a gap is longer than 5 minutes. Is he right?</li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><em>The variable:</em> <span class="math inline">\(T\)</span> = the gap in minutes from one order to the next. A count or a measurement? A measurement, any number from 0 up. Orders come one at a time, independently, at a steady rate. So <span class="math inline">\(T\)</span> is exponential (<a href="../lectures/L05-exponential-and-normal.html#def-exponential" class="quarto-xref">Definition&nbsp;<span>5.1</span></a>).</p>
+<ol type="a">
+<li><p>12 orders per hour is <span class="math inline">\(\frac{12}{60}=0.2\)</span> orders per minute, so <span class="math inline">\(\lambda=0.2\)</span> and <span class="math inline">\(T\sim\operatorname{Exp}(0.2)\)</span>. By <a href="../lectures/L05-exponential-and-normal.html#thm-exp-moments" class="quarto-xref">Theorem&nbsp;<span>5.1</span></a>, <span class="math inline">\(\E[T]=\frac1{0.2}=5\)</span> minutes. That matches the rate: 12 orders per hour is one order every <span class="math inline">\(\frac{60}{12}=5\)</span> minutes on average. The usual mistake is to write <span class="math inline">\(\operatorname{Exp}(5)\)</span>, the mean in place of the rate. That would be 5 orders per minute, a gap of 12 seconds on average.</p></li>
+<li><p>By the formula <span class="math inline">\(\Prob(a\le T\le b)=e^{-\lambda a}-e^{-\lambda b}\)</span> (the tail at <span class="math inline">\(a\)</span> minus the tail at <span class="math inline">\(b\)</span>, from <span class="math inline">\(F(b)-F(a)\)</span>): <span class="math display">\[
+\Prob(3\le T\le6)=e^{-0.2\cdot3}-e^{-0.2\cdot6}=e^{-0.6}-e^{-1.2}\approx0.5488-0.3012=0.2476\approx0.248 .
+\]</span></p></li>
+<li><p>In minutes: <span class="math display">\[
+\Prob(T&gt;15)=e^{-0.2\cdot15}=e^{-3}\approx0.050 .
+\]</span> In hours: the rate is <span class="math inline">\(\lambda=12\)</span> per hour, and 15 minutes is <span class="math inline">\(0.25\)</span> hours, so <span class="math inline">\(\Prob(T&gt;0.25)=e^{-12\cdot0.25}=e^{-3}\approx0.050\)</span>. The same, because what goes into <span class="math inline">\(e\)</span> is rate times time, and both give 3: <span class="math inline">\(0.2\)</span> per minute times 15 minutes, or 12 per hour times <span class="math inline">\(0.25\)</span> hours. Mixing the units breaks it: <span class="math inline">\(e^{-0.2\cdot0.25}=e^{-0.05}\approx0.951\)</span> is nonsense.</p></li>
+<li><p>The median <span class="math inline">\(m\)</span> solves <span class="math inline">\(F(m)=0.5\)</span>, that is <span class="math inline">\(e^{-0.2m}=0.5\)</span>: <span class="math display">\[
+-0.2m=\ln0.5\approx-0.693\quad\Longrightarrow\quad m\approx\frac{0.693}{0.2}\approx3.47\text{ minutes}
+\]</span> (this is <span class="math inline">\(5\ln2\)</span>). And <span class="math display">\[
+\Prob(T&gt;5)=e^{-0.2\cdot5}=e^{-1}\approx0.368 .
+\]</span> Stepan is wrong. Half of the gaps are shorter than about 3.5 minutes, and only 37% are longer than the mean of 5 minutes. The exponential is not a symmetric bell around its mean: many short gaps and a few long ones, and the long ones pull the mean up.</p></li>
+</ol>
+<div id="7cc018e8" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>rate_per_min <span class="op">=</span> <span class="dv">12</span> <span class="op">/</span> <span class="dv">60</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>gap <span class="op">=</span> stats.expon(scale<span class="op">=</span><span class="dv">1</span> <span class="op">/</span> rate_per_min)        <span class="co"># T ~ Exp(0.2) in minutes; scale = mean = 5</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"mean gap = </span><span class="sc">{</span>gap<span class="sc">.</span>mean()<span class="sc">:.0f}</span><span class="ss"> min"</span>)</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(3 &lt;= T &lt;= 6) = </span><span class="sc">{</span>gap<span class="sc">.</span>cdf(<span class="dv">6</span>) <span class="op">-</span> gap<span class="sc">.</span>cdf(<span class="dv">3</span>)<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(T &gt; 15 min) = </span><span class="sc">{</span>gap<span class="sc">.</span>sf(<span class="dv">15</span>)<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>gap_hours <span class="op">=</span> stats.expon(scale<span class="op">=</span><span class="dv">1</span> <span class="op">/</span> <span class="dv">12</span>)            <span class="co"># the same gap in hours, Exp(12)</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(T &gt; 0.25 h) = </span><span class="sc">{</span>gap_hours<span class="sc">.</span>sf(<span class="fl">0.25</span>)<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"median gap = </span><span class="sc">{</span>gap<span class="sc">.</span>median()<span class="sc">:.2f}</span><span class="ss"> min, P(T &gt; 5) = </span><span class="sc">{</span>gap<span class="sc">.</span>sf(<span class="dv">5</span>)<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>mean gap = 5 min
+P(3 &lt;= T &lt;= 6) = 0.2476
+P(T &gt; 15 min) = 0.0498
+P(T &gt; 0.25 h) = 0.0498
+median gap = 3.47 min, P(T &gt; 5) = 0.368</code></pre>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="problem-8" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="problem-8">Problem 8</h2>
@@ -444,6 +859,45 @@ f(x)=c\,(4-x)\quad\text{for }0\le x\le4,\qquad f(x)=0\ \text{otherwise}.
 <li>Find the probability of at least 2 faults in the next 3 days.</li>
 <li>How long, on average, does Asel wait for the next fault?</li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><em>The variables:</em> <span class="math inline">\(N\)</span> = the number of faults in 3 days, a count; <span class="math inline">\(T\)</span> = the time to the next fault, a measurement. Faults come one at a time, independently, at a steady rate of 0.4 per day.</p>
+<ol type="a">
+<li><p>The Poisson parameter goes with the interval: 0.4 per day is <span class="math inline">\(0.4\cdot3=1.2\)</span> per 3 days, so <span class="math inline">\(N\sim\operatorname{Pois}(1.2)\)</span> (<a href="../lectures/L04-poisson-and-continuous.html#def-poisson" class="quarto-xref">Definition&nbsp;<span>4.3</span></a>). By <a href="../lectures/L04-poisson-and-continuous.html#eq-pois-pmf" class="quarto-xref">Equation&nbsp;<span>4.2</span></a> with <span class="math inline">\(k=0\)</span>, <span class="math inline">\(1.2^0=1\)</span> and <span class="math inline">\(0!=1\)</span>: <span class="math display">\[
+\Prob(N=0)=e^{-1.2}\cdot\frac{1.2^0}{0!}=e^{-1.2}\approx0.301 .
+\]</span></p></li>
+<li><p><span class="math inline">\(T\sim\operatorname{Exp}(0.4)\)</span>, in days (<a href="../lectures/L05-exponential-and-normal.html#def-exponential" class="quarto-xref">Definition&nbsp;<span>5.1</span></a>). “No fault in the next 3 days” is the same event as “the next fault comes after day 3”, <span class="math inline">\(\{T&gt;3\}\)</span>: <span class="math display">\[
+\Prob(T&gt;3)=e^{-0.4\cdot3}=e^{-1.2}\approx0.301 .
+\]</span> The same number, as it must be: this is how Lecture 5 built the exponential from the Poisson. In Seminar 4 we computed “no event” from the count, for example no call to a car-sharing line in 30 minutes when the count is <span class="math inline">\(\operatorname{Pois}(2.5)\)</span>: <span class="math inline">\(e^{-2.5}\approx0.082\)</span>. The exponential gives the same kind of number from the side of the wait.</p></li>
+<li><p>“At least 2” has no last value, so use the complement (<a href="../lectures/L01-probability-basics.html#thm-consequences" class="quarto-xref">Theorem&nbsp;<span>1.2</span></a>): its opposite is “0 or 1”. With <span class="math inline">\(\Prob(N=1)=e^{-1.2}\cdot\frac{1.2^1}{1!}=1.2\,e^{-1.2}\)</span>, <span class="math display">\[
+\Prob(N\ge2)=1-\big[\Prob(N=0)+\Prob(N=1)\big]=1-e^{-1.2}(1+1.2)=1-2.2\cdot0.3012\approx1-0.663=0.337 .
+\]</span> On about one 3-day stretch in three, the technician comes at least twice.</p></li>
+<li><p>By <a href="../lectures/L05-exponential-and-normal.html#thm-exp-moments" class="quarto-xref">Theorem&nbsp;<span>5.1</span></a>, <span class="math inline">\(\E[T]=\frac1{0.4}=2.5\)</span> days. Check with the rate: 0.4 faults per day is one fault per <span class="math inline">\(\frac1{0.4}=2.5\)</span> days.</p></li>
+</ol>
+<div id="c8bd7134" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>faults_3_days <span class="op">=</span> stats.poisson(<span class="fl">0.4</span> <span class="op">*</span> <span class="dv">3</span>)           <span class="co"># N ~ Pois(1.2)</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>wait <span class="op">=</span> stats.expon(scale<span class="op">=</span><span class="dv">1</span> <span class="op">/</span> <span class="fl">0.4</span>)                <span class="co"># T ~ Exp(0.4) in days; scale = 1/lambda</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(N = 0) = </span><span class="sc">{</span>faults_3_days<span class="sc">.</span>pmf(<span class="dv">0</span>)<span class="sc">:.4f}</span><span class="ss">, P(T &gt; 3) = </span><span class="sc">{</span>wait<span class="sc">.</span>sf(<span class="dv">3</span>)<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(N &gt;= 2) = </span><span class="sc">{</span><span class="dv">1</span> <span class="op">-</span> faults_3_days<span class="sc">.</span>cdf(<span class="dv">1</span>)<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"E[T] = </span><span class="sc">{</span>wait<span class="sc">.</span>mean()<span class="sc">:.1f}</span><span class="ss"> days"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>P(N = 0) = 0.3012, P(T &gt; 3) = 0.3012
+P(N &gt;= 2) = 0.3374
+E[T] = 2.5 days</code></pre>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="problem-9" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="problem-9">Problem 9</h2>
@@ -455,6 +909,48 @@ f(x)=c\,(4-x)\quad\text{for }0\le x\le4,\qquad f(x)=0\ \text{otherwise}.
 <li>Find the probability that a brand-new machine of the same kind breaks down within its first 30 days. Compare with (b).</li>
 <li>Is Ruslan right? For the comparison: Kseniya’s courier comes at a uniform time between 10:00 and 14:00, and after two empty hours the chance that he comes in the next hour went up from <span class="math inline">\(\frac14\)</span> to <span class="math inline">\(\frac12\)</span>. What is different here? When would the exponential be a bad model for an espresso machine?</li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><em>The variable:</em> <span class="math inline">\(T\)</span> = the time in days to the next breakdown, a measurement. Exponential with mean 200 days, so we still need its rate.</p>
+<ol type="a">
+<li><p>By <a href="../lectures/L05-exponential-and-normal.html#thm-exp-moments" class="quarto-xref">Theorem&nbsp;<span>5.1</span></a>, <span class="math inline">\(\E[T]=\frac1\lambda=200\)</span>, so <span class="math inline">\(\lambda=\frac1{200}=0.005\)</span> breakdowns per day, and <span class="math inline">\(T\sim\operatorname{Exp}(0.005)\)</span>.</p></li>
+<li><p>“Breaks down in the next 30 days, given 150 days without one” is <span class="math inline">\(\Prob(T\le180\mid T&gt;150)\)</span>. By <a href="../lectures/L02-conditional-probability.html#def-conditional" class="quarto-xref">Definition&nbsp;<span>2.1</span></a> and the formula <span class="math inline">\(e^{-\lambda a}-e^{-\lambda b}\)</span> for an interval, <span class="math display">\[
+\Prob(T\le180\mid T&gt;150)=\frac{\Prob(150&lt;T\le180)}{\Prob(T&gt;150)}=\frac{e^{-0.75}-e^{-0.9}}{e^{-0.75}}=1-\frac{e^{-0.9}}{e^{-0.75}}=1-e^{-0.15}\approx1-0.861=0.139 .
+\]</span> (Here <span class="math inline">\(0.005\cdot150=0.75\)</span>, <span class="math inline">\(0.005\cdot180=0.9\)</span>, and <span class="math inline">\(e^{-0.9}/e^{-0.75}=e^{-0.9+0.75}=e^{-0.15}\)</span>.) <a href="../lectures/L05-exponential-and-normal.html#thm-memoryless" class="quarto-xref">Theorem&nbsp;<span>5.2</span></a> with <span class="math inline">\(s=150\)</span>, <span class="math inline">\(t=30\)</span> gives the same in one line: <span class="math inline">\(\Prob(T&gt;180\mid T&gt;150)=\Prob(T&gt;30)=e^{-0.15}\)</span>, and the answer is the complement.</p></li>
+<li><p><span class="math inline">\(\Prob(T\le30)=1-e^{-0.005\cdot30}=1-e^{-0.15}\approx0.139\)</span>. Exactly the same as (b).</p></li>
+<li><p>Under this model Ruslan is wrong: 150 quiet days change nothing, and the old machine is as likely to break in the next 30 days as a new one, about 14%. The courier’s window has an end at 14:00, so every empty hour leaves less room, and the next hour becomes more likely. The exponential wait has no end and no memory.</p></li>
+</ol>
+<p>Whether the model fits is a separate question. The exponential suits breakdowns caused by random shocks: a power surge, a stone in the beans, a jug dropped on the steam wand. It is a bad model for wear: seals dry out and heating elements burn out with age, and then an old machine <em>is</em> more likely to break than a new one. If Ruslan’s machine fails from wear, he has a point, but because of the wear and not because it is “due”. The supplier’s exponential model leaves wear out.</p>
+<p>The simulation draws 100,000 breakdown times from the model, keeps the machines that ran more than 150 days, and counts how many of them broke by day 180. Expect about 0.14 rather than exactly 0.139: a simulation always wobbles a little.</p>
+<div id="68fa1f0f" class="cell" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>breakdown <span class="op">=</span> stats.expon(scale<span class="op">=</span><span class="dv">200</span>)               <span class="co"># T ~ Exp(0.005); scale = mean = 200 days</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>p_old <span class="op">=</span> (breakdown.cdf(<span class="dv">180</span>) <span class="op">-</span> breakdown.cdf(<span class="dv">150</span>)) <span class="op">/</span> breakdown.sf(<span class="dv">150</span>)</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(breaks in next 30 days | ran 150) = </span><span class="sc">{</span>p_old<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(new machine breaks within 30 days) = </span><span class="sc">{</span>breakdown<span class="sc">.</span>cdf(<span class="dv">30</span>)<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">2026</span>)</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>times <span class="op">=</span> rng.exponential(scale<span class="op">=</span><span class="dv">200</span>, size<span class="op">=</span><span class="dv">100_000</span>) <span class="co"># simulated breakdown times, days</span></span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>survivors <span class="op">=</span> times[times <span class="op">&gt;</span> <span class="dv">150</span>]</span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"simulated: </span><span class="sc">{</span>np<span class="sc">.</span>mean(survivors <span class="op">&lt;=</span> <span class="dv">180</span>)<span class="sc">:.3f}</span><span class="ss"> of </span><span class="sc">{</span><span class="bu">len</span>(survivors)<span class="sc">}</span><span class="ss"> machines that ran 150 days broke by day 180"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>P(breaks in next 30 days | ran 150) = 0.139
+P(new machine breaks within 30 days) = 0.139
+simulated: 0.142 of 47039 machines that ran 150 days broke by day 180</code></pre>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="problem-10" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="problem-10">Problem 10*</h2>
@@ -467,6 +963,49 @@ f(x)=x\,e^{-x}\quad\text{for }x\ge0,\qquad f(x)=0\ \text{for }x&lt;0.
 <li>Find <span class="math inline">\(\E[X]\)</span>. Use your answer to (a) on the way.</li>
 <li>Find <span class="math inline">\(\Prob(X&gt;1)\)</span>.</li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li><p><span class="math inline">\(f(x)\ge0\)</span>, since <span class="math inline">\(x\ge0\)</span> and <span class="math inline">\(e^{-x}&gt;0\)</span>. For the area, integrate by parts (<a href="../lectures/L05-exponential-and-normal.html#eq-by-parts" class="quarto-xref">Equation&nbsp;<span>5.1</span></a>) with <span class="math display">\[
+u=x,\quad u'=1;\qquad v'=e^{-x},\quad v=-e^{-x}.
+\]</span> Then <span class="math display">\[
+\int_0^\infty x\,e^{-x}\,dx=\big[-x\,e^{-x}\big]_0^\infty-\int_0^\infty 1\cdot\big(-e^{-x}\big)\,dx=\big[-x\,e^{-x}\big]_0^\infty+\int_0^\infty e^{-x}\,dx .
+\]</span> The bracket is <span class="math inline">\(0-0=0\)</span>: at <span class="math inline">\(x=0\)</span> it is 0, and far out <span class="math inline">\(x\,e^{-x}\)</span> goes to 0 (at <span class="math inline">\(x=30\)</span> it is about <span class="math inline">\(0.000000000003\)</span>). The integral left is <span class="math inline">\(\big[-e^{-x}\big]_0^\infty=0-(-1)=1\)</span>. So the total area is <span class="math inline">\(0+1=1\)</span>.</p></li>
+<li><p>By <a href="../lectures/L04-poisson-and-continuous.html#def-moments-continuous" class="quarto-xref">Definition&nbsp;<span>4.6</span></a>, <span class="math inline">\(\E[X]=\int_0^\infty x\cdot x\,e^{-x}\,dx=\int_0^\infty x^2e^{-x}\,dx\)</span>. By parts with <span class="math inline">\(u=x^2\)</span>, <span class="math inline">\(u'=2x\)</span>, and the same <span class="math inline">\(v'=e^{-x}\)</span>, <span class="math inline">\(v=-e^{-x}\)</span>: <span class="math display">\[
+\E[X]=\big[-x^2e^{-x}\big]_0^\infty+\int_0^\infty 2x\,e^{-x}\,dx=0+2\int_0^\infty x\,e^{-x}\,dx=2\cdot1=2,
+\]</span> where the last integral is the one from (a). The bracket is 0 for the same reason as before (<span class="math inline">\(x^2e^{-x}\)</span> at <span class="math inline">\(x=30\)</span> is about <span class="math inline">\(0.00000000008\)</span>).</p></li>
+<li><p>The same integral as in (a), but from 1: <span class="math display">\[
+\Prob(X&gt;1)=\int_1^\infty x\,e^{-x}\,dx=\big[-x\,e^{-x}\big]_1^\infty+\int_1^\infty e^{-x}\,dx=\big(0-(-1\cdot e^{-1})\big)+\big[-e^{-x}\big]_1^\infty=e^{-1}+e^{-1}=2e^{-1}\approx0.736 .
+\]</span> Here the bracket is not 0, because at the bottom end <span class="math inline">\(x=1\)</span> the term <span class="math inline">\(-x\,e^{-x}\)</span> is <span class="math inline">\(-e^{-1}\)</span>, not 0.</p></li>
+</ol>
+<p>(Not needed for the course: this <span class="math inline">\(X\)</span> is the waiting time until the <em>second</em> event when events come at rate 1 per unit of time. Its mean 2 is two exponential waits of mean 1.)</p>
+<div id="0bd6755e" class="cell" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.integrate <span class="im">import</span> quad</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> f(x):</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> x <span class="op">*</span> np.exp(<span class="op">-</span>x)</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>total, _ <span class="op">=</span> quad(f, <span class="dv">0</span>, np.inf)</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>mean, _ <span class="op">=</span> quad(<span class="kw">lambda</span> x: x <span class="op">*</span> f(x), <span class="dv">0</span>, np.inf)</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>p_above_1, _ <span class="op">=</span> quad(f, <span class="dv">1</span>, np.inf)</span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"total area = </span><span class="sc">{</span>total<span class="sc">:.4f}</span><span class="ss">, E[X] = </span><span class="sc">{</span>mean<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(X &gt; 1) = </span><span class="sc">{</span>p_above_1<span class="sc">:.4f}</span><span class="ss">, and 2/e = </span><span class="sc">{</span><span class="dv">2</span> <span class="op">/</span> np<span class="sc">.</span>e<span class="sc">:.4f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>total area = 1.0000, E[X] = 2.0000
+P(X &gt; 1) = 0.7358, and 2/e = 0.7358</code></pre>
+</div>
+</div>
+</div>
+</div>
 
 
 </section>
