@@ -52,7 +52,7 @@ Docs checked 2026-12-04:
 | Quarto 1.10.18 | system install | missing, install in setup script |
 | xelatex + KOMA-Script (`scrbook`, `scrreprt`), DejaVu Sans Mono | `texlive-full` via apt | missing, install a subset via apt (CTAN is not allowlisted) |
 | `pdftotext` (`make check`), `make` | apt | likely missing, apt |
-| Python 3.13 + packages | `uv`, `.venv` | `uv sync`. `uv` must fetch Python 3.13 (from GitHub, which is allowlisted). Verify |
+| Python 3.14 + packages | `uv`, `.venv` | `uv sync` (Python 3.14 cached by the setup script) |
 | Headless Chrome for slide PDFs | `~/.local/share/quarto/chrome-headless-shell` | `slides_snapshot.py` falls back to `which google-chrome`, which exists. Verify it prints correctly |
 | MathJax 4 + Source Sans copies | `~/.cache/prob-stats-*`, fetched with npm | npm is allowlisted, so the script refetches them. Verify |
 | `quarto-authoring` skill (named in 3 agents' frontmatter) | `~/.claude/skills` (user level) | **not loaded** |
@@ -85,14 +85,25 @@ Docs checked 2026-12-04:
 
 ## Phases
 
-### Phase 0: smoke test (one throwaway cloud session, ~15 min)
+### Phase 0: smoke test (one throwaway cloud session, ~15 min). PASSED 2026-12-04
+
+Result:
+- Environment "prob-stats-hse-2026": Limited network + package managers, no extra domains, the setup script pasted in, this repo only.
+- `make book print check` gave ALL PASS: 12 chapter PDFs, 6 decks as HTML and PDF, no missing `.sty`, no leaks, references resolve. The apt TeX list is enough.
+- `make snapshot L=L05-…` gave 55 pages with correct maths, fonts and plots.
+- The startup hook printed the rules. The apt TeX install finished in under a minute.
+- Two findings, both fixed:
+  - The setup script cached Python 3.13, but the repo uses 3.14. It now installs 3.14.
+  - `make snapshot` rewrote the tracked `slides/_freeze/L05-…/`. Quarto always re-runs the code when it renders a single file, and the plot bytes differ in the cloud. The rule is in CLAUDE.md "Cloud sessions".
+
+Original checklist:
 
 Create a cloud environment "prob-stats" (network: Limited + package managers, no setup script yet) and start one session on `main` that only runs checks:
 
 - `check-tools`, `python3 --version`, `uv --version`, `node --version`, `google-chrome --version`, `which make pdftotext quarto xelatex`
 - `curl -sI` against: github.com (Quarto release .deb), pypi.org, registry.npmjs.org, fonts.googleapis.com, cdn.jsdelivr.net, mirror.ctan.org
 - `time apt-get install -y texlive-xetex texlive-latex-extra texlive-fonts-recommended fonts-dejavu poppler-utils make`. This is the key timing: does setup fit in the ~5-minute cache window?
-- `uv sync` (does it get Python 3.13?)
+- `uv sync` (does it get Python 3.14?)
 - After installing the apt TeX subset and the pinned Quarto .deb, run `make print` (the heaviest PDF path: `scrreprt`, 5.5 cm margin) and `make book`, and record which LaTeX packages are missing. The laptop has `texlive-full`, so only a real render shows whether the subset is enough.
 
 The result decides the setup script in Phase 1. Nothing is pushed.

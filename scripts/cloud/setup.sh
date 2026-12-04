@@ -36,8 +36,10 @@ if ! quarto --version 2>/dev/null | grep -qx "$QUARTO_VERSION"; then
   rm -f "$deb"
 fi
 
-log "Python 3.13 for uv (python-build-standalone, from github.com)"
-uv python install 3.13 || log "uv python install failed"
+# The repo's .python-version says 3.14 (any recent Python is fine). Installing it here puts it
+# in the cached snapshot, so `uv sync` at session start doesn't download it every time.
+log "Python 3.14 for uv (python-build-standalone, from github.com)"
+uv python install 3.14 || log "uv python install failed"
 
 log "done: $(quarto --version 2>/dev/null || echo 'no quarto'), $(xelatex --version 2>/dev/null | head -1 || echo 'no xelatex')"
 exit 0
