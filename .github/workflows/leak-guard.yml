@@ -1,0 +1,22 @@
+# Fails if assessment content or build output is tracked in git. The repo is public.
+# This runs AFTER a push, so it is an alarm, not a barrier: if it fails, the files are
+# already on GitHub. Remove them, rewrite the history if needed, and change the questions.
+# The barriers are the hooks in scripts/hooks/ (git add, edits in cloud sessions).
+name: leak-guard
+on:
+  push:
+  pull_request:
+jobs:
+  leak-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: No assessment content or build output in git
+        run: |
+          bad=$(git ls-files | grep -E '(^|/)(assessment/(midterm|exam|quizzes)|_output)/' || true)
+          if [ -n "$bad" ]; then
+            echo "::error::Tracked files that must never be in this public repo:"
+            echo "$bad"
+            exit 1
+          fi
+          echo "OK: nothing from assessment/{midterm,exam,quizzes}/ or _output/ is tracked."

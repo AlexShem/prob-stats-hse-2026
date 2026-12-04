@@ -6,9 +6,9 @@ Aleksandr's how-to for the stage commands: `WORKFLOW.md`. Keep it in sync when c
 
 ## Required skills
 
-- **`quarto-authoring`**: invoke it with the Skill tool before creating or editing any `.qmd` file, `_quarto.yml`, profile or Lua filter. This is not optional. If you spawn a subagent that will touch Quarto files, say in its prompt: "Before editing any Quarto file, invoke the `quarto-authoring` skill."
+- **`quarto-authoring`** (a copy lives in `.claude/skills/quarto-authoring/`, so cloud sessions have it too): invoke it with the Skill tool before creating or editing any `.qmd` file, `_quarto.yml`, profile or Lua filter. This is not optional. If you spawn a subagent that will touch Quarto files, say in its prompt: "Before editing any Quarto file, invoke the `quarto-authoring` skill."
 - **Project agents and commands**: the main session coordinates and delegates to the agents in `.claude/agents/`, using the commands in `.claude/skills/` (`/chapter`, `/slides`, `/seminar`, `/review-unit`). See "Routing" below. Aleksandr may type a command or just describe what he wants. Either way, follow "Routing".
-- **`anti-ai`**: the user invokes this skill by name and agents should not load it on their own. Its rules for this course are written out below under "Writing style", and they apply to every piece of text.
+- **`anti-ai`** (on Aleksandr's claude.ai account, not in the repo): the user invokes this skill by name and agents should not load it on their own. Its rules for this course are written out below under "Writing style", and they apply to every piece of text.
 
 ## Audience and scope
 
@@ -60,12 +60,15 @@ templates/           lecture.qmd, seminar.qmd, slides.qmd (a pattern deck), exam
 admin/               course facts, plan, content-tracker.md, generated schedule; raw RUZ exports in admin/raw/
 sources/             inherited materials (read-only input, see "Working with sources")
 scripts/             schedule_from_xls.py, split_book_pdf.py, style_check.py, check_outputs.py,
-                     slides_snapshot.py (deck → PDF + PNG contact sheets), chapter_labels.py
+                     slides_snapshot.py (deck → PDF + PNG contact sheets), chapter_labels.py,
+                     cloud/ (setup script and SessionStart hook for cloud sessions)
 .claude/agents/      project agents (model set per agent): chapter-writer, slide-designer,
                      seminar-writer, source-scout, math-checker, build-checker, unit-reviewer
 .claude/skills/      project commands that coordinate them: chapter, slides, seminar, review-unit
-.claude/settings.json  hooks: git guardrails, sources/ read-only, style check after .qmd edits
-                     (scripts in scripts/hooks/)
+.claude/rules/       teaching-decisions.md: Aleksandr's feedback during the course (loaded like this file)
+.claude/settings.json  hooks: git guardrails, sources/ read-only, style check after .qmd edits,
+                     cloud-session setup (scripts in scripts/hooks/ and scripts/cloud/)
+.github/workflows/   leak-guard.yml: fails if assessment content or _output/ is ever tracked
 ```
 
 There is no root `_quarto.yml`. Don't add one. Each project writes to `<project>/_output/` (gitignored). Keep `output-dir` inside the project, because Quarto misbehaves when it points outside. Slides cannot live inside the book project, since Quarto renders them next to their source. That's why they are a separate project, and `make book` copies them in.
@@ -147,7 +150,7 @@ Aleksandr starts a session and says what he wants in plain words, e.g. "fix slid
 | "Is unit N ready?", before a merge | Run `/review-unit LNN SNN`: math-checker, unit-reviewer and build-checker in parallel, then one ranked list. |
 | Trivial fix (a typo, a wrong word, at most ~3 lines, no numbers, labels or structure involved) | The main session edits it directly in the chapter and in the matching slide/seminar line, then runs build-checker. |
 | Release solutions, refresh the schedule | The main session, straight on `main` (CLAUDE.md, "Git workflow"). |
-| Exam or quiz drafting | The main session in the gitignored `assessment/` folders (no branch, no commit), then math-checker. Never in `book/` or `slides/`. |
+| Exam or quiz drafting | The main session in the gitignored `assessment/` folders (no branch, no commit), then math-checker. Never in `book/` or `slides/`. **Laptop only:** in a cloud session, decline and say so (see "Cloud sessions"). |
 | Tooling (filter, Makefile, scripts, agents, these rules) | The main session on `infra/…`. Update `WORKFLOW.md` if the way Aleksandr works changes. |
 
 **Rules:**
@@ -158,7 +161,8 @@ Aleksandr starts a session and says what he wants in plain words, e.g. "fix slid
 - **Independent checks run in parallel** (one message with several Agent calls). Writers run one at a time, because they share the working tree.
 - **Every request ends with build-checker passing.** Then report what changed (files, slide numbers), the branch, and "ready to merge when you say so".
 - **Branches:** agents create their own `unit/…` or `fix/…` branch when they start on `main`. Several small requests in one session may share one `fix/…` branch. Merge to `main` only when Aleksandr says so.
-- **Hooks** (`.claude/settings.json`) block pushes, renaming `main`, commits straight to `main` and edits in `sources/`. They also run the style check after each `.qmd` edit. If a hook blocks something, don't work around it. Follow its message.
+- **Feedback is recorded in the repo.** When Aleksandr decides how something should be done from now on, add it to `.claude/rules/teaching-decisions.md` in the same branch, not to auto-memory (cloud sessions can't see auto-memory).
+- **Hooks** (`.claude/settings.json`) block pushes (in cloud sessions: all but the session's own branch), renaming `main`, commits straight to `main` and edits in `sources/`. They also run the style check after each `.qmd` edit. If a hook blocks something, don't work around it. Follow its message.
 
 ## Making a teaching unit
 
@@ -227,6 +231,19 @@ The coordination steps are in `.claude/skills/<stage>/SKILL.md`, and the working
 
 - Midterm, exam and quiz content lives only in `assessment/` (its own project with a `solutions` profile for marking keys). It must never appear in `book/` or `slides/`, or in anything published. The GitHub repo is public, so these folders are gitignored: never commit them, never `git add -f` them, never move exam content to a tracked path.
 - Exams use `::: {.content-visible when-profile="solutions"}` for keys. The `sol`/`lecturer` filter is only active in the book.
+
+## Cloud sessions
+
+Aleksandr can run this repo in Claude Code on the web (claude.ai/code, the phone app, or `claude --cloud "task"` from the laptop). The session works on a fresh clone of the **public** GitHub repo. The SessionStart hook (`scripts/cloud/session_start.sh`) runs `uv sync` and prints the rules below. The environment's setup script (`scripts/cloud/setup.sh`) installs Quarto, TeX and the rest. `$CLAUDE_CODE_REMOTE` is `true` there. Plan and open questions: `admin/cloud-sessions-plan.md`.
+
+- **What the session can't see:** gitignored files (`assessment/` papers, `_output/`, `.venv`), the laptop's `~/.claude` (user skills, user settings, auto-memory) and anything not pushed. Push the branch before starting a cloud session on it.
+- **Assessment stays on the laptop.** No quiz, midterm or exam drafting in a cloud session (a hook blocks writes there). Decline, tell Aleksandr to do it on the laptop or through Remote Control, and never write assessment content into chat, a commit message, a PR or a tracked file.
+- **Never commit `_output/`** or any build product. The print copy holds unreleased solutions and board cues, and every pushed branch is public. Build only to check that things compile.
+- **Branches:** work on `unit/…`, `fix/…` or `infra/…` as usual (rename the session's own branch with `git branch -m` before the first push if it has another name). The hook lets the session push only its current branch: never `main` or `gh-pages`, never tags, no force pushes. Merging stays on the laptop, after Aleksandr has pulled the branch, run `make book print` and read the PDFs.
+- **`_freeze/` after a build:** `make snapshot` (and any single-file render) re-runs the code and rewrites that file's `_freeze/` folder, and in the cloud the plot bytes differ from the laptop's. Commit `_freeze/` changes only for files whose source you changed in this branch; restore the rest with `git checkout -- <folder>` before committing.
+- **Aleksandr can't open files from the VM.** The final report names the branch, the changed files and slide numbers, and which PDFs to read after `git pull`.
+- **PRs:** `gh pr` doesn't work through the cloud's GitHub proxy. Use `gh api` or leave it to the "Create PR" button. Aleksandr usually merges locally instead.
+- Laptop-only: `make publish`, releasing solutions together with publishing, `make schedule` from a new RUZ `.xls`, and everything in `assessment/`.
 
 ## Writing style (anti-AI rules)
 

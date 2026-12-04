@@ -52,13 +52,36 @@ You can add a few words to any of these, for example `/chapter L03 start from th
 ## Guardrails
 
 These are hooks in `.claude/settings.json`, which apply to every agent:
-- **No pushing.** You push yourself.
+- **No pushing.** You push yourself. (A cloud session may push its own `unit/`, `fix/` or `infra/` branch, nothing else; see below.)
 - **Never rename `main`.**
 - **No commits straight to `main`**, except releasing solutions and refreshing the schedule.
 - **`sources/` is read-only.**
 - **A style check runs after every `.qmd` edit.**
+- **No `git add -f`**, and no `git add` of `assessment/` papers or `_output/`. On GitHub, the `leak-guard` check fails if such a file is ever tracked.
 
 To see the hooks, type `/hooks`.
+
+## Working from the cloud
+
+You can start a session without the laptop: claude.ai/code, the Code tab in the Claude phone app, or `claude --cloud "prepare lecture 7"` from the laptop. The session works on a fresh copy of the GitHub repo, so **push the branch first**. It sees only what is on GitHub.
+
+Good in the cloud: `/chapter`, `/slides`, `/seminar`, `/review-unit`, math checks, small fixes. The session ends with a branch name and a list of what changed. Then on the laptop:
+
+```
+git fetch && git switch unit/L07-…    # the branch the session reported
+make book print                       # read the PDFs as usual
+```
+
+Then "merge it" as usual. To continue a cloud session in the terminal instead: `claude --teleport` (needs a clean working tree).
+
+Laptop only:
+- **Quizzes, midterm, exam.** They are not on GitHub and must never get there. A cloud session refuses them. From the phone, use Remote Control: the session runs on the laptop, so it sees the private folders.
+- **Reading the PDFs.** A cloud session cannot hand you files, and it never commits PDFs (the print copy has all solutions).
+- `make publish`, releasing solutions, `make schedule`.
+
+Your feedback ("from now on, slides should …") goes into `.claude/rules/teaching-decisions.md`, so cloud sessions know it too.
+
+**One-time setup** (see `admin/cloud-sessions-plan.md`): on claude.ai/code, create an environment for this repo with network "Limited" and the contents of `scripts/cloud/setup.sh` as its setup script. Check that `anti-ai` is enabled at claude.ai/customize/skills. Ask Claude for the "Phase 0" smoke test.
 
 ## Building and publishing
 
