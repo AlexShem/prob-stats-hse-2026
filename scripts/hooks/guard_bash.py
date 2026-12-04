@@ -4,6 +4,7 @@ Everywhere:
   - never rename `main`;
   - no commits on `main` (except solution releases, schedule refreshes and finishing a merge);
   - no `git add -f`, and no `git add` of assessment content or build output (the repo is public).
+In a cloud session, no command may mention assessment/{midterm,exam,quizzes} at all.
 On the laptop: no pushing at all (Aleksandr pushes himself).
 In a Claude Code cloud session (CLAUDE_CODE_REMOTE=true): the session may push its own
 unit/, fix/, infra/ or claude/ branch, because that is the only way its work gets out.
@@ -84,6 +85,11 @@ def check_add(args):
 data = json.load(sys.stdin)
 cmd = data.get("tool_input", {}).get("command", "")
 where = data.get("cwd") or "."
+
+if REMOTE and re.search(r"assessment/+(midterm|exam|quizzes)\b", cmd):
+    # Edit/Write are blocked by guard_edit.py; this covers heredocs, python -c, cp, mv, cat ...
+    block("quizzes, midterm and exam are laptop-only, never touched in a cloud session (the repo is public). "
+          "Tell Aleksandr to do this on his laptop or through Remote Control.")
 
 for part in re.split(r"&&|\|\||;|\n|\|", cmd):
     p = part.strip()

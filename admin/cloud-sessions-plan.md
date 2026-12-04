@@ -80,7 +80,7 @@ Docs checked 2026-12-04:
     - Never open it in a multi-repo session together with the public repo. Multi-repo sessions skip repo hooks, and nothing would stop content being copied across.
 - **D2. Branch naming in the cloud.** Keep `unit/…`, `fix/…`, `infra/…` (the session is told to rename its branch before pushing), or accept the cloud's own branch names and rename when merging. Recommended: keep the course names, so CLAUDE.md stays true.
 - **D3. GitHub ruleset** on `main` and `gh-pages` (no direct pushes, admin bypass so `make publish` still works). This is a change on GitHub, so Aleksandr applies it, or Claude does it with his explicit OK.
-- **D4. `quarto-authoring` skill.** It is third-party, MIT-licensed (by Mickaël Canouil). Either commit a copy with its licence to `.claude/skills/quarto-authoring/` (simple, versioned with the repo) or upload it to the claude.ai account. Recommended: commit it.
+- **D4. `quarto-authoring` skill.** It is third-party: posit-dev/skills, MIT licence, © Posit PBC, written by Mickaël Canouil. Either commit a copy with its licence to `.claude/skills/quarto-authoring/` (simple, versioned with the repo) or upload it to the claude.ai account. Recommended: commit it.
 - **D5. `anti-ai` skill.** It is personal and should stay off a public repo. Check at claude.ai/customize/skills that it is enabled on the account.
 
 ## Phases
