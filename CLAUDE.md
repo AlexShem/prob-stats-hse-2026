@@ -289,6 +289,6 @@ The materials must read as written by this lecturer, not generated. These rules 
 
 - Module 3 timetable (Jan–Mar 2027) is missing. Add it with `make schedule` when it arrives.
 - Grading formula is recorded (`admin/course-info.md`, public on `book/index.qmd` and L00). Still open: ECTS/hours, final-grade rounding, what the final-exam retake covers and how it enters the total, quiz dates and topics, the programme's "Exam example.pdf" (not in the repo).
-- Midterm date: S10 or a separate session in the week of 21–27 Dec, not confirmed.
+- Midterm: S10, the last seminar of every group (G3 Thu 17 Dec, G1 and G2 Sat 19 Dec; one 80-minute slot after S9). Confirmed.
 - The book is published on GitHub Pages with `make publish` (`book/_publish.yml`, branch `gh-pages`). Only Aleksandr runs it, since it pushes.
 - The welcome text in `book/index.qmd` is for Aleksandr to write.
