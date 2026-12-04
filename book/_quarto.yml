@@ -21,6 +21,7 @@ book:
         - lectures/L03-discrete-random-variables.qmd
         - lectures/L04-poisson-and-continuous.qmd
         - lectures/L05-exponential-and-normal.qmd
+        - lectures/L06-joint-distributions.qmd
     - part: "Seminars"
       chapters:
         - seminars/S01-counting.qmd

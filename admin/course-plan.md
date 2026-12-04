@@ -13,8 +13,8 @@ Session numbers follow `admin/schedule.md`. Lecture N = one lecture day (usually
 | L3 | Wed 18 Nov (2) | Discrete random variables: PMF, CDF, expectation and variance with their properties. Bernoulli, binomial. | 117–427, 429–530 |
 | L4 | Wed 25 Nov (2) | Geometric, hypergeometric, Poisson (and the Poisson approximation to the binomial). Continuous random variables: density, CDF, E and Var. Uniform. | 530–692 |
 | L5 | Wed 2 Dec (2) | Exponential distribution, memorylessness. Normal distribution: standardization (linear transformations), Φ table (book appendix), quantiles, the 3σ rule. | 693–1025 |
-| L6 | Wed 9 Dec (2) | Joint distributions (discrete tables): marginals, conditionals, independence of random variables. Covariance, correlation, variance of a sum. Two-asset portfolio. | – |
-| L7 | Wed 16 Dec (1 slot) | Markov and Chebyshev inequalities, LLN, CLT, normal approximation to the binomial with continuity correction. | 1027–1393 |
+| L6 | Wed 9 Dec (2) | Joint distributions (discrete tables): marginals, conditionals, independence of random variables. Expected value of a function of two variables, linearity of E. Covariance, correlation, variance of a sum. Two-asset portfolio. Sums of n independent variables, the sample mean (E X̄ = μ, SD σ/√n), sum of independent normals is normal (statement + idea). | – |
+| L7 | Wed 16 Dec (1 slot) | Chebyshev inequality (Markov folded into its proof), LLN, CLT, normal approximation to the binomial with continuity correction. Builds on L6's sample mean and sums of independent variables. | 1027–1393 |
 
 | Seminar | Dates (G1/G2/G3) | Problems on | Ref. tasks |
 |---|---|---|---|
@@ -52,6 +52,7 @@ All eight topics are in. If module 3 has fewer lecture days than topics, items 1
 
 - Audience (Nov 2026): first-year students, weaker in maths than planned (CLAUDE.md, "This class"). From L03 on, fewer examples per lecture and every new notation explained. L4 needs a short refresher on integrals before the first density, which makes the L4 row heavy: decide what moves (e.g. hypergeometric to S4 only, or exponential to L5) before writing L4. Decided (Nov 2026): the exponential and memorylessness moved to L5; the hypergeometric stays in L4 as a short section, with no S4 problem.
 
+- L6/L7 split (Dec 2026): L7 is a single 80-minute slot, so L6 (two slots) also takes sums of n independent variables, the sample mean (E X̄ = μ, SD σ/√n) and "a sum of independent normals is normal" (statement and idea). L7 keeps Chebyshev (with Markov inside its proof), the LLN, the CLT and the normal approximation to the binomial with continuity correction.
 - Quizzes: 4 online quizzes in module 2 and 4 in module 3 (5% each block). Dates and topics not fixed yet. Drafted privately in `assessment/quizzes/`.
 - No homework.
 - Regression is part of module 3.
