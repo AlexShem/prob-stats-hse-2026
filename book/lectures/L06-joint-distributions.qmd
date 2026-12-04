@@ -127,13 +127,13 @@ Let $X$ and $Y$ have joint PMF $p(x,y)$, and let $y$ be a value with $p_Y(y)>0$.
 $$
 p(x\mid y)=\Prob(X=x\mid Y=y)=\frac{p(x,y)}{p_Y(y)} .
 $$
-The conditional PMF of $Y$ given $X=x$ is defined the same way, $p(y\mid x)=p(x,y)/p_X(x)$.
+In this course $p(x\mid y)$ always means the PMF of $X$ given $Y=y$. The other way round, $Y$ given $X=x$, is defined the same way, $\Prob(Y=y\mid X=x)=p(x,y)/p_X(x)$, and we always write it out in full like this.
 :::
 
 In the table: take the row of $y$ and divide each cell by the row total. The new row adds up to 1, so it is a PMF in its own right, and it has an expected value like any other PMF (@def-expectation).
 
 ::: {.callout-note title="How to read $p(x\mid y)$ and $\E[X\mid Y=1]$"}
-The bar "$\mid$" reads "given", as in Lecture 2. $p(x\mid y)$ reads "p of x given y". For Veronika, $p(0\mid1)=\Prob(X=0\mid Y=1)$ is the probability that no bike goes out, given that it rains.
+The bar "$\mid$" reads "given", as in Lecture 2. $p(x\mid y)$ reads "p of x given y". For Veronika, $p(0\mid1)=\Prob(X=0\mid Y=1)$ is the probability that no bike goes out, given that it rains. The first place is the value of $X$, the place after the bar is the value of $Y$, as in $p(x,y)$.
 
 $\E[X\mid Y=1]$ reads "the expected value of X given Y equals 1". It is the mean of the conditional PMF: each value of $X$ times its conditional probability, added up. With Veronika's rain row, $0.15,\ 0.09,\ 0.06$ out of $0.30$:
 $$
@@ -182,7 +182,7 @@ You have already used independent random variables. The fourth condition of the 
 
 ## Expected values of sums {#sec-L06-linearity}
 
-Veronika earns money from bikes *and* from rain capes, so her revenue is a function of both $X$ and $Y$. For one variable, Lecture 3 gave the rule $\E[g(X)]=\sum_i g(x_i)\,p(x_i)$ (@eq-lotus). With two variables the rule is the same, one cell at a time: for any function $g$ of two numbers,
+Veronika earns money from bikes *and* from rain capes, so her revenue is a function of both $X$ and $Y$. (All random variables in this lecture have a finite mean and variance, and $\sigma>0$ wherever we divide by $\sigma$.) For one variable, Lecture 3 gave the rule $\E[g(X)]=\sum_i g(x_i)\,p(x_i)$ (@eq-lotus). With two variables the rule is the same, one cell at a time: for any function $g$ of two numbers,
 $$
 \E[g(X,Y)]=\sum_x\sum_y g(x,y)\,p(x,y).
 $$ {#eq-joint-lotus}
@@ -222,7 +222,7 @@ $$
 In the second, add over $x$ first (the order doesn't matter): $\sum_y y\sum_x p(x,y)=\sum_y y\,p_Y(y)=\E[Y]$. So $\E[X+Y]=\E[X]+\E[Y]$. For $aX+bY$, apply this to the two variables $aX$ and $bY$ and then @thm-linear: $\E[aX]+\E[bY]=a\,\E[X]+b\,\E[Y]$. For $n$ terms, apply the rule again and again: $\E[X_1+X_2+X_3]=\E[X_1+X_2]+\E[X_3]=\E[X_1]+\E[X_2]+\E[X_3]$, and so on.
 :::
 
-Nowhere did the proof use $p(x,y)=p_X(x)p_Y(y)$. This pays off two promises. Lecture 3 (@thm-binomial-moments) needed $\E[X_1+\dots+X_n]=p+\dots+p=np$ for a binomial count; that is now proved. Lecture 4 (@def-hypergeometric) gave the hypergeometric mean $n\,M/N$: item $j$ of the sample is special with probability $M/N$, so with $X_j=1$ if it is special, $\E[X]=\E[X_1]+\dots+\E[X_n]=n\cdot M/N$. The draws without putting back are *dependent*, and the rule still works. (Seminar 3, Problem 9\*(d), split $\E[g(X)]$ into two sums the same way, without the name.)
+Nowhere did the proof use $p(x,y)=p_X(x)p_Y(y)$. This pays off two promises. Lecture 3 (@thm-binomial-moments) needed $\E[X_1+\dots+X_n]=p+\dots+p=np$ for a binomial count; that is now proved. Lecture 4 (@def-hypergeometric) gave the hypergeometric mean $n\,M/N$: item $j$ of the sample is special with probability $M/N$ (by symmetry, each position in the sample is equally likely to hold any of the $N$ items), so with $X_j=1$ if it is special, $\E[X]=\E[X_1]+\dots+\E[X_n]=n\cdot M/N$. The draws without putting back are *dependent*, and the rule still works. (Problem 9\*(d) of Seminar 3 split $\E[g(X)]$ into two sums the same way, without the name.)
 
 For a product the rule is different: it needs independence.
 
@@ -399,7 +399,7 @@ If $\rho=0$, $X$ and $Y$ are called **uncorrelated**.
 :::
 
 ::: {.callout-note title="How to read $\rho$"}
-$\rho$ is the small Greek letter rho, said "row" (as in "row a boat"). In this course $\rho$ always means the correlation, $\rho=\Corr(X,Y)$ ("the correlation of X and Y"). When there are several pairs we write $\Corr(X,Y)$ in full, to say which pair. For instance, a covariance of $-0.168$ with $\sigma_X=0.8$ and $\sigma_Y=0.5$ would give $\rho=-0.168/(0.8\cdot0.5)=-0.168/0.4=-0.42$. It has no units: the units of $X$ and $Y$ cancel against those of $\sigma_X$ and $\sigma_Y$.
+$\rho$ is the small Greek letter rho, said "row" (as in "row a boat"). In this course $\rho$ always means the correlation, $\rho=\Corr(X,Y)$ ("the correlation of X and Y"). When there are several pairs we write $\Corr(X,Y)$ in full, to say which pair. For instance, a covariance of $-6$ with $\sigma_X=2$ and $\sigma_Y=5$ gives $\rho=-6/(2\cdot5)=-6/10=-0.6$. It has no units: the units of $X$ and $Y$ cancel against those of $\sigma_X$ and $\sigma_Y$.
 :::
 
 ::: {#thm-corr-bounds}
@@ -485,7 +485,7 @@ $$
 By @cor-indep-cov, $\Cov(X,Y)=0$, so the last term of @thm-var-sum drops out.
 :::
 
-Two traps. First, $\Var(X-Y)$ has a *plus*: $b=-1$ is squared. The difference of two independent quantities is more uncertain than either, never less. Second, variances add, standard deviations do not: $\operatorname{SD}(X+Y)=\sqrt{\sigma_X^2+\sigma_Y^2}$, which is smaller than $\sigma_X+\sigma_Y$.
+Two traps. First, $\Var(X-Y)$ has a *plus*: $b=-1$ is squared. The difference of two independent quantities is more uncertain than either, never less. Second, for independent $X$ and $Y$, variances add, standard deviations do not: $\operatorname{SD}(X+Y)=\sqrt{\sigma_X^2+\sigma_Y^2}$, which is smaller than $\sigma_X+\sigma_Y$.
 
 The covariance term is what makes mixing investments useful.
 
@@ -538,7 +538,7 @@ The term $-16.5$ is the whole effect. If the two funds were independent, $\Var(R
 #| label: fig-portfolio
 #| fig-pos: "H"
 #| fig-cap: "Ulyana's portfolio $R=wX+(1-w)Y$ for every share $w$ of stocks from 0 to 1: standard deviation (horizontal) against expected return (vertical). The curve bends to the left of both funds because $\\Cov(X,Y)=-33<0$. The dashed line is what mixing would give if the funds moved together perfectly ($\\rho=1$)."
-#| fig-alt: "A curve in the plane with SD of return in percent on the horizontal axis (0 to 10) and expected return in percent on the vertical axis (3.9 to 5.1). It starts at the bond fund point (3.69, 4) for w = 0, bends left to about (0.9, 4.27) and then goes right and up to the stock fund point (9.49, 5) for w = 1. The point w = 0.5 at (3.07, 4.5) is marked. A dashed straight line joins the two fund points."
+#| fig-alt: "A curve in the plane with SD of return in percent on the horizontal axis (0 to 10) and expected return in percent on the vertical axis (3.8 to 5.2). It starts at the bond fund point (3.69, 4) for w = 0, bends left to about (0.9, 4.27) and then goes right and up to the stock fund point (9.49, 5) for w = 1. The point w = 0.5 at (3.07, 4.5) is marked. A dashed straight line joins the two fund points."
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -701,4 +701,4 @@ As $n$ grows, $\sigma/\sqrt n$ shrinks towards 0, and the sample mean settles do
 4. Ulyana's funds (@exm-portfolio): stock fund $X$ with $\E[X]=5$, $\Var(X)=90$; bond fund $Y$ with $\E[Y]=4$, $\Var(Y)=13.6$; $\Cov(X,Y)=-33$ (returns in %). She puts a quarter of her money into stocks, $w=0.25$. Find the expected return and the SD of her portfolio and compare them with $w=0.5$ (4.5% and 3.07%).
 5. Mansur packs gift boxes of honey in Ulyanovsk. Each box holds 4 jars; the honey in one jar weighs $\operatorname{N}(500,\,10^2)$ grams, independently of the other jars, and the box with its four empty jars weighs exactly 300 g. Find the distribution of the weight of a full box and the probability that it weighs more than 2,340 g. What is the SD of the average honey weight of the 4 jars?
 
-Answers: (1) $p_X(1)=0.60$, $p_X(2)=0.40$; $p_Y(0)=0.75$, $p_Y(1)=0.25$; $\Prob(Y=1\mid X=2)=0.15/0.40=0.375$, $\Prob(Y=1\mid X=1)=0.10/0.60\approx0.167$; not independent, since $p(1,1)=0.10\ne0.60\cdot0.25=0.15$; $\E[X]=1.4$, $\E[Y]=0.25$, $\E[XY]=1\cdot0.10+2\cdot0.15=0.40$, $\Cov(X,Y)=0.40-0.35=0.05$ (people who order two sizes send one back). (2) $\E[X]=-0.25+0.25=0$ and $\E[XY]=(-1)\cdot0.25+1\cdot0.25=0$, so $\Cov=0-0\cdot\E[Y]=0$; but $p(0,1)=0$ while $p_X(0)\,p_Y(1)=0.5\cdot0.5=0.25$, so they are dependent (in fact $Y=X^2$). (3) $\Var(X+Y)=4+9-4=9$; $\Var(X-Y)=4+9+4=17$; $\rho=-2/(2\cdot3)=-1/3$. (4) $\E[R]=0.25\cdot5+0.75\cdot4=4.25\%$; $\Var(R)=0.0625\cdot90+0.5625\cdot13.6+2\cdot0.25\cdot0.75\cdot(-33)=5.625+7.65-12.375=0.9$, SD $\approx0.95\%$: a little less return than half and half, and a much smaller SD. (5) $300+X_1+\dots+X_4\sim\operatorname{N}(2300,\,400)$, SD 20 g (by @thm-normal-sum and @thm-normal-linear); $\Prob(>2340)=1-\Phi(2)=1-0.9772=0.0228$; the average of 4 jars has SD $10/\sqrt4=5$ g. Seminar 7 (10 December) practises joint tables, conditional distributions, covariance and correlation; Seminar 8 (12 December) the variance of sums, portfolios and the sample mean.
+Answers: (1) $p_X(1)=0.60$, $p_X(2)=0.40$; $p_Y(0)=0.75$, $p_Y(1)=0.25$; $\Prob(Y=1\mid X=2)=0.15/0.40=0.375$, $\Prob(Y=1\mid X=1)=0.10/0.60\approx0.167$; not independent, since $p(1,1)=0.10\ne0.60\cdot0.25=0.15$; $\E[X]=1.4$, $\E[Y]=0.25$, $\E[XY]=1\cdot0.10+2\cdot0.15=0.40$, $\Cov(X,Y)=0.40-0.35=0.05$ (orders of two pairs are returned more often). (2) $\E[X]=-0.25+0.25=0$ and $\E[XY]=(-1)\cdot0.25+1\cdot0.25=0$, so $\Cov=0-0\cdot\E[Y]=0$; but $p(0,1)=0$ while $p_X(0)\,p_Y(1)=0.5\cdot0.5=0.25$, so they are dependent (in fact $Y=X^2$). (3) $\Var(X+Y)=4+9-4=9$; $\Var(X-Y)=4+9+4=17$; $\rho=-2/(2\cdot3)=-1/3$. (4) $\E[R]=0.25\cdot5+0.75\cdot4=4.25\%$; $\Var(R)=0.0625\cdot90+0.5625\cdot13.6+2\cdot0.25\cdot0.75\cdot(-33)=5.625+7.65-12.375=0.9$, SD $\approx0.95\%$: a little less return than half and half, and a much smaller SD. (5) $300+X_1+\dots+X_4\sim\operatorname{N}(2300,\,400)$, SD 20 g (by @thm-normal-sum and @thm-normal-linear); $\Prob(>2340)=1-\Phi(2)=1-0.9772=0.0228$; the average of 4 jars has SD $10/\sqrt4=5$ g. Seminar 7 (10 December) practises joint tables, conditional distributions, covariance and correlation; Seminar 8 (12 December) the variance of sums, portfolios and the sample mean.
