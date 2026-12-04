@@ -11,7 +11,9 @@ execute:
 <!-- All problems are new: the source (sources/Модули_1_2_новые.md) has nothing usable on joint
      tables or covariance. The firms, people and numbers are made up for this course. -->
 
-Material from Lecture 6 (@sec-L06), Sections 6.1–6.5: joint tables, marginal and conditional PMFs, independence, expected values on a table, covariance and correlation. The variance of a sum, portfolios and the sample mean are for Seminar 8. Problem 1 is a drill on reading a joint table. After that the sheet goes in pairs, first a problem with only a table and then the same idea in a business story: conditional PMFs and independence in Problems 2–3, covariance and correlation in 5–6. Problem 4 builds a table from independence, Problem 7 changes the units, Problem 8 is a link that the covariance cannot see, and Problem 9 is one longer case. Two rules hold for the whole sheet. In a joint table, the rows are the values of $Y$ and the columns are the values of $X$, and $p(x,y)$ has the value of $X$ in the first place. $p(x\mid y)$ always means $X$ given $Y=y$; $Y$ given $X$ is written out in full, $\Prob(Y=1\mid X=2)$. The firms and people are made up, and so are their numbers. In a story, start the way the lectures did: write "$X$ = …" and "$Y$ = …" in words before any table. Problem 10\* is for the end of the class if there is time, or to take home.
+Material from Lecture 6 (@sec-L06), Sections 6.1–6.5: joint tables, marginal and conditional PMFs, independence, expected values on a table, covariance and correlation. The variance of a sum, portfolios and the sample mean are for Seminar 8. Problem 1 is a drill on reading a joint table. After that the sheet goes in pairs, first a problem with only a table and then the same idea in a business story: conditional PMFs and independence in Problems 2–3, covariance and correlation in 5–6. Problem 4 builds a table from independence, Problem 7 changes the units, Problem 8 is a link that the covariance cannot see, and Problem 9 is one longer case.
+
+Two rules hold for the whole sheet. In a joint table, the rows are the values of $Y$ and the columns are the values of $X$, and $p(x,y)$ has the value of $X$ in the first place. $p(x\mid y)$ always means $X$ given $Y=y$; $Y$ given $X$ is written out in full, $\Prob(Y=1\mid X=2)$. The firms and people are made up. In a story, start the way the lectures did: write "$X$ = …" and "$Y$ = …" in words before any table. Problem 10\* is for the end of the class if there is time, or to take home.
 
 ::: lecturer
 80 minutes. Planned: 1 (6 min), 2 (8), 3 (8), 4 (6), 5 (10), 6 (9), 7 (6), 8 (7), 9 (10). That is 70 minutes for the core, Problems 1–9. Problem 10\* (8 min) only if time allows, otherwise take home. If behind, cut Problem 4 first (say the table and $\E[XY]=1.76$ both ways), then Problem 7 (state the result of (a)–(b) and do only (c)); 9(e) orally.
@@ -144,7 +146,7 @@ $$
 \E[X\mid Y=1]&=1\cdot0.4+2\cdot0.4+3\cdot0.2=0.4+0.8+0.6=1.8 .
 \end{aligned}
 $$
-A check with (a): weight the two conditional means by $p_Y$, as in the law of total probability (@thm-total): $0.60\cdot2.2+0.40\cdot1.8=1.32+0.72=2.04=\E[X]$.
+A check with (a): weight the two conditional means by $p_Y$, the same weighting as in the law of total probability: $0.60\cdot2.2+0.40\cdot1.8=1.32+0.72=2.04=\E[X]$.
 
 (d) By @def-independent-rv, each cell must equal the product of its two margins. Take the cell $x=1$, $y=0$: the table has $p(1,0)=0.12$, while $p_X(1)\,p_Y(0)=0.28\cdot0.60=0.168$. Since $0.12\ne0.168$, $X$ and $Y$ are dependent. (Also visible in (b): the two conditional rows are different, so knowing $Y$ changes the chances for $X$.)
 
@@ -361,7 +363,7 @@ print(f"rho = {cov_def / (sd_X * sd_Y):.3f}")
 
 *Covariance and correlation, a business case.*
 
-Grigory runs an online store of jigsaw puzzles in Stavropol. Every puzzle costs 900 rubles (except a 3,000-piece one, which nobody buys, so we ignore it). An order has 1, 2 or 3 puzzles, and a promo code takes 150 rubles off the whole order. For a random order, $X$ is the number of puzzles and $Y=1$ if a promo code was used, 0 if not. The joint table:
+Grigory runs an online store of jigsaw puzzles in Stavropol. Every puzzle costs 900 rubles. An order has 1, 2 or 3 puzzles, and a promo code takes 150 rubles off the whole order. For a random order, $X$ is the number of puzzles and $Y=1$ if a promo code was used, 0 if not. The joint table:
 
 | | $x=1$ | $x=2$ | $x=3$ |
 |:---|:-:|:-:|:-:|
@@ -577,7 +579,7 @@ Ibragim is a car-insurance broker in Rostov-on-Don. (Most claims in his files ar
 ::: sol
 *The variable:* $X$ = the number of claims of a random client in a year (0, 1, 2), $Y$ = 1 for a young driver and 0 for anyone else, so $Y$ is Bernoulli(0.2). The data give $p_Y$ and, for each value of $Y$, the conditional PMF of $X$.
 
-(a) The tree has two branches, young (0.2) and not young (0.8), each splitting into 0, 1, 2 claims. By the multiplication rule (@thm-multiplication), a cell is the product along its path, $p(x,y)=\Prob(Y=y)\cdot\Prob(X=x\mid Y=y)$:
+(a) The tree: young (0.2) splits into 0, 1, 2 claims with 0.6, 0.3, 0.1; not young (0.8) splits into 0, 1, 2 claims with 0.85, 0.10, 0.05. Six paths, one per cell. By the multiplication rule (@thm-multiplication), a cell is the product along its path, $p(x,y)=\Prob(Y=y)\cdot\Prob(X=x\mid Y=y)$:
 $$
 \begin{aligned}
 p(0,0)&=0.8\cdot0.85=0.68, & p(0,1)&=0.2\cdot0.6=0.12,\\
@@ -677,7 +679,7 @@ $$
 
 (c) If $X$ and $Y$ are independent, $\Cov(X,Y)=0$ by @cor-indep-cov. The other direction: if $\Cov(X,Y)=0$, then by (b) $\Prob(A\cap B)=\Prob(A)\,\Prob(B)$, so the events $A$ and $B$ are independent (@def-independent). Then so are $A$ and $B^c$, $A^c$ and $B$, $A^c$ and $B^c$ (@thm-complements). These four statements say that each of the four cells in (a) equals the product of its margins, which is @def-independent-rv. So for indicators, uncorrelated and independent are the same thing. Problem 8 had three values of $X$, and there it failed.
 
-(d) With 12% having both: $\Cov=0.12-0.3\cdot0.4=0.12-0.12=0$. The two products are independent: a credit card says nothing about a savings account. With 20% having both: $\Cov=0.20-0.12=0.08$. Both variables are Bernoulli, so $\sigma_X=\sqrt{0.3\cdot0.7}=\sqrt{0.21}\approx0.458$ and $\sigma_Y=\sqrt{0.4\cdot0.6}=\sqrt{0.24}\approx0.490$, and
+(d) With 12% having both: $\Cov=0.12-0.3\cdot0.4=0.12-0.12=0$. The two events, and so $X$ and $Y$, are independent: a credit card says nothing about a savings account. With 20% having both: $\Cov=0.20-0.12=0.08$. Both variables are Bernoulli, so $\sigma_X=\sqrt{0.3\cdot0.7}=\sqrt{0.21}\approx0.458$ and $\sigma_Y=\sqrt{0.4\cdot0.6}=\sqrt{0.24}\approx0.490$, and
 $$
 \rho=\frac{0.08}{0.458\cdot0.490}\approx\frac{0.08}{0.2245}\approx0.36 .
 $$
