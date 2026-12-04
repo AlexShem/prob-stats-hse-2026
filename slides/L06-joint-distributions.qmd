@@ -86,6 +86,7 @@ plt.rcParams.update({"font.size": 14, "axes.titlesize": 14})
 BLUE, LIGHT, ORANGE, GREY, INK, MUTED, SOFT, PALE = (
     "#1f5c99", "#9bb8d6", "#b4542a", "#c9d6e3", "#1d2733", "#5b6b7c", "#eaf1f8", "#e8b9a3")
 FAINT = "#aab4bf"
+RED, BBLUE = "#c0392b", "#4c8cc9"  # the book's Fig 6.2 colours, used for the bubbles
 
 # Veronika's joint PMF: (x, y) -> p(x, y); x = bikes rented out, y = 1 if rain
 CELLS = {(0, 0): 0.07, (1, 0): 0.21, (2, 0): 0.42, (0, 1): 0.15, (1, 1): 0.09, (2, 1): 0.06}
@@ -144,18 +145,18 @@ def grid(ax, txt=None, px=None, py=None, corner="1", hl=(), hl_px=(), hl_py=(),
 
 
 def bubbles(ax, named=False, fs=13, scale=3800, xt=None):
-    """Fig 6.2: the six cells as bubbles; orange = negative product, blue = positive."""
+    """Fig 6.2: the six cells as bubbles; red = negative product, blue = positive (as in the book)."""
     mx, my = 1.26, 0.3
     for (x, y), p in CELLS.items():
-        col = ORANGE if (x - mx) * (y - my) < 0 else BLUE
+        col = RED if (x - mx) * (y - my) < 0 else BBLUE
         ax.scatter(x, y, s=scale * p, color=col, alpha=0.55, edgecolor=col, lw=1.5, zorder=3)
         big = named and (x, y) in ((2, 0), (0, 1))
         if x in (0, 1):
             ax.text(x - 0.13 - 0.4 * p, y, f"{p:.2f}", va="center", ha="right", fontsize=fs + (2 if big else 0),
-                    color=ORANGE if big else INK, fontweight="bold" if big else "normal")
+                    color=RED if big else INK, fontweight="bold" if big else "normal")
         else:
             ax.text(x + 0.13 + 0.4 * p, y, f"{p:.2f}", va="center", fontsize=fs + (2 if big else 0),
-                    color=ORANGE if big else INK, fontweight="bold" if big else "normal")
+                    color=RED if big else INK, fontweight="bold" if big else "normal")
     ax.axvline(mx, color=MUTED, ls="dashed", lw=1.2)
     ax.axhline(my, color=MUTED, ls="dashed", lw=1.2)
     for qx, qy, s in ((2.5, 1.3, "+"), (-0.45, -0.35, "+"), (-0.45, 1.3, "−"), (2.5, -0.35, "−")):
@@ -908,7 +909,7 @@ $(X-\mu_X)(Y-\mu_Y)$ is a product of deviations. In the cell $x=0$, $y=1$ (no re
 
 :::: {.columns}
 ::: {.column width="44%"}
-Cut at $x=\mu_X$ and $y=\mu_Y$. In the "+" corners the product is positive (blue), in the "−" corners negative (orange).
+Cut at $x=\mu_X$ and $y=\mu_Y$. In the "+" corners the product is positive (blue), in the "−" corners negative (red).
 
 . . .
 
@@ -971,7 +972,7 @@ $$
 
 . . .
 
-[Negative: rain comes with fewer rentals.]{.answer} The big orange bubbles, 0.42 and 0.15, outweigh the blue ones.
+[Negative: rain comes with fewer rentals.]{.answer} The big red bubbles, 0.42 and 0.15, outweigh the blue ones.
 
 . . .
 
@@ -1851,7 +1852,8 @@ $$\begin{aligned}\Prob(S<6370)&=\Phi\big(\tfrac{6370-6400}{20}\big)\\&=\Phi(-1.5
 fig, ax = plt.subplots(figsize=(4.0, 3.1))
 bell(ax, 6400, 20, 6330, 6470, shade=[(6330, 6370, ORANGE, 0.6)])
 ax.axvline(6370, color=ORANGE, lw=1.5, ls="dashed")
-ax.text(6366, 0.0035, "0.0668", ha="right", fontsize=14, color=ORANGE, fontweight="bold")
+ax.annotate("0.0668", xy=(6362, 0.0016), xytext=(6345, 0.0105), ha="center", fontsize=14, color=ORANGE,
+            fontweight="bold", arrowprops=dict(arrowstyle="-", color=ORANGE, lw=1.3, shrinkA=2, shrinkB=0))
 ax.set_xlim(6330, 6470)
 ax.set_ylim(0, 0.023)
 ax.set_yticks([])
@@ -1874,13 +1876,13 @@ Given: one bag $\operatorname{N}(256,\,4^2)$ g; 25 bags in a box, independent. T
 
 :::: {.columns}
 ::: {.column width="62%"}
-Cor 6.3, Thm 6.7: $\bar X\sim\operatorname{N}(256,\,16/25)=\operatorname{N}(256,\,0.8^2)$.
+By Cor 6.3 and Thm 6.7:
+$$\bar X\sim\operatorname{N}(256,\,16/25)=\operatorname{N}(256,\,0.8^2)$$
 
 . . .
 
 "$S<6370$" is the event "$\bar X<6370/25=254.8$":
-$$\Prob(\bar X<254.8)=\Phi\big(\tfrac{254.8-256}{0.8}\big)=\Phi(-1.5)$$
-[$=0.0668$]{.answer}
+$$\begin{aligned}\Prob(\bar X<254.8)&=\Phi\big(\tfrac{254.8-256}{0.8}\big)\\&=\Phi(-1.5)=0.0668\end{aligned}$$
 
 . . .
 
@@ -1924,7 +1926,8 @@ every third box.
 :::
 
 ::: {.box-thm}
-Right: $\Var(S)=25\cdot16=400$, SD 20 g.\
+Right: $\Var(S)=25\cdot16=400$,\
+$\operatorname{SD}(S)=\sqrt{400}=20$\ g.\
 $\Phi(-30/20)=\Phi(-1.5)=0.0668$:\
 every fifteenth box.
 :::
