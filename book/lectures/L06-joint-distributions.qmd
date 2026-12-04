@@ -226,7 +226,7 @@ Nowhere did the proof use $p(x,y)=p_X(x)p_Y(y)$. This pays off two promises. Lec
 
 For a product the rule is different: it needs independence.
 
-::: {#thm-product}
+::: {#thm-exp-product}
 ## Expected value of a product
 If $X$ and $Y$ are independent, then $\E[XY]=\E[X]\,\E[Y]$.
 :::
@@ -343,7 +343,7 @@ If $X$ and $Y$ are independent, then $\Cov(X,Y)=0$.
 :::
 
 ::: proof
-By @thm-product, $\E[XY]=\E[X]\,\E[Y]$, so @thm-cov-shortcut gives $\Cov(X,Y)=0$.
+By @thm-exp-product, $\E[XY]=\E[X]\,\E[Y]$, so @thm-cov-shortcut gives $\Cov(X,Y)=0$.
 :::
 
 ::: {#exm-veronika-cov}
