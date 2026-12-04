@@ -226,7 +226,7 @@ Nowhere did the proof use $p(x,y)=p_X(x)p_Y(y)$. This pays off two promises. Lec
 
 For a product the rule is different: it needs independence.
 
-::: {#thm-product}
+::: {#thm-exp-product}
 ## Expected value of a product
 If $X$ and $Y$ are independent, then $\E[XY]=\E[X]\,\E[Y]$.
 :::
@@ -343,7 +343,7 @@ If $X$ and $Y$ are independent, then $\Cov(X,Y)=0$.
 :::
 
 ::: proof
-By @thm-product, $\E[XY]=\E[X]\,\E[Y]$, so @thm-cov-shortcut gives $\Cov(X,Y)=0$.
+By @thm-exp-product, $\E[XY]=\E[X]\,\E[Y]$, so @thm-cov-shortcut gives $\Cov(X,Y)=0$.
 :::
 
 ::: {#exm-veronika-cov}
@@ -358,7 +358,7 @@ Find $\Cov(X,Y)$.
 $$
 \Cov(X,Y)=\E[XY]-\E[X]\,\E[Y]=0.21-1.26\cdot0.3=0.21-0.378=-0.168 .
 $$
-The covariance is negative: rain comes with fewer rentals. In @fig-cov-bubbles the two big red bubbles, $(2,0)$ with 0.42 and $(0,1)$ with 0.15, outweigh the blue ones. Note also that $\E[XY]=0.21$ is not $\E[X]\,\E[Y]=0.378$, as it would have to be for independent variables (@thm-product).
+The covariance is negative: rain comes with fewer rentals. In @fig-cov-bubbles the two big red bubbles, $(2,0)$ with 0.42 and $(0,1)$ with 0.15, outweigh the blue ones. Note also that $\E[XY]=0.21$ is not $\E[X]\,\E[Y]=0.378$, as it would have to be for independent variables (@thm-exp-product).
 :::
 
 The converse of @cor-indep-cov is false: covariance 0 does *not* mean independent. The covariance only picks up a straight-line tendency ("large with large" or "large with small"). Two variables can be tied together in a way that has no such tendency, and then the positive and negative products cancel. Exercise 2 has a table with three non-zero cells where $\Cov(X,Y)=0$ although $Y$ is completely determined by $X$.
