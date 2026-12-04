@@ -1,0 +1,648 @@
+---
+execute:
+  echo: true
+---
+
+# Seminar 8: the variance of sums, portfolios and the sample mean {.unnumbered #sec-S08}
+
+{{< include ../../_shared/_macros.qmd >}}
+{{< include ../../_shared/_setup.qmd >}}
+
+<!-- Problems 1–8 and 10* are new; the firms, people and numbers are made up for this course.
+     Problem 9 is adapted from the source (see the comment there). -->
+
+Material from Lecture 6 (@sec-L06), Sections 6.6–6.7: the variance of $aX+bY$, sums of $n$ independent variables, the sample mean $\bar X$ and sums of independent normal variables. Problem 1 is a drill on the variance rules. After that the sheet goes in pairs, first a problem with only the formulas and then the same idea in a business story: the variance of a sum in Problems 2–3, sums and means of $n$ variables in 4–5, independent normals in 6–7. Problems 8 and 9 bring back the binomial from Lecture 3 and a variable that is easier to handle when you split it into a sum. Problems 6 and 7 need the normal table (@sec-normal-table), which is not in this seminar's PDF.
+
+Two rules hold for the whole sheet. Variances add, standard deviations don't: find the variance first and take the square root at the very end. In $\Var(X-Y)$ the variances come with a *plus* and only the covariance changes its sign. By hand, round $z$ to two decimals and take $\Phi$ from the table with four. The firms and people are made up, and so are their numbers. In a story, start the way the lectures did: write "$X$ = …" in words before any formula. Problem 10\* is for the end of the class if there is time, or to take home.
+
+::: lecturer
+80 minutes. Planned: 1 (6 min), 2 (8), 3 (10), 4 (6), 5 (8), 6 (7), 7 (9), 8 (8), 9 (8). That is 70 minutes for the core, Problems 1–9. Problem 10\* (8 min) only if time allows, otherwise take home. If behind, cut Problem 4 first (say "SD of the mean: $8/\sqrt n$ = 4, 2, 0.8"), then Problem 8 (do only (c) orally).
+Before Problem 6: the normal table (Appendix B) on the screen or on paper for everybody.
+Board, left side strip for the whole session: "$\Var(aX+bY)=a^2\Var X+b^2\Var Y+2ab\Cov(X,Y)$; $\Var(X-Y)=\Var X+\Var Y-2\Cov$; independent: $\Cov=0$; variances add, SDs don't". From Problem 4 add "$n$ independent, each $\mu$, $\sigma^2$: sum has $n\mu$, $n\sigma^2$, $\sigma\sqrt n$; $\bar X$ has $\mu$, $\sigma^2/n$, $\sigma/\sqrt n$". From Problem 6 add "independent normals: the sum is normal, means add, variances add".
+The usual mistakes today: $\Var(2X)=2\Var(X)$ instead of $4\Var(X)$ and a minus sign for $\Var(X-Y)$ (Problem 1), adding SDs (Problems 5 and 7), forgetting the covariance term (Problem 2), and $\sigma/n$ instead of $\sigma/\sqrt n$ (Problem 4).
+:::
+
+## Problem 1 {.unnumbered}
+
+*Warm-up: the variance rules.*
+
+$X$ and $Y$ are random variables with
+$$
+\E[X]=2,\quad \E[Y]=5,\quad \Var(X)=9,\quad \Var(Y)=16,\quad \Cov(X,Y)=6 .
+$$
+
+(a) Find the expected value and the variance of $X+Y$.
+(b) Find the expected value and the variance of $X-Y$.
+(c) Find the expected value and the variance of $2X-3Y+5$.
+(d) Suppose instead that $X$ and $Y$ are independent, with the same means and variances as above. Find the three variances of (a)–(c) again.
+
+::: sol
+The expected values only need @thm-linearity, which holds with or without independence. The variances need @thm-var-sum,
+$$
+\Var(aX+bY)=a^2\Var(X)+b^2\Var(Y)+2ab\,\Cov(X,Y).
+$$
+
+(a) Here $a=1$, $b=1$:
+$$
+\begin{aligned}
+\E[X+Y]&=2+5=7,\\
+\Var(X+Y)&=1^2\cdot9+1^2\cdot16+2\cdot1\cdot1\cdot6\\
+&=9+16+12=37 .
+\end{aligned}
+$$
+
+(b) Here $a=1$, $b=-1$, so $b^2=+1$ and $2ab=-2$:
+$$
+\begin{aligned}
+\E[X-Y]&=2-5=-3,\\
+\Var(X-Y)&=1^2\cdot9+(-1)^2\cdot16+2\cdot1\cdot(-1)\cdot6\\
+&=9+16-12=13 .
+\end{aligned}
+$$
+The variance of $Y$ still comes with a plus. Only the covariance term changes sign.
+
+(c) The $+5$ shifts the variable and does not change its spread (@thm-linear). For $2X-3Y$ take $a=2$, $b=-3$:
+$$
+\begin{aligned}
+\E[2X-3Y+5]&=2\cdot2-3\cdot5+5=4-15+5=-6,\\
+\Var(2X-3Y+5)&=2^2\cdot9+(-3)^2\cdot16+2\cdot2\cdot(-3)\cdot6\\
+&=36+144-72=108 .
+\end{aligned}
+$$
+
+(d) Independent variables have $\Cov(X,Y)=0$ (@cor-indep-cov), so the last term drops out (@cor-var-indep):
+$$
+\begin{aligned}
+\Var(X+Y)&=9+16=25,\\
+\Var(X-Y)&=9+16=25,\\
+\Var(2X-3Y+5)&=4\cdot9+9\cdot16=36+144=180 .
+\end{aligned}
+$$
+With a positive covariance, $X$ and $Y$ tend to move together. Then $X+Y$ swings more than for independent variables (37 against 25), and $X-Y$ swings less (13 against 25): when both go up, the difference stays about the same.
+
+```{python}
+var_X, var_Y, cov_XY = 9, 16, 6
+
+def var_comb(a, b, cov):
+    # Var(aX + bY) by Theorem 6.5; adding a number does not change it
+    return a**2 * var_X + b**2 * var_Y + 2 * a * b * cov
+
+for name, a, b in [("X + Y", 1, 1), ("X - Y", 1, -1), ("2X - 3Y + 5", 2, -3)]:
+    v_cov, v_indep = var_comb(a, b, cov_XY), var_comb(a, b, 0)
+    print(f"Var({name}) = {v_cov},  if independent: {v_indep}")
+print(f"E[2X - 3Y + 5] = {2 * 2 - 3 * 5 + 5}")
+```
+:::
+
+## Problem 2 {.unnumbered}
+
+*The variance of a sum on a table, plain maths.*
+
+$X$ takes the values 0, 1 and $Y$ the values 1, 2, with joint PMF
+
+| | $x=0$ | $x=1$ |
+|:---|:-:|:-:|
+| $y=1$ | 0.4 | 0.1 |
+| $y=2$ | 0.2 | 0.3 |
+
+Let $S=X+Y$.
+
+(a) Find the PMF of $S$, then $\E[S]$ and $\Var(S)$ from this PMF.
+(b) Find $\Var(X)$, $\Var(Y)$ and $\Cov(X,Y)$ from the table, and then $\Var(S)$ by @thm-var-sum. Compare with (a).
+(c) What would you get for $\Var(S)$ if you forgot the covariance term? Is $X+Y$ more or less spread out than that, and why?
+
+::: sol
+(a) $S$ takes the values $0+1=1$, $1+1=2$, $0+2=2$ and $1+2=3$. Two cells give $S=2$, so their probabilities add:
+$$
+\begin{aligned}
+\Prob(S=1)&=p(0,1)=0.4,\\
+\Prob(S=2)&=p(1,1)+p(0,2)=0.1+0.2=0.3,\\
+\Prob(S=3)&=p(1,2)=0.3 .
+\end{aligned}
+$$
+They add up to 1. By @def-expectation and @thm-var-shortcut,
+$$
+\begin{aligned}
+\E[S]&=1\cdot0.4+2\cdot0.3+3\cdot0.3=0.4+0.6+0.9=1.9,\\
+\E[S^2]&=1\cdot0.4+4\cdot0.3+9\cdot0.3=0.4+1.2+2.7=4.3,\\
+\Var(S)&=4.3-1.9^2=4.3-3.61=0.69 .
+\end{aligned}
+$$
+
+(b) Column sums (@def-marginal): $p_X(0)=0.4+0.2=0.6$, $p_X(1)=0.1+0.3=0.4$. Row sums: $p_Y(1)=0.4+0.1=0.5$, $p_Y(2)=0.2+0.3=0.5$.
+
+$X$ is Bernoulli(0.4), so $\E[X]=0.4$ and $\Var(X)=0.4\cdot0.6=0.24$ (@def-bernoulli). For $Y$:
+$$
+\begin{aligned}
+\E[Y]&=1\cdot0.5+2\cdot0.5=1.5, & \E[Y^2]&=1\cdot0.5+4\cdot0.5=2.5,\\
+\Var(Y)&=2.5-1.5^2=0.25 .
+\end{aligned}
+$$
+For the covariance, $\E[XY]$ by @eq-joint-lotus. In the column $x=0$ every product $xy$ is 0, so only the column $x=1$ counts:
+$$
+\E[XY]=1\cdot1\cdot0.1+1\cdot2\cdot0.3=0.1+0.6=0.7,
+$$
+and by @thm-cov-shortcut $\Cov(X,Y)=0.7-0.4\cdot1.5=0.7-0.6=0.1$. Now @thm-var-sum with $a=b=1$:
+$$
+\Var(X+Y)=0.24+0.25+2\cdot0.1=0.49+0.2=0.69 ,
+$$
+the same as (a). (The means agree too: $\E[X]+\E[Y]=0.4+1.5=1.9$.)
+
+(c) Without the covariance term we would get $0.24+0.25=0.49$. The true value 0.69 is larger, because $\Cov(X,Y)=0.1>0$: the big value $x=1$ comes more often with the big value $y=2$ (0.3 against 0.1), so large values of $X$ and $Y$ tend to add up and the sum swings more. The rule "the variance of a sum is the sum of the variances" needs $\Cov=0$, for example independence (@cor-var-indep).
+
+```{python}
+import numpy as np
+
+x, y = np.array([0, 1]), np.array([1, 2])
+joint = np.array([[0.4, 0.1],     # y = 1
+                  [0.2, 0.3]])    # y = 2
+X, Y = np.meshgrid(x, y)
+E = lambda A: (A * joint).sum()   # expected value on the joint table
+S = X + Y
+print(f"Var(S) from the PMF of S: {E(S**2) - E(S)**2:.2f}")
+var_X, var_Y = E(X**2) - E(X)**2, E(Y**2) - E(Y)**2
+cov = E(X * Y) - E(X) * E(Y)
+print(f"Var X = {var_X:.2f}, Var Y = {var_Y:.2f}, Cov = {cov:.2f}")
+print(f"Var X + Var Y + 2 Cov = {var_X + var_Y + 2 * cov:.2f}")
+```
+:::
+
+## Problem 3 {.unnumbered}
+
+*The variance of a sum, a business case: a deposit and a gold fund.*
+
+Eldar, an engineer in Tyumen, keeps his savings in rubles. He is thinking of moving part of them from a bank deposit into a gold fund. He counts every return after inflation: a deposit that pays 13% in a year with 7% inflation counts as $+6\%$. After a month of reading finance channels, he has settled on three scenarios for next year:
+
+| scenario | probability | deposit $X$, % | gold fund $Y$, % |
+|:--|:-:|:-:|:-:|
+| calm year | 0.5 | 6 | 10 |
+| inflation jump | 0.3 | $-4$ | 20 |
+| ruble gets stronger | 0.2 | 6 | $-20$ |
+
+He puts a share $w$ of his money into the deposit and $1-w$ into gold, so his return is $R=wX+(1-w)Y$, in %.
+
+(a) Find $\E[X]$, $\E[Y]$, the two standard deviations, $\Cov(X,Y)$ and $\rho$.
+(b) Write $\Var(R)$ as a quadratic function of $w$, in the form $aw^2+bw+c$.
+(c) A parabola $aw^2+bw+c$ with $a>0$ is lowest at $w^*=-\frac{b}{2a}$ (school algebra). Find the share $w^*$ with the smallest variance, and the expected return and SD of $R$ for this share. Compare with all money in the deposit ($w=1$) and with half and half ($w=0.5$).
+
+::: sol
+*The variable:* $X$ = the deposit's return next year, $Y$ = the gold fund's return next year, both in % after inflation. The same scenario decides both, so $(X,Y)$ has a joint PMF with three non-zero cells: $p(6,10)=0.5$, $p(-4,20)=0.3$, $p(6,-20)=0.2$. $R=wX+(1-w)Y$ = the return of the whole savings.
+
+(a) By @def-expectation and @thm-var-shortcut:
+$$
+\begin{aligned}
+\E[X]&=0.5\cdot6+0.3\cdot(-4)+0.2\cdot6=3-1.2+1.2=3,\\
+\E[X^2]&=0.5\cdot36+0.3\cdot16+0.2\cdot36=18+4.8+7.2=30,\\
+\E[Y]&=0.5\cdot10+0.3\cdot20+0.2\cdot(-20)=5+6-4=7,\\
+\E[Y^2]&=0.5\cdot100+0.3\cdot400+0.2\cdot400=50+120+80=250 .
+\end{aligned}
+$$
+So $\Var(X)=30-3^2=21$, $\sigma_X=\sqrt{21}\approx4.58\%$, and $\Var(Y)=250-7^2=201$, $\sigma_Y=\sqrt{201}\approx14.18\%$. Gold pays more on average and swings three times as much.
+
+For the covariance, one term per scenario:
+$$
+\E[XY]=0.5\cdot6\cdot10+0.3\cdot(-4)\cdot20+0.2\cdot6\cdot(-20)=30-24-24=-18,
+$$
+so by @thm-cov-shortcut $\Cov(X,Y)=-18-3\cdot7=-39$, and by @def-correlation
+$$
+\rho=\frac{-39}{4.58\cdot14.18}\approx\frac{-39}{64.97}\approx-0.60 .
+$$
+Gold does well exactly when inflation hurts the deposit.
+
+(b) @thm-var-sum with $a=w$ and $b=1-w$:
+$$
+\Var(R)=w^2\cdot21+(1-w)^2\cdot201+2w(1-w)\cdot(-39).
+$$
+Open the brackets, $(1-w)^2=1-2w+w^2$ and $2w(1-w)=2w-2w^2$:
+$$
+\begin{aligned}
+\Var(R)&=21w^2+201-402w+201w^2-78w+78w^2\\
+&=(21+201+78)\,w^2-(402+78)\,w+201\\
+&=300w^2-480w+201 .
+\end{aligned}
+$$
+Check at $w=1$: $300-480+201=21=\Var(X)$. At $w=0$: $201=\Var(Y)$.
+
+(c) Here $a=300$, $b=-480$, so
+$$
+w^*=-\frac{-480}{2\cdot300}=\frac{480}{600}=0.8 .
+$$
+80% in the deposit, 20% in gold. Then
+$$
+\Var(R)=300\cdot0.64-480\cdot0.8+201=192-384+201=9,
+$$
+so $\operatorname{SD}(R)=\sqrt9=3\%$,
+and by @thm-linearity $\E[R]=0.8\cdot3+0.2\cdot7=2.4+1.4=3.8\%$.
+
+| share in the deposit | $\E[R]$, % | $\operatorname{SD}(R)$, % |
+|:--|:-:|:-:|
+| $w=1$, deposit only | 3 | 4.58 |
+| $w=0.8$, smallest variance | 3.8 | 3 |
+| $w=0.5$, half and half | 5 | 6 |
+
+For $w=0.5$: $\Var(R)=300\cdot0.25-480\cdot0.5+201=75-240+201=36$, SD 6%, and $\E[R]=0.5\cdot3+0.5\cdot7=5\%$.
+
+The surprise is the first two rows: adding 20% of a risky fund to the "safe" deposit makes the savings *less* risky and pays more. Scenario by scenario, the 80/20 mix gives $0.8\cdot6+0.2\cdot10=6.8\%$ in a calm year, $0.8\cdot(-4)+0.2\cdot20=0.8\%$ after an inflation jump and $0.8\cdot6+0.2\cdot(-20)=0.8\%$ if the ruble gets stronger: never below zero, while the deposit alone loses 4% in one scenario. Half and half pays 5% on average, at the price of twice the SD. Which row Eldar picks is a question about him, not about probability.
+
+```{python}
+import numpy as np
+
+prob = np.array([0.5, 0.3, 0.2])     # calm, inflation jump, stronger ruble
+deposit = np.array([6, -4, 6])
+gold = np.array([10, 20, -20])
+E_d, E_g = prob @ deposit, prob @ gold
+var_d, var_g = prob @ deposit**2 - E_d**2, prob @ gold**2 - E_g**2
+cov = prob @ (deposit * gold) - E_d * E_g
+rho = cov / np.sqrt(var_d * var_g)
+print(f"Var: {var_d:.0f} and {var_g:.0f}, Cov = {cov:.0f}, rho = {rho:.2f}")
+w = np.linspace(0, 1, 101)
+var_R = w**2 * var_d + (1 - w)**2 * var_g + 2 * w * (1 - w) * cov
+w_best = w[np.argmin(var_R)]          # the share with the smallest variance
+print(f"w* = {w_best:.2f}: SD = {np.sqrt(var_R.min()):.2f}%, "
+      f"mean = {w_best * E_d + (1 - w_best) * E_g:.2f}%")
+```
+:::
+
+## Problem 4 {.unnumbered}
+
+*Sums and means of $n$ independent variables, plain maths.*
+
+$X_1,\dots,X_n$ are independent, each with mean $\mu=50$ and standard deviation $\sigma=8$. Let $S=X_1+\dots+X_n$ and $\bar X=S/n$.
+
+(a) Find $\E[S]$, $\operatorname{SD}(S)$, $\E[\bar X]$ and $\operatorname{SD}(\bar X)$ for $n=4$, $n=16$ and $n=100$.
+(b) What happens to $\operatorname{SD}(\bar X)$ when $n$ is multiplied by 4? By 100?
+(c) How large must $n$ be for $\operatorname{SD}(\bar X)$ to be at most 1?
+
+::: sol
+(a) By @thm-sum-iid, $\E[S]=n\mu$ and $\operatorname{SD}(S)=\sigma\sqrt n$. By @cor-sample-mean, $\E[\bar X]=\mu$ and $\operatorname{SD}(\bar X)=\sigma/\sqrt n$. With $\mu=50$ and $\sigma=8$:
+
+| $n$ | $\sqrt n$ | $\E[S]=50n$ | $\operatorname{SD}(S)=8\sqrt n$ | $\E[\bar X]$ | $\operatorname{SD}(\bar X)=8/\sqrt n$ |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+| 4 | 2 | 200 | 16 | 50 | 4 |
+| 16 | 4 | 800 | 32 | 50 | 2 |
+| 100 | 10 | 5000 | 80 | 50 | 0.8 |
+
+The SD of the sum grows with $n$, but more slowly than the mean of the sum: 100 items have a mean 25 times that of 4 items and an SD only 5 times as large.
+
+(b) $\sqrt{4n}=2\sqrt n$, so four times as many items give half the SD of the mean: 4 → 2 for $n=4\to16$. A hundred times as many give a tenth: $\sqrt{100}=10$. The SD of the mean falls like $1/\sqrt n$, not like $1/n$. The common slip is $\sigma/n$, which would give $8/100=0.08$ for $n=100$.
+
+(c) $8/\sqrt n\le1$ means $\sqrt n\ge8$, that is $n\ge64$. With 64 items, $\operatorname{SD}(\bar X)=8/8=1$.
+
+```{python}
+import numpy as np
+
+mu, sigma = 50, 8
+for n in (4, 16, 64, 100):
+    sd_sum, sd_mean = sigma * np.sqrt(n), sigma / np.sqrt(n)
+    print(f"n = {n:3d}: E[S] = {n * mu:4d}, SD(S) = {sd_sum:4.1f}, "
+          f"SD(mean) = {sd_mean:.2f}")
+```
+:::
+
+## Problem 5 {.unnumbered}
+
+*Sums and means of $n$ variables, a business case.*
+
+Aruzhan manages the night shift at the call centre of a taxi service in Kemerovo. The number of calls in one hour of the night shift has the Poisson distribution with mean 12, and the numbers of calls in different hours are independent. A shift is 8 hours long. (The night calls are mostly people leaving restaurants and the occasional driver asking the way.)
+
+(a) Find the expected value and the SD of the number of calls in one hour.
+(b) Find the expected value and the SD of the total number of calls in a shift.
+(c) Aruzhan reports the average number of calls per hour over the shift. Find its expected value and its SD.
+
+::: sol
+*The variable:* $X_i$ = the number of calls in hour $i$ of the shift, $i=1,\dots,8$; the $X_i$ are independent and each $X_i\sim\operatorname{Pois}(12)$ (@def-poisson). $S=X_1+\dots+X_8$ = the calls in a shift, $\bar X=S/8$ = the average per hour.
+
+(a) By @thm-poisson-moments, a Poisson variable has mean and variance both equal to $\lambda=12$. So $\E[X_i]=12$, $\Var(X_i)=12$ and $\operatorname{SD}(X_i)=\sqrt{12}\approx3.46$ calls.
+
+(b) By @thm-sum-iid with $n=8$, $\mu=12$, $\sigma^2=12$:
+$$
+\begin{aligned}
+\E[S]&=8\cdot12=96, & \Var(S)&=8\cdot12=96,\\
+\operatorname{SD}(S)&=\sqrt{96}\approx9.80\text{ calls}.
+\end{aligned}
+$$
+Adding the SDs would give $8\cdot3.46\approx27.7$ calls, almost three times too much. Variances add; SDs don't.
+
+(c) By @cor-sample-mean,
+$$
+\begin{aligned}
+\E[\bar X]&=12, & \Var(\bar X)&=\frac{12}{8}=1.5,\\
+\operatorname{SD}(\bar X)&=\sqrt{1.5}\approx1.22\text{ calls per hour}.
+\end{aligned}
+$$
+One hour varies by about 3.5 calls around 12, the average over a shift by only about 1.2. (For probabilities such as $\Prob(S>110)$ we would need the distribution of $S$, not only its mean and SD. Lecture 7 gives a way.)
+
+```{python}
+import numpy as np
+
+rng = np.random.default_rng(2026)
+# 100,000 simulated shifts, one row per shift, one column per hour
+calls = rng.poisson(lam=12, size=(100_000, 8))
+one_hour = calls[:, 0]
+total = calls.sum(axis=1)
+average = calls.mean(axis=1)
+print(f"one hour: mean {one_hour.mean():.2f}, SD {one_hour.std():.2f}")
+print(f"shift total: mean {total.mean():.1f}, SD {total.std():.2f}")
+print(f"hourly average: mean {average.mean():.2f}, SD {average.std():.3f}")
+print("theory: 12 and 3.46; 96 and 9.80; 12 and 1.225")
+```
+:::
+
+## Problem 6 {.unnumbered}
+
+*Independent normal variables, plain maths.*
+
+$X\sim\operatorname{N}(10,\,3^2)$ and $Y\sim\operatorname{N}(6,\,4^2)$ are independent. Use the normal table (@sec-normal-table).
+
+(a) Find the distribution of $X+Y$.
+(b) Find the distribution of $X-Y$.
+(c) Find $\Prob(X>Y)$.
+(d) Find $\Prob(X+Y>20)$.
+
+::: sol
+(a) By @thm-normal-sum the sum is normal, the means add and the variances add:
+$$
+X+Y\sim\operatorname{N}(10+6,\ 9+16)=\operatorname{N}(16,\,25)=\operatorname{N}(16,\,5^2).
+$$
+The SD is $\sqrt{25}=5$, not $3+4=7$.
+
+(b) Write $X-Y=X+(-Y)$. By @thm-normal-linear with $a=-1$, $-Y\sim\operatorname{N}(-6,\,(-1)^2\cdot16)=\operatorname{N}(-6,\,16)$, and $-Y$ is still independent of $X$. By @thm-normal-sum,
+$$
+X-Y\sim\operatorname{N}(10-6,\ 9+16)=\operatorname{N}(4,\,5^2).
+$$
+The mean is a difference; the variance is a *sum*, the same 25 as in (a).
+
+(c) $\{X>Y\}$ is the event $\{X-Y>0\}$, about the single variable $X-Y\sim\operatorname{N}(4,\,5^2)$ from (b). Standardize (@eq-standardize) and use the symmetry of $\Phi$ (@eq-phi-symmetry):
+$$
+\begin{aligned}
+\Prob(X-Y>0)&=1-\Phi\Big(\frac{0-4}{5}\Big)=1-\Phi(-0.8)\\
+&=\Phi(0.8)=0.7881 .
+\end{aligned}
+$$
+
+(d) With (a):
+$$
+\begin{aligned}
+\Prob(X+Y>20)&=1-\Phi\Big(\frac{20-16}{5}\Big)=1-\Phi(0.8)\\
+&=1-0.7881=0.2119 .
+\end{aligned}
+$$
+
+```{python}
+import numpy as np
+from scipy import stats
+
+sum_XY = stats.norm(loc=10 + 6, scale=np.sqrt(9 + 16))    # scale = SD
+diff_XY = stats.norm(loc=10 - 6, scale=np.sqrt(9 + 16))
+print(f"P(X > Y) = P(X - Y > 0) = {diff_XY.sf(0):.4f}")
+print(f"P(X + Y > 20) = {sum_XY.sf(20):.4f}")
+rng = np.random.default_rng(2026)
+x, y = rng.normal(10, 3, 1_000_000), rng.normal(6, 4, 1_000_000)
+print(f"simulation: P(X > Y) = {(x > y).mean():.4f}")
+print(f"simulation: SD(X - Y) = {(x - y).std():.3f}")
+```
+:::
+
+## Problem 7 {.unnumbered}
+
+*Independent normal variables, a business case.*
+
+Yulia runs a bakery in Izhevsk. Its daily revenue $R$ is normal with mean 48,000 rubles and SD 6,000 rubles, and its daily costs $C$ are normal with mean 40,000 rubles and SD 3,000 rubles. Most of the costs are rent, wages and flour bought a month ahead, so take $R$ and $C$ as independent. Different days are independent too.
+
+(a) Find the distribution of the daily profit $G=R-C$ ($G$ for "gain").
+(b) Find the probability that a day ends with a loss.
+(c) Find the distribution of the profit of a week of 7 days, and the probability that the week as a whole ends with a loss.
+
+::: sol
+*The variable:* $R$ = the revenue of one day and $C$ = the costs of the same day, in rubles; $R\sim\operatorname{N}(48\,000,\,6\,000^2)$, $C\sim\operatorname{N}(40\,000,\,3\,000^2)$, independent. $G=R-C$ = the profit of the day.
+
+(a) As in Problem 6(b), $-C\sim\operatorname{N}(-40\,000,\,3\,000^2)$ by @thm-normal-linear, and @thm-normal-sum gives
+$$
+\begin{aligned}
+\E[G]&=48\,000-40\,000=8\,000,\\
+\Var(G)&=6\,000^2+3\,000^2=36\,000\,000+9\,000\,000=45\,000\,000 .
+\end{aligned}
+$$
+So $G\sim\operatorname{N}(8\,000,\ 45\cdot10^6)$, and the SD of the daily profit is $\sqrt{45\,000\,000}\approx6\,708$ rubles. The variances add although the costs are *subtracted*. Subtracting the SDs, $6\,000-3\,000$, would be wrong twice.
+
+(b) A loss is $G<0$:
+$$
+\begin{aligned}
+\Prob(G<0)&=\Phi\Big(\frac{0-8\,000}{6\,708}\Big)=\Phi(-1.19)\\
+&=1-\Phi(1.19)=1-0.8830=0.1170 .
+\end{aligned}
+$$
+(The computer, with $z=-1.1926$ unrounded, gives 0.1165.) About one day in nine ends with a loss.
+
+(c) Let $G_1,\dots,G_7$ be the profits of the seven days, independent, each $\operatorname{N}(8\,000,\,45\cdot10^6)$. Their sum $W=G_1+\dots+G_7$ is normal by @thm-normal-sum, and by @thm-sum-iid
+$$
+\begin{aligned}
+\E[W]&=7\cdot8\,000=56\,000,\\
+\Var(W)&=7\cdot45\cdot10^6=315\cdot10^6,\\
+\operatorname{SD}(W)&=\sqrt{315\,000\,000}\approx17\,748 .
+\end{aligned}
+$$
+So $W\sim\operatorname{N}(56\,000,\ 315\cdot10^6)$ and
+$$
+\begin{aligned}
+\Prob(W<0)&=\Phi\Big(\frac{0-56\,000}{17\,748}\Big)=\Phi(-3.16)\\
+&=1-\Phi(3.16)=1-0.9992=0.0008 .
+\end{aligned}
+$$
+A loss day comes about once in nine days, a loss week about once in 1,250 weeks. The expected profit grows 7 times and the SD only $\sqrt7\approx2.65$ times, so over a week the good days cover the bad ones.
+
+```{python}
+import numpy as np
+from scipy import stats
+
+mean_G, sd_G = 48_000 - 40_000, np.sqrt(6_000**2 + 3_000**2)
+day = stats.norm(loc=mean_G, scale=sd_G)
+week = stats.norm(loc=7 * mean_G, scale=np.sqrt(7) * sd_G)
+print(f"day:  SD = {day.std():,.0f} rubles, P(loss) = {day.cdf(0):.4f}")
+print(f"week: SD = {week.std():,.0f} rubles, P(loss) = {week.cdf(0):.4f}")
+```
+:::
+
+## Problem 8 {.unnumbered}
+
+*Review of Lecture 3: two binomial variables.*
+
+Radik and Nuriya lead the two sales teams of an online English school. Tomorrow Radik's team calls 20 new leads from an advertisement; each lead buys a course with probability 0.3. Nuriya's team calls 10 former students; each buys a new course with probability 0.5. All 30 calls end independently of each other.
+
+(a) Say in words what $X$ and $Y$ count, and name their distributions.
+(b) Find the expected value and the variance of the total number of sales, $X+Y$.
+(c) Find the expected value and the variance of $X-Y$, the number by which Radik's team beats Nuriya's.
+(d) $X+Y$ counts successes in 30 independent calls. Is $X+Y$ binomial?
+
+::: sol
+(a) *The variable:* $X$ = the number of sales of Radik's team tomorrow, $Y$ = the number of sales of Nuriya's team. Each call is a trial that ends in a sale or not, with the same probability within a team, and the calls are independent, so (@def-binomial)
+$$
+X\sim\operatorname{Bin}(20,\,0.3),\qquad Y\sim\operatorname{Bin}(10,\,0.5),
+$$
+and $X$ and $Y$ are independent, because they are made of different, independent calls.
+
+By @thm-binomial-moments:
+$$
+\begin{aligned}
+\E[X]&=20\cdot0.3=6, & \Var(X)&=20\cdot0.3\cdot0.7=4.2,\\
+\E[Y]&=10\cdot0.5=5, & \Var(Y)&=10\cdot0.5\cdot0.5=2.5 .
+\end{aligned}
+$$
+
+(b) By @thm-linearity and @cor-var-indep:
+$$
+\E[X+Y]=6+5=11,\qquad \Var(X+Y)=4.2+2.5=6.7,
+$$
+and $\operatorname{SD}(X+Y)=\sqrt{6.7}\approx2.59$ sales.
+
+(c) $\E[X-Y]=6-5=1$ and, with the plus sign of @cor-var-indep, $\Var(X-Y)=4.2+2.5=6.7$, the same as for the sum.
+
+(d) No. @def-binomial needs the *same* success probability in every trial, and here 20 trials have 0.3 and 10 have 0.5. A number check: if $X+Y$ were $\operatorname{Bin}(30,p)$, its mean $30p=11$ would force $p=11/30$, and then its variance would be
+$$
+30\cdot\frac{11}{30}\cdot\frac{19}{30}=\frac{209}{30}\approx6.97,
+$$
+not 6.7. So $X+Y$ is a sum of 30 independent Bernoulli variables, which is all we needed for (b), but not a binomial variable. (And $X-Y$ can be negative, so it is not binomial either.)
+
+```{python}
+import numpy as np
+
+rng = np.random.default_rng(2026)
+sales_radik = rng.binomial(20, 0.3, size=1_000_000)
+sales_nuriya = rng.binomial(10, 0.5, size=1_000_000)
+total, diff = sales_radik + sales_nuriya, sales_radik - sales_nuriya
+print(f"X + Y: mean {total.mean():.2f}, variance {total.var():.2f}")
+print(f"X - Y: mean {diff.mean():.2f}, variance {diff.var():.2f}")
+print("theory: 11 and 6.7; 1 and 6.7")
+print(f"Bin(30, 11/30) would have variance {30 * 11/30 * 19/30:.2f}")
+```
+:::
+
+## Problem 9 {.unnumbered}
+
+<!-- adapted from sources/Модули_1_2_новые.md, task 6.1 (lines 4566–4574) -->
+
+*Review: a variable split into a sum.*
+
+Sabina is the revenue manager of a hotel in Ufa that occupies two blocks of a 31-floor tower: floors 2–11 and floors 22–31. Floors 12–21 are offices, and the ground floor is a lobby with a coffee bar that belongs to nobody in particular. The booking system puts each new guest on one of the 20 hotel floors, each with probability $\frac1{20}$. Let $X$ be the floor of the next guest.
+
+(a) Find $\E[X]$.
+(b) Write $X=2+U+20J$, where $U$ is the place of the floor within its block (0 for floors 2 and 22, …, 9 for floors 11 and 31), and $J=1$ if the guest is in the upper block, $J=0$ if not. Find the PMFs of $U$ and $J$, and explain why $U$ and $J$ are independent.
+(c) Find $\Var(U)$ and $\Var(J)$, and then $\Var(X)$ and $\operatorname{SD}(X)$.
+
+::: sol
+*The variable:* $X$ = the floor of the next guest, equally likely to be any of 2, 3, …, 11, 22, 23, …, 31.
+
+(a) The two blocks are equally likely. The lower block has mean floor $(2+11)/2=6.5$ and the upper one $(22+31)/2=26.5$, so $\E[X]=(6.5+26.5)/2=16.5$. With (b), the same by @thm-linearity: $\E[X]=2+\E[U]+20\,\E[J]=2+4.5+20\cdot0.5=16.5$. No guest ever lives on floor 16.5, or anywhere near it: the mean is between the blocks.
+
+(b) Check the formula on two floors: floor 5 is $U=3$, $J=0$, and $2+3+0=5$; floor 25 is $U=3$, $J=1$, and $2+3+20=25$. Each of the 20 floors is exactly one pair $(U,J)$, with $U$ one of $0,\dots,9$ and $J$ one of $0,1$, and every pair is a floor. So each pair has probability $\frac1{20}$:
+$$
+\Prob(U=u,\ J=j)=\frac1{20}=\frac1{10}\cdot\frac12 .
+$$
+Adding over $j$, $\Prob(U=u)=\frac1{20}+\frac1{20}=\frac1{10}$ for each $u=0,\dots,9$; adding over $u$, $\Prob(J=1)=\Prob(J=0)=\frac{10}{20}=\frac12$. So every cell of the joint table equals the product of its margins, and $U$ and $J$ are independent (@def-independent-rv). In words: knowing the block tells nothing about the place within the block.
+
+(c) $J$ is Bernoulli$(\frac12)$, so $\Var(J)=\frac12\cdot\frac12=0.25$ (@def-bernoulli). For $U$, by @thm-var-shortcut:
+$$
+\begin{aligned}
+\E[U]&=\frac{0+1+2+\dots+9}{10}=\frac{45}{10}=4.5,\\
+\E[U^2]&=\frac{0+1+4+9+16+25+36+49+64+81}{10}\\
+&=\frac{285}{10}=28.5,\\
+\Var(U)&=28.5-4.5^2=28.5-20.25=8.25 .
+\end{aligned}
+$$
+The 2 in $X=2+U+20J$ only shifts $X$ (@thm-linear). For $U+20J$ use @thm-var-sum with $a=1$, $b=20$ and $\Cov(U,J)=0$:
+$$
+\begin{aligned}
+\Var(X)&=\Var(U)+20^2\,\Var(J)=8.25+400\cdot0.25\\
+&=8.25+100=108.25,
+\end{aligned}
+$$
+and $\operatorname{SD}(X)=\sqrt{108.25}\approx10.40$ floors. Almost all of the variance, 100 of 108.25, comes from the choice of the block. The direct route, $\E[X^2]$ over 20 floors, works too, but needs twenty squares: the Python check does it.
+
+```{python}
+import numpy as np
+
+# floors 2..11 and 22..31, each with probability 1/20
+floors = np.r_[2:12, 22:32]
+mean_X = floors.mean()
+var_X = (floors**2).mean() - mean_X**2
+print(f"E[X] = {mean_X}, E[X^2] = {(floors**2).mean()}")
+print(f"Var(X) = {var_X}, SD = {np.sqrt(var_X):.2f}")
+u = np.arange(10)                     # U = 0, ..., 9, each 1/10
+var_U = (u**2).mean() - u.mean()**2
+print(f"Var(U) + 400 Var(J) = {var_U} + 400 * 0.25 = {var_U + 400 * 0.25}")
+```
+:::
+
+## Problem 10\* {.unnumbered}
+
+*If time allows: how far does diversification go?*
+
+An investor splits money equally between $n$ stocks. The yearly return of stock $i$ is $X_i$, in %, and each $X_i$ has variance $\sigma^2$. The portfolio's return is the average $R=(X_1+\dots+X_n)/n$.
+
+(a) If the $X_i$ are independent, show that $\Var(R)=\sigma^2/n$.
+(b) Now suppose instead that every pair $X_i$, $X_j$ (with $i\ne j$) has the same correlation $\rho$. Show that
+$$
+\Var(R)=\frac{\sigma^2}{n}+\Big(1-\frac1n\Big)\rho\,\sigma^2 .
+$$
+Start from $n=3$: write out $\Var(X_1+X_2+X_3)$ with the same idea as the proof of @thm-var-sum.
+(c) Take $\sigma=20\%$ and $\rho=0.3$ (hypothetical numbers). Find $\operatorname{SD}(R)$ for $n=1$, 10 and 100, in case (a) and in case (b). What does $\Var(R)$ approach as $n$ grows?
+
+::: sol
+(a) As in the proof of @thm-sum-iid (add one variable at a time with @cor-var-indep), $\Var(X_1+\dots+X_n)=\sigma^2+\dots+\sigma^2=n\sigma^2$. That step uses only the variances, so the stocks may have different means. $R$ is the sum times $\frac1n$, and by @thm-linear the variance gets multiplied by $\frac1{n^2}$:
+$$
+\Var(R)=\frac{n\sigma^2}{n^2}=\frac{\sigma^2}n ,
+$$
+as for the sample mean in @cor-sample-mean.
+
+(b) *The variance of a sum of $n$ variables.* The proof of @thm-var-sum squared the sum of two deviations from the mean. With three variables, write $\mu_i=\E[X_i]$ and $D_i=X_i-\mu_i$ for the deviations. The sum $X_1+X_2+X_3$ has mean $\mu_1+\mu_2+\mu_3$ (@thm-linearity), so its deviation from the mean is $D_1+D_2+D_3$, and its variance is the expected value of $(D_1+D_2+D_3)^2$ (@def-variance). The square of a sum of three terms is
+$$
+(D_1+D_2+D_3)^2=D_1^2+D_2^2+D_3^2+2D_1D_2+2D_1D_3+2D_2D_3 .
+$$
+Take expected values term by term (@thm-linearity again): $\E[D_i^2]=\Var(X_i)$ and $\E[D_iD_j]=\Cov(X_i,X_j)$ (@def-covariance), so
+$$
+\begin{aligned}
+\Var(X_1+X_2+X_3)&=\Var(X_1)+\Var(X_2)+\Var(X_3)\\
+&\quad+2\Cov(X_1,X_2)+2\Cov(X_1,X_3)\\
+&\quad+2\Cov(X_2,X_3).
+\end{aligned}
+$$
+In general: *the variance of a sum of $n$ variables is the sum of the $n$ variances plus 2 times the sum of the covariances of all pairs.* There are $\binom n2=\frac{n(n-1)}2$ pairs (for $n=3$: three).
+
+Here every variance is $\sigma^2$, and every covariance is $\Cov(X_i,X_j)=\rho\,\sigma\cdot\sigma=\rho\sigma^2$ (@def-correlation). So
+$$
+\begin{aligned}
+\Var(X_1+\dots+X_n)&=n\sigma^2+2\cdot\frac{n(n-1)}2\cdot\rho\sigma^2\\
+&=n\sigma^2+n(n-1)\rho\sigma^2 .
+\end{aligned}
+$$
+$R$ is this sum times $\frac1n$, so its variance is the sum's variance times $\frac1{n^2}$ (@thm-linear):
+$$
+\begin{aligned}
+\Var(R)&=\frac{n\sigma^2}{n^2}+\frac{n(n-1)}{n^2}\rho\sigma^2\\
+&=\frac{\sigma^2}n+\frac{n-1}n\rho\sigma^2=\frac{\sigma^2}n+\Big(1-\frac1n\Big)\rho\sigma^2 .
+\end{aligned}
+$$
+For $\rho=0$ this is (a) again.
+
+(c) $\sigma^2=400$ and $\rho\sigma^2=0.3\cdot400=120$.
+
+| $n$ | independent: $400/n$ | SD | $\rho=0.3$: $400/n+(1-1/n)\cdot120$ | SD |
+|:-:|:-:|:-:|:-:|:-:|
+| 1 | 400 | 20% | $400+0=400$ | 20% |
+| 10 | 40 | 6.32% | $40+0.9\cdot120=148$ | 12.17% |
+| 100 | 4 | 2% | $4+0.99\cdot120=122.8$ | 11.08% |
+
+With independent stocks the SD goes to 0 as $n$ grows. With $\rho=0.3$, the first term $400/n$ goes to 0, $1-\frac1n$ goes to 1, and $\Var(R)$ approaches $\rho\sigma^2=120$, an SD of $\sqrt{120}\approx10.95\%$. Going from 10 stocks to 100 brings the SD down only from 12.17% to 11.08%. The part of the risk that all stocks share (the whole market falling) cannot be diversified away, however many stocks the investor buys.
+
+```{python}
+import numpy as np
+
+sigma, rho = 20, 0.3
+for n in (1, 10, 100, 10_000):
+    var_indep = sigma**2 / n
+    var_corr = sigma**2 / n + (1 - 1 / n) * rho * sigma**2
+    print(f"n = {n:6d}: SD independent = {np.sqrt(var_indep):5.2f}%, "
+          f"SD with rho = 0.3: {np.sqrt(var_corr):5.2f}%")
+print(f"limit: sqrt(rho * sigma^2) = {np.sqrt(rho * sigma**2):.2f}%")
+```
+:::
