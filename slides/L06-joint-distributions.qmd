@@ -1,0 +1,1999 @@
+---
+title: "Two random variables at once"
+subtitle: "Lecture 6 · Probability Theory and Mathematical Statistics"
+date: "2026-12-09"
+---
+
+{{< include ../_shared/_macros.qmd >}}
+{{< include ../_shared/_setup.qmd >}}
+
+<!--
+PLAN  NN (slide number = PDF page - 1) | title | pattern | chapter item | visual
+01 | Veronika's Saturday morning | hook | intro | diagram: one morning gives two numbers X and Y
+02 | Joint PMF | item | Def 6.1, cells >= 0 add to 1 | empty 2x3 grid with p(x,y) in the cells
+03 | How to read p(x,y) | notation | callout 1 | grid, cell p(2,1) = 0.06 picked out
+04 | Marginal PMFs | item | Def 6.2 + why it works | symbolic grid with margins p_X, p_Y
+05 | How to read p_X(x) and sum_y | notation | callout 2 | grid, column x = 2 and 0.48
+06 | Building Veronika's table | worked | Ex 6.1 (cells) | tree: rain/dry, then 0/1/2 bikes, six products
+07 | Veronika's table with its margins | worked | Ex 6.1 (margins), Fig 6.1 | Fig 6.1
+08 | Conditional PMF | item | Def 6.3 + convention | row divided by its total, symbolic
+09 | How to read p(x|y) and E[X|Y=1] | notation | callout 3 | grid, rain row picked out
+10 | Independent random variables | item | Def 6.4 | grid, a cell and its two margins
+11 | Rentals on a rainy morning | worked | Ex 6.2 (a) | bars of the two conditional PMFs, means 0.7 and 1.5
+12 | Are rain and rentals independent? | worked | Ex 6.2 (b) | grid, cell (0,1) against 0.22 * 0.30
+13 | Your turn: Rinat's returns | your turn | Exercise 1 (without Cov) | 2x2 table
+14 | Expected value of g(X, Y) | item | Eq 6.1 | grid with g(x,y) x p(x,y) in each cell
+15 | How to read the double sum | notation | callout 4, E[XY] = 0.21 | grid with xy p(x,y)
+16 | Expected value of a sum | item | Thm 6.1 | Veronika grid, margins only
+17 | Why the sum rule holds | worked (proof) | Thm 6.1 proof | grid, columns collapse into p_X
+18 | Two promises kept | explain | after Thm 6.1 (np, nM/N) | indicator boxes X_1..X_5 adding up
+19 | Expected value of a product | compare | Thm 6.2 | table: which rule needs independence
+20 | Veronika's expected revenue | worked | Ex 6.3 | p_X bars with mean 1.26
+21 | Covariance | item | Def 6.5 | four quadrants and the sign of the product
+22 | How to read Cov, mu_X, sigma_X | notation | callout 5 | symbol / say / Veronika table
+23 | The sign of the covariance | picture | quadrant paragraph, Fig 6.2 | Fig 6.2
+24 | Shortcut formula | item | Thm 6.3 + proof, Cor 6.1 | table: Lecture 3 shortcut against today's
+25 | Rain and rentals: the covariance | worked | Ex 6.4 | Fig 6.2, 0.42 and 0.15 named
+26 | Pitfall: zero covariance, still dependent | pitfall | remark after Ex 6.4 | points on a U, no straight line
+27 | Your turn: zero covariance | your turn | Exercise 2 | table
+28 | Break | break | cue after Sec 6.4 |
+29 | Correlation | item | Sec 6.5 intro, Def 6.6 | bubbles with a bikes and a rubles axis
+30 | How to read rho | notation | callout 6 | number line, -0.6
+31 | Correlation lies between -1 and 1 | item | Thm 6.4 (proof: book) | four point clouds
+32 | Rain and rentals: two SDs | worked | Ex 6.5 (variances) | p_X bars, mean +- sigma_X
+33 | Rain and rentals: the correlation | worked | Ex 6.5 (rho), "no units" | scale -1..1 with -0.46
+34 | Variance of aX + bY | item | Thm 6.5 | table of the cases X+Y, X-Y
+35 | Where 2ab Cov comes from | worked (proof) | Thm 6.5 proof | square (A+B)^2 cut in four
+36 | Independent: variances add | item | Cor 6.2, trap 2 in symbols | right triangle with sides sigma_X, sigma_Y
+37 | Pitfall: Var(X - Y) has a plus | pitfall | trap 1 | wrong/right boxes
+38 | Your turn: a variance drill | your turn | Exercise 3 | none
+39 | Ulyana's two funds | hook | Ex 6.6 statement | scenario table + bars
+40 | Each fund on its own | worked | Ex 6.6 (means, SDs) | Given table
+41 | The funds move against each other | worked | Ex 6.6 (Cov, rho) | scatter of the three scenarios
+42 | Half and half | worked | Ex 6.6 (w = 0.5) | waterfall 22.5 + 3.4 - 16.5 = 9.4
+43 | Check by scenarios | worked | Ex 6.6 (check, rubles) | bars: stocks, bonds, half and half
+44 | The covariance term does all the work | picture | after Ex 6.6, Fig 6.3 | Fig 6.3 + SD table
+45 | A box of 25 bags | explain | Sec 6.7 intro, independence of n | 5x5 box of bags X_1..X_25
+46 | How to read X_1..X_n and X-bar | notation | callout 7 (part 1) | three bags and their average
+47 | Sum of n independent variables | item | Thm 6.6 + proof | staircase of variances
+48 | The binomial as a sum | explain | after Thm 6.6 (Marat) | Bin(3, 0.4) bars, mean 1.2
+49 | Sample mean | item | Def 6.7, Cor 6.3, callout 7 (sigma/sqrt n) | 4/sqrt(n) curve, 0.8 at n = 25
+50 | Sum of independent normals | item | Thm 6.7 (idea, proof: book) | two bells and the bell of the sum
+51 | The weight of a box | worked | Ex 6.7 (a) | bell of S, tail below 6370
+52 | The average bag in a box | worked | Ex 6.7 (b), Fig 6.4 | Fig 6.4
+53 | Pitfall: variances add, SDs don't | pitfall | mistake after Ex 6.7 | two bells, SD 100 and SD 20
+54 | Averages settle down | explain | last paragraph (L07 promise) | X-bar densities for n = 1, 4, 25
+55 | Your turn: Mansur's honey | your turn | Exercise 5 | none
+
+Sections: 6.1-6.4 are slides 1-27, break at 28 (the chapter's cue, end of Sec 6.4), 6.5-6.7 are 29-55.
+Visuals: 51 of 55 slides have a figure, a table or a diagram (text-only: the break 28, the Wrong/Right
+boxes 37, the Your-turn slides 38 and 55).
+
+CUT: the proofs of Thm 6.2, Thm 6.4 and Thm 6.7 (proof-folds) become one line of idea and "see the
+book". Exercise 1 on its slide stops before the covariance (0.05 is in the notes). Exercise 4
+(Ulyana with w = 0.25) is left to S08. The aside on S03 Problem 9*(d) is dropped. The lecturer
+cue "0.7 * 1.5 + 0.3 * 0.7 = 1.26" goes into the notes of slide 11. The remark after Ex 6.2 (binomial
+trials are independent random variables) moves to slide 48, where it is used.
+-->
+
+```{python}
+#| include: false
+import math
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.patches import Rectangle, Polygon
+plt.rcParams.update({"font.size": 14, "axes.titlesize": 14})
+BLUE, LIGHT, ORANGE, GREY, INK, MUTED, SOFT, PALE = (
+    "#1f5c99", "#9bb8d6", "#b4542a", "#c9d6e3", "#1d2733", "#5b6b7c", "#eaf1f8", "#e8b9a3")
+FAINT = "#aab4bf"
+
+# Veronika's joint PMF: (x, y) -> p(x, y); x = bikes rented out, y = 1 if rain
+CELLS = {(0, 0): 0.07, (1, 0): 0.21, (2, 0): 0.42, (0, 1): 0.15, (1, 1): 0.09, (2, 1): 0.06}
+P_X = [0.22, 0.30, 0.48]
+P_Y = [0.70, 0.30]
+ROW = {0: 2, 1: 1}  # y = 0 (dry) on top, y = 1 (rain) below it, margin row at the bottom
+
+
+def grid(ax, txt=None, px=None, py=None, corner="1", hl=(), hl_px=(), hl_py=(),
+         fade=False, margins=True, fs=16, shade=True, mfs=None):
+    """Veronika's 2x3 table. txt: {(x, y): str} (None = the probabilities); px, py: margin texts."""
+    mfs = fs if mfs is None else mfs
+    for (x, y), p in CELLS.items():
+        on = (x, y) in hl
+        t = f"{p:.2f}" if txt is None else txt.get((x, y), "")
+        fc, al, col = (BLUE, 0.12 + 1.3 * p, "white" if p > 0.3 else INK) if shade else (SOFT, 1, INK)
+        if fade and not on:
+            fc, al, col = "#f2f4f7", 1, FAINT
+        ax.add_patch(Rectangle((x, ROW[y]), 1, 1, fc=fc, alpha=al, ec="white", lw=2))
+        if on:
+            ax.add_patch(Rectangle((x + 0.05, ROW[y] + 0.05), 0.9, 0.9, fill=False, ec=ORANGE, lw=4))
+        ax.text(x + 0.5, ROW[y] + 0.5, t, ha="center", va="center", fontsize=fs, color=col,
+                fontweight="bold" if on else "normal")
+    for x in range(3):
+        ax.text(x + 0.5, 3.25, f"$x={x}$", ha="center", fontsize=fs - 1)
+    ax.text(-0.12, 2.5, "$y=0$ (dry)", ha="right", va="center", fontsize=fs - 1)
+    ax.text(-0.12, 1.5, "$y=1$ (rain)", ha="right", va="center", fontsize=fs - 1)
+    if not margins:
+        ax.set_xlim(-1.9, 3.1)
+        ax.set_ylim(0.9, 3.7)
+        ax.axis("off")
+        return
+    px = [f"{p:.2f}" for p in P_X] if px is None else px
+    py = [f"{p:.2f}" for p in P_Y] if py is None else py
+    for x, t in enumerate(px):
+        on = x in hl_px
+        fc, col = (PALE, INK) if not (fade and not on) else ("#f6eee9", FAINT)
+        ax.add_patch(Rectangle((x, 0), 1, 1, fc=fc, ec="white", lw=2))
+        if on:
+            ax.add_patch(Rectangle((x + 0.05, 0.05), 0.9, 0.9, fill=False, ec=ORANGE, lw=4))
+        ax.text(x + 0.5, 0.5, t, ha="center", va="center", fontsize=mfs, color=col, fontweight="bold")
+    for y, t in enumerate(py):
+        on = y in hl_py
+        fc, col = (PALE, INK) if not (fade and not on) else ("#f6eee9", FAINT)
+        ax.add_patch(Rectangle((3.15, ROW[y]), 1, 1, fc=fc, ec="white", lw=2))
+        if on:
+            ax.add_patch(Rectangle((3.2, ROW[y] + 0.05), 0.9, 0.9, fill=False, ec=ORANGE, lw=4))
+        ax.text(3.65, ROW[y] + 0.5, t, ha="center", va="center", fontsize=mfs, color=col, fontweight="bold")
+    ax.add_patch(Rectangle((3.15, 0), 1, 1, fc="#e4e7eb", ec="white", lw=2))
+    ax.text(3.65, 0.5, corner, ha="center", va="center", fontsize=mfs, color=FAINT if fade else INK)
+    ax.text(3.65, 3.25, "$p_Y(y)$", ha="center", fontsize=fs - 1)
+    ax.text(-0.12, 0.5, "$p_X(x)$", ha="right", va="center", fontsize=fs - 1)
+    ax.set_xlim(-1.9, 4.3)
+    ax.set_ylim(-0.1, 3.7)
+    ax.axis("off")
+
+
+def bubbles(ax, named=False, fs=13, scale=3800, xt=None):
+    """Fig 6.2: the six cells as bubbles; orange = negative product, blue = positive."""
+    mx, my = 1.26, 0.3
+    for (x, y), p in CELLS.items():
+        col = ORANGE if (x - mx) * (y - my) < 0 else BLUE
+        ax.scatter(x, y, s=scale * p, color=col, alpha=0.55, edgecolor=col, lw=1.5, zorder=3)
+        big = named and (x, y) in ((2, 0), (0, 1))
+        if x in (0, 1):
+            ax.text(x - 0.13 - 0.4 * p, y, f"{p:.2f}", va="center", ha="right", fontsize=fs + (2 if big else 0),
+                    color=ORANGE if big else INK, fontweight="bold" if big else "normal")
+        else:
+            ax.text(x + 0.13 + 0.4 * p, y, f"{p:.2f}", va="center", fontsize=fs + (2 if big else 0),
+                    color=ORANGE if big else INK, fontweight="bold" if big else "normal")
+    ax.axvline(mx, color=MUTED, ls="dashed", lw=1.2)
+    ax.axhline(my, color=MUTED, ls="dashed", lw=1.2)
+    for qx, qy, s in ((2.5, 1.3, "+"), (-0.45, -0.35, "+"), (-0.45, 1.3, "−"), (2.5, -0.35, "−")):
+        ax.text(qx, qy, s, fontsize=20, ha="center", va="center", color=INK)
+    ax.text(mx + 0.04, 1.42, r"$\mu_X=1.26$", fontsize=fs - 1, color=MUTED)
+    ax.text(2.72, my + 0.07, r"$\mu_Y=0.3$", fontsize=fs - 1, ha="right", color=MUTED)
+    ax.set_xticks([0, 1, 2], xt if xt else ["0", "1", "2"])
+    ax.set_yticks([0, 1])
+    ax.set_xlim(-0.65, 2.75)
+    ax.set_ylim(-0.55, 1.6)
+    ax.grid(False)
+
+
+def npdf(x, mu=0.0, sd=1.0):
+    return np.exp(-((x - mu) ** 2) / (2 * sd ** 2)) / (sd * np.sqrt(2 * np.pi))
+
+
+def bell(ax, mu=0.0, sd=1.0, lo=None, hi=None, shade=(), color=BLUE, lw=2.5):
+    lo = mu - 3.6 * sd if lo is None else lo
+    hi = mu + 3.6 * sd if hi is None else hi
+    x = np.linspace(lo, hi, 600)
+    y = npdf(x, mu, sd)
+    for a, b, c, al in shade:
+        m = (x >= a) & (x <= b)
+        ax.fill_between(x[m], y[m], color=c, alpha=al, lw=0)
+    ax.plot(x, y, color=color, lw=lw)
+    return x, y
+```
+
+## Veronika's Saturday morning
+
+:::: {.columns}
+::: {.column width="54%"}
+Veronika rents out bikes by the Volga embankment in Samara. She has two. On a Saturday morning 0, 1 or 2 of them go out, and the weather decides a lot.
+
+. . .
+
+On Friday night she reads the forecast. Her question: "If it says rain, how many rentals should I expect?"
+
+. . .
+
+One morning gives two numbers: bikes out, and rain or not. Each alone is a random variable of Lecture 3. Today is about the link between them.
+:::
+::: {.column width="46%"}
+```{python}
+#| fig-width: 5
+#| fig-height: 3.6
+fig, ax = plt.subplots(figsize=(5, 3.6))
+box = dict(boxstyle="round,pad=0.5", fc=SOFT, ec=BLUE, lw=1.5)
+ax.text(0.5, 0.86, "one Saturday morning", ha="center", va="center", fontsize=16, bbox=box)
+ax.annotate("", xy=(0.22, 0.47), xytext=(0.42, 0.76), arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.8))
+ax.annotate("", xy=(0.78, 0.47), xytext=(0.58, 0.76), arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.8))
+ax.text(0.2, 0.34, "$X$ = bikes out", ha="center", fontsize=17, color=BLUE, fontweight="bold")
+ax.text(0.2, 0.2, "0, 1 or 2", ha="center", fontsize=15, color=BLUE)
+ax.text(0.8, 0.34, "$Y$ = rain", ha="center", fontsize=17, color=ORANGE, fontweight="bold")
+ax.text(0.8, 0.2, "1 = rain, 0 = dry", ha="center", fontsize=15, color=ORANGE)
+ax.text(0.5, 0.02, "linked: rain means fewer rentals", ha="center", fontsize=14, color=MUTED)
+ax.set_xlim(0, 1)
+ax.set_ylim(-0.05, 1)
+ax.axis("off")
+plt.tight_layout()
+```
+:::
+::::
+
+::: {.notes}
+Timing. Slot 1: 0:00-0:05 Veronika's question; 0:05-0:20 Def 6.1, Def 6.2, Ex 6.1 (the table); 0:20-0:35 Def 6.3, Def 6.4, Ex 6.2; 0:35-0:55 double sum, Thm 6.1 with proof, Thm 6.2, Ex 6.3; 0:55-1:20 Def 6.5, Fig 6.2, Thm 6.3, Ex 6.4. Break after Sec 6.4. Slot 2: 0:00-0:15 Def 6.6, Thm 6.4 stated, Ex 6.5; 0:15-0:45 Thm 6.5 with proof, Ex 6.6, Fig 6.3; 0:45-1:15 Thm 6.6, Def 6.7, Cor 6.3, Thm 6.7, Ex 6.7; 5 min slack.
+
+Board: Veronika's 2x3 table with its margins on the side board from Ex 6.1 to the break (and back up for Ex 6.5). Slot 2: the funds' scenario table on the side board.
+
+Ask first: "Without any numbers: on a rainy morning, does Veronika rent out more or fewer bikes than on an average morning?" Everyone says fewer. Then: "How many fewer?" That needs the table.
+:::
+
+
+## Joint PMF [Def 6.1]{.tag}
+
+:::: {.columns}
+::: {.column width="55%"}
+::: {.box-def}
+$X$, $Y$ discrete, from the same experiment. Their **joint probability mass function** (joint PMF) is
+$$p(x,y)=\Prob(X=x,\ Y=y)$$
+for every value $x$ of $X$ and $y$ of $Y$.
+:::
+
+Written as a table: a row for each value of $Y$, a column for each value of $X$.
+
+. . .
+
+Cells $\ge0$, and [all cells add up to 1]{.answer}.
+:::
+::: {.column width="45%"}
+```{python}
+#| fig-width: 5
+#| fig-height: 2.6
+fig, ax = plt.subplots(figsize=(5, 2.6))
+grid(ax, txt={(x, y): f"$p({x},{y})$" for (x, y) in CELLS}, margins=False, shade=False, fs=16)
+ax.text(1.5, 0.75, "six cells, total 1", ha="center", va="center", fontsize=15, color=MUTED)
+ax.set_ylim(0.5, 3.7)
+plt.tight_layout()
+```
+
+[The events $\{X=x,\ Y=y\}$ split $\Omega$ into pieces, as $\{X=x\}$ did in Lecture 3.]{.muted .small}
+:::
+::::
+
+## How to read $p(x,y)$ [Def 6.1]{.tag}
+
+:::: {.columns}
+::: {.column width="56%"}
+"p of x, y". The comma means **and**: $p(x,y)$ is the probability that $X=x$ *and* $Y=y$ on the same morning. In sets, $\{X=x\}\cap\{Y=y\}$.
+
+. . .
+
+For Veronika, $p(2,1)=\Prob(X=2,\ Y=1)$: both bikes go out *and* it rains. Her table (Ex 6.1) gives $p(2,1)=0.06$.
+
+. . .
+
+Order matters: first $X$, then $Y$. $p(1,2)$ would be "1 bike and $Y=2$": impossible, so $p(1,2)=0$.
+:::
+::: {.column width="44%"}
+```{python}
+#| fig-width: 4.8
+#| fig-height: 3.0
+fig, ax = plt.subplots(figsize=(4.8, 3.0))
+t = {(x, y): f"$p({x},{y})$" for (x, y) in CELLS}
+t[(2, 1)] = "0.06"
+grid(ax, txt=t, margins=False, hl={(2, 1)}, fade=True, fs=16)
+ax.annotate("2 bikes out\nand rain", xy=(2.5, 1.05), xytext=(2.5, 0.35), ha="center", va="center",
+            fontsize=14, color=ORANGE, arrowprops=dict(arrowstyle="-|>", color=ORANGE, lw=1.8))
+ax.set_ylim(0.0, 3.7)
+plt.tight_layout()
+```
+:::
+::::
+
+## Marginal PMFs [Def 6.2]{.tag}
+
+:::: {.columns}
+::: {.column width="59%"}
+::: {.box-def}
+The PMFs of $X$ alone and of $Y$ alone,
+$$p_X(x)=\sum_y p(x,y),\quad p_Y(y)=\sum_x p(x,y),$$
+are the **marginal PMFs**.
+:::
+
+They live in the margins: column sums under the table, row sums on its right.
+
+. . .
+
+[Why: $\{X=x\}$ is the union of the mutually exclusive events $\{X=x,\ Y=y\}$ over all $y$.]{.muted .small}
+:::
+::: {.column width="41%"}
+```{python}
+#| fig-width: 4.5
+#| fig-height: 3.0
+fig, ax = plt.subplots(figsize=(4.5, 3.0))
+grid(ax, txt={(x, y): f"$p({x},{y})$" for (x, y) in CELLS}, shade=False, fs=14,
+     px=[f"$p_X({x})$" for x in range(3)], py=["$p_Y(0)$", "$p_Y(1)$"], mfs=14)
+ax.text(1.5, -0.35, "column sums", ha="center", va="center", fontsize=14, color=ORANGE)
+ax.text(3.65, 4.0, "row sums", ha="center", va="center", fontsize=14, color=ORANGE)
+ax.set_ylim(-0.6, 4.2)
+plt.tight_layout()
+```
+:::
+::::
+
+## How to read $p_X(x)$ and $\sum_y p(x,y)$ [Def 6.2]{.tag}
+
+:::: {.columns}
+::: {.column width="58%"}
+$p_X(x)$, "p X of x": the small $X$ says whose PMF it is, $p_X(2)=\Prob(X=2)$. The joint $p(x,y)$ has two places and needs no subscript.
+
+. . .
+
+$\sum_y p(x,y)$, "the sum over y of p of x, y": $y$ runs over the values of $Y$ (0 and 1) while $x$ stays fixed. For $x=2$:
+$$p_X(2)=p(2,0)+p(2,1)=0.42+0.06=0.48$$
+One column, added from top to bottom.
+:::
+::: {.column width="42%"}
+```{python}
+#| fig-width: 4.6
+#| fig-height: 3.3
+fig, ax = plt.subplots(figsize=(4.6, 3.3))
+grid(ax, hl={(2, 0), (2, 1)}, hl_px=[2], fade=True, fs=15)
+ax.annotate("", xy=(2.5, 0.92), xytext=(2.5, 2.9), arrowprops=dict(arrowstyle="-|>", color=ORANGE, lw=2.5, alpha=0.6))
+plt.tight_layout()
+```
+:::
+::::
+
+## Building Veronika's table [Ex 6.1]{.tag}
+
+::: {.muted .small}
+Given: 2 bikes; rain on a Saturday morning with probability 0.3. Dry morning: 0, 1, 2 bikes out with probabilities 0.1, 0.3, 0.6. Rainy morning: 0.5, 0.3, 0.2.
+:::
+
+:::: {.columns}
+::: {.column width="46%"}
+$X$ = bikes rented out (0, 1, 2). $Y$ = 1 if it rains, 0 if not: Bernoulli(0.3).
+
+. . .
+
+Rain or not, then how many bikes. Multiplication rule (Thm 2.2):
+$$
+\begin{aligned}
+p(x,y)&=\Prob(Y=y)\\
+&\quad\times\Prob(X=x\mid Y=y)
+\end{aligned}
+$$
+
+. . .
+
+$p(0,0)=0.7\cdot0.1=0.07$\
+$p(2,1)=0.3\cdot0.2=0.06$
+:::
+::: {.column width="54%"}
+```{python}
+#| fig-width: 5.6
+#| fig-height: 3.4
+fig, ax = plt.subplots(figsize=(5.6, 3.4))
+root = (0, 3)
+mids = {0: (1.7, 4.6), 1: (1.7, 1.4)}
+pw = {0: (0.7, "dry"), 1: (0.3, "rain")}
+cond = {0: (0.1, 0.3, 0.6), 1: (0.5, 0.3, 0.2)}
+for y, (mx_, my_) in mids.items():
+    col = BLUE if y == 0 else ORANGE
+    ax.plot([root[0], mx_], [root[1], my_], color=col, lw=2)
+    ax.text(mx_ / 2 - 0.15, (root[1] + my_) / 2 + (0.2 if y == 0 else -0.2), f"{pw[y][0]}", fontsize=14,
+            color=col, ha="right", va="center")
+    ax.text(mx_, my_, pw[y][1], fontsize=14, ha="center", va="center", color="white",
+            bbox=dict(boxstyle="round,pad=0.3", fc=col, ec=col))
+    for x in range(3):
+        ly = my_ + 1 - x
+        ax.plot([mx_ + 0.35, 3.3], [my_, ly], color=GREY, lw=1.6)
+        ax.text(2.55, (my_ + ly) / 2 + 0.12, f"{cond[y][x]}", fontsize=12, color=MUTED, ha="center")
+        ax.text(3.4, ly, f"$x={x}$", fontsize=13, va="center")
+        ax.text(4.25, ly, f"$p({x},{y})={CELLS[(x, y)]:.2f}$", fontsize=14, va="center", color=INK)
+ax.plot(*root, "o", color=INK, ms=7)
+ax.set_xlim(-0.2, 6.3)
+ax.set_ylim(0.0, 6.0)
+ax.axis("off")
+plt.tight_layout()
+```
+:::
+::::
+
+## Veronika's table with its margins [Ex 6.1, Fig 6.1]{.tag}
+
+::: {.muted .small}
+Given: the six cells from the tree. Dry row ($y=0$): 0.07, 0.21, 0.42. Rain row ($y=1$): 0.15, 0.09, 0.06, for $x=0,1,2$ bikes.
+:::
+
+:::: {.columns}
+::: {.column width="52%"}
+```{python}
+#| fig-width: 5.4
+#| fig-height: 3.2
+fig, ax = plt.subplots(figsize=(5.4, 3.2))
+grid(ax, fs=16)
+plt.tight_layout()
+```
+:::
+::: {.column width="48%"}
+Rows: $0.70$ and $0.30$, as given.
+
+. . .
+
+Columns:
+$$
+\begin{aligned}
+p_X(0)&=0.07+0.15=0.22\\
+p_X(1)&=0.21+0.09=0.30\\
+p_X(2)&=0.42+0.06=0.48
+\end{aligned}
+$$
+
+. . .
+
+Check: $0.22+0.30+0.48=1$.
+:::
+::::
+
+::: {.notes}
+Put the table with its margins on the side board now. It stays there until the break.
+:::
+
+## Conditional PMF [Def 6.3]{.tag}
+
+:::: {.columns}
+::: {.column width="56%"}
+::: {.box-def}
+For $y$ with $p_Y(y)>0$, the **conditional PMF** of $X$ given $Y=y$ is
+$$p(x\mid y)=\Prob(X=x\mid Y=y)=\frac{p(x,y)}{p_Y(y)}$$
+:::
+
+A row divided by its total. The new row adds up to 1: a PMF, with its own mean.
+
+. . .
+
+[Always $X$ given $Y=y$. The other way round is written in full: $\Prob(Y=y\mid X=x)=p(x,y)/p_X(x)$.]{.muted .small}
+:::
+::: {.column width="44%"}
+```{python}
+#| fig-width: 4.8
+#| fig-height: 3.1
+fig, ax = plt.subplots(figsize=(4.8, 3.1))
+def row(yb, texts, last, fc, lastfc):
+    for i, t in enumerate(texts):
+        ax.add_patch(Rectangle((i, yb), 1, 1, fc=fc, ec="white", lw=2))
+        ax.text(i + 0.5, yb + 0.5, t, ha="center", va="center", fontsize=15)
+    ax.add_patch(Rectangle((3.15, yb), 1, 1, fc=lastfc, ec="white", lw=2))
+    ax.text(3.65, yb + 0.5, last, ha="center", va="center", fontsize=15, fontweight="bold")
+row(2.4, ["$p(0,y)$", "$p(1,y)$", "$p(2,y)$"], "$p_Y(y)$", SOFT, PALE)
+row(0, ["$p(0|y)$", "$p(1|y)$", "$p(2|y)$"], "1", LIGHT, "#e4e7eb")
+ax.annotate("", xy=(1.5, 1.08), xytext=(1.5, 2.32), arrowprops=dict(arrowstyle="-|>", color=ORANGE, lw=2.5))
+ax.text(1.7, 1.7, r"$\div\, p_Y(y)$", fontsize=17, color=ORANGE, va="center")
+ax.text(2.1, 3.65, "row of $y$ in the table", ha="center", fontsize=13, color=MUTED)
+ax.text(2.1, -0.4, "a PMF: adds up to 1", ha="center", fontsize=13, color=MUTED)
+ax.set_xlim(-0.1, 4.25)
+ax.set_ylim(-0.7, 4.0)
+ax.axis("off")
+plt.tight_layout()
+```
+:::
+::::
+
+## How to read $p(x\mid y)$ and $\E[X\mid Y=1]$ [Def 6.3]{.tag}
+
+:::: {.columns}
+::: {.column width="58%"}
+"$\mid$" reads "given", as in Lecture 2. $p(0\mid1)$, "p of 0 given 1", is $\Prob(X=0\mid Y=1)$: no bike goes out, given that it rains. Before the bar the value of $X$, after it the value of $Y$.
+
+. . .
+
+$\E[X\mid Y=1]$, "the expected value of X given Y equals 1": the mean of the conditional PMF. Rain row 0.15, 0.09, 0.06 out of 0.30:
+$$\E[X\mid Y=1]=0\cdot\tfrac{0.15}{0.30}+1\cdot\tfrac{0.09}{0.30}+2\cdot\tfrac{0.06}{0.30}$$
+:::
+::: {.column width="42%"}
+```{python}
+#| fig-width: 4.6
+#| fig-height: 3.3
+fig, ax = plt.subplots(figsize=(4.6, 3.3))
+grid(ax, hl={(0, 1), (1, 1), (2, 1)}, hl_py=[1], fade=True, fs=15)
+plt.tight_layout()
+```
+:::
+::::
+
+## Independent random variables [Def 6.4]{.tag}
+
+:::: {.columns}
+::: {.column width="55%"}
+::: {.box-def}
+Discrete $X$ and $Y$ are **independent** if
+$$p(x,y)=p_X(x)\,p_Y(y)$$
+for every value $x$ of $X$ and $y$ of $Y$.
+:::
+
+[Def 2.2 for the events $\{X=x\}$ and $\{Y=y\}$, for every pair.]{.muted .small}
+
+. . .
+
+To show *dependent*: one cell where the product fails is enough. To show *independent*: check every cell.
+:::
+::: {.column width="45%"}
+```{python}
+#| fig-width: 5
+#| fig-height: 3.4
+fig, ax = plt.subplots(figsize=(5, 3.4))
+grid(ax, txt={(x, y): f"$p({x},{y})$" for (x, y) in CELLS}, shade=False, fs=14, hl={(1, 1)}, hl_px=[1],
+     hl_py=[1], fade=True, px=[f"$p_X({x})$" for x in range(3)], py=["$p_Y(0)$", "$p_Y(1)$"], mfs=13)
+ax.text(1.6, -0.4, "cell = column margin × row margin", ha="center", fontsize=14, color=ORANGE)
+ax.set_ylim(-0.7, 3.7)
+plt.tight_layout()
+```
+:::
+::::
+
+## Rentals on a rainy morning [Ex 6.2]{.tag}
+
+::: {.muted .small}
+Given: rain row ($y=1$) 0.15, 0.09, 0.06 for $x=0,1,2$ bikes, $p_Y(1)=0.30$. Dry row ($y=0$) 0.07, 0.21, 0.42, $p_Y(0)=0.70$.
+:::
+
+:::: {.columns}
+::: {.column width="61%"}
+Rain row divided by 0.30:
+$0.15/0.30=0.5$, $\;0.09/0.30=0.3$, $\;0.06/0.30=0.2$.
+
+. . .
+
+$$\E[X\mid Y=1]=0\cdot0.5+1\cdot0.3+2\cdot0.2=0.7$$
+
+. . .
+
+Dry row divided by 0.70: $0.1,\ 0.3,\ 0.6$, so $\E[X\mid Y=0]=0.3+1.2=1.5$.
+
+[Rain forecast: 0.7 rentals, against 1.5 on a dry morning.]{.answer}
+:::
+::: {.column width="39%"}
+```{python}
+#| fig-width: 4.4
+#| fig-height: 3.2
+fig, ax = plt.subplots(figsize=(4.4, 3.2))
+xs = np.arange(3)
+ax.bar(xs - 0.2, [0.1, 0.3, 0.6], width=0.38, color=LIGHT)
+ax.bar(xs + 0.2, [0.5, 0.3, 0.2], width=0.38, color=ORANGE, alpha=0.85)
+ax.text(0.2, 0.52, "rain", ha="center", fontsize=13, color=ORANGE)
+ax.text(1.8, 0.62, "dry", ha="center", fontsize=13, color=BLUE)
+ax.plot([1.5, 1.5], [0, 0.75], color=BLUE, lw=2.5, ls="dashed")
+ax.plot([0.7, 0.7], [0, 0.75], color=ORANGE, lw=2.5, ls="dashed")
+ax.text(1.5, 0.77, "mean 1.5", ha="center", fontsize=13, color=BLUE)
+ax.text(0.7, 0.77, "mean 0.7", ha="center", fontsize=13, color=ORANGE)
+ax.set_xticks(xs)
+ax.set_ylim(0, 0.86)
+ax.set_xlabel("bikes rented out, $x$")
+ax.set_ylabel("conditional probability")
+plt.tight_layout()
+```
+:::
+::::
+
+::: {.notes}
+Ask: "Over all mornings, what is the expected number of rentals?" Let them guess between 0.7 and 1.5. It is 0.7 * 1.5 + 0.3 * 0.7 = 1.26, total probability (Thm 2.3) with means. We get 1.26 again in Sec 6.3 from the table.
+:::
+
+## Are rain and rentals independent? [Ex 6.2]{.tag}
+
+::: {.muted .small}
+Given: Veronika's table with its margins, on the right.
+:::
+
+:::: {.columns}
+::: {.column width="52%"}
+Take the cell $x=0$, $y=1$ (no rentals, rain). The table says $p(0,1)=0.15$.
+
+. . .
+
+Independence would need
+$$p_X(0)\,p_Y(1)=0.22\cdot0.30=0.066$$
+
+. . .
+
+$0.15\ne0.066$: [$X$ and $Y$ are dependent]{.answer}. "No rentals and rain" happens more than twice as often as it would if the weather didn't matter.
+:::
+::: {.column width="48%"}
+```{python}
+#| fig-width: 5
+#| fig-height: 3.5
+fig, ax = plt.subplots(figsize=(5, 3.5))
+grid(ax, hl={(0, 1)}, hl_px=[0], hl_py=[1], fs=16)
+plt.tight_layout()
+```
+:::
+::::
+
+## Your turn: Rinat's returns [Exercise 1]{.tag} {.yourturn}
+
+:::: {.columns}
+::: {.column width="55%"}
+Rinat runs an online shoe shop in Tambov. For a random order, $X$ = pairs in it (1 or 2), $Y$ = 1 if the order is returned, 0 if not.
+
+Find both marginal PMFs and $\Prob(Y=1\mid X=2)$. Are $X$ and $Y$ independent?
+:::
+::: {.column width="45%"}
+| | $x=1$ | $x=2$ |
+|:---|:-:|:-:|
+| $y=0$ (kept) | 0.50 | 0.25 |
+| $y=1$ (returned) | 0.10 | 0.15 |
+:::
+::::
+
+. . .
+
+$p_X(1)=0.60$, $p_X(2)=0.40$; $p_Y(0)=0.75$, $p_Y(1)=0.25$.
+
+. . .
+
+$\Prob(Y=1\mid X=2)=0.15/0.40=0.375$, against $\Prob(Y=1\mid X=1)=0.10/0.60\approx0.167$.
+$p(1,1)=0.10\ne0.60\cdot0.25=0.15$: [dependent]{.answer}. Two-pair orders come back more often.
+
+::: {.notes}
+The exercise also asks for Cov(X, Y). Leave it until after Thm 6.3, or give the answer: E[XY] = 0.40, E X = 1.4, E Y = 0.25, Cov = 0.40 - 0.35 = 0.05.
+:::
+
+## Expected value of $g(X,Y)$ [Eq 6.1]{.tag}
+
+:::: {.columns}
+::: {.column width="55%"}
+Veronika's revenue depends on both $X$ and $Y$. Lecture 3: $\E[g(X)]=\sum_i g(x_i)\,p(x_i)$. Now one cell at a time:
+
+::: {.box-thm}
+$$\E[g(X,Y)]=\sum_x\sum_y g(x,y)\,p(x,y)$$
+:::
+
+$g(X,Y)$ is a new random variable: it equals $g(x,y)$ with probability $p(x,y)$.
+:::
+::: {.column width="45%"}
+```{python}
+#| fig-width: 5
+#| fig-height: 2.7
+fig, ax = plt.subplots(figsize=(5, 2.7))
+grid(ax, txt={(x, y): f"$g({x},{y})$\n$\\times{p:.2f}$" for (x, y), p in CELLS.items()}, margins=False,
+     shade=False, fs=14)
+ax.text(1.5, 0.6, "then add all six", ha="center", va="center", fontsize=15, color=ORANGE)
+ax.set_ylim(0.3, 3.7)
+plt.tight_layout()
+```
+[Every random variable today has a finite mean and variance, and $\sigma>0$ wherever we divide by $\sigma$.]{.muted .small}
+:::
+::::
+
+## How to read the double sum $\sum_x\sum_y$ [Eq 6.1]{.tag}
+
+"The sum over x and over y of …". Inside out: fix $x$ and add over $y$, then add over $x$. Veronika's six cells (right) give six terms. For $g(x,y)=xy$:
+
+:::: {.columns}
+::: {.column width="62%"}
+$$
+\begin{aligned}
+\sum_x\sum_y xy\,p(x,y)&=\big(0\cdot0\cdot0.07+0\cdot1\cdot0.15\big)\\
+&+\big(1\cdot0\cdot0.21+1\cdot1\cdot0.09\big)\\
+&+\big(2\cdot0\cdot0.42+2\cdot1\cdot0.06\big)\\
+&=0+0.09+0.12=0.21
+\end{aligned}
+$$
+:::
+::: {.column width="38%"}
+```{python}
+#| fig-width: 4.2
+#| fig-height: 2.2
+fig, ax = plt.subplots(figsize=(4.2, 2.2))
+grid(ax, margins=False, hl={(1, 1), (2, 1)}, fs=15)
+plt.tight_layout()
+```
+[Framed: the cells with $xy\ne0$.]{.muted .small}
+:::
+::::
+
+[So $\E[XY]=0.21$.]{.answer} Row by row gives the same total.
+
+## Expected value of a sum [Thm 6.1]{.tag}
+
+:::: {.columns}
+::: {.column width="55%"}
+::: {.box-thm}
+For any random variables $X$, $Y$ and numbers $a$, $b$:
+$$\E[aX+bY]=a\,\E[X]+b\,\E[Y]$$
+In particular $\E[X+Y]=\E[X]+\E[Y]$. Same for $n$ terms.
+:::
+
+[Independence is not needed.]{.answer}
+:::
+::: {.column width="45%"}
+```{python}
+#| fig-width: 4.8
+#| fig-height: 3.0
+fig, ax = plt.subplots(figsize=(4.8, 3.0))
+grid(ax, hl_px=[0, 1, 2], hl_py=[0, 1], fs=15)
+plt.tight_layout()
+```
+[Veronika's $X$ and $Y$ are dependent. The rule uses only the margins.]{.muted .small}
+:::
+::::
+
+## Why the sum rule holds [Thm 6.1]{.tag}
+
+Eq 6.1 with $g(x,y)=x+y$:
+$$\E[X+Y]=\sum_x\sum_y x\,p(x,y)+\sum_x\sum_y y\,p(x,y)$$
+
+:::: {.columns}
+::: {.column width="60%"}
+. . .
+
+First sum: $x$ is fixed while $y$ runs, so it comes out. Inside is the marginal:
+$$\sum_x x\sum_y p(x,y)=\sum_x x\,p_X(x)=\E[X]$$
+
+. . .
+
+Second sum: add over $x$ first, get $\E[Y]$. [No independence used.]{.answer}
+:::
+::: {.column width="40%"}
+```{python}
+#| fig-width: 4.2
+#| fig-height: 2.5
+fig, ax = plt.subplots(figsize=(4.2, 2.5))
+grid(ax, txt={(x, y): f"$p({x},{y})$" for (x, y) in CELLS}, shade=False, fs=13,
+     px=[f"$p_X({x})$" for x in range(3)], py=["", ""], corner="", hl_px=[0, 1, 2], mfs=13)
+for x in range(3):
+    ax.annotate("", xy=(x + 0.5, 0.95), xytext=(x + 0.5, 2.95),
+                arrowprops=dict(arrowstyle="-|>", color=ORANGE, lw=2.2, alpha=0.55))
+ax.set_xlim(-1.9, 3.1)
+plt.tight_layout()
+```
+:::
+::::
+
+## Two promises kept [Thm 6.1]{.tag}
+
+:::: {.columns}
+::: {.column width="56%"}
+**Binomial** (Thm 3.4). $X=X_1+\dots+X_n$, with $X_j=1$ if trial $j$ is a success. Each $\E[X_j]=p$, so $\E[X]=np$. Now proved.
+
+. . .
+
+**Hypergeometric** (Def 4.2). Item $j$ of the sample is special with probability $M/N$: each position is equally likely to hold any of the $N$ items. So $\E[X]=n\cdot M/N$.
+
+. . .
+
+The draws without putting back are *dependent*, [and the rule still works]{.answer}.
+:::
+::: {.column width="44%"}
+```{python}
+#| fig-width: 4.8
+#| fig-height: 3.0
+fig, ax = plt.subplots(figsize=(4.8, 3.0))
+vals = [1, 0, 1, 1, 0]
+for j, v in enumerate(vals):
+    ax.add_patch(Rectangle((j * 0.9, 1), 0.75, 0.75, fc=ORANGE if v else SOFT, alpha=0.85 if v else 1, ec=INK))
+    ax.text(j * 0.9 + 0.375, 1.375, str(v), ha="center", va="center", fontsize=18,
+            color="white" if v else INK, fontweight="bold")
+    ax.text(j * 0.9 + 0.375, 2.0, f"$X_{j + 1}$", ha="center", fontsize=15)
+    if j < 4:
+        ax.text(j * 0.9 + 0.82, 1.375, "+", ha="center", va="center", fontsize=15)
+ax.text(4.55, 1.375, "= 3", va="center", fontsize=18, fontweight="bold")
+ax.text(2.3, 0.45, "the count is a sum of 0s and 1s", ha="center", fontsize=14, color=MUTED)
+ax.set_xlim(-0.1, 5.3)
+ax.set_ylim(0.2, 2.4)
+ax.axis("off")
+plt.tight_layout()
+```
+:::
+::::
+
+## Expected value of a product [Thm 6.2]{.tag}
+
+For a product the rule is different: it needs independence.
+
+::: {.box-thm}
+If $X$ and $Y$ are independent, then $\;\E[XY]=\E[X]\,\E[Y]$.
+:::
+
+. . .
+
+| Rule | Needs independence? |
+|:---|:-:|
+| $\E[X+Y]=\E[X]+\E[Y]$ | no |
+| $\E[aX+bY]=a\,\E[X]+b\,\E[Y]$ | no |
+| $\E[XY]=\E[X]\,\E[Y]$ | [yes]{.answer} |
+
+[Idea: with $p(x,y)=p_X(x)\,p_Y(y)$ the double sum splits into $\sum_x x\,p_X(x)\cdot\sum_y y\,p_Y(y)$. Proof: see the book, Section 6.3.]{.muted .small}
+
+## Veronika's expected revenue [Ex 6.3]{.tag}
+
+::: {.muted .small}
+Given: $p_X$: 0.22, 0.30, 0.48 for $x=0,1,2$ bikes; $p_Y$: 0.70, 0.30 for $y=0,1$. A bike for the morning costs 500 rubles. On a rainy morning, rain capes bring 200 rubles in all.
+:::
+
+:::: {.columns}
+::: {.column width="58%"}
+Revenue: $R=500X+200Y$ rubles.
+
+. . .
+
+$$
+\begin{aligned}
+\E[X]&=0\cdot0.22+1\cdot0.30+2\cdot0.48=1.26\\
+\E[Y]&=0\cdot0.70+1\cdot0.30=0.3
+\end{aligned}
+$$
+
+. . .
+
+Thm 6.1 with $a=500$, $b=200$:
+$$\E[R]=500\cdot1.26+200\cdot0.3=630+60$$
+[$\E[R]=690$ rubles]{.answer}, although $X$ and $Y$ are dependent.
+:::
+::: {.column width="42%"}
+```{python}
+#| fig-width: 4.6
+#| fig-height: 3.1
+fig, ax = plt.subplots(figsize=(4.6, 3.1))
+ax.bar([0, 1, 2], P_X, width=0.55, color=LIGHT)
+for x, p in enumerate(P_X):
+    ax.text(x, p + 0.015, f"{p:.2f}", ha="center", fontsize=14)
+ax.plot(1.26, 0, "^", color=ORANGE, ms=16, clip_on=False, zorder=4)
+ax.text(1.26, 0.56, r"$\mathrm{E}[X]=1.26$", ha="center", fontsize=15, color=ORANGE)
+ax.plot([1.26, 1.26], [0, 0.54], color=ORANGE, lw=1.5, ls="dashed")
+ax.set_xticks([0, 1, 2])
+ax.set_ylim(0, 0.63)
+ax.set_xlabel("bikes rented out, $x$")
+ax.set_ylabel("$p_X(x)$")
+plt.tight_layout()
+```
+:::
+::::
+
+## Covariance [Def 6.5]{.tag}
+
+::: {.box-def}
+$X$, $Y$ with means $\mu_X=\E[X]$, $\mu_Y=\E[Y]$. The **covariance** is
+$$\Cov(X,Y)=\E\big[(X-\mu_X)(Y-\mu_Y)\big]=\sum_x\sum_y (x-\mu_X)(y-\mu_Y)\,p(x,y)$$
+:::
+
+:::: {.columns}
+::: {.column width="58%"}
+The conditional means 0.7 and 1.5: rain and rentals move in opposite directions. The covariance puts this into one number, built like the variance from deviations.
+:::
+::: {.column width="42%"}
+```{python}
+#| fig-width: 4.6
+#| fig-height: 2.3
+fig, ax = plt.subplots(figsize=(4.6, 2.3))
+ax.axvline(0, color=MUTED, ls="dashed", lw=1.4)
+ax.axhline(0, color=MUTED, ls="dashed", lw=1.4)
+for qx, qy, s, c, t in ((0.5, 0.5, "+", BLUE, "both above"), (-0.5, -0.5, "+", BLUE, "both below"),
+                        (-0.5, 0.5, "−", ORANGE, "$X$ below, $Y$ above"), (0.5, -0.5, "−", ORANGE, "$X$ above, $Y$ below")):
+    ax.text(qx, qy + 0.17, s, fontsize=26, ha="center", va="center", color=c, fontweight="bold")
+    ax.text(qx, qy - 0.25, t, fontsize=12, ha="center", va="center", color=c)
+ax.text(0.03, -0.97, r"$\mu_X$", fontsize=15, color=MUTED)
+ax.text(-0.97, 0.04, r"$\mu_Y$", fontsize=15, color=MUTED)
+ax.set_xlim(-1, 1)
+ax.set_ylim(-1, 1)
+ax.set_xticks([])
+ax.set_yticks([])
+ax.set_xlabel("$x$")
+ax.set_ylabel("$y$")
+plt.tight_layout()
+```
+:::
+::::
+
+## How to read $\Cov(X,Y)$, $\mu_X$ and $\sigma_X$ [Def 6.5]{.tag}
+
+| Symbol | Say | Veronika |
+|:---|:---|:---|
+| $\Cov(X,Y)$ | "the covariance of X and Y" | Ex 6.4 |
+| $\mu_X$, $\mu_Y$ | "mu X", "mu Y": the means | $\mu_X=1.26$ bikes, $\mu_Y=0.3$ |
+| $\sigma_X$, $\sigma_Y$ | "sigma X", "sigma Y": the SDs | Ex 6.5 |
+
+. . .
+
+$(X-\mu_X)(Y-\mu_Y)$ is a product of deviations. In the cell $x=0$, $y=1$ (no rentals, rain) it is $(0-1.26)(1-0.3)=-0.882$: $X$ below its mean, $Y$ above. $\Cov$ is the probability-weighted average of these products.
+
+. . .
+
+[With $Y=X$: $\Cov(X,X)=\E[(X-\mu_X)^2]=\Var(X)$.]{.muted}
+
+## The sign of the covariance [Fig 6.2]{.tag}
+
+:::: {.columns}
+::: {.column width="44%"}
+Cut at $x=\mu_X$ and $y=\mu_Y$. In the "+" corners the product is positive (blue), in the "−" corners negative (orange).
+
+. . .
+
+Mostly "+": $\Cov>0$, large $X$ with large $Y$. Mostly "−": $\Cov<0$, large $X$ with small $Y$.
+:::
+::: {.column width="56%"}
+```{python}
+#| fig-width: 5.6
+#| fig-height: 3.6
+fig, ax = plt.subplots(figsize=(5.6, 3.6))
+bubbles(ax, fs=13)
+ax.set_xlabel("$x$ = bikes rented out")
+ax.set_ylabel("$y$ = rain (1) or not (0)")
+plt.tight_layout()
+```
+[Veronika's six cells; bubble area = $p(x,y)$.]{.muted .small}
+:::
+::::
+
+## Shortcut formula [Thm 6.3, Cor 6.1]{.tag}
+
+::: {.box-thm}
+$$\Cov(X,Y)=\E[XY]-\E[X]\,\E[Y]$$
+:::
+
+Multiply out $(X-\mu_X)(Y-\mu_Y)$ and take expected values term by term (Thm 6.1):
+$$\Cov(X,Y)=\E[XY]-\mu_Y\mu_X-\mu_X\mu_Y+\mu_X\mu_Y=\E[XY]-\mu_X\mu_Y$$
+
+. . .
+
+:::: {.columns}
+::: {.column width="50%"}
+| | Shortcut |
+|:---|:---|
+| Lecture 3 | $\Var(X)=\E[X^2]-(\E X)^2$ |
+| today | $\Cov=\E[XY]-\E X\,\E Y$ |
+:::
+::: {.column width="50%"}
+::: {.box-thm}
+**Cor 6.1.** $X$, $Y$ independent $\Rightarrow$ $\Cov(X,Y)=0$, since $\E[XY]=\E X\,\E Y$ (Thm 6.2).
+:::
+:::
+::::
+
+## Rain and rentals: the covariance [Ex 6.4]{.tag}
+
+::: {.muted .small}
+Given: $\E[X]=1.26$, $\E[Y]=0.3$ (Ex 6.3); $\E[XY]=0.21$ (the double sum). $X$ = bikes rented out, $Y$ = 1 if it rains.
+:::
+
+:::: {.columns}
+::: {.column width="48%"}
+By Thm 6.3:
+$$
+\begin{aligned}
+\Cov(X,Y)&=0.21-1.26\cdot0.3\\
+&=0.21-0.378=-0.168
+\end{aligned}
+$$
+
+. . .
+
+[Negative: rain comes with fewer rentals.]{.answer} The big orange bubbles, 0.42 and 0.15, outweigh the blue ones.
+
+. . .
+
+[$\E[XY]=0.21\ne\E X\,\E Y=0.378$: no independence.]{.muted .small}
+:::
+::: {.column width="52%"}
+```{python}
+#| fig-width: 5.2
+#| fig-height: 3.3
+fig, ax = plt.subplots(figsize=(5.2, 3.3))
+bubbles(ax, named=True, fs=13)
+ax.set_xlabel("$x$ = bikes rented out")
+ax.set_ylabel("$y$ = rain or not")
+plt.tight_layout()
+```
+:::
+::::
+
+## Pitfall: zero covariance, still dependent [Cor 6.1]{.tag}
+
+:::: {.columns}
+::: {.column width="52%"}
+::: {.box-thm}
+True: independent $\Rightarrow$ $\Cov(X,Y)=0$.
+:::
+
+::: {.box-ex}
+False: $\Cov(X,Y)=0$ $\Rightarrow$ independent.
+:::
+
+. . .
+
+The covariance only sees a straight-line tendency: "large with large" or "large with small". Variables tied together in another way can have $\Cov=0$: the positive and negative products cancel.
+:::
+::: {.column width="48%"}
+```{python}
+#| fig-width: 5
+#| fig-height: 3.5
+fig, ax = plt.subplots(figsize=(5, 3.5))
+xs = np.array([-2, -1, 0, 1, 2])
+ys = xs ** 2
+cols = [ORANGE, ORANGE, GREY, BLUE, BLUE]
+ax.scatter(xs, ys, s=420, c=cols, alpha=0.7, zorder=3)
+ax.axvline(0, color=MUTED, ls="dashed", lw=1.2)
+ax.axhline(ys.mean(), color=MUTED, ls="dashed", lw=1.2)
+ax.text(-1.5, 4.3, "−", fontsize=26, color=ORANGE, ha="center", va="center")
+ax.text(1.5, 4.3, "+", fontsize=26, color=BLUE, ha="center", va="center")
+ax.set_title("$Y$ fixed by $X$, no straight line", fontsize=14, color=MUTED)
+ax.set_xticks([])
+ax.set_yticks([])
+ax.set_xlim(-2.6, 2.6)
+ax.set_ylim(-0.8, 4.9)
+ax.set_xlabel("$x$")
+ax.set_ylabel("$y$")
+plt.tight_layout()
+```
+:::
+::::
+
+## Your turn: zero covariance [Exercise 2]{.tag} {.yourturn}
+
+:::: {.columns}
+::: {.column width="55%"}
+$X$ takes the values $-1$, 0, 1 and $Y$ the values 0, 1. Show that $\Cov(X,Y)=0$, but $X$ and $Y$ are not independent.
+:::
+::: {.column width="45%"}
+| | $x=-1$ | $x=0$ | $x=1$ |
+|:---|:-:|:-:|:-:|
+| $y=0$ | 0 | 0.5 | 0 |
+| $y=1$ | 0.25 | 0 | 0.25 |
+:::
+::::
+
+. . .
+
+$\E[X]=-0.25+0.25=0$ and $\E[XY]=(-1)\cdot0.25+1\cdot0.25=0$, so $\Cov=0-0\cdot\E[Y]=0$.
+
+. . .
+
+But $p(0,1)=0$ while $p_X(0)\,p_Y(1)=0.5\cdot0.5=0.25$: [dependent]{.answer}. In fact $Y=X^2$.
+
+## Break
+
+Back in 10 minutes.
+
+::: {.notes}
+Break (80 min). Leave Veronika's table and E X = 1.26, E Y = 0.3, Cov = -0.168 on the side board; slot 2 opens with "is -0.168 a lot?"
+:::
+
+## Correlation [Def 6.6]{.tag}
+
+::: {.muted .small}
+Given: Veronika's $\Cov(X,Y)=-0.168$; $X$ = bikes rented out, $Y$ = 1 if it rains.
+:::
+
+:::: {.columns}
+::: {.column width="56%"}
+Is $-0.168$ a lot? Its units are "bikes times rain". In rubles it would change, and nothing in the world would. So divide by both SDs.
+
+::: {.box-def}
+For $\sigma_X,\sigma_Y>0$, the **correlation** is
+$$\rho=\Corr(X,Y)=\frac{\Cov(X,Y)}{\sigma_X\,\sigma_Y}$$
+$\rho=0$: **uncorrelated**.
+:::
+:::
+::: {.column width="44%"}
+```{python}
+#| fig-width: 4.8
+#| fig-height: 3.3
+fig, ax = plt.subplots(figsize=(4.8, 3.3))
+bubbles(ax, fs=12, scale=3000, xt=["0\n0 ₽", "1\n500 ₽", "2\n1,000 ₽"])
+ax.set_xlabel("bikes, or the same in rubles")
+ax.set_ylabel("rain or not")
+ax.set_title("same mornings, other units", fontsize=14, color=MUTED)
+plt.tight_layout()
+```
+:::
+::::
+
+## How to read $\rho$ [Def 6.6]{.tag}
+
+:::: {.columns}
+::: {.column width="55%"}
+$\rho$ is the small Greek letter rho, said "row" (as in "row a boat"). In this course $\rho$ always means $\Corr(X,Y)$, "the correlation of X and Y". With several pairs we write $\Corr(X,Y)$ in full.
+
+. . .
+
+A covariance of $-6$ with $\sigma_X=2$ and $\sigma_Y=5$:
+$$\rho=\frac{-6}{2\cdot5}=\frac{-6}{10}=-0.6$$
+
+. . .
+
+No units: those of $X$ and $Y$ cancel against those of $\sigma_X$ and $\sigma_Y$.
+:::
+::: {.column width="45%"}
+```{python}
+#| fig-width: 5
+#| fig-height: 2.0
+fig, ax = plt.subplots(figsize=(5, 2.0))
+ax.plot([-1, 1], [0, 0], color=INK, lw=2)
+for t in (-1, -0.5, 0, 0.5, 1):
+    ax.plot([t, t], [-0.06, 0.06], color=INK, lw=1.5)
+    ax.text(t, -0.2, f"{t:g}", ha="center", va="top", fontsize=15)
+ax.plot(-0.6, 0, "o", color=ORANGE, ms=15, zorder=3)
+ax.text(-0.6, 0.2, r"$\rho=-0.6$", ha="center", fontsize=17, color=ORANGE, fontweight="bold")
+ax.set_xlim(-1.2, 1.2)
+ax.set_ylim(-0.55, 0.5)
+ax.axis("off")
+plt.tight_layout()
+```
+:::
+::::
+
+## Correlation lies between $-1$ and $1$ [Thm 6.4]{.tag}
+
+::: {.box-thm}
+For any $X$, $Y$ with $\sigma_X,\sigma_Y>0$: $\;-1\le\rho\le1$. $\;\rho=\pm1$ exactly when $Y=aX+b$, with $a>0$ for $1$ and $a<0$ for $-1$.
+:::
+
+```{python}
+#| fig-width: 11
+#| fig-height: 1.75
+rng = np.random.default_rng(2026)
+fig, axs = plt.subplots(1, 4, figsize=(11, 1.75))
+for ax, r in zip(axs, (-1, -0.6, 0, 1)):
+    u = rng.standard_normal(120)
+    v = r * u + math.sqrt(max(0.0, 1 - r * r)) * rng.standard_normal(120)
+    ax.scatter(u, v, s=12, color=ORANGE if r < 0 else BLUE, alpha=0.7)
+    ax.set_title(rf"$\rho={r:g}$", fontsize=16)
+    ax.set_xticks([])
+    ax.set_yticks([])
+    ax.set_xlim(-3.2, 3.2)
+    ax.set_ylim(-3.2, 3.2)
+plt.tight_layout()
+```
+
+Near $\pm1$: close to a rising or falling line. Near 0: no straight-line tendency.
+
+[Simulated points. Proof idea: standardize to $U$, $V$; $\E[(U\pm V)^2]=2\pm2\rho\ge0$. See the book, Sec 6.5.]{.muted .small}
+
+## Rain and rentals: two SDs [Ex 6.5]{.tag}
+
+::: {.muted .small}
+Given: $p_X$: 0.22, 0.30, 0.48 for $x=0,1,2$ bikes; $\E[X]=1.26$. $Y$ = 1 if it rains, Bernoulli(0.3).
+:::
+
+:::: {.columns}
+::: {.column width="62%"}
+By Thm 3.2:
+$$
+\begin{aligned}
+\E[X^2]&=0^2\cdot0.22+1^2\cdot0.30+2^2\cdot0.48\\
+&=0.30+1.92=2.22\\
+\Var(X)&=2.22-1.26^2\\
+&=2.22-1.5876=0.6324
+\end{aligned}
+$$
+so $\sigma_X=\sqrt{0.6324}\approx0.795$ bikes.
+
+. . .
+
+$Y$ is Bernoulli(0.3): $\Var(Y)=0.3\cdot0.7=0.21$, $\;\sigma_Y=\sqrt{0.21}\approx0.458$.
+:::
+::: {.column width="38%"}
+```{python}
+#| fig-width: 4.2
+#| fig-height: 3.2
+fig, ax = plt.subplots(figsize=(4.2, 3.2))
+ax.axvspan(1.26 - 0.795, 1.26 + 0.795, color=PALE, alpha=0.5)
+ax.bar([0, 1, 2], P_X, width=0.55, color=LIGHT)
+ax.plot([1.26, 1.26], [0, 0.6], color=ORANGE, lw=2, ls="dashed")
+ax.annotate("", xy=(1.26 + 0.795, 0.55), xytext=(1.26, 0.55), arrowprops=dict(arrowstyle="<->", color=ORANGE, lw=1.8))
+ax.text(1.26 + 0.4, 0.57, r"$\sigma_X$", ha="center", fontsize=14, color=ORANGE)
+ax.text(1.2, 0.57, "1.26", ha="right", fontsize=13, color=ORANGE)
+ax.set_xticks([0, 1, 2])
+ax.set_ylim(0, 0.65)
+ax.set_xlabel("bikes rented out, $x$")
+ax.set_ylabel("$p_X(x)$")
+plt.tight_layout()
+```
+:::
+::::
+
+## Rain and rentals: the correlation [Ex 6.5]{.tag}
+
+::: {.muted .small}
+Given: $\Cov(X,Y)=-0.168$, $\sigma_X\approx0.795$ bikes, $\sigma_Y\approx0.458$.
+:::
+
+$$\rho=\frac{-0.168}{0.795\cdot0.458}\approx\frac{-0.168}{0.364}\approx-0.46$$
+
+```{python}
+#| fig-width: 10
+#| fig-height: 1.2
+fig, ax = plt.subplots(figsize=(10, 1.2))
+g = np.linspace(-1, 1, 400)
+ax.imshow(np.vstack([g, g]), extent=(-1, 1, 0, 0.25), aspect="auto",
+          cmap=plt.matplotlib.colors.LinearSegmentedColormap.from_list("rb", [ORANGE, "#f4f4f4", BLUE]))
+ax.plot([-0.46, -0.46], [-0.05, 0.32], color=INK, lw=3)
+ax.text(-0.46, 0.36, r"Veronika: $\rho\approx-0.46$", ha="center", fontsize=16, fontweight="bold")
+for t, s in ((-1, "−1: falling line"), (0, "0: no line"), (1, "1: rising line")):
+    ax.text(t, -0.1, s, ha={-1: "left", 0: "center", 1: "right"}[t], va="top", fontsize=14, color=MUTED)
+ax.set_xlim(-1.02, 1.02)
+ax.set_ylim(-0.45, 0.6)
+ax.axis("off")
+plt.tight_layout()
+```
+
+. . .
+
+A clear negative link, far from $-1$: rain makes rentals less likely, and still some rainy mornings have two bikes out.
+
+. . .
+
+In rubles the covariance would change, and $\rho$ would still be $-0.46$: [$\rho$ has no units.]{.answer}
+
+## Variance of $aX+bY$ [Thm 6.5]{.tag}
+
+The expected value of a sum is always the sum of the expected values. For the variance, the covariance enters.
+
+::: {.box-thm}
+For any random variables $X$, $Y$ and numbers $a$, $b$:
+$$\Var(aX+bY)=a^2\Var(X)+b^2\Var(Y)+2ab\,\Cov(X,Y)$$
+:::
+
+. . .
+
+| | $a$ | $b$ | Variance |
+|:---|:-:|:-:|:---|
+| $X+Y$ | 1 | 1 | $\Var(X)+\Var(Y)+2\Cov(X,Y)$ |
+| $X-Y$ | 1 | $-1$ | $\Var(X)+\Var(Y)-2\Cov(X,Y)$ |
+
+## Where $2ab\,\Cov$ comes from [Thm 6.5]{.tag}
+
+:::: {.columns}
+::: {.column width="62%"}
+Mean $a\mu_X+b\mu_Y$ (Thm 6.1), so the deviation is
+$$a(X-\mu_X)+b(Y-\mu_Y)$$
+
+. . .
+
+Square it as $(A+B)^2=A^2+B^2+2AB$:
+$$
+\begin{aligned}
+&a^2(X-\mu_X)^2+b^2(Y-\mu_Y)^2\\
+&\quad+2ab\,(X-\mu_X)(Y-\mu_Y)
+\end{aligned}
+$$
+
+. . .
+
+Expected value, term by term:
+$$a^2\Var(X)+b^2\Var(Y)+2ab\,\Cov(X,Y)$$
+:::
+::: {.column width="38%"}
+```{python}
+#| fig-width: 4.2
+#| fig-height: 3.4
+fig, ax = plt.subplots(figsize=(4.2, 3.4))
+A, B = 2.0, 1.2
+ax.add_patch(Rectangle((0, B), A, A, fc=LIGHT, ec=INK))
+ax.add_patch(Rectangle((A, 0), B, B, fc=LIGHT, ec=INK))
+ax.add_patch(Rectangle((0, 0), A, B, fc=PALE, ec=INK))
+ax.add_patch(Rectangle((A, B), B, A, fc=PALE, ec=INK))
+ax.text(A / 2, B + A / 2, "$A^2$", ha="center", va="center", fontsize=17)
+ax.text(A + B / 2, B / 2, "$B^2$", ha="center", va="center", fontsize=15)
+ax.text(A / 2, B / 2, "$AB$", ha="center", va="center", fontsize=15)
+ax.text(A + B / 2, B + A / 2, "$AB$", ha="center", va="center", fontsize=15)
+ax.text(A / 2, -0.2, "$A=a(X-\\mu_X)$", ha="center", va="top", fontsize=12)
+ax.text(A + B / 2 + 0.2, -0.2, "$B$", ha="center", va="top", fontsize=13)
+ax.text((A + B) / 2, A + B + 0.15, r"two $AB$ pieces: $2ab\,\mathrm{Cov}$", ha="center", fontsize=12, color=ORANGE)
+ax.set_xlim(-0.4, A + B + 0.4)
+ax.set_ylim(-0.7, A + B + 0.6)
+ax.set_aspect("equal")
+ax.axis("off")
+plt.tight_layout()
+```
+:::
+::::
+
+## Independent: variances add [Cor 6.2]{.tag}
+
+:::: {.columns}
+::: {.column width="56%"}
+::: {.box-thm}
+If $X$ and $Y$ are independent:
+$$\Var(X+Y)=\Var(X)+\Var(Y)$$
+$$\Var(X-Y)=\Var(X)+\Var(Y)$$
+:::
+[$\Cov=0$ (Cor 6.1), so the last term of Thm 6.5 drops out.]{.muted .small}
+
+. . .
+
+Variances add, SDs do not: $\operatorname{SD}(X+Y)=\sqrt{\sigma_X^2+\sigma_Y^2}$ is smaller than $\sigma_X+\sigma_Y$.
+:::
+::: {.column width="44%"}
+```{python}
+#| fig-width: 4.4
+#| fig-height: 3.2
+fig, ax = plt.subplots(figsize=(4.4, 3.2))
+a, b = 3.0, 2.0
+ax.add_patch(Polygon([(0, 0), (a, 0), (a, b)], closed=True, fc=SOFT, ec=INK, lw=1.5))
+ax.plot([0, a], [0, 0], color=BLUE, lw=4)
+ax.plot([a, a], [0, b], color=BLUE, lw=4)
+ax.plot([0, a], [0, b], color=ORANGE, lw=4)
+ax.add_patch(Rectangle((a - 0.25, 0), 0.25, 0.25, fill=False, ec=INK))
+ax.text(a / 2, -0.3, r"$\sigma_X$", ha="center", va="top", fontsize=18, color=BLUE)
+ax.text(a + 0.15, b / 2, r"$\sigma_Y$", va="center", fontsize=18, color=BLUE)
+ax.text(a / 2 - 0.35, b / 2 + 0.3, r"$\sqrt{\sigma_X^2+\sigma_Y^2}$", ha="center", fontsize=16, color=ORANGE, rotation=33)
+ax.text(a / 2, -1.25, "straight across is shorter\nthan along the two sides", ha="center", va="top", fontsize=13, color=MUTED)
+ax.set_xlim(-0.3, a + 0.8)
+ax.set_ylim(-2.3, b + 0.4)
+ax.set_aspect("equal")
+ax.axis("off")
+plt.tight_layout()
+```
+:::
+::::
+
+## Pitfall: $\Var(X-Y)$ has a plus sign [Thm 6.5]{.tag}
+
+$X$ and $Y$ independent. Thm 6.5 with $a=1$, $b=-1$:
+
+:::: {.columns}
+::: {.column width="50%"}
+::: {.box-ex}
+Wrong:
+$$\Var(X-Y)=\Var(X)-\Var(Y)$$
+[This can even come out negative.]{.muted .small}
+:::
+:::
+::: {.column width="50%"}
+::: {.box-thm}
+Right: $b^2=(-1)^2=1$, so
+$$\Var(X-Y)=\Var(X)+\Var(Y)$$
+:::
+:::
+::::
+
+. . .
+
+The $b=-1$ is squared. [The difference of two independent quantities is more uncertain than either, never less.]{.answer}
+
+## Your turn: a variance drill [Exercise 3]{.tag} {.yourturn}
+
+$\Var(X)=4$, $\Var(Y)=9$ and $\Cov(X,Y)=-2$. Find $\Var(X+Y)$, $\Var(X-Y)$ and $\rho$.
+
+. . .
+
+$\Var(X+Y)=4+9+2\cdot(-2)=$ [9]{.answer}
+
+. . .
+
+$\Var(X-Y)=4+9-2\cdot(-2)=$ [17]{.answer}
+
+. . .
+
+$\sigma_X=2$, $\sigma_Y=3$, so $\rho=\dfrac{-2}{2\cdot3}=$ [$-1/3$]{.answer}
+
+## Ulyana's two funds [Ex 6.6]{.tag}
+
+:::: {.columns}
+::: {.column width="55%"}
+Ulyana puts 100,000 rubles away for a year: a stock fund, a bond fund, or both. Her bank's analyst gives three scenarios, returns in %:
+
+| scenario | prob. | stocks $X$ | bonds $Y$ |
+|:---|:-:|:-:|:-:|
+| recession | 0.2 | $-10$ | 11 |
+| normal year | 0.6 | 5 | 3 |
+| boom | 0.2 | 20 | 0 |
+
+A share $w$ in stocks: $R=wX+(1-w)Y$.
+:::
+::: {.column width="45%"}
+```{python}
+#| fig-width: 4.8
+#| fig-height: 3.1
+fig, ax = plt.subplots(figsize=(4.8, 3.1))
+sc = ["recession", "normal", "boom"]
+xs = np.arange(3)
+ax.bar(xs - 0.19, [-10, 5, 20], width=0.36, color=BLUE, label="stocks $X$")
+ax.bar(xs + 0.19, [11, 3, 0], width=0.36, color=ORANGE, alpha=0.85, label="bonds $Y$")
+ax.axhline(0, color=INK, lw=1)
+ax.set_xticks(xs, sc)
+ax.set_ylabel("return, %")
+ax.set_ylim(-13, 24)
+ax.legend(loc="upper left", fontsize=12, frameon=False)
+plt.tight_layout()
+```
+[In a recession the central bank usually cuts its rate and bond prices go up; in a boom the opposite.]{.muted .small}
+:::
+::::
+
+::: {.notes}
+Before the solution, ask: "All in stocks, all in bonds or half and half? Hands up." Then compute. Put the scenario table on the side board for the rest of slot 2.
+:::
+
+## Each fund on its own [Ex 6.6]{.tag}
+
+::: {.muted .small}
+Given: probabilities 0.2, 0.6, 0.2 (recession, normal, boom); stocks $X$: $-10$, 5, 20 %; bonds $Y$: 11, 3, 0 %.
+:::
+
+:::: {.columns}
+::: {.column width="50%"}
+**Stocks**
+$$
+\begin{aligned}
+\E[X]&=0.2\cdot(-10)+0.6\cdot5+0.2\cdot20\\
+&=-2+3+4=5\\
+\E[X^2]&=20+15+80=115\\
+\Var(X)&=115-5^2=90
+\end{aligned}
+$$
+$\sigma_X=\sqrt{90}\approx9.49\%$
+:::
+::: {.column width="50%"}
+. . .
+
+**Bonds**
+$$
+\begin{aligned}
+\E[Y]&=0.2\cdot11+0.6\cdot3+0.2\cdot0\\
+&=2.2+1.8+0=4\\
+\E[Y^2]&=24.2+5.4+0=29.6\\
+\Var(Y)&=29.6-4^2=13.6
+\end{aligned}
+$$
+$\sigma_Y=\sqrt{13.6}\approx3.69\%$
+:::
+::::
+
+. . .
+
+[Stocks pay more on average and swing much more.]{.answer}
+
+## The funds move against each other [Ex 6.6]{.tag}
+
+::: {.muted .small}
+Given: probabilities 0.2, 0.6, 0.2; $(X,Y)=(-10,11)$, $(5,3)$, $(20,0)$ in %; $\E[X]=5$, $\E[Y]=4$, $\sigma_X\approx9.49$, $\sigma_Y\approx3.69$.
+:::
+
+One scenario decides both: a joint PMF with three non-zero cells.
+$$\E[XY]=0.2\cdot(-10)\cdot11+0.6\cdot5\cdot3+0.2\cdot20\cdot0=-22+9+0=-13$$
+
+:::: {.columns}
+::: {.column width="60%"}
+. . .
+
+$$\Cov(X,Y)=-13-5\cdot4=-33$$
+
+. . .
+
+[$\rho=-33/(9.49\cdot3.69)\approx-0.94$: almost a falling straight line.]{.answer}
+:::
+::: {.column width="40%"}
+```{python}
+#| fig-width: 4.4
+#| fig-height: 2.5
+fig, ax = plt.subplots(figsize=(4.4, 2.5))
+pts = [(-10, 11, 0.2, "recession", -7, 11, "left"), (5, 3, 0.6, "normal", 9, 6.0, "left"),
+       (20, 0, 0.2, "boom", 20, -2.1, "center")]
+for x, y, p, lab, tx, ty, ha in pts:
+    ax.scatter(x, y, s=2500 * p, color=ORANGE, alpha=0.55, edgecolor=ORANGE, zorder=3)
+    ax.text(tx, ty, f"{lab}, {p}", ha=ha, va="center", fontsize=12)
+ax.axvline(5, color=MUTED, ls="dashed", lw=1.2)
+ax.axhline(4, color=MUTED, ls="dashed", lw=1.2)
+ax.set_xlim(-16, 26)
+ax.set_ylim(-3.6, 14)
+ax.set_xlabel("stocks $X$, %")
+ax.set_ylabel("bonds $Y$, %")
+plt.tight_layout()
+```
+:::
+::::
+
+## Half and half [Ex 6.6]{.tag}
+
+::: {.muted .small}
+Given: $\E[X]=5$, $\Var(X)=90$; $\E[Y]=4$, $\Var(Y)=13.6$; $\Cov(X,Y)=-33$ (returns in %). Half and half: $w=0.5$, $R=0.5X+0.5Y$.
+:::
+
+:::: {.columns}
+::: {.column width="60%"}
+$$\E[R]=0.5\cdot5+0.5\cdot4=4.5\%$$
+
+. . .
+
+Thm 6.5 with $a=b=0.5$:
+$$
+\begin{aligned}
+\Var(R)&=0.5^2\cdot90+0.5^2\cdot13.6\\
+&\quad+2\cdot0.5\cdot0.5\cdot(-33)\\
+&=22.5+3.4-16.5=9.4
+\end{aligned}
+$$
+
+. . .
+
+$\operatorname{SD}(R)=\sqrt{9.4}\approx$ [3.07%]{.answer}: below both funds (9.49%, 3.69%), and a higher mean than bonds.
+:::
+::: {.column width="40%"}
+```{python}
+#| fig-width: 4.3
+#| fig-height: 3.4
+fig, ax = plt.subplots(figsize=(4.3, 3.4))
+steps = [("stocks\npart", 0, 22.5, LIGHT), ("bonds\npart", 22.5, 3.4, LIGHT), ("Cov\npart", 25.9, -16.5, ORANGE),
+         ("Var(R)", 0, 9.4, BLUE)]
+for i, (lab, base, h, c) in enumerate(steps):
+    ax.bar(i, h, bottom=base, color=c, width=0.6)
+    top = base + max(h, 0)
+    ax.text(i, top + 0.4, f"{h:+g}" if i < 3 else "9.4", ha="center", va="bottom", fontsize=14,
+            color=ORANGE if h < 0 else INK, fontweight="bold")
+ax.set_xticks(range(4), [s[0] for s in steps], fontsize=12)
+ax.set_ylim(0, 31)
+ax.set_ylabel("variance")
+plt.tight_layout()
+```
+:::
+::::
+
+::: {.notes}
+Write 22.5 + 3.4 - 16.5 large and circle -16.5: that term is diversification.
+:::
+
+## Check by scenarios [Ex 6.6]{.tag}
+
+::: {.muted .small}
+Given: probabilities 0.2, 0.6, 0.2; stocks $-10$, 5, 20 %; bonds 11, 3, 0 %. Half and half: $R=0.5X+0.5Y$.
+:::
+
+:::: {.columns}
+::: {.column width="52%"}
+Recession: $0.5\cdot(-10)+0.5\cdot11=0.5\%$
+Normal year: $0.5\cdot5+0.5\cdot3=4\%$
+Boom: $0.5\cdot20+0.5\cdot0=10\%$
+
+. . .
+
+Mean $0.2\cdot0.5+0.6\cdot4+0.2\cdot10=4.5$, as before. Worst case $+0.5\%$, against $-10\%$ for stocks alone.
+
+. . .
+
+On 100,000 rubles: expected gain 4,500 rubles, SD about 3,070; stocks only: 5,000 and 9,490.
+:::
+::: {.column width="48%"}
+```{python}
+#| fig-width: 5
+#| fig-height: 3.4
+fig, ax = plt.subplots(figsize=(5, 3.4))
+xs = np.arange(3)
+ax.bar(xs - 0.27, [-10, 5, 20], width=0.26, color=BLUE, label="stocks")
+ax.bar(xs, [11, 3, 0], width=0.26, color=LIGHT, label="bonds")
+ax.bar(xs + 0.27, [0.5, 4, 10], width=0.26, color=ORANGE, label="half and half")
+for x, v in zip(xs + 0.27, [0.5, 4, 10]):
+    ax.text(x, v + 0.8, f"{v:g}", ha="center", fontsize=13, color=ORANGE, fontweight="bold")
+ax.axhline(0, color=INK, lw=1)
+ax.set_xticks(xs, ["recession", "normal", "boom"])
+ax.set_ylabel("return, %")
+ax.set_ylim(-13, 25)
+ax.legend(loc="upper left", fontsize=12, frameon=False)
+plt.tight_layout()
+```
+:::
+::::
+
+## The covariance term does all the work [Fig 6.3]{.tag}
+
+:::: {.columns}
+::: {.column width="46%"}
+SD of half and half, if the two funds…
+
+| | SD of $R$ |
+|:---|:-:|
+| moved together ($\rho=1$) | 6.59% |
+| were independent | 5.09% |
+| Ulyana's, $\Cov=-33$ | [3.07%]{.answer} |
+
+[Independent: $\Var(R)=22.5+3.4=25.9$. $\rho=1$: the plain average $0.5\cdot9.49+0.5\cdot3.69$.]{.muted .small}
+
+"Don't put all your eggs in one basket": Harry Markowitz's portfolio theory of the 1950s.
+:::
+::: {.column width="54%"}
+```{python}
+#| fig-width: 5.6
+#| fig-height: 4.0
+var_x, var_y, cov = 90, 13.6, -33
+w = np.linspace(0, 1, 201)
+mean_r = 5 * w + 4 * (1 - w)
+sd_r = np.sqrt(w ** 2 * var_x + (1 - w) ** 2 * var_y + 2 * w * (1 - w) * cov)
+fig, ax = plt.subplots(figsize=(5.6, 4.0))
+ax.plot(sd_r, mean_r, color=BLUE, lw=2.5)
+ax.plot([np.sqrt(var_y), np.sqrt(var_x)], [4, 5], color=MUTED, ls="dashed", lw=1.5)
+for ww, lab, dx, ha in ((0, "bonds only", 0.3, "left"), (0.5, "$w=0.5$", 0.3, "left"), (1, "stocks only", -0.3, "right")):
+    s = np.sqrt(ww ** 2 * var_x + (1 - ww) ** 2 * var_y + 2 * ww * (1 - ww) * cov)
+    m = 5 * ww + 4 * (1 - ww)
+    ax.plot(s, m, "o", color=ORANGE, ms=9, zorder=3)
+    ax.text(s + dx, m, lab, fontsize=13, ha=ha, va="center")
+ax.text(7.5, 4.45, r"$\rho=1$", fontsize=13, color=MUTED)
+ax.set_xlim(0, 10.5)
+ax.set_ylim(3.85, 5.15)
+ax.set_xlabel("SD of return, %")
+ax.set_ylabel("expected return, %")
+ax.set_title(r"every share $w$ of stocks from 0 to 1", fontsize=13, color=MUTED)
+plt.tight_layout()
+```
+:::
+::::
+
+## A box of 25 bags [Sec 6.7]{.tag}
+
+:::: {.columns}
+::: {.column width="60%"}
+Zhanna's roastery in Tver (Lecture 5) packs 250 g bags, 25 to a box, for a café chain that weighs whole boxes: a sum of many random variables.
+
+. . .
+
+::: {.box-def}
+$X_1,\dots,X_n$ are **independent** if every event about them factorizes: discrete, the joint PMF is the product of the $n$ PMFs; weights, events such as $\{X_1\le255\}$, $\{X_2>250\}$ are mutually independent.
+:::
+
+[Without proof: a sum of some is independent of the rest, and today's rules hold for continuous variables.]{.muted .small}
+:::
+::: {.column width="40%"}
+```{python}
+#| fig-width: 4.2
+#| fig-height: 3.6
+fig, ax = plt.subplots(figsize=(4.2, 3.6))
+for i in range(25):
+    r, c = divmod(i, 5)
+    ax.add_patch(Rectangle((c, 4 - r), 0.86, 0.86, fc=PALE if i else ORANGE, ec="#8a5a3c", lw=1.2, alpha=0.9))
+    ax.text(c + 0.43, 4 - r + 0.43, f"$X_{{{i + 1}}}$", ha="center", va="center", fontsize=12,
+            color="white" if i == 0 else INK)
+ax.add_patch(Rectangle((-0.12, -0.12), 5.0, 5.1, fill=False, ec=INK, lw=2))
+ax.text(2.43, -0.45, "one box: 25 bags", ha="center", va="top", fontsize=14, color=MUTED)
+ax.set_xlim(-0.3, 5.1)
+ax.set_ylim(-1.0, 5.1)
+ax.set_aspect("equal")
+ax.axis("off")
+plt.tight_layout()
+```
+:::
+::::
+
+## How to read $X_1,\dots,X_n$ and $\bar X$ [Sec 6.7]{.tag}
+
+:::: {.columns}
+::: {.column width="58%"}
+$X_1,\dots,X_n$, "X one up to X n": one random variable per item. $X_1$ = weight of bag 1, …, $X_{25}$ for a box of $n=25$. Capitals: random, before anyone weighs the bags.
+
+. . .
+
+$\bar X$, "X bar" $=(X_1+\dots+X_n)/n$. Bags of 254, 259 and 255 g:
+$$\bar X=\frac{254+259+255}{3}=\frac{768}{3}=256\text{ g}$$
+[In Lecture 3, small $x_1,x_2,\dots$ were values of one variable; here the index numbers items. Module 3 writes data averages as $\bar x$.]{.muted .small}
+:::
+::: {.column width="42%"}
+```{python}
+#| fig-width: 4.4
+#| fig-height: 3.2
+fig, ax = plt.subplots(figsize=(4.4, 3.2))
+ws = [254, 259, 255]
+ax.bar([1, 2, 3], ws, width=0.55, color=LIGHT)
+for i, v in enumerate(ws, start=1):
+    ax.text(i, v + 0.25, str(v), ha="center", fontsize=14)
+ax.axhline(256, color=ORANGE, lw=2.5, ls="dashed")
+ax.text(3.45, 256.2, r"$\bar X=256$", fontsize=15, color=ORANGE, ha="right", va="bottom")
+ax.set_xticks([1, 2, 3], ["$X_1$", "$X_2$", "$X_3$"])
+ax.set_ylim(250, 261)
+ax.set_ylabel("grams")
+plt.tight_layout()
+```
+:::
+::::
+
+## Sum of $n$ independent variables [Thm 6.6]{.tag}
+
+:::: {.columns}
+::: {.column width="58%"}
+::: {.box-thm}
+$X_1,\dots,X_n$ independent, each with mean $\mu$ and variance $\sigma^2$. Then $S=X_1+\dots+X_n$ has
+$$\E[S]=n\mu,\quad \Var(S)=n\sigma^2,$$
+and $\operatorname{SD}(S)=\sigma\sqrt n$.
+:::
+
+. . .
+
+Mean: Thm 6.1. Variance, one variable at a time by Cor 6.2: $2\sigma^2$, then $3\sigma^2$ ($X_3$ is independent of $X_1+X_2$), …, $n\sigma^2$.
+:::
+::: {.column width="42%"}
+```{python}
+#| fig-width: 4.4
+#| fig-height: 3.3
+fig, ax = plt.subplots(figsize=(4.4, 3.3))
+for n in range(1, 6):
+    for k in range(n):
+        ax.add_patch(Rectangle((n - 0.35, k), 0.7, 1, fc=LIGHT if k < n - 1 else ORANGE, ec="white", lw=2,
+                               alpha=1 if k < n - 1 else 0.85))
+    ax.text(n, n + 0.15, f"${n}\\sigma^2$" if n > 1 else r"$\sigma^2$", ha="center", fontsize=14)
+ax.set_xticks(range(1, 6))
+ax.set_yticks([])
+ax.set_xlim(0.4, 5.6)
+ax.set_ylim(0, 6)
+ax.set_xlabel("variables added, $n$")
+ax.set_ylabel("variance of the sum")
+plt.tight_layout()
+```
+:::
+::::
+
+## The binomial as a sum [Thm 6.6]{.tag}
+
+:::: {.columns}
+::: {.column width="58%"}
+$X\sim\operatorname{Bin}(n,p)$ is $X_1+\dots+X_n$, with $X_j=1$ if trial $j$ is a success. The $X_j$ are independent (condition 4 of Def 3.7), each Bernoulli($p$): mean $p$, variance $p(1-p)$.
+
+. . .
+
+Thm 6.6: $\E[X]=np$, $\Var(X)=np(1-p)$. [This completes the proof of Thm 3.4.]{.answer}
+
+. . .
+
+Marat's 3 customers, each orders glasses with $p=0.4$: $3\cdot0.4=1.2$ and $3\cdot0.4\cdot0.6=0.72$, as Lecture 3 found from the PMF.
+:::
+::: {.column width="42%"}
+```{python}
+#| fig-width: 4.6
+#| fig-height: 3.3
+fig, ax = plt.subplots(figsize=(4.6, 3.3))
+pk = [math.comb(3, k) * 0.4 ** k * 0.6 ** (3 - k) for k in range(4)]
+ax.bar(range(4), pk, width=0.55, color=LIGHT)
+ax.plot([1.2, 1.2], [0, 0.5], color=ORANGE, lw=2, ls="dashed")
+ax.text(1.25, 0.5, r"$np=1.2$", fontsize=15, color=ORANGE, va="bottom")
+ax.set_xticks(range(4))
+ax.set_ylim(0, 0.58)
+ax.set_xlabel("glasses ordered, $x$")
+ax.set_ylabel(r"$\mathrm{Bin}(3,\,0.4)$ PMF")
+plt.tight_layout()
+```
+:::
+::::
+
+## Sample mean [Def 6.7, Cor 6.3]{.tag}
+
+::: {.box-def}
+$X_1,\dots,X_n$ independent, with the same distribution, mean $\mu$ and variance $\sigma^2$. Their **sample mean** is $\;\bar X=(X_1+\dots+X_n)/n$.
+:::
+
+::: {.box-thm}
+Then $\;\E[\bar X]=\mu,\quad\Var(\bar X)=\sigma^2/n,\quad\operatorname{SD}(\bar X)=\sigma/\sqrt n$.
+:::
+
+:::: {.columns}
+::: {.column width="56%"}
+$\sigma/\sqrt n$: "sigma over root n". For $\sigma=4$, $n=25$: $4/\sqrt{25}=4/5=0.8$.
+
+[Proof: Thm 3.3 with $a=1/n$ and Thm 6.6 give $\frac1n\cdot n\mu$ and $\frac1{n^2}\cdot n\sigma^2$.]{.muted .small}
+:::
+::: {.column width="44%"}
+```{python}
+#| fig-width: 4.6
+#| fig-height: 2.1
+fig, ax = plt.subplots(figsize=(4.6, 2.1))
+n = np.arange(1, 37)
+ax.plot(n, 4 / np.sqrt(n), "o-", color=BLUE, ms=4, lw=1.5)
+ax.plot(25, 0.8, "o", color=ORANGE, ms=11, zorder=3)
+ax.text(25, 1.4, r"$4/\sqrt{25}=0.8$", ha="center", fontsize=14, color=ORANGE)
+ax.set_xlabel("$n$")
+ax.set_ylabel(r"$4/\sqrt{n}$")
+ax.set_ylim(0, 4.3)
+plt.tight_layout()
+```
+:::
+::::
+
+## Sum of independent normal variables [Thm 6.7]{.tag}
+
+::: {.box-thm}
+$X\sim\operatorname{N}(\mu_1,\sigma_1^2)$ and $Y\sim\operatorname{N}(\mu_2,\sigma_2^2)$ independent $\Rightarrow$ $X+Y\sim\operatorname{N}(\mu_1+\mu_2,\ \sigma_1^2+\sigma_2^2)$.
+Same for $n$: if each $X_i\sim\operatorname{N}(\mu,\sigma^2)$, then $X_1+\dots+X_n\sim\operatorname{N}(n\mu,\,n\sigma^2)$ and $\bar X\sim\operatorname{N}(\mu,\,\sigma^2/n)$.
+:::
+
+:::: {.columns}
+::: {.column width="56%"}
+The mean and the variance come from Thm 6.1 and Cor 6.2. New is the shape: still a bell. That takes a long integral beyond this course, so we take it on trust.
+
+[See the book, Section 6.7.]{.muted .small}
+:::
+::: {.column width="44%"}
+```{python}
+#| fig-width: 4.6
+#| fig-height: 2.6
+fig, ax = plt.subplots(figsize=(4.6, 2.6))
+xx = np.linspace(-4, 10, 500)
+ax.plot(xx, npdf(xx, 0, 1), color=LIGHT, lw=2.5, label="$X$")
+ax.plot(xx, npdf(xx, 4, 1.3), color=BLUE, lw=2.5, label="$Y$")
+ax.plot(xx, npdf(xx, 4, math.sqrt(1 + 1.3 ** 2)), color=ORANGE, lw=3, label="$X+Y$")
+ax.set_xticks([])
+ax.set_yticks([])
+ax.set_ylim(0, 0.48)
+ax.set_xlabel("value")
+ax.legend(loc="upper right", fontsize=12, frameon=False)
+plt.tight_layout()
+```
+:::
+::::
+
+## The weight of a box [Ex 6.7]{.tag}
+
+::: {.muted .small}
+Given: one bag weighs $\operatorname{N}(256,\,4^2)$ g; a box holds 25 bags, independent; $S=X_1+\dots+X_{25}$ = coffee in a box. The café chain complains below 6,370 g. Table: $\Phi(1.5)=0.9332$.
+:::
+
+:::: {.columns}
+::: {.column width="63%"}
+Thm 6.6 with $n=25$, $\mu=256$, $\sigma^2=16$:
+$$
+\begin{aligned}
+\E[S]&=25\cdot256=6400\text{ g}\\
+\Var(S)&=25\cdot16=400,\ \ \operatorname{SD}(S)=20\text{ g}
+\end{aligned}
+$$
+
+. . .
+
+Thm 6.7: $S\sim\operatorname{N}(6400,\,20^2)$. Standardize:
+$$\begin{aligned}\Prob(S<6370)&=\Phi\big(\tfrac{6370-6400}{20}\big)\\&=\Phi(-1.5)=0.0668\end{aligned}$$
+
+. . .
+
+[About 7 boxes in 100 bring a complaint.]{.answer}
+:::
+::: {.column width="37%"}
+```{python}
+#| fig-width: 4.0
+#| fig-height: 3.1
+fig, ax = plt.subplots(figsize=(4.0, 3.1))
+bell(ax, 6400, 20, 6330, 6470, shade=[(6330, 6370, ORANGE, 0.6)])
+ax.axvline(6370, color=ORANGE, lw=1.5, ls="dashed")
+ax.text(6366, 0.0035, "0.0668", ha="right", fontsize=14, color=ORANGE, fontweight="bold")
+ax.set_xlim(6330, 6470)
+ax.set_ylim(0, 0.023)
+ax.set_yticks([])
+ax.set_xticks([6370, 6400, 6430])
+ax.set_xlabel("coffee in a box $S$, grams")
+plt.tight_layout()
+```
+:::
+::::
+
+::: {.notes}
+Ask before the solution: "SD of a box: 4, 20 or 100 grams?" Most say 100. Lesson: variances add; write Var(S) = 25 * 16 before any square root.
+:::
+
+## The average bag in a box [Ex 6.7, Fig 6.4]{.tag}
+
+::: {.muted .small}
+Given: one bag $\operatorname{N}(256,\,4^2)$ g; 25 bags in a box, independent. Table: $\Phi(1.5)=0.9332$, $\Phi(0.3)=0.6179$.
+:::
+
+:::: {.columns}
+::: {.column width="62%"}
+Cor 6.3, Thm 6.7: $\bar X\sim\operatorname{N}(256,\,16/25)=\operatorname{N}(256,\,0.8^2)$.
+
+. . .
+
+"$S<6370$" is the event "$\bar X<6370/25=254.8$":
+$$\Prob(\bar X<254.8)=\Phi\big(\tfrac{254.8-256}{0.8}\big)=\Phi(-1.5)$$
+[$=0.0668$]{.answer}
+
+. . .
+
+One bag on its own:
+$$\Prob(X_1<254.8)=\Phi\big(\tfrac{-1.2}{4}\big)=0.3821$$
+:::
+::: {.column width="38%"}
+```{python}
+#| fig-width: 4.2
+#| fig-height: 2.8
+fig, ax = plt.subplots(figsize=(4.2, 2.8))
+xx = np.linspace(244, 268, 600)
+ax.plot(xx, npdf(xx, 256, 4), color=BLUE, lw=2.5)
+ax.plot(xx, npdf(xx, 256, 0.8), color=ORANGE, lw=2.5)
+ax.text(261, 0.13, "one bag,\nSD 4 g", fontsize=12, color=BLUE)
+ax.text(257.3, 0.42, "average of 25,\nSD 0.8 g", fontsize=12, color=ORANGE)
+ax.axvline(254.8, color=MUTED, ls="dashed", lw=1.3)
+ax.text(254.6, 0.58, "254.8", fontsize=12, ha="right", color=MUTED)
+ax.set_xlim(244, 268)
+ax.set_ylim(0, 0.66)
+ax.set_xlabel("grams")
+ax.set_ylabel("density")
+plt.tight_layout()
+```
+[Below 254.8 g: 38% of bags, 6.7% of averages.]{.muted .small}
+:::
+::::
+
+## Pitfall: variances add, SDs don't [Ex 6.7]{.tag}
+
+::: {.muted .small}
+Given: 25 bags, each SD 4 g, independent; a box has mean 6,400 g; complaint below 6,370 g.
+:::
+
+:::: {.columns}
+::: {.column width="52%"}
+::: {.box-ex}
+Wrong: SD $=25\cdot4=100$ g.\
+$\Phi(-30/100)=\Phi(-0.3)\approx0.38$:\
+every third box.
+:::
+
+::: {.box-thm}
+Right: $\Var(S)=25\cdot16=400$, SD 20 g.\
+$\Phi(-30/20)=\Phi(-1.5)=0.0668$:\
+every fifteenth box.
+:::
+:::
+::: {.column width="48%"}
+```{python}
+#| fig-width: 4.8
+#| fig-height: 2.7
+fig, ax = plt.subplots(figsize=(4.8, 2.7))
+xx = np.linspace(6100, 6700, 800)
+ax.plot(xx, npdf(xx, 6400, 100), color=ORANGE, lw=2.5, label="wrong: SD 100 g")
+ax.plot(xx, npdf(xx, 6400, 20), color=BLUE, lw=2.5, label="right: SD 20 g")
+ax.axvline(6370, color=MUTED, ls="dashed", lw=1.3)
+ax.text(6365, 0.017, "6,370", ha="right", fontsize=13, color=MUTED)
+ax.set_yticks([])
+ax.set_xticks([6200, 6400, 6600])
+ax.set_xlabel("coffee in a box, grams")
+ax.set_ylim(0, 0.024)
+ax.legend(loc="upper right", fontsize=11, frameon=False)
+plt.tight_layout()
+```
+:::
+::::
+
+[Independence is an assumption: if the machine drifts, neighbouring bags are alike and boxes vary more.]{.muted .small}
+
+## Averages settle down [Sec 6.7]{.tag}
+
+:::: {.columns}
+::: {.column width="52%"}
+Same mean as one item, SD $\sqrt n$ times smaller. As $n$ grows, $\sigma/\sqrt n$ shrinks to 0 and $\bar X$ settles down at $\mu$. Module 3 is built on this.
+
+. . .
+
+Lecture 7: the law of large numbers. And Lecture 5's promise: a sum of many independent variables is close to normal even when they are not.
+
+[Zhanna's bags were normal to begin with, so Thm 6.7 was enough.]{.muted .small}
+:::
+::: {.column width="48%"}
+```{python}
+#| fig-width: 4.8
+#| fig-height: 3.3
+fig, ax = plt.subplots(figsize=(4.8, 3.3))
+xx = np.linspace(244, 268, 600)
+for n, c in ((1, LIGHT), (4, BLUE), (25, ORANGE)):
+    sd = 4 / math.sqrt(n)
+    ax.plot(xx, npdf(xx, 256, sd), color=c, lw=2.5, label=f"$n={n}$, SD {sd:g} g")
+ax.set_xlim(244, 268)
+ax.set_ylim(0, 0.62)
+ax.set_xlabel(r"$\bar X$ of $n$ bags, grams")
+ax.set_ylabel("density")
+ax.legend(loc="upper right", fontsize=12, frameon=False)
+plt.tight_layout()
+```
+:::
+::::
+
+## Your turn: Mansur's honey boxes [Exercise 5]{.tag} {.yourturn}
+
+Mansur packs gift boxes of honey in Ulyanovsk: 4 jars per box, the honey in one jar weighs $\operatorname{N}(500,\,10^2)$ g, independently. The box with its four empty jars weighs exactly 300 g. What is the distribution of a full box, and the chance it weighs more than 2,340 g? The SD of the average honey weight of the 4 jars?
+
+[Table: $\Phi(2)=0.9772$.]{.muted .small}
+
+. . .
+
+$300+X_1+\dots+X_4\sim\operatorname{N}(300+4\cdot500,\ 4\cdot100)=\operatorname{N}(2300,\,20^2)$
+
+. . .
+
+$\Prob(>2340)=1-\Phi\big(\tfrac{2340-2300}{20}\big)=1-\Phi(2)=$ [0.0228]{.answer}. Average of 4 jars: SD $10/\sqrt4=$ [5 g]{.answer}.
+
+[Seminar 7 (10 Dec): joint tables, conditional distributions, covariance, correlation. Seminar 8 (12 Dec): variance of sums, portfolios, the sample mean.]{.muted .small}
