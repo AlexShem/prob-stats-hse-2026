@@ -1,0 +1,1302 @@
+---
+title: "Many customers: Chebyshev, the law of large numbers and the CLT"
+subtitle: "Lecture 7 · Probability Theory and Mathematical Statistics"
+date: "2026-12-16"
+---
+
+{{< include ../_shared/_macros.qmd >}}
+{{< include ../_shared/_setup.qmd >}}
+
+<!--
+PLAN  NN (slide number = PDF page - 1) | title | pattern | chapter item | visual
+01 | Svetlana's northern-lights weekend | hook | intro | number line: 120 on average, 125 rooms, "more than 125?"
+02 | Chebyshev's inequality | item | Sec 7.1 intro, Thm 7.1 (epsilon form) | skewed density, band mu +- eps, two tails shaded
+03 | How to read {|X - mu| >= eps} | notation | callout 1 (mu = 10, eps = 3) | number line 7 / 10 / 13
+04 | Counting in standard deviations | item | Thm 7.1 (k sigma forms), "k <= 1 says nothing" | curve 1/k^2, k <= 1 greyed
+05 | Why it holds, step 1: Markov | worked (proof) | Thm 7.1 proof, Step 1 | PMF bars, kept and dropped terms
+06 | Why it holds, step 2: square the distance | worked (proof) | Thm 7.1 proof, Step 2 | parabola (x - mu)^2 and the line eps^2
+07 | Timofey's guarantee | worked | Ex 7.1 | number line 34,000 / 40,000 / 46,000, two SDs
+08 | Chebyshev is crude, on purpose | compare | end of Ex 7.1 and the paragraph after it | two shapes with mean 40,000, SD 3,000
+09 | Your turn: a Chebyshev drill | your turn | Exercise 1 | none
+10 | Law of large numbers | item | Sec 7.2 intro, Thm 7.2 + proof | spreads of X-bar_n shrinking inside a fixed band
+11 | How to read X-bar_n, n -> infinity, -> 0 | notation | callout 2 (4/n) | table n = 2, 10, 100, 1000
+12 | Law of large numbers for shares | item | Cor 7.1 + proof, Bernoulli 1713 | strip of ten 0/1 boxes, share 0.3
+13 | Four streams of customers | picture | Fig 7.1, "old results get diluted" | Fig 7.1
+14 | Pitfall: the coin does not catch up | pitfall | gambler remark (Ex 2.4), count vs share | simulated count and share with SD envelopes
+15 | How many customers to ask | worked | Ex 7.2 (set-up, bound) | share axis with the band p +- 0.05
+16 | The worst case is p = 0.5 | worked | Ex 7.2 (p(1-p) <= 1/4, n >= 1000, 271 later) | parabola p(1-p) with five points
+17 | Averages settle. How do they wobble? | explain | Sec 7.3 intro (Thm 6.7, skewed receipts) | density of one receipt
+18 | Central limit theorem | item | Thm 7.3, standardized S, history | standard bell, area between a and b
+19 | Exactly normal or approximately normal | compare | Thm 6.7 vs Thm 7.3, Lecture 5 promise | comparison table
+20 | How to read approx for a distribution | notation | callout 3 | bell N(40,000, 3,000^2), area left of 43,000
+21 | Receipts add up to a bell | picture | Fig 7.2, "how large must n be", n >= 30 | Fig 7.2
+22 | A slow day at the kiosk | worked | Ex 7.3 | bell of S with the tail below 36,000
+23 | Same numbers, two answers | compare | end of Ex 7.3 (0.75 vs 0.9544) | two bars on a 0-1 scale
+24 | Normal approximation to the binomial | item | Thm 7.4 + proof, rule of thumb | Bin(8, 0.75) and Bin(40, 0.75) with curves
+25 | Bars of width 1 | picture | continuity correction (defined term), Fig 7.3 | Fig 7.3
+26 | Continuity correction, every case | item | Table 7.1 | Table 7.1
+27 | Pitfall: > and >= differ for a count | pitfall | "switch to the normal too early", Eq 3.1 | bars 122-129, boundaries 124.5 and 125.5
+28 | Normal or Poisson? | compare | paragraph after Table 7.1 (Thm 4.2) | Bin(200, 0.02) against Bin(160, 0.75)
+29 | Svetlana's overbooking | worked | Ex 7.4 (variable, rule check, moments) | Bin(160, 0.75) bars with N(120, 30)
+30 | More than 125 guests | worked | Ex 7.4 (continuity, 0.1587, comparisons) | bars 0.1587 / 0.1575 / 0.1814
+31 | When guests come in groups | explain | independence caveat after Ex 7.4 | N(120, 30) and a wider curve (illustration)
+32 | Your turn: 400 e-mails | your turn | Exercise 3 | none
+
+No break: the chapter is one 80-minute slot ("One 80-minute slot, no break").
+Visuals: 30 of 32 slides have a figure, a table or a diagram (text-only: the Your-turn slides 9 and 32).
+
+CUT: Exercise 2 (Aruzhan's night shift) is not on a slide: it needs the CLT, the Poisson moments and the
+continuity correction at once, which is too much for the last minutes of a single slot; it is named as
+homework on slide 32. The continuous case of Markov's inequality is one line. The CLT history (de Moivre,
+Laplace, Lyapunov) and the remark "some books ask for 10 instead of 5" are in the speaker notes; Jacob
+Bernoulli 1713 is a muted line. Fig 7.1's caption detail about the stretched axis is one line.
+Nothing else is cut.
+-->
+
+```{python}
+#| include: false
+import math
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.patches import Rectangle
+from scipy import stats
+plt.rcParams.update({"font.size": 14, "axes.titlesize": 14})
+BLUE, LIGHT, ORANGE, GREY, INK, MUTED, SOFT, PALE = (
+    "#1f5c99", "#9bb8d6", "#b4542a", "#c9d6e3", "#1d2733", "#5b6b7c", "#eaf1f8", "#e8b9a3")
+FAINT = "#aab4bf"
+
+
+def npdf(x, mu=0.0, sd=1.0):
+    return np.exp(-((x - mu) ** 2) / (2 * sd ** 2)) / (sd * np.sqrt(2 * np.pi))
+
+
+def bell(ax, mu=0.0, sd=1.0, lo=None, hi=None, shade=(), color=BLUE, lw=2.5, ls="-"):
+    lo = mu - 3.6 * sd if lo is None else lo
+    hi = mu + 3.6 * sd if hi is None else hi
+    x = np.linspace(lo, hi, 600)
+    y = npdf(x, mu, sd)
+    for a, b, c, al in shade:
+        m = (x >= a) & (x <= b)
+        ax.fill_between(x[m], y[m], color=c, alpha=al, lw=0)
+    ax.plot(x, y, color=color, lw=lw, ls=ls)
+    return x, y
+
+
+def clean(ax, left=False):
+    ax.grid(False)
+    ax.set_yticks([])
+    ax.spines["left"].set_visible(left)
+```
+
+## Svetlana's northern-lights weekend
+
+:::: {.columns}
+::: {.column width="52%"}
+Svetlana runs a 125-room hotel in Murmansk. A blog promised northern lights, and she has accepted 160 bookings.
+
+. . .
+
+A quarter of the guests never turn up (cancelled flights, shrinking tour groups), so each arrives with probability 0.75.
+
+. . .
+
+On average $160\cdot0.75=120$ arrive. How likely is it that **more than 125** arrive? A sum of 160 binomial probabilities: nobody adds those by hand.
+:::
+::: {.column width="48%"}
+```{python}
+#| fig-width: 5
+#| fig-height: 3.2
+fig, ax = plt.subplots(figsize=(5, 3.2))
+ax.add_patch(Rectangle((125, 0), 16, 1.05, fc=PALE, alpha=0.6, lw=0))
+ax.plot([99, 141], [0, 0], color=INK, lw=1.5)
+for t in range(100, 141, 5):
+    ax.plot([t, t], [-0.05, 0.05], color=INK, lw=1.2)
+    ax.text(t, -0.2, str(t), ha="center", fontsize=13)
+ax.plot([125, 125], [-0.08, 1.12], color=ORANGE, lw=3)
+ax.text(125, 1.2, "125 rooms", ha="center", fontsize=15, color=ORANGE, fontweight="bold")
+ax.plot(120, 0, "o", ms=13, color=BLUE, zorder=3)
+ax.annotate("on average\n120 arrive", xy=(120, 0.06), xytext=(111, 0.55), ha="center", fontsize=14,
+            color=BLUE, arrowprops=dict(arrowstyle="-|>", color=BLUE, lw=1.6))
+ax.text(133, 0.55, "more than 125:\nsomeone goes\nto another hotel", ha="center", va="center",
+        fontsize=13, color=ORANGE)
+ax.text(120, -0.45, "number of guests who arrive", ha="center", fontsize=14, color=MUTED)
+ax.text(120, 1.55, "160 bookings, each arrives\nwith probability 0.75", ha="center", va="center",
+        fontsize=14, color=INK)
+ax.set_xlim(98, 142)
+ax.set_ylim(-0.6, 1.85)
+ax.axis("off")
+plt.tight_layout()
+```
+:::
+::::
+
+::: {.notes}
+One 80-minute slot, no break. 0:00-0:03 Svetlana's question; 0:03-0:23 Sec 7.1 (Thm 7.1 with proof, Ex 7.1); 0:23-0:38 Sec 7.2; 0:38-0:56 Sec 7.3; 0:56-1:20 Sec 7.4 and back to Svetlana.
+
+Board: corner strip "160 bookings, p = 0.75, 125 rooms" for the whole slot.
+
+If behind: Ex 7.2 shortened to the result n >= 1000 (slide 16 only), Fig 7.2 on the screen only.
+:::
+
+## Chebyshev's inequality [Thm 7.1]{.tag}
+
+Lecture 6 gave us the mean and SD of a sum. Often that is all we know: two numbers, not the shape.
+
+:::: {.columns}
+::: {.column width="55%"}
+::: {.box-thm}
+Let $X$ be any random variable with mean $\mu$ and variance $\sigma^2$, $\sigma>0$. For every number $\varepsilon>0$,
+$$\Prob\big(|X-\mu|\ge\varepsilon\big)\le\frac{\sigma^2}{\varepsilon^2}$$
+:::
+
+. . .
+
+Far from the mean is unlikely when $\sigma$ is small. Only $\mu$ and $\sigma$ enter.
+:::
+::: {.column width="45%"}
+```{python}
+#| fig-width: 4.8
+#| fig-height: 3.0
+fig, ax = plt.subplots(figsize=(4.8, 3.0))
+x = np.linspace(0, 11, 600)
+f = stats.gamma(3).pdf(x)
+mu, eps = 3.0, 2.4
+ax.plot(x, f, color=BLUE, lw=2.5)
+for m in (x <= mu - eps, x >= mu + eps):
+    ax.fill_between(x[m], f[m], color=ORANGE, alpha=0.55, lw=0)
+ax.axvspan(mu - eps, mu + eps, color=SOFT, zorder=0)
+ax.axvline(mu, color=MUTED, ls="--", lw=1.2)
+ax.set_xticks([mu - eps, mu, mu + eps], [r"$\mu-\varepsilon$", r"$\mu$", r"$\mu+\varepsilon$"])
+ax.annotate("both tails together:\nat most $\\sigma^2/\\varepsilon^2$", xy=(6.6, 0.025), xytext=(7.4, 0.17),
+            ha="center", fontsize=13, color=ORANGE, arrowprops=dict(arrowstyle="-|>", color=ORANGE, lw=1.6))
+ax.set_xlabel("values of $X$ (any shape)")
+clean(ax)
+ax.set_ylim(0, 0.3)
+plt.tight_layout()
+```
+:::
+::::
+
+## How to read $\{|X-\mu|\ge\varepsilon\}$ [Thm 7.1]{.tag}
+
+:::: {.columns}
+::: {.column width="52%"}
+$\varepsilon$ is the Greek letter **epsilon**: a positive number we choose, how far counts as "far".
+
+$|X-\mu|$ is the distance between $X$ and its mean (absolute value: drop the minus sign, $|-3|=3$).
+
+. . .
+
+$\{|X-\mu|\ge\varepsilon\}$ reads "X lands at least epsilon away from mu", on either side: $X$ is outside the band $\mu\pm\varepsilon$.
+:::
+::: {.column width="48%"}
+```{python}
+#| fig-width: 5
+#| fig-height: 2.6
+fig, ax = plt.subplots(figsize=(5, 2.6))
+ax.plot([4, 16], [0, 0], color=FAINT, lw=1.5)
+ax.plot([7, 13], [0, 0], color=BLUE, lw=9, solid_capstyle="butt", alpha=0.6)
+for a, b in ((4, 7), (13, 16)):
+    ax.plot([a, b], [0, 0], color=ORANGE, lw=9, solid_capstyle="butt", alpha=0.75)
+ax.plot([7, 13], [0, 0], "o", ms=12, color=ORANGE, zorder=3)
+for t in range(4, 17):
+    ax.plot([t, t], [-0.06, 0.06], color=INK, lw=1)
+for t in (4, 7, 10, 13, 16):
+    ax.text(t, -0.3, str(t), ha="center", fontsize=15)
+ax.text(10, -0.3, "10", ha="center", fontsize=15, color=BLUE, fontweight="bold")
+for a, b in ((10, 13), (10, 7)):
+    ax.annotate("", xy=(b, 0.42), xytext=(a, 0.42), arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.6))
+ax.text(8.5, 0.55, "3", ha="center", fontsize=15)
+ax.text(11.5, 0.55, "3", ha="center", fontsize=15)
+ax.text(10, 0.95, r"$|X-10|<3$", ha="center", fontsize=16, color=BLUE)
+ax.text(5.4, -0.85, r"$X\leq7$", ha="center", fontsize=16, color=ORANGE)
+ax.text(14.6, -0.85, r"$X\geq13$", ha="center", fontsize=16, color=ORANGE)
+ax.set_xlim(3.5, 16.5)
+ax.set_ylim(-1.1, 1.25)
+ax.axis("off")
+plt.tight_layout()
+```
+
+With $\mu=10$, $\varepsilon=3$:
+$$
+\begin{aligned}
+\{|X-10|\ge3\}&=\{X\le7\ \text{or}\ X\ge13\}\\
+\{|X-10|<3\}&=\{7<X<13\}
+\end{aligned}
+$$
+:::
+::::
+
+## Counting in standard deviations [Thm 7.1]{.tag}
+
+:::: {.columns}
+::: {.column width="54%"}
+::: {.box-thm}
+With $\varepsilon=k\sigma$ for a number $k>0$:
+$$
+\begin{aligned}
+\Prob\big(|X-\mu|\ge k\sigma\big)&\le\tfrac{1}{k^2}\\
+\Prob\big(|X-\mu|<k\sigma\big)&\ge1-\tfrac{1}{k^2}
+\end{aligned}
+$$
+:::
+
+The two forms are complements. $k$ counts SDs: with $\sigma=2$, $k=1.5$ the band is $\mu\pm3$.
+
+. . .
+
+[For $k\le1$ it says nothing]{.answer}: then $1/k^2\ge1$, and a probability is at most 1 anyway.
+:::
+::: {.column width="46%"}
+```{python}
+#| fig-width: 4.8
+#| fig-height: 3.2
+fig, ax = plt.subplots(figsize=(4.8, 3.2))
+k = np.linspace(0.55, 4, 400)
+ax.axvspan(0.5, 1, color="#eef0f3", zorder=0)
+ax.plot(k, 1 / k ** 2, color=BLUE, lw=2.5)
+ax.axhline(1, color=MUTED, ls="--", lw=1.2)
+ax.text(0.75, 0.62, "says\nnothing", ha="center", fontsize=13, color=MUTED)
+for kk, lab in ((2, "1/4"), (3, "1/9")):
+    ax.plot(kk, 1 / kk ** 2, "o", ms=10, color=ORANGE, zorder=3)
+    ax.text(kk + 0.12, 1 / kk ** 2 + 0.07, lab, fontsize=15, color=ORANGE)
+ax.set_xlim(0.5, 4)
+ax.set_ylim(0, 1.25)
+ax.set_xticks([1, 2, 3, 4])
+ax.set_yticks([0, 0.25, 0.5, 0.75, 1])
+ax.set_xlabel("$k$ = number of SDs")
+ax.set_ylabel("bound $1/k^2$")
+plt.tight_layout()
+```
+:::
+::::
+
+## Why it holds, step 1: Markov's inequality [Thm 7.1]{.tag}
+
+:::: {.columns}
+::: {.column width="57%"}
+If $Y$ is never negative and $a>0$, then
+$$\Prob(Y\ge a)\le\frac{\E[Y]}{a}$$
+
+. . .
+
+In $\E[Y]=\sum_i y_i\,p(y_i)$ drop the terms with $y_i<a$ (they are $\ge0$). In the rest, replace $y_i$ by the smaller $a$.
+:::
+::: {.column width="43%"}
+```{python}
+#| fig-width: 4.6
+#| fig-height: 2.4
+fig, ax = plt.subplots(figsize=(4.6, 2.4))
+yv = np.arange(0, 9)
+pm = stats.binom(8, 0.35).pmf(yv)
+a = 5
+ax.bar(yv, pm, width=0.7, color=np.where(yv >= a, ORANGE, GREY), alpha=0.9)
+ax.axvline(a - 0.5, color=INK, ls="--", lw=1.2)
+ax.text(1.5, 0.30, "dropped", ha="center", fontsize=15, color=MUTED)
+ax.text(6.5, 0.16, "kept:\n$y_i\\geq a$", ha="center", fontsize=15, color=ORANGE)
+ax.set_xticks(yv, [str(v) if v != a else "$a$" for v in yv])
+ax.set_xlabel("values $y_i$ of $Y$")
+ax.set_ylabel("$p(y_i)$")
+ax.set_ylim(0, 0.36)
+ax.grid(False)
+plt.tight_layout()
+```
+:::
+::::
+
+$$\E[Y]\ge\sum_{i:\ y_i\ge a}y_i\,p(y_i)\ge\sum_{i:\ y_i\ge a}a\,p(y_i)=a\,\Prob(Y\ge a)\qquad\text{then divide by }a.$$
+
+[The condition under $\sum$ says which terms we keep. For a continuous $Y$: the same with $\int y\,f(y)\,dy$.]{.muted .small}
+
+## Why it holds, step 2: square the distance [Thm 7.1]{.tag}
+
+:::: {.columns}
+::: {.column width="56%"}
+Take $Y=(X-\mu)^2$: never negative, and $\E[Y]=\Var(X)=\sigma^2$.
+
+. . .
+
+Both sides of $|X-\mu|\ge\varepsilon$ are $\ge0$, so squaring keeps the order. Markov with $a=\varepsilon^2$:
+$$\Prob\big(|X-\mu|\ge\varepsilon\big)=\Prob\big((X-\mu)^2\ge\varepsilon^2\big)\le\frac{\sigma^2}{\varepsilon^2}$$
+
+. . .
+
+Put $\varepsilon=k\sigma$: $\dfrac{\sigma^2}{k^2\sigma^2}=\dfrac1{k^2}$. The "$\ge1-1/k^2$" form is the complement rule (Thm 1.2).
+:::
+::: {.column width="44%"}
+```{python}
+#| fig-width: 4.6
+#| fig-height: 3.4
+fig, ax = plt.subplots(figsize=(4.6, 3.4))
+x = np.linspace(-2.6, 2.6, 400)
+eps = 1.4
+ax.plot(x, x ** 2, color=BLUE, lw=2.5)
+for m in (x <= -eps, x >= eps):
+    ax.plot(x[m], x[m] ** 2, color=ORANGE, lw=4.5)
+    ax.plot(x[m], np.full(m.sum(), -0.12), color=ORANGE, lw=6, solid_capstyle="butt")
+ax.axhline(eps ** 2, color=MUTED, ls="--", lw=1.2)
+ax.text(2.65, eps ** 2 + 0.15, r"$\varepsilon^2$", fontsize=16, color=MUTED, ha="right")
+for s in (-eps, eps):
+    ax.plot([s, s], [-0.12, eps ** 2], color=FAINT, lw=1, ls=":")
+ax.set_xticks([-eps, 0, eps], [r"$\mu-\varepsilon$", r"$\mu$", r"$\mu+\varepsilon$"])
+ax.set_yticks([])
+ax.set_xlabel("$x$")
+ax.set_ylabel(r"$(x-\mu)^2$")
+ax.set_ylim(-0.3, 6.5)
+ax.grid(False)
+plt.tight_layout()
+```
+
+[Orange: the same event, read on either axis.]{.muted .small}
+:::
+::::
+
+## Timofey's guarantee [Ex 7.1]{.tag}
+
+::: {.muted .small}
+Given: Timofey's shawarma kiosk near the central market in Khabarovsk. Daily revenue: mean 40,000 rubles, SD 3,000 rubles. Shape unknown (his notebook is half in pencil, with a coffee stain over January).
+:::
+
+:::: {.columns}
+::: {.column width="56%"}
+$R$ = revenue of one day, rubles. $\mu=40{,}000$, $\sigma=3{,}000$. Bound $\Prob(34{,}000<R<46{,}000)$?
+
+. . .
+
+Both ends are $6{,}000=2\cdot3{,}000$ from the mean: $k=2$.
+$$\Prob\big(|R-40{,}000|\ge6{,}000\big)\le\tfrac{3{,}000^2}{6{,}000^2}=\tfrac14$$
+:::
+::: {.column width="44%"}
+```{python}
+#| fig-width: 4.6
+#| fig-height: 2.4
+fig, ax = plt.subplots(figsize=(4.6, 2.4))
+ax.plot([31, 49], [0, 0], color=FAINT, lw=1.5)
+ax.plot([34, 46], [0, 0], color=BLUE, lw=9, solid_capstyle="butt", alpha=0.6)
+for t in (34, 37, 40, 43, 46):
+    ax.plot([t, t], [-0.06, 0.06], color=INK, lw=1.2)
+for t in (34, 40, 46):
+    ax.text(t, -0.32, f"{t},000", ha="center", fontsize=13)
+for a, b in ((40, 46), (40, 34)):
+    ax.annotate("", xy=(b, 0.45), xytext=(a, 0.45), arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.6))
+ax.text(37, 0.6, r"$2\sigma$", ha="center", fontsize=16)
+ax.text(43, 0.6, r"$2\sigma$", ha="center", fontsize=16)
+ax.text(40, 1.05, "at least 0.75 in here", ha="center", fontsize=14, color=BLUE)
+ax.text(40, -0.75, "daily revenue $R$, rubles", ha="center", fontsize=13, color=MUTED)
+ax.set_xlim(30.5, 49.5)
+ax.set_ylim(-0.95, 1.3)
+ax.axis("off")
+plt.tight_layout()
+```
+:::
+::::
+
+. . .
+
+Complement: $\Prob(34{,}000<R<46{,}000)\ge1-\tfrac14=$ [0.75]{.answer}. At least three days in four, whatever the distribution.
+
+::: {.notes}
+Ask first: "Without the shape, can we say anything?" Let a few people answer before the bound.
+
+Keep 0.75 (and 0.9544 from the next slide) on the board for Ex 7.3.
+:::
+
+## Chebyshev is crude, on purpose [Ex 7.1]{.tag}
+
+::: {.muted .small}
+Given: $R$ has mean 40,000 and SD 3,000 rubles; band 34,000–46,000 is $\mu\pm2\sigma$. $\Phi(2)=0.9772$.
+:::
+
+:::: {.columns}
+::: {.column width="52%"}
+Chebyshev: at least 0.75. If $R$ were normal, Eq 5.6 would give
+$$2\Phi(2)-1=2\cdot0.9772-1=0.9544$$
+
+. . .
+
+0.75 against 0.95. The bound has to cover **every** distribution with this mean and SD, including very lopsided ones.
+
+. . .
+
+It earns its place twice: a guarantee when the shape is unknown, and the engine of the next section.
+:::
+::: {.column width="48%"}
+```{python}
+#| fig-width: 4.8
+#| fig-height: 3.6
+fig, axes = plt.subplots(2, 1, figsize=(4.8, 3.6), sharex=True)
+x = np.linspace(28, 54, 600)
+shapes = ((npdf(x, 40, 3), "bell"),
+          (np.where(x >= 37, np.exp(-(x - 37) / 3) / 3, 0), "lopsided"))
+for ax, (f, name) in zip(axes, shapes):
+    m = (x > 34) & (x < 46)
+    ax.fill_between(x[m], f[m], color=LIGHT, alpha=0.7, lw=0)
+    ax.plot(x, f, color=BLUE if name == "bell" else ORANGE, lw=2.5)
+    ax.text(53.5, 0.75 * f.max(), name, ha="right", fontsize=14, color=BLUE if name == "bell" else ORANGE)
+    clean(ax)
+axes[1].text(28.3, 0.33, "both:\nmean 40,000\nSD 3,000", fontsize=11, color=MUTED, va="top")
+axes[1].set_xticks([34, 40, 46], ["34,000", "40,000", "46,000"])
+axes[1].set_xlabel("daily revenue, rubles")
+plt.tight_layout()
+```
+:::
+::::
+
+## Your turn: a Chebyshev drill [Exercise 1]{.tag} {.yourturn}
+
+$X$ has mean 50 and SD 5; its shape is unknown. Give an upper bound for $\Prob(|X-50|\ge15)$. What would the probability be if $X$ were normal?
+
+[Table: $\Phi(3)=0.9987$.]{.muted .small}
+
+. . .
+
+$\varepsilon=15$ is $k=3$ SDs, so by Thm 7.1: $\Prob(|X-50|\ge15)\le\dfrac1{3^2}=$ [$1/9\approx0.111$]{.answer}
+
+. . .
+
+If normal: $2\big(1-\Phi(3)\big)=2(1-0.9987)=$ [0.0026]{.answer}, about forty times less.
+
+[Computer: 0.0027.]{.muted .small}
+
+## Law of large numbers [Thm 7.2]{.tag}
+
+::: {.box-thm}
+$X_1,\dots,X_n$ independent, each with mean $\mu$ and variance $\sigma^2$; $\bar X_n=(X_1+\dots+X_n)/n$ is their average. For every $\varepsilon>0$,
+$$\Prob\big(|\bar X_n-\mu|\ge\varepsilon\big)\le\frac{\sigma^2}{n\varepsilon^2}\to0\ \text{ as }n\to\infty$$
+:::
+
+:::: {.columns}
+::: {.column width="50%"}
+One guest is unpredictable; the average of many independent guests is not.
+
+. . .
+
+Why: $\E[\bar X_n]=\mu$, $\Var(\bar X_n)=\sigma^2/n$ (Cor 6.3). Chebyshev with $\sigma^2/n$ in place of $\sigma^2$.
+:::
+::: {.column width="50%"}
+```{python}
+#| fig-width: 5.2
+#| fig-height: 1.9
+fig, ax = plt.subplots(figsize=(5.2, 1.9))
+eps = 0.9
+ax.axvspan(-eps, eps, color=SOFT, zorder=0)
+for n, col, lx, ly in ((1, FAINT, -2.4, 0.35), (10, LIGHT, 1.0, 0.9), (100, BLUE, 0.35, 3.3)):
+    bell(ax, 0, 1 / np.sqrt(n), lo=-3.2, hi=3.2, color=col, lw=2.5)
+    ax.text(lx, ly, f"$n={n}$", fontsize=13, color=col if n > 1 else MUTED)
+ax.set_xticks([-eps, 0, eps], [r"$\mu-\varepsilon$", r"$\mu$", r"$\mu+\varepsilon$"])
+ax.text(2.2, 2.6, "spread of $\\bar X_n$\nshrinks", ha="center", fontsize=13, color=MUTED)
+clean(ax)
+ax.set_xlim(-3.2, 3.2)
+ax.set_ylim(0, 4.6)
+plt.tight_layout()
+```
+:::
+::::
+
+## How to read $\bar X_n$, $n\to\infty$ and $\to0$ [Thm 7.2]{.tag}
+
+:::: {.columns}
+::: {.column width="55%"}
+$\bar X_n$, "X bar n": the sample mean of Lecture 6, with the number of terms as an index. $\bar X_{10}$ is the average of 10 customers, $\bar X_{1000}$ of 1,000.
+
+. . .
+
+$n\to\infty$, "n tends to infinity": $n$ grows without any upper limit, $10, 100, 1000,\dots$ We never reach $\infty$.
+
+$\to0$, "tends to zero": gets as close to 0 as we like, and stays there, once $n$ is large enough.
+:::
+::: {.column width="45%"}
+With $\sigma^2=1$ and $\varepsilon=0.5$ the bound is
+$$\frac{\sigma^2}{n\varepsilon^2}=\frac{1}{0.25\,n}=\frac4n$$
+
+| $n$ | $4/n$ |
+|---:|:---|
+| 2 | 2 (says nothing) |
+| 10 | 0.4 |
+| 100 | 0.04 |
+| 1000 | 0.004 |
+
+[A probability is at most 1 anyway.]{.muted .small}
+:::
+::::
+
+## Law of large numbers for shares [Cor 7.1]{.tag}
+
+::: {.box-thm}
+$X_1,\dots,X_n$ independent, each Bernoulli($p$): $X_j=1$ if trial $j$ is a success, 0 if not. Then $\bar X_n$ is the **share** of successes, and for every $\varepsilon>0$
+$$\Prob\big(|\bar X_n-p|\ge\varepsilon\big)\le\frac{p(1-p)}{n\varepsilon^2}\to0\qquad\text{as }n\to\infty$$
+:::
+
+:::: {.columns}
+::: {.column width="50%"}
+Why: each $X_j$ has mean $p$ and variance $p(1-p)$ (Def 3.6). Thm 7.2 with $\mu=p$, $\sigma^2=p(1-p)$.
+
+[The oldest limit theorem: Jacob Bernoulli, 1713. It is why "probability = long-run share" works.]{.muted .small}
+:::
+::: {.column width="50%"}
+```{python}
+#| fig-width: 5
+#| fig-height: 1.9
+fig, ax = plt.subplots(figsize=(5, 1.9))
+vals = [0, 1, 0, 0, 1, 0, 0, 0, 1, 0]
+for j, v in enumerate(vals):
+    ax.add_patch(Rectangle((j, 0), 0.92, 0.92, fc=ORANGE if v else SOFT, ec="white", lw=2, alpha=0.85 if v else 1))
+    ax.text(j + 0.46, 0.46, str(v), ha="center", va="center", fontsize=16, color="white" if v else INK)
+    ax.text(j + 0.46, -0.35, f"$X_{{{j + 1}}}$", ha="center", fontsize=12, color=MUTED)
+ax.text(5, 1.35, r"3 successes in 10: $\bar X_{10}=3/10=0.3$", ha="center", fontsize=15, color=INK)
+ax.set_xlim(-0.2, 10.1)
+ax.set_ylim(-0.7, 1.75)
+ax.axis("off")
+plt.tight_layout()
+```
+:::
+::::
+
+## Four streams of customers [Fig 7.1]{.tag}
+
+Each customer buys with probability $p=0.3$. Each line: the running share $\bar X_n$.
+
+```{python}
+#| fig-width: 9
+#| fig-height: 2.6
+rng = np.random.default_rng(2026)
+n_trials, p = 1000, 0.3
+n = np.arange(1, n_trials + 1)
+fig, ax = plt.subplots(figsize=(9, 2.6))
+for col in (BLUE, ORANGE, LIGHT, MUTED):
+    successes = rng.random(n_trials) < p
+    ax.plot(n, np.cumsum(successes) / n, color=col, lw=1.8)
+ax.axhline(p, color=INK, ls="--", lw=1.2)
+ax.text(1000, 0.34, "$p=0.3$", ha="right", va="bottom", fontsize=15)
+ax.set_xscale("log")
+ax.set_xticks([1, 10, 100, 1000], ["1", "10", "100", "1000"])
+ax.set_xlim(1, n_trials)
+ax.set_ylim(0, 1)
+ax.set_xlabel("$n$ = number of customers (stretched at the start)")
+ax.set_ylabel(r"share who buy, $\bar X_n$")
+plt.tight_layout()
+```
+
+Each new result counts for only $1/n$ of the average: [the old results get diluted]{.answer}.
+
+## Pitfall: the coin does not catch up [Ex 2.4]{.tag}
+
+:::: {.columns}
+::: {.column width="46%"}
+::: {.box-ex}
+Wrong: "after a run of tails, heads are due".
+:::
+
+No memory (Ex 2.4): the share settles by dilution.
+
+. . .
+
+The count does not settle. Heads $-\,n/2$ has SD $\sqrt{n\cdot0.5\cdot0.5}$: 5 after 100 tosses, 50 after 10,000. Shares: $0.05$, then $0.005$.
+:::
+::: {.column width="54%"}
+```{python}
+#| fig-width: 5.4
+#| fig-height: 3.4
+rng = np.random.default_rng(2026)
+N = 10_000
+nn = np.arange(1, N + 1)
+heads = np.cumsum(rng.random(N) < 0.5)
+fig, axes = plt.subplots(2, 1, figsize=(5.4, 3.4), sharex=True)
+sd_count, sd_share = 0.5 * np.sqrt(nn), 0.5 / np.sqrt(nn)
+for ax, path, env, lab, mk in ((axes[0], heads - nn / 2, sd_count, "heads $-\\ n/2$", (5, 50)),
+                               (axes[1], heads / nn - 0.5, sd_share, "share $-\\ 0.5$", (0.05, 0.005))):
+    ax.fill_between(nn, -env, env, color=SOFT, lw=0)
+    ax.plot(nn, env, color=LIGHT, lw=1.2)
+    ax.plot(nn, -env, color=LIGHT, lw=1.2)
+    ax.plot(nn, path, color=BLUE, lw=1.3)
+    ax.axhline(0, color=MUTED, lw=0.8)
+    for x_, v in zip((100, 10_000), mk):
+        ax.plot(x_, v, "o", color=ORANGE, ms=8, zorder=3)
+        ax.text(x_ * (0.75 if x_ > 1000 else 1.3), v, f"{v:g}", fontsize=13, color=ORANGE,
+                ha="right" if x_ > 1000 else "left", va="bottom")
+    ax.set_ylabel(lab, fontsize=13)
+    ax.grid(False)
+axes[0].set_ylim(-70, 70)
+axes[1].set_ylim(-0.3, 0.3)
+axes[1].set_xscale("log")
+axes[1].set_xticks([1, 10, 100, 1000, 10_000], ["1", "10", "100", "1000", "10,000"])
+axes[1].set_xlim(1, N)
+axes[1].set_xlabel("$n$ = number of tosses")
+plt.tight_layout()
+```
+:::
+::::
+
+::: {.notes}
+Pale band: plus and minus one SD. One simulated run of a fair coin (seed 2026). The top band widens, the bottom one narrows.
+:::
+
+## How many customers to ask [Ex 7.2]{.tag}
+
+::: {.muted .small}
+Given: Dilara's bakeries in Syktyvkar ask customers at the till about a 300-ruble loyalty card. Each says yes with the same unknown $p$, independently. Goal: share of yes within 0.05 of $p$ with probability $\ge0.9$, whatever $p$.
+:::
+
+:::: {.columns}
+::: {.column width="56%"}
+$X_i=1$ if customer $i$ says yes, 0 if not: Bernoulli($p$), independent. $\bar X$ = share of yes among $n$.
+
+Find $n$ with $\Prob(|\bar X-p|\ge0.05)\le0.1$ for every $p$.
+:::
+::: {.column width="44%"}
+```{python}
+#| fig-width: 4.4
+#| fig-height: 1.8
+fig, ax = plt.subplots(figsize=(4.4, 1.8))
+pp = 0.3
+ax.plot([0, 1], [0, 0], color=INK, lw=1.5)
+for t in (0, 0.5, 1):
+    ax.plot([t, t], [-0.05, 0.05], color=INK, lw=1.2)
+    ax.text(t, -0.22, f"{t:g}", ha="center", fontsize=13)
+ax.plot([pp - 0.05, pp + 0.05], [0, 0], color=ORANGE, lw=10, solid_capstyle="butt", alpha=0.8)
+ax.plot(pp, 0, "o", color=INK, ms=7, zorder=3)
+ax.text(pp, 0.55, "$p$ (unknown)", ha="center", fontsize=14)
+ax.annotate("", xy=(pp, 0.08), xytext=(pp, 0.45), arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.4))
+ax.text(pp + 0.08, -0.45, r"$p\pm0.05$: $\bar X$ should land here", ha="center", fontsize=13, color=ORANGE)
+ax.text(0.5, -0.8, "share of yes answers", ha="center", fontsize=13, color=MUTED)
+ax.set_xlim(-0.05, 1.05)
+ax.set_ylim(-0.95, 0.8)
+ax.axis("off")
+plt.tight_layout()
+```
+:::
+::::
+
+. . .
+
+Cor 7.1 with $\varepsilon=0.05$, $\varepsilon^2=0.0025$:
+$$\Prob\big(|\bar X-p|\ge0.05\big)\le\frac{p(1-p)}{0.0025\,n}$$
+
+## The worst case is $p=0.5$ [Ex 7.2]{.tag}
+
+::: {.muted .small}
+Given: bound $\dfrac{p(1-p)}{0.0025\,n}$ for $\Prob(|\bar X-p|\ge0.05)$; Dilara wants it $\le0.1$ for every $p$.
+:::
+
+:::: {.columns}
+::: {.column width="56%"}
+We don't know $p$, but $p(1-p)$ can't be large. In general $p(1-p)=\frac14-\big(p-\frac12\big)^2\le\frac14$.
+
+. . .
+
+So for every $p$: bound $\le\dfrac{0.25}{0.0025\,n}=\dfrac{100}{n}$.
+
+. . .
+
+$100/n\le0.1$ when $n\ge1000$. [Asking 1,000 customers is enough]{.answer}, whatever the true share.
+
+[Safe, but wasteful: the CLT shows that about 271 already do the job (Seminar 9).]{.muted .small}
+:::
+::: {.column width="44%"}
+```{python}
+#| fig-width: 4.6
+#| fig-height: 3.4
+fig, ax = plt.subplots(figsize=(4.6, 3.4))
+pg = np.linspace(0, 1, 300)
+ax.plot(pg, pg * (1 - pg), color=BLUE, lw=2.5)
+ax.axhline(0.25, color=ORANGE, ls="--", lw=1.4)
+ax.text(1.0, 0.262, "at most 1/4", ha="right", fontsize=13, color=ORANGE)
+for q in (0.1, 0.3, 0.5, 0.7, 0.9):
+    v = q * (1 - q)
+    ax.plot(q, v, "o", color=ORANGE if q == 0.5 else BLUE, ms=9, zorder=3)
+    if q == 0.5:
+        ax.text(q, v - 0.04, f"{v:.2f}", ha="center", fontsize=13, color=INK)
+    else:
+        ax.text(q + (0.04 if q > 0.5 else -0.04), v, f"{v:.2f}", ha="left" if q > 0.5 else "right",
+                va="center", fontsize=13, color=INK)
+ax.set_xticks([0, 0.1, 0.3, 0.5, 0.7, 0.9, 1], ["0", "0.1", "0.3", "0.5", "0.7", "0.9", "1"])
+ax.set_ylim(0, 0.3)
+ax.set_xlabel("$p$")
+ax.set_ylabel("$p(1-p)$")
+plt.tight_layout()
+```
+:::
+::::
+
+::: {.notes}
+If behind: show only the result n >= 1000 here.
+:::
+
+## Averages settle. How do they wobble? [Sec 7.3]{.tag}
+
+:::: {.columns}
+::: {.column width="50%"}
+The law of large numbers: $\bar X$ settles at $\mu$. It does not say how the remaining wobble is distributed.
+
+. . .
+
+For normal summands Lecture 6 knew: a sum of independent normals is normal (Thm 6.7).
+
+. . .
+
+Timofey's single receipts are far from normal. Most are one shawarma and a tea; a few are a whole football team after training.
+:::
+::: {.column width="50%"}
+```{python}
+#| fig-width: 5
+#| fig-height: 3.4
+fig, ax = plt.subplots(figsize=(5, 3.4))
+shape, scale = 16 / 9, 225
+x = np.linspace(0, 2000, 500)
+f = stats.gamma(shape, scale=scale).pdf(x)
+ax.fill_between(x, f, color=LIGHT, alpha=0.6, lw=0)
+ax.plot(x, f, color=BLUE, lw=2.5)
+ax.axvline(400, color=ORANGE, ls="--", lw=1.4)
+ax.text(430, 0.97 * f.max(), "mean 400", fontsize=13, color=ORANGE)
+ax.annotate("one shawarma\nand a tea", xy=(200, 0.85 * f.max()), xytext=(700, 0.62 * f.max()), fontsize=13,
+            color=INK, arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.2))
+ax.annotate("a football team", xy=(1500, stats.gamma(shape, scale=scale).pdf(1500) + 2e-5),
+            xytext=(1150, 0.32 * f.max()), fontsize=13, color=INK,
+            arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.2))
+ax.set_xlabel("one receipt, rubles (SD 300)")
+clean(ax)
+ax.set_xlim(0, 2000)
+plt.tight_layout()
+```
+:::
+::::
+
+## Central limit theorem [Thm 7.3]{.tag}
+
+::: {.box-thm}
+$X_1,\dots,X_n$ independent, all with the same distribution, mean $\mu$ and finite variance $\sigma^2>0$. $S=X_1+\dots+X_n$, $\bar X=S/n$. For large $n$,
+$$S\approx\operatorname{N}(n\mu,\ n\sigma^2),\qquad \bar X\approx\operatorname{N}(\mu,\ \sigma^2/n)$$
+:::
+
+Precisely: for any $a<b$, $\ \Prob\Big(a\le\dfrac{S-n\mu}{\sigma\sqrt n}\le b\Big)\to\Phi(b)-\Phi(a)$ as $n\to\infty$.
+
+:::: {.columns}
+::: {.column width="62%"}
+The fraction is $S$ standardized (Eq 5.4): $S$ has mean $n\mu$ and SD $\sigma\sqrt n$ (Thm 6.6).
+
+[No proof: it needs tools beyond this course.]{.muted .small}
+:::
+::: {.column width="38%"}
+```{python}
+#| fig-width: 3.8
+#| fig-height: 1.5
+fig, ax = plt.subplots(figsize=(3.8, 1.5))
+bell(ax, 0, 1, lo=-3.4, hi=3.4, shade=((-0.6, 1.4, LIGHT, 0.8),))
+ax.set_xticks([-0.6, 1.4], ["$a$", "$b$"])
+ax.text(0.4, 0.45, r"$\Phi(b)-\Phi(a)$", ha="center", fontsize=13, color=BLUE)
+clean(ax)
+ax.set_ylim(0, 0.52)
+plt.tight_layout()
+```
+
+:::
+::::
+
+::: {.notes}
+Stated without proof. History if asked: de Moivre had the coin-toss version in 1733, Laplace extended it to any p, Lyapunov proved a general version in 1901.
+:::
+
+## Exactly normal or approximately normal [Thm 6.7, Thm 7.3]{.tag}
+
+|  | Thm 6.7 (Lecture 6) | Thm 7.3, CLT |
+|:--|:--|:--|
+| summands | normal | any distribution with a finite variance |
+| the sum is | **exactly** normal | **approximately** normal |
+| how large $n$ | any $n$ | the larger, the closer |
+
+```{python}
+#| fig-width: 9
+#| fig-height: 1.7
+fig, axes = plt.subplots(1, 2, figsize=(9, 1.7))
+x = np.linspace(-4, 10, 500)
+ax = axes[0]
+ax.plot(x, npdf(x, 0, 1), color=LIGHT, lw=2)
+ax.plot(x, npdf(x, 4, 2), color=BLUE, lw=2.5)
+ax.text(-1.3, 0.3, "one", fontsize=13, color=MUTED, ha="right")
+ax.text(6.6, 0.17, "sum of 4: a bell", fontsize=13, color=BLUE)
+ax = axes[1]
+g1 = stats.gamma(1.2)
+xs = np.linspace(0, 10, 500)
+ax.plot(xs, g1.pdf(xs) / 2.5, color=LIGHT, lw=2)
+g = stats.gamma(1.2 * 25, scale=0.2)
+ax.plot(xs, g.pdf(xs), color=ORANGE, lw=2.5)
+ax.plot(xs, npdf(xs, g.mean(), g.std()), color=BLUE, lw=1.5, ls="--")
+ax.text(1.6, 0.3, "one (skewed)", fontsize=13, color=MUTED)
+ax.text(7.4, 0.45, "many added up:\nclose to a bell", fontsize=13, color=ORANGE)
+for ax in axes:
+    clean(ax)
+    ax.set_xticks([])
+plt.tight_layout()
+```
+
+. . .
+
+This keeps the promise of Lecture 5. A fill weight, a day's revenue or an insurer's total claims is a sum of many small independent pushes, [so it comes out close to a bell]{.answer}.
+
+## How to read $\approx$ for a distribution [Thm 7.3]{.tag}
+
+:::: {.columns}
+::: {.column width="54%"}
+$S\approx\operatorname{N}(40{,}000,\ 3{,}000^2)$ reads "S is approximately normal with mean 40,000 and SD 3,000".
+
+. . .
+
+It does not say that $S$ *is* normal. Probabilities about $S$ can be computed as if $S$ were normal, with a small error:
+$$
+\begin{aligned}
+\Prob(S\le43{,}000)&\approx\Phi\Big(\tfrac{43{,}000-40{,}000}{3{,}000}\Big)\\
+&=\Phi(1)=0.8413
+\end{aligned}
+$$
+The true value is close to this, not equal.
+:::
+::: {.column width="46%"}
+```{python}
+#| fig-width: 4.6
+#| fig-height: 3.2
+fig, ax = plt.subplots(figsize=(4.6, 3.2))
+bell(ax, 40_000, 3_000, shade=((0, 43_000, LIGHT, 0.8),))
+ax.axvline(43_000, color=ORANGE, lw=1.6, ls="--")
+ax.text(38_500, 0.4 * npdf(40_000, 40_000, 3_000), "0.8413", ha="center", fontsize=16, color=BLUE,
+        fontweight="bold")
+ax.set_xticks([34_000, 40_000, 46_000], ["34,000", "40,000", "46,000"], fontsize=12)
+ax.text(43_300, 0.93 * npdf(40_000, 40_000, 3_000), "43,000", fontsize=13, color=ORANGE)
+ax.set_xlabel("$S$, rubles")
+clean(ax)
+plt.tight_layout()
+```
+:::
+::::
+
+## Receipts add up to a bell [Fig 7.2]{.tag}
+
+:::: {.columns}
+::: {.column width="56%"}
+```{python}
+#| fig-width: 5.6
+#| fig-height: 3.8
+rng = np.random.default_rng(2026)
+shape, scale = 16 / 9, 225  # gamma receipts: mean 400, SD 300
+fig, axes = plt.subplots(2, 2, figsize=(5.6, 3.8))
+for ax, n in zip(axes.flat, (1, 4, 25, 100)):
+    sums = rng.gamma(shape, scale, size=(20_000, n)).sum(axis=1)
+    mean, sd = 400 * n, 300 * np.sqrt(n)
+    lo, hi = (-600, 2000) if n == 1 else (mean - 4 * sd, mean + 4.5 * sd)
+    ax.hist(sums, bins=np.linspace(max(lo, 0), hi, 45), density=True, color=LIGHT, alpha=0.9)
+    x = np.linspace(lo, hi, 300)
+    ax.plot(x, npdf(x, mean, sd), color=ORANGE, lw=2)
+    ax.set_xlim(lo, hi)
+    ticks = [max(round(mean - 3 * sd, -2), 0), mean, round(mean + 3 * sd, -2)] if n > 1 else [0, 400, 1600]
+    ax.set_xticks(ticks, [f"{t:,.0f}" for t in ticks])
+    ax.tick_params(labelsize=10)
+    ax.set_yticks([])
+    ax.grid(False)
+    ax.set_title(f"$n={n}$", fontsize=14)
+fig.supxlabel("sum of $n$ receipts, rubles", fontsize=13)
+plt.tight_layout()
+```
+:::
+::: {.column width="44%"}
+Each panel: 20,000 simulated sums of $n$ receipts (mean 400, SD 300, skewed). Orange: the CLT curve.
+
+. . .
+
+How large must $n$ be? Nearly symmetric summands: $n=10$ may be plenty. Very skewed ones (a few huge insurance claims): even $n=100$ can be too few.
+
+[The "$n\ge30$" of many textbooks is a habit, not a theorem.]{.muted .small}
+:::
+::::
+
+::: {.notes}
+Let the room say at which n the curve starts to fit. For n = 1 the bell even goes below 0.
+:::
+
+## A slow day at the kiosk [Ex 7.3]{.tag}
+
+::: {.muted .small}
+Given: one receipt has mean 400, SD 300 rubles, skewed; 100 independent customers a day. $\Phi(1.33)=0.9082$.
+:::
+
+:::: {.columns}
+::: {.column width="58%"}
+$X_i$ = receipt of customer $i$; $S=X_1+\dots+X_{100}$, the day's revenue. Find $\Prob(S<36{,}000)$.
+
+. . .
+
+Thm 6.6: $\E[S]=100\cdot400=40{,}000$ and $\operatorname{SD}(S)=300\sqrt{100}=3{,}000$. CLT: $S\approx\operatorname{N}(40{,}000,\ 3{,}000^2)$.
+:::
+::: {.column width="42%"}
+```{python}
+#| fig-width: 4.6
+#| fig-height: 1.9
+fig, ax = plt.subplots(figsize=(4.6, 1.9))
+bell(ax, 40_000, 3_000, shade=((0, 36_000, ORANGE, 0.6),))
+ax.axvline(36_000, color=ORANGE, lw=1.4, ls="--")
+ax.annotate("0.0918", xy=(34_800, 0.15 * npdf(40_000, 40_000, 3_000)), xytext=(31_000, 0.55 * npdf(40_000, 40_000, 3_000)),
+            fontsize=15, color=ORANGE, fontweight="bold", arrowprops=dict(arrowstyle="-|>", color=ORANGE, lw=1.4))
+ax.set_xticks([36_000, 40_000, 46_000], ["36,000", "40,000", "46,000"], fontsize=11)
+ax.set_xlabel("day's revenue $S$, rubles")
+clean(ax)
+plt.tight_layout()
+```
+:::
+::::
+
+. . .
+
+$$\Prob(S<36{,}000)\approx\Phi\Big(\tfrac{36{,}000-40{,}000}{3{,}000}\Big)=\Phi(-1.33)=1-0.9082=0.0918$$
+
+[About one day in eleven is that slow.]{.answer} [With $z=-1.333$ unrounded, a computer gives 0.0912.]{.muted .small}
+
+## Same numbers, two answers [Ex 7.1, Ex 7.3]{.tag}
+
+::: {.muted .small}
+Given: Timofey's daily revenue has mean 40,000 and SD 3,000 rubles. Band 34,000–46,000 ($\mu\pm2\sigma$). $\Phi(2)=0.9772$.
+:::
+
+:::: {.columns}
+::: {.column width="52%"}
+Chebyshev (Ex 7.1) knows only the mean and SD:
+$$\Prob(34{,}000<S<46{,}000)\ge0.75$$
+
+. . .
+
+The CLT (Ex 7.3) also uses that $S$ is a sum of 100 independent receipts:
+$$\approx2\Phi(2)-1=0.9544$$
+
+. . .
+
+[More information, a sharper answer.]{.answer}
+:::
+::: {.column width="48%"}
+```{python}
+#| fig-width: 4.8
+#| fig-height: 2.6
+fig, ax = plt.subplots(figsize=(4.8, 2.6))
+labs = ["Chebyshev:\nat least", "CLT:\nabout"]
+vals = [0.75, 0.9544]
+ax.barh([1, 0], vals, color=[LIGHT, BLUE], height=0.55)
+for yv, v in zip([1, 0], vals):
+    ax.text(v - 0.02, yv, f"{v:g}", va="center", ha="right", fontsize=16, color="white" if v > 0.9 else INK,
+            fontweight="bold")
+ax.set_yticks([1, 0], labs, fontsize=14)
+ax.set_xlim(0, 1)
+ax.set_xticks([0, 0.5, 1])
+ax.set_xlabel("probability of the band")
+ax.grid(False)
+plt.tight_layout()
+```
+:::
+::::
+
+## Normal approximation to the binomial [Thm 7.4]{.tag}
+
+:::: {.columns}
+::: {.column width="56%"}
+::: {.box-thm}
+$X\sim\operatorname{Bin}(n,p)$. For large $n$,
+$$X\approx\operatorname{N}\big(np,\ np(1-p)\big)$$
+Good enough when $np\ge5$ **and** $n(1-p)\ge5$: enough successes and enough failures on average.
+:::
+:::
+::: {.column width="44%"}
+```{python}
+#| fig-width: 4.6
+#| fig-height: 3.1
+fig, axes = plt.subplots(2, 1, figsize=(4.6, 3.1))
+for ax, n_, ttl in ((axes[0], 8, "$n=8$: $n(1-p)=2<5$"), (axes[1], 40, "$n=40$: $np=30$, $n(1-p)=10$")):
+    kk = np.arange(0, n_ + 1)
+    pm = stats.binom(n_, 0.75).pmf(kk)
+    ax.bar(kk, pm, width=1, color=LIGHT, edgecolor="white")
+    m, s = n_ * 0.75, math.sqrt(n_ * 0.75 * 0.25)
+    xs = np.linspace(kk.min() - 0.5, kk.max() + 0.5, 300)
+    ax.plot(xs, npdf(xs, m, s), color=ORANGE, lw=2)
+    ax.set_title(ttl, fontsize=13)
+    ax.set_yticks([])
+    ax.grid(False)
+axes[1].set_xlim(15.5, 40.5)
+axes[1].set_xlabel("number of successes, $p=0.75$", fontsize=13)
+plt.tight_layout()
+```
+:::
+::::
+
+. . .
+
+Why: $X=X_1+\dots+X_n$, independent Bernoulli($p$), $\mu=p$, $\sigma^2=p(1-p)$. CLT, with the mean and variance of Thm 3.4.
+
+::: {.notes}
+Some books ask for 10 instead of 5; with the continuity correction, 5 is enough for us.
+
+Before showing the box, ask the room: "160 bookings, 125 rooms, each guest comes with probability 0.75: is Svetlana in trouble?" Collect a few guesses as percentages.
+:::
+
+## Bars of width 1 [Fig 7.3]{.tag}
+
+A count takes whole numbers; the normal is continuous. The bar at $k$ stands from $k-0.5$ to $k+0.5$, height $\Prob(X=k)$, so area $\Prob(X=k)$.
+
+```{python}
+#| fig-width: 9
+#| fig-height: 2.2
+n_bookings, p_arrive = 160, 0.75
+mean, sd = n_bookings * p_arrive, np.sqrt(n_bookings * p_arrive * (1 - p_arrive))
+k = np.arange(105, 136)
+pmf = stats.binom(n_bookings, p_arrive).pmf(k)
+fig, ax = plt.subplots(figsize=(9, 2.2))
+ax.bar(k, pmf, width=1, color=np.where(k >= 126, ORANGE, LIGHT), alpha=0.75, edgecolor="white")
+x = np.linspace(104.5, 135.5, 400)
+dens = stats.norm(mean, sd).pdf(x)
+ax.plot(x, dens, color=BLUE, lw=2.2)
+ax.fill_between(x[x >= 125.5], dens[x >= 125.5], color=ORANGE, alpha=0.3)
+ax.axvline(125.5, color=INK, ls="--", lw=1.2)
+ax.text(125.8, 0.066, "125.5", fontsize=15, color=INK)
+ax.text(130.5, 0.045, "$X\\geq126$", fontsize=15, color=ORANGE)
+ax.set_xlim(104.5, 135.5)
+ax.set_xlabel("$k$ = number of guests who arrive, $X\\sim\\operatorname{Bin}(160,\\ 0.75)$, curve $\\operatorname{N}(120,\\ 30)$")
+ax.set_ylabel("$P(X=k)$")
+plt.tight_layout()
+```
+
+The bars from 126 up start at 125.5. Moving the boundary half a step is the **continuity correction**.
+
+## Continuity correction, every case [Tbl 7.1]{.tag}
+
+:::: {.columns}
+::: {.column width="60%"}
+| Question | First rewrite as | Normal area |
+|:--|:--|:--|
+| $\Prob(X\le k)$ | | left of $k+0.5$ |
+| $\Prob(X<k)$ | $\Prob(X\le k-1)$ | left of $k-0.5$ |
+| $\Prob(X\ge k)$ | | right of $k-0.5$ |
+| $\Prob(X>k)$ | $\Prob(X\ge k+1)$ | right of $k+0.5$ |
+| $\Prob(X=k)$ | | from $k-0.5$ to $k+0.5$ |
+:::
+::: {.column width="40%"}
+$X$ a count (whole numbers), $k$ a whole number.
+
+. . .
+
+Decide which bars are in the event, [then move half a step outwards]{.answer}.
+
+. . .
+
+Svetlana: $\Prob(X>125)=\Prob(X\ge126)$, right of 125.5.
+:::
+::::
+
+## Pitfall: $>$ and $\ge$ differ for a count [Eq 3.1]{.tag}
+
+:::: {.columns}
+::: {.column width="50%"}
+::: {.box-ex}
+Wrong: switch to the normal first, then think. For the normal, $>$ and $\ge$ give the same area.
+:::
+
+. . .
+
+::: {.box-thm}
+Right: for a count, $\{X>125\}$ and $\{X\ge125\}$ are different events, as Lecture 3 warned (Eq 3.1). The bar at 125 is in one and not in the other.
+:::
+:::
+::: {.column width="50%"}
+```{python}
+#| fig-width: 4.8
+#| fig-height: 3.4
+fig, ax = plt.subplots(figsize=(4.8, 3.4))
+k = np.arange(121, 131)
+pm = stats.binom(160, 0.75).pmf(k)
+cols = [ORANGE if v == 125 else (BLUE if v > 125 else GREY) for v in k]
+ax.bar(k, pm, width=1, color=cols, alpha=0.8, edgecolor="white")
+for b, lab, yy in ((124.5, "$X\\geq125$\nstarts at 124.5", 0.085), (125.5, "$X>125$\nstarts at 125.5", 0.065)):
+    ax.axvline(b, color=INK, ls="--", lw=1.2)
+    ax.text(b + (-0.2 if b < 125 else 0.2), yy, lab, fontsize=12, ha="right" if b < 125 else "left", va="top")
+ax.set_xticks(k[::2])
+ax.set_ylim(0, 0.095)
+ax.set_xlabel("guests who arrive")
+ax.set_yticks([])
+ax.grid(False)
+plt.tight_layout()
+```
+
+[Orange: the bar at 125, in $X\ge125$ only.]{.muted .small}
+:::
+::::
+
+## Normal or Poisson? [Thm 4.2, Thm 7.4]{.tag}
+
+:::: {.columns}
+::: {.column width="50%"}
+::: {.box-def}
+**Poisson** (Lecture 4): rare successes, $n\ge100$ and $np\le10$.
+:::
+```{python}
+#| fig-width: 4.6
+#| fig-height: 1.9
+fig, ax = plt.subplots(figsize=(4.6, 1.9))
+kk = np.arange(0, 13)
+ax.bar(kk, stats.binom(200, 0.02).pmf(kk), width=0.8, color=LIGHT)
+ax.set_xticks([0, 2, 4, 6, 8, 10, 12])
+ax.set_title(r"$\operatorname{Bin}(200,\ 0.02)$: $np=4$", fontsize=13)
+ax.set_yticks([])
+ax.grid(False)
+plt.tight_layout()
+```
+:::
+::: {.column width="50%"}
+::: {.box-thm}
+**Normal**: many successes and many failures, $np\ge5$ and $n(1-p)\ge5$.
+:::
+```{python}
+#| fig-width: 4.6
+#| fig-height: 1.9
+fig, ax = plt.subplots(figsize=(4.6, 1.9))
+kk = np.arange(100, 141)
+ax.bar(kk, stats.binom(160, 0.75).pmf(kk), width=1, color=BLUE, alpha=0.7, edgecolor="white")
+ax.set_title(r"$\operatorname{Bin}(160,\ 0.75)$: $np=120$, $n(1-p)=40$", fontsize=13)
+ax.set_yticks([])
+ax.grid(False)
+plt.tight_layout()
+```
+:::
+::::
+
+Svetlana's $p=0.75$ is nowhere near small: [normal]{.answer}.
+
+## Svetlana's overbooking [Ex 7.4]{.tag}
+
+::: {.muted .small}
+Given: 160 bookings for a 125-room hotel; each guest arrives with probability 0.75, independently of the others.
+:::
+
+:::: {.columns}
+::: {.column width="56%"}
+$X$ = number of guests who arrive. 160 guests, each arrives (a success) with probability 0.75, independently, so $X\sim\operatorname{Bin}(160,\ 0.75)$.
+
+. . .
+
+Check the rule: $np=160\cdot0.75=120\ge5$, $n(1-p)=160\cdot0.25=40\ge5$.
+
+. . .
+
+Thm 3.4: $\E[X]=120$, $\Var(X)=160\cdot0.75\cdot0.25=30$, $\operatorname{SD}(X)=\sqrt{30}\approx5.48$.
+
+So [$X\approx\operatorname{N}(120,\ 30)$]{.answer}.
+:::
+::: {.column width="44%"}
+```{python}
+#| fig-width: 4.6
+#| fig-height: 3.4
+fig, ax = plt.subplots(figsize=(4.6, 3.4))
+kk = np.arange(100, 141)
+ax.bar(kk, stats.binom(160, 0.75).pmf(kk), width=1, color=LIGHT, edgecolor="white")
+xs = np.linspace(99.5, 140.5, 400)
+ax.plot(xs, npdf(xs, 120, math.sqrt(30)), color=BLUE, lw=2.2)
+ax.axvline(125, color=ORANGE, lw=2.2)
+ax.text(125.6, 0.072, "125 rooms", fontsize=13, color=ORANGE)
+ax.annotate("", xy=(125.48, 0.006), xytext=(120, 0.006), arrowprops=dict(arrowstyle="<->", color=INK, lw=1.3))
+ax.text(122.7, 0.011, "5.48", ha="center", fontsize=12)
+ax.set_xticks([100, 110, 120, 130, 140])
+ax.set_ylim(0, 0.085)
+ax.set_xlabel("guests who arrive")
+ax.set_yticks([])
+ax.grid(False)
+plt.tight_layout()
+```
+:::
+::::
+
+## More than 125 guests [Ex 7.4]{.tag}
+
+::: {.muted .small}
+Given: $X\sim\operatorname{Bin}(160,\ 0.75)\approx\operatorname{N}(120,\ 30)$, SD $\approx5.48$. Table: $\Phi(1.00)=0.8413$, $\Phi(0.91)=0.8186$.
+:::
+
+:::: {.columns}
+::: {.column width="58%"}
+More than 125 is $X\ge126$: area from 125.5 (Tbl 7.1).
+
+. . .
+
+$$\Prob(X\ge126)\approx1-\Phi\Big(\tfrac{125.5-120}{5.48}\Big)=1-\Phi(1.00)$$
+$$=1-0.8413=0.1587$$
+[One weekend in six, a guest must move.]{.answer}
+
+. . .
+
+With 125 instead of 125.5: $1-\Phi(0.91)=0.1814$, worse.
+:::
+::: {.column width="42%"}
+```{python}
+#| fig-width: 4.4
+#| fig-height: 2.7
+fig, ax = plt.subplots(figsize=(4.4, 2.7))
+labs = ["with correction", "exact binomial\n(computer)", "without correction"]
+vals = [0.1587, 0.1575, 0.1814]
+ax.barh([2, 1, 0], vals, color=[BLUE, GREY, ORANGE], height=0.6)
+for yv, v in zip([2, 1, 0], vals):
+    ax.text(v + 0.004, yv, f"{v:.4f}", va="center", fontsize=15, color=INK)
+ax.set_yticks([2, 1, 0], labs, fontsize=12)
+ax.set_xlim(0, 0.24)
+ax.set_xticks([0, 0.1, 0.2])
+ax.grid(False)
+plt.tight_layout()
+```
+
+[Computer: 0.1577 for the normal area, 0.1807 without the correction.]{.muted .small}
+:::
+::::
+
+::: {.notes}
+Write in a row on the board: 0.1587 (with correction), 0.1575 (exact), 0.1814 (without).
+:::
+
+## When guests come in groups [Ex 7.4]{.tag}
+
+:::: {.columns}
+::: {.column width="50%"}
+The answer rests on independence, and here it can fail.
+
+. . .
+
+One snowstorm that closes Murmansk airport keeps dozens of guests away at once. A tour group of 30 arrives or cancels as a block.
+
+. . .
+
+Then the binomial is wrong and [the true spread is wider than $\sqrt{30}$]{.answer}. The sticky note with nearby hotels stays on the desk.
+:::
+::: {.column width="50%"}
+```{python}
+#| fig-width: 5
+#| fig-height: 3.4
+fig, ax = plt.subplots(figsize=(5, 3.4))
+bell(ax, 120, math.sqrt(30), lo=90, hi=150, color=BLUE)
+bell(ax, 120, 10, lo=90, hi=150, color=ORANGE, ls="--", shade=((125.5, 150, ORANGE, 0.2),))
+ax.axvline(125.5, color=INK, lw=1.2, ls=":")
+ax.text(127.5, 0.066, r"independent: SD $\sqrt{30}$", fontsize=12, color=BLUE)
+ax.text(133, 0.027, "groups, storms:\nwider", fontsize=12, color=ORANGE)
+ax.set_xticks([100, 120, 140])
+ax.text(125.8, 0.003, "125.5", fontsize=12, color=INK)
+ax.set_xlabel("guests who arrive")
+clean(ax)
+plt.tight_layout()
+```
+
+[Dashed: an illustration, not a model of Murmansk.]{.muted .small}
+:::
+::::
+
+## Your turn: 400 e-mails [Exercise 3]{.tag} {.yourturn}
+
+A shop sends 400 marketing e-mails; each is opened with probability 0.2, independently. Approximate the probability that at least 90 are opened.
+
+[Table: $\Phi(1.19)=0.8830$.]{.muted .small}
+
+. . .
+
+$X$ = number opened, $X\sim\operatorname{Bin}(400,\ 0.2)$: $np=80$, $n(1-p)=320$, $\Var(X)=64$, SD 8.
+
+. . .
+
+$\Prob(X\ge90)$: right of 89.5. $\ 1-\Phi\big(\tfrac{89.5-80}{8}\big)=1-\Phi(1.19)=$ [0.1170]{.answer}
+
+[At home: Exercise 2 (Aruzhan's night shift). Seminar 9 (17 Dec G3, 19 Dec G1 and G2) practises all of today; the midterm follows in the second slot.]{.muted .small}
