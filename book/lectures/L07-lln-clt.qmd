@@ -120,7 +120,7 @@ This is the oldest limit theorem; Jacob Bernoulli proved it in a book published 
 #| label: fig-running-shares
 #| fig-pos: "H"
 #| fig-cap: "Four simulated runs of 1,000 independent trials with success probability $p=0.3$. Each line is the running share of successes $\\bar X_n$ after $n$ trials. The horizontal axis is stretched at the start (1, 10, 100, 1000 are equal steps), so the early jumps are visible; by $n=1000$ all four lines are close to the dashed line at 0.3."
-#| fig-alt: "Four wiggly lines in different colours over n from 1 to 1000 on a stretched horizontal axis with equal steps from 1 to 10 to 100 to 1000, share of successes from 0 to 1 on the vertical axis. In the first 50 trials they spread between about 0.1 and 0.6; after a few hundred trials all four stay between about 0.27 and 0.33, close to a dashed horizontal line at 0.3."
+#| fig-alt: "Four wiggly lines in different colours over n from 1 to 1000 on a stretched horizontal axis with equal steps from 1 to 10 to 100 to 1000, share of successes from 0 to 1 on the vertical axis. In the first 50 trials they spread between about 0.1 and 0.6; after 500 trials all four stay between about 0.26 and 0.33, close to a dashed horizontal line at 0.3."
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -182,7 +182,7 @@ $$
 $$
 :::
 
-The fraction in the middle is $S$ standardized (@eq-standardize): by @thm-sum-iid, $S$ has mean $n\mu$ and SD $\sigma\sqrt n$. The proof needs tools beyond this course, and we use the theorem without it. (De Moivre had the coin-toss version in 1733; Lyapunov proved a general one in 1901.)
+The fraction in the middle is $S$ standardized (@eq-standardize): by @thm-sum-iid, $S$ has mean $n\mu$ and SD $\sigma\sqrt n$. The proof needs tools beyond this course, and we use the theorem without it. (De Moivre had the coin-toss version in 1733, Laplace extended it to any $p$, and Lyapunov proved a general version in 1901.)
 
 Compare with @thm-normal-sum: there the summands were normal and the sum was *exactly* normal. Here the summands can have any distribution with a finite variance, and the sum is *approximately* normal, the more so the larger $n$. This keeps the promise of Lecture 5: a fill weight, a day's revenue or an insurer's total claims is a sum of many small independent pushes, so it comes out close to a bell.
 
@@ -259,7 +259,7 @@ Let $X\sim\operatorname{Bin}(n,p)$. For large $n$,
 $$
 X\approx\operatorname{N}\big(np,\ np(1-p)\big).
 $$
-Our rule of thumb: the approximation is good enough when $np\ge5$ and $n(1-p)\ge5$, that is, enough successes *and* enough failures on average.
+Our rule of thumb: the approximation is good enough when $np\ge5$ and $n(1-p)\ge5$, that is, enough successes *and* enough failures on average. (Some books ask for 10 instead of 5; with the continuity correction below, 5 is enough for our purposes.)
 :::
 
 ::: proof
