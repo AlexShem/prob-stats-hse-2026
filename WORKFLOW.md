@@ -108,6 +108,8 @@ Your feedback ("from now on, slides should …") goes into `.claude/rules/teachi
 
 There's no command for exams. Ask in plain words, for example "draft the midterm on L1–L7, 80 minutes (it is the S10 slot), two variants". The agent writes it in `assessment/midterm/`. These folders (`midterm/`, `exam/`, `quizzes/`) are gitignored because the repo is public, so they exist only on this computer: back them up yourself (a private cloud folder, for example). Then `make assessment` builds the papers and `make assessment-keys` the marking keys. Quizzes work the same way ("draft quiz 2-1 on L1–L2, 15 minutes, 5 multiple-choice questions"), in `assessment/quizzes/`, and you upload them to the LMS. None of this goes into the book.
 
+Midterm and exam papers are written by hand on the printed paper. They start from `templates/exam.qmd`, whose layout is in `_shared/exam-paper.tex`. You get the HSE logo and a header on every page, a "Surname" field and "Page X of Y" in every footer, and a cover page with surname, name, group, student ID, the variant, the rules, a marks table and a signature line. Each problem has a blank space for the working, sized per problem, and a boxed answer line after it. The spare page and the normal table come last. The layout commands are listed at the top of `exam-paper.tex`.
+
 ## If something looks wrong
 
 - **The commands or agents don't show up** (`/` menu, `/agents`): start a new Claude Code session in the repo. They load when a session starts.
