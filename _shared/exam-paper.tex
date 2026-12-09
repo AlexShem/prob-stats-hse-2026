@@ -1,0 +1,131 @@
+% Layout of a written paper (midterm, final exam) that students fill in by hand.
+% Used by assessment/ papers through `include-in-header`, after preamble.tex.
+% Commands for the .qmd (raw LaTeX, PDF only):
+%   \papersetup{Midterm}{Saturday 19 December 2026}{80 minutes}{G1}   once, before \coverpage
+%   \coverpage{6}{10}            cover: fields, rules, marks table for 6 problems of 10 points
+%   \problem{1}{10}              heading "Problem 1 (10 points)"
+%   \answerspace{8cm}{(a),(b)}   blank space for the working, then the answer line
+%   \answerspace{8cm}{}          same, one answer without parts
+%   \answerspace*{(a),(b)}       blank space to the bottom of the page, answer line, new page
+%   \blankaxes{9cm}{5cm}{$x$}{$f(x)$}   empty axes for a sketch (optional)
+%   \sparepage                   a blank page "for working that did not fit"
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{needspace}
+\usepackage{etoolbox}
+\usepackage{array}
+\usepackage{tikz}
+\graphicspath{{../../slides/img/}{../slides/img/}}
+
+\newcommand{\paperkind}{Paper}
+\newcommand{\paperdate}{}
+\newcommand{\paperduration}{}
+\newcommand{\papervariant}{}
+\newcommand{\papersetup}[4]{%
+  \renewcommand{\paperkind}{#1}\renewcommand{\paperdate}{#2}%
+  \renewcommand{\paperduration}{#3}\renewcommand{\papervariant}{#4}}
+
+% Header and footer on every page, so loose sheets can be matched to their owner.
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{28pt}
+\fancyhead[L]{\includegraphics[height=0.75cm]{logo-hse-wide.png}}
+\fancyhead[R]{\small Probability Theory and Mathematical Statistics\\
+  \paperkind\ifdefempty{\papervariant}{}{ \textperiodcentered\ Variant \textbf{\papervariant}}}
+\fancyfoot[L]{\small Surname \rule{4.5cm}{0.4pt}}
+\fancyfoot[R]{\small Page \thepage\ of \pageref*{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{}  % Quarto's title page uses "plain": keep the same header
+
+\newcommand{\field}[2]{#1 & \rule{#2}{0.4pt}}
+
+% \coverpage{number of problems}{points per problem}
+\newcounter{cp}
+\newcommand{\coverpage}[2]{%
+  \thispagestyle{fancy}%
+  \begin{center}
+    {\LARGE\bfseries \paperkind}\\[4pt]
+    {\large Probability Theory and Mathematical Statistics}\\[2pt]
+    HSE University, Higher School of Business, International Business\\[2pt]
+    \paperdate\ifdefempty{\paperduration}{}{ \textperiodcentered\ \paperduration}
+  \end{center}
+  \vspace{0.6cm}
+  {\renewcommand{\arraystretch}{2.1}%
+  \noindent\begin{tabular}{@{}l l@{\hspace{1.2cm}}l l@{}}
+    \field{Surname}{5.2cm} & \field{Group}{2.2cm}\\
+    \field{Name}{5.2cm} & \field{Student ID}{2.2cm}\\
+    Variant & \textbf{\papervariant} & & \\
+  \end{tabular}}
+  \vspace{0.6cm}
+
+  \noindent\textbf{Rules}
+  \begin{itemize}\setlength{\itemsep}{1pt}
+    \item You have \paperduration. There are #1 problems, #2 points each.
+    \item Write your working in the space under each problem and your final
+      answers on its answer line. An answer without working gets no points.
+      If you run out of space, use the spare page at the end and say so under the problem.
+    \item Allowed: a simple calculator (not a phone), the formula sheet and the
+      normal table printed with this paper, and one A4 sheet of your own notes.
+    \item Give probabilities as decimals with at least 3 digits after the point, or as exact fractions.
+  \end{itemize}
+  \vspace{0.6cm}
+
+  \noindent\textbf{Marks} (filled in by the lecturer)\par\smallskip
+  {\renewcommand{\arraystretch}{2}%
+  \setcounter{cp}{0}%
+  \def\cpnum{}\def\cpmax{}\def\cpempty{}%
+  \whileboolexpr{test {\ifnumless{\value{cp}}{#1}}}{%
+    \stepcounter{cp}%
+    \xappto\cpnum{& \thecp}\xappto\cpmax{& #2}\appto\cpempty{&}}%
+  \noindent\begin{tabular}{|l|*{#1}{>{\centering\arraybackslash}p{1.15cm}|}>{\centering\arraybackslash}p{1.4cm}|>{\centering\arraybackslash}p{1.4cm}|}
+    \hline
+    \textbf{Problem} \cpnum & \textbf{Total} & \textbf{Grade}\\ \hline
+    Maximum \cpmax & \the\numexpr #1*#2\relax & 10\\ \hline
+    Points \cpempty & & \\ \hline
+  \end{tabular}}
+  \vfill
+
+  \noindent I wrote this paper on my own, using only the allowed materials.\\[0.9cm]
+  \noindent Signature \rule{5cm}{0.4pt}
+  \newpage}
+
+% Problem heading. Keeps at least 5 cm on the page, so a heading never sits alone at the bottom.
+\newcommand{\problem}[2]{%
+  \par\Needspace{5cm}\bigskip
+  \noindent{\large\bfseries Problem #1}\hspace{0.6em}{\normalsize(#2 points)}\par\smallskip}
+
+% The answer line: "Answer:" and one blank per part.
+\newcommand{\answerpart}[1]{\ifstrempty{#1}{}{#1\,}\rule{3.6cm}{0.4pt}\hspace{1.2em}}
+\newcommand{\answerline}[1]{%
+  \par\nopagebreak\noindent
+  \fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
+    \rule{0pt}{1.4em}\textbf{Answer:}\hspace{1em}%
+    \ifstrempty{#1}{\answerpart{}}{\forcsvlist{\answerpart}{#1}}\par\vspace{0.5em}}}%
+  \par\medskip}
+
+% \answerspace{height}{parts}: blank space that is never split across pages, then the answer line.
+% \answerspace*{parts}: blank space to the bottom of the page, the answer line, a new page.
+\makeatletter
+\newcommand{\answerspace}{\@ifstar\answerspace@fill\answerspace@fixed}
+\newcommand{\answerspace@fixed}[2]{%
+  \par\Needspace{\dimexpr #1+2.2cm\relax}%
+  \noindent\begin{minipage}[t][#1][t]{\linewidth}\mbox{}\end{minipage}\par
+  \answerline{#2}}
+\newcommand{\answerspace@fill}[1]{%
+  \par\vfill\answerline{#1}\newpage}
+\makeatother
+
+% Empty axes for a sketch: \blankaxes{width}{height}{x label}{y label}
+\newcommand{\blankaxes}[4]{%
+  \par\medskip\noindent\hfill
+  \begin{tikzpicture}
+    \draw[->] (0,0) -- (#1,0) node[below left] {#3};
+    \draw[->] (0,0) -- (0,#2) node[above right] {#4};
+    \node[below left] at (0,0) {$0$};
+  \end{tikzpicture}\hfill\null\par\medskip}
+
+\newcommand{\sparepage}{%
+  \newpage\noindent{\large\bfseries Spare page}\par\smallskip
+  \noindent Working that did not fit. Write the problem number before each piece.\par}

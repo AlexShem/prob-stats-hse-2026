@@ -55,7 +55,8 @@ book/                Quarto BOOK project, the published site
 slides/              reveal.js project, slides/LNN-<slug>.qmd, same stem as the lecture
 assessment/          midterm/, exam/, quizzes/: separate PRIVATE project, never published
 _shared/             _macros.qmd + preamble.tex (math), _setup.qmd (plot style), course.lua
-                     (filter), book.css, slides.scss, data/
+                     (filter), book.css, slides.scss, data/, exam-paper.tex + _normal-table-paper.qmd
+                     (layout of handwritten exam papers, used by templates/exam.qmd)
 templates/           lecture.qmd, seminar.qmd, slides.qmd (a pattern deck), exam.qmd. Copy these, don't render them in place
 admin/               course facts, plan, content-tracker.md, generated schedule; raw RUZ exports in admin/raw/
 sources/             inherited materials (read-only input, see "Working with sources")

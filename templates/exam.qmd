@@ -1,19 +1,51 @@
 ---
-title: "[TODO: Midterm | Final exam]"
-subtitle: "Probability Theory and Mathematical Statistics · [TODO: date] · [TODO: duration]"
-format: pdf
+# Written paper that students fill in by hand (midterm, final exam).
+# Copy to assessment/midterm/ or assessment/exam/ (gitignored), never into book/ or slides/.
+# Render: make assessment (papers) and make assessment-keys (with marking keys).
+# Layout commands are documented at the top of _shared/exam-paper.tex.
+format:
+  pdf:
+    include-in-header:
+      - ../../_shared/preamble.tex
+      - ../../_shared/exam-paper.tex
+    geometry: "top=2.4cm, bottom=2.6cm, left=2cm, right=2cm, headsep=0.5cm, footskip=1cm"
+    fontsize: 11pt
+    papersize: a4
+execute:
+  echo: false
 ---
 
 {{< include ../../_shared/_macros.qmd >}}
 
-Name: \rule{6cm}{0.4pt} \hfill Group: \rule{1.5cm}{0.4pt} \hfill Variant: A
+```{=latex}
+\papersetup{[TODO: Midterm]}{[TODO: Saturday 19 December 2026]}{[TODO: 80 minutes]}{[TODO: G1]}
+\coverpage{6}{10}
+```
 
-<!-- Rules: allowed materials, calculator policy, total points. -->
+\problem{1}{10}
 
-## Problem 1 ([TODO: points] points)
+[TODO: statement, parts (a), (b), …]
 
-[TODO: statement]
+\answerspace{8cm}{(a),(b)}
 
 ::: {.content-visible when-profile="solutions"}
-**Marking key.** [TODO: steps with partial credit]
+**Marking key.** [TODO: steps with partial credit, adding up to 10]
 :::
+
+\problem{2}{10}
+
+[TODO: statement. A problem that ends at the page bottom uses the starred form.]
+
+<!-- Optional empty axes for a sketch: \blankaxes{9cm}{4.5cm}{$x$}{$f(x)$} -->
+
+\answerspace*{}
+
+::: {.content-visible when-profile="solutions"}
+**Marking key.** [TODO]
+:::
+
+\sparepage
+
+<!-- Formula sheet: [TODO: _shared/_formula-sheet-paper.qmd once its content is approved] -->
+
+{{< include ../../_shared/_normal-table-paper.qmd >}}
