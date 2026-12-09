@@ -30,6 +30,7 @@ book:
         - seminars/S04-geometric-poisson.qmd
         - seminars/S05-densities-uniform-exponential.qmd
         - seminars/S06-normal.qmd
+        - seminars/S07-joint-tables-covariance.qmd
         - seminars/S08-variance-of-sums.qmd
   appendices:
     - schedule.qmd
