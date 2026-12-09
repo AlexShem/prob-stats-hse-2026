@@ -6,3 +6,5 @@
 /exam/
 /quizzes/
 /_output/
+# Frozen execution results hold the whole rendered paper.
+/_freeze/
