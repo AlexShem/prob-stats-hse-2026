@@ -38,7 +38,7 @@ book:
     - normal-table.qmd
 
 # Seminars whose solutions students can see (by number prefix). Add one after each seminar.
-solutions-released: [S01, S02, S03, S04, S05]
+solutions-released: [S01, S02, S03, S04, S05, S06]
 
 filters:
   - ../_shared/course.lua
