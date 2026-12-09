@@ -22,6 +22,7 @@ book:
         - lectures/L04-poisson-and-continuous.qmd
         - lectures/L05-exponential-and-normal.qmd
         - lectures/L06-joint-distributions.qmd
+        - lectures/L07-lln-clt.qmd
     - part: "Seminars"
       chapters:
         - seminars/S01-counting.qmd
