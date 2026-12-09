@@ -7,7 +7,7 @@
      in assessment/midterm/ (gitignored). Every problem is built on seminar problems that all
      three groups solved in class (admin/seminar-coverage.md). No Python on this sheet. -->
 
-The midterm is 80 minutes on paper: 7 problems, 10 points each, 70 points in total, and your grade is the points divided by 7. You may use a simple calculator, the normal table (@sec-normal-table) and the formula sheet printed with the paper, and one A4 sheet of your own notes. Show your working. An answer without working gets no points, even when the number is right. The real midterm has the same problems as this mock, with different numbers and almost the same wording. Under each problem title it says which seminar problems it repeats, so you know what to revise. In the solutions, the marks in square brackets show how the points are given.
+The midterm is 80 minutes on paper: 7 problems, 10 points each, 70 points in total, and your grade is the points divided by 7. You may use a simple calculator, the normal table (@sec-normal-table) and the formula sheet (@sec-formula-sheet) printed with the paper, and one A4 sheet of your own notes. Show your working. An answer without working gets no points, even when the number is right. The real midterm has the same problems as this mock, with different numbers and almost the same wording. Under each problem title it says which seminar problems it repeats, so you know what to revise. In the solutions, the marks in square brackets show how the points are given.
 
 ## Problem 1 {.unnumbered}
 

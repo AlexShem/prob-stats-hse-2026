@@ -37,9 +37,10 @@ book:
   appendices:
     - schedule.qmd
     - normal-table.qmd
+    - formula-sheet.qmd
 
 # Seminars whose solutions students can see (by number prefix). Add one after each seminar.
-solutions-released: [S01, S02, S03, S04, S05, S10]
+solutions-released: [S01, S02, S03, S04, S05, S06, S10]
 
 filters:
   - ../_shared/course.lua

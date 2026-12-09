@@ -1,0 +1,27 @@
+```{=latex}
+\newpage
+\noindent{\large\bfseries Standard normal table}\par\smallskip
+```
+
+The table gives $\Phi(z)=\Prob(Z\le z)$ for $Z\sim\operatorname{N}(0,1)$. The row gives $z$ to one decimal, the column adds the second decimal: $\Phi(1.64)$ is in row 1.6, column 0.04. For a negative $z$ use $\Phi(-z)=1-\Phi(z)$. For $z\ge3.5$, $\Phi(z)\approx1$.
+
+```{python}
+#| echo: false
+#| output: asis
+# Same scipy code as book/normal-table.qmd, so the values match the book exactly.
+from scipy.stats import norm
+
+cols = [j / 100 for j in range(10)]
+rows = [i / 10 for i in range(35)]
+cell = lambda r, c: f"{norm.cdf(round(r + c, 2)):.4f}"
+
+print("```{=latex}")
+print(r"\begin{center}\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.05}")
+print(r"\begin{tabular}{c|" + "c" * 10 + "}")
+print(r"$z$ & " + " & ".join(f"{c:.2f}" for c in cols) + r" \\ \hline")
+for i, r in enumerate(rows):
+    sep = r" \\[2pt]" if i % 5 == 4 else r" \\"
+    print(rf"\textbf{{{r:.1f}}} & " + " & ".join(cell(r, c) for c in cols) + sep)
+print(r"\end{tabular}\end{center}")
+print("```")
+```
