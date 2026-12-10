@@ -1,0 +1,363 @@
+# Mock midterm {.unnumbered #sec-S10}
+
+{{< include ../../_shared/_macros.qmd >}}
+
+<!-- Seminar 10 slot: the midterm itself (G3 Thu 17 Dec, G1 and G2 Sat 19 Dec 2026).
+     The real paper is this mock with new numbers and almost the same wording; it lives only
+     in assessment/midterm/ (gitignored). Every problem is built on seminar problems that all
+     three groups solved in class (admin/seminar-coverage.md). No Python on this sheet. -->
+
+The midterm is 80 minutes on paper: 7 problems, 10 points each, 70 points in total, and your grade is the points divided by 7. You may use a simple calculator, the normal table (@sec-normal-table) and the formula sheet (@sec-formula-sheet) printed with the paper, and one A4 sheet of your own notes. Show your working. An answer without working gets no points, even when the number is right. The real midterm has the same problems as this mock, with different numbers and almost the same wording. Under each problem title it says which seminar problems it repeats, so you know what to revise. In the solutions, the marks in square brackets show how the points are given.
+
+## Problem 1 {.unnumbered}
+
+<!-- built on S01 P3 (a)–(c) and S01 P11 -->
+
+*As in Seminar 1, Problems 3 and 11.*
+
+Events $A$ and $B$ have $\Prob(A)=0.45$, $\Prob(B)=0.30$ and $\Prob(A\cup B)=0.60$. Find
+
+(a) $\Prob(A\cap B)$ *(2 points)*;
+(b) $\Prob(A^c\cap B^c)$, the probability that neither $A$ nor $B$ happens *(2 points)*;
+(c) the probability that exactly one of $A$ and $B$ happens, that is $\Prob\big((A\cap B^c)\cup(A^c\cap B)\big)$ *(2 points)*.
+
+(d) A box contains 6 white and 4 black balls. Four balls are drawn at random without replacement. Find the probability that at least 2 of the four balls are black. *(4 points)*
+
+::: sol
+(a) By @thm-consequences(4),
+$$
+\Prob(A\cap B)=\Prob(A)+\Prob(B)-\Prob(A\cup B)=0.45+0.30-0.60=0.15 .
+$$
+*[1 point for the formula, 1 point for 0.15.]*
+
+(b) By De Morgan's law (@thm-demorgan), $A^c\cap B^c=(A\cup B)^c$, so by the complement rule
+$$
+\Prob(A^c\cap B^c)=1-\Prob(A\cup B)=1-0.60=0.40 .
+$$
+*[1 point for using the complement of $A\cup B$, 1 point for 0.40.]*
+
+(c) The two pieces $A\cap B^c$ and $A^c\cap B$ are mutually exclusive, so their probabilities add:
+$$
+\Prob(A\cap B^c)=0.45-0.15=0.30,\qquad \Prob(A^c\cap B)=0.30-0.15=0.15,
+$$
+and the answer is $0.30+0.15=0.45$. Check: it is the union minus the overlap, $0.60-0.15=0.45$. *[1 point for the method, 1 point for 0.45.]*
+
+(d) The order of the four balls does not matter, so the outcomes are combinations (@def-combination). Think of the 10 balls as numbered, so that all outcomes are equally likely. By @eq-binom
+$$
+|\Omega|=\binom{10}{4}=\frac{10\cdot9\cdot8\cdot7}{4\cdot3\cdot2\cdot1}=\frac{5040}{24}=210 .
+$$
+*[1 point.]* "At least 2 black" means 2, 3 or 4 black. The complement is shorter: 0 or 1 black. *[1 point for the complement.]*
+
+- 0 black (all 4 white): $\binom{4}{0}\binom{6}{4}=1\cdot15=15$.
+- 1 black and 3 white: $\binom{4}{1}\binom{6}{3}=4\cdot20=80$.
+
+*[1 point for 15 and 80.]* By @def-classical and the complement rule,
+$$
+\Prob(\text{at least 2 black})=1-\frac{15+80}{210}=1-\frac{95}{210}=\frac{115}{210}\approx0.548 .
+$$
+*[1 point.]*
+:::
+
+## Problem 2 {.unnumbered}
+
+<!-- built on S02 P6–P7 -->
+
+*As in Seminar 2, Problems 6 and 7.*
+
+The events $H_1$, $H_2$, $H_3$ form a partition, with
+$$
+\Prob(H_1)=0.6,\qquad \Prob(H_2)=0.3,\qquad \Prob(H_3)=0.1 .
+$$
+For an event $A$,
+$$
+\Prob(A\mid H_1)=0.01,\qquad \Prob(A\mid H_2)=0.02,\qquad \Prob(A\mid H_3)=0.08 .
+$$
+
+(a) Find $\Prob(A)$. *(3 points)*
+(b) Find $\Prob(H_k\mid A)$ for $k=1,2,3$. *(5 points)*
+(c) Given that $A$ happened, which $H_k$ is the most likely? Explain in one sentence why it is not $H_1$, although $\Prob(H_1)$ is the largest. *(2 points)*
+
+::: sol
+(a) The three events form a partition, so @eq-total applies *[1 point for naming the rule]*:
+$$
+\Prob(A)=\Prob(A\mid H_1)\Prob(H_1)+\Prob(A\mid H_2)\Prob(H_2)+\Prob(A\mid H_3)\Prob(H_3)
+$$
+*[1 point for the formula]*
+$$
+=0.01\cdot0.6+0.02\cdot0.3+0.08\cdot0.1=0.006+0.006+0.008=0.020 .
+$$
+*[1 point for 0.020.]*
+
+(b) By @eq-bayes, $\Prob(H_k\mid A)=\dfrac{\Prob(A\mid H_k)\Prob(H_k)}{\Prob(A)}$: each probability is one term of (a) divided by $\Prob(A)=0.020$. *[2 points for the formula with the right numerator and denominator.]*
+$$
+\Prob(H_1\mid A)=\frac{0.006}{0.020}=0.30,\qquad
+\Prob(H_2\mid A)=\frac{0.006}{0.020}=0.30,\qquad
+\Prob(H_3\mid A)=\frac{0.008}{0.020}=0.40 .
+$$
+*[1 point for each of the three numbers.]* Check: $0.30+0.30+0.40=1$.
+
+(c) $H_3$, with $\Prob(H_3\mid A)=0.40$. *[1 point.]* $\Prob(A\mid H_3)$ is 8 times $\Prob(A\mid H_1)$, and that beats $\Prob(H_3)$ being 6 times smaller than $\Prob(H_1)$: $0.1\cdot0.08=0.008$ against $0.6\cdot0.01=0.006$. *[1 point for the reason.]*
+:::
+
+## Problem 3 {.unnumbered}
+
+<!-- built on S03 P1 -->
+
+*As in Seminar 3, Problem 1.*
+
+A random variable $X$ takes the values 1, 3 and 6 with probabilities 0.4, 0.5 and $p$:
+
+| $x$ | 1 | 3 | 6 |
+|:--|:-:|:-:|:-:|
+| $p(x)=\Prob(X=x)$ | 0.4 | 0.5 | $p$ |
+
+(a) List the values of $X$ as $x_1=1$, $x_2=3$, $x_3=6$. Write $\sum_{i=1}^{3}p(x_i)=1$ out term by term and find $p=p(x_3)$. *(2 points)*
+(b) Find $F(4)$ and $F(6)$. Say in words what $F(4)$ is. *(2 points)*
+(c) Find $\E[X]$. Write the sum out before you add. *(2 points)*
+(d) Find $\Var(X)$ with the shortcut formula, and $\operatorname{SD}(X)$. *(4 points)*
+
+::: sol
+The table in the statement is the PMF of $X$, with one unknown number, $p$.
+
+(a) $x_1=1$, $x_2=3$, $x_3=6$. By @thm-pmf the probabilities add up to 1:
+$$
+\sum_{i=1}^{3}p(x_i)=p(x_1)+p(x_2)+p(x_3)=0.4+0.5+p=1 .
+$$
+*[1 point.]* So $p=p(6)=1-0.9=0.1$. *[1 point.]*
+
+(b) By @def-cdf, $F(4)=\Prob(X\le4)$, the probability that $X$ is at most 4. The values of $X$ that are at most 4 are 1 and 3, so
+$$
+F(4)=p(1)+p(3)=0.4+0.5=0.9 .
+$$
+*[1 point for 0.9 and the meaning.]* All three values are at most 6, so $F(6)=0.4+0.5+0.1=1$. *[1 point.]*
+
+(c) By @def-expectation,
+$$
+\E[X]=1\cdot p(1)+3\cdot p(3)+6\cdot p(6)=1\cdot0.4+3\cdot0.5+6\cdot0.1=0.4+1.5+0.6=2.5 .
+$$
+*[1 point for the sum written out, 1 point for 2.5.]*
+
+(d) First $\E[X^2]$, by @eq-lotus with $g(x)=x^2$:
+$$
+\E[X^2]=1^2\cdot0.4+3^2\cdot0.5+6^2\cdot0.1=0.4+4.5+3.6=8.5 .
+$$
+*[1 point.]* By @thm-var-shortcut,
+$$
+\Var(X)=\E[X^2]-(\E[X])^2=8.5-2.5^2=8.5-6.25=2.25 .
+$$
+*[1 point for the formula, 1 point for 2.25.]* So $\operatorname{SD}(X)=\sqrt{2.25}=1.5$. *[1 point.]*
+:::
+
+## Problem 4 {.unnumbered}
+
+<!-- built on S03 P6 and S04 P2 -->
+
+*As in Seminar 3, Problem 6, and Seminar 4, Problem 2.*
+
+Let $X\sim\operatorname{Bin}(6,\,0.8)$.
+
+(a) Find $\Prob(X=4)$ and $\Prob(X\ge5)$. *(4 points)*
+(b) Find $\E[X]$ and $\operatorname{SD}(X)$. *(2 points)*
+
+Events occur at random, one at a time and independently of each other, at a constant average rate of 4 per hour. Let $Y$ be the number of events in one hour and $W$ the number of events in half an hour.
+
+(c) Write $Y\sim\dots$ with the parameter. Find $\Prob(Y\ge2)$. *(2 points)*
+(d) Write $W\sim\dots$ with the parameter. Find $\Prob(W=0)$. *(2 points)*
+
+::: sol
+(a) $X\sim\operatorname{Bin}(6,\,0.8)$ (@def-binomial), so @eq-binom-pmf with $n=6$ and $p=0.8$ gives
+$$
+\Prob(X=k)=\binom{6}{k}0.8^k\cdot0.2^{6-k},\qquad k=0,1,\dots,6 .
+$$
+*[1 point for the PMF with the numbers.]* With $\binom{6}{4}=\frac{6\cdot5}{2\cdot1}=15$:
+$$
+\Prob(X=4)=\binom{6}{4}0.8^4\cdot0.2^2=15\cdot0.4096\cdot0.04\approx0.246 .
+$$
+*[1 point.]* "At least 5" means $X=5$ or $X=6$: *[1 point]*
+$$
+\begin{aligned}
+\Prob(X=5)&=\binom{6}{5}0.8^5\cdot0.2^1=6\cdot0.32768\cdot0.2\approx0.393,\\
+\Prob(X=6)&=\binom{6}{6}0.8^6\cdot0.2^0=1\cdot0.262144\cdot1\approx0.262,
+\end{aligned}
+$$
+so $\Prob(X\ge5)\approx0.393+0.262=0.655$. *[1 point.]*
+
+(b) By @thm-binomial-moments,
+$$
+\E[X]=np=6\cdot0.8=4.8,\qquad \Var(X)=np(1-p)=6\cdot0.8\cdot0.2=0.96,\qquad \operatorname{SD}(X)=\sqrt{0.96}\approx0.98 .
+$$
+*[1 point for $\E[X]$, 1 point for the SD.]*
+
+(c) Events at random, one at a time, independent, at a constant average rate of 4 per hour: so $Y\sim\operatorname{Pois}(4)$ (@def-poisson). *[1 point.]* "At least 2" has no last value, so use the complement, "0 or 1". By @eq-pois-pmf, with $e^{-4}\approx0.01832$:
+$$
+\Prob(Y\ge2)=1-\big[\Prob(Y=0)+\Prob(Y=1)\big]=1-\Big[e^{-4}\frac{4^0}{0!}+e^{-4}\frac{4^1}{1!}\Big]=1-5e^{-4}\approx1-0.0916=0.908 .
+$$
+*[1 point.]*
+
+(d) $\lambda$ goes with the interval: 4 per hour is $4/2=2$ per half hour, so $W\sim\operatorname{Pois}(2)$. *[1 point.]* Then
+$$
+\Prob(W=0)=e^{-2}\cdot\frac{2^0}{0!}=e^{-2}\approx0.135 .
+$$
+*[1 point.]* Keeping $\lambda=4$ for the half hour gives $e^{-4}\approx0.018$, which is wrong.
+:::
+
+## Problem 5 {.unnumbered}
+
+<!-- built on S05 P2, with c*x instead of c*x^2 -->
+
+*As in Seminar 5, Problem 2.*
+
+A random variable $X$ has the density
+$$
+f(x)=c\,x\quad\text{for }0\le x\le3,\qquad f(x)=0\ \text{otherwise},
+$$
+where $c$ is a number.
+
+(a) Find $c$. *(2 points)*
+(b) Find the CDF $F(x)$. Write all three pieces: $x<0$, $0\le x\le3$ and $x>3$. *(2 points)*
+(c) Find $\Prob(1\le X\le2)$ using $F$. *(1 point)*
+(d) Find the median of $X$, the number $m$ with $F(m)=0.5$. You will need a square root: use the $\sqrt{\ }$ key of the calculator. *(2 points)*
+(e) Find $\E[X]$, $\E[X^2]$ and $\Var(X)$. *(3 points)*
+
+::: sol
+(a) The total area under a density is 1 (@def-continuous):
+$$
+\int_0^3 c\,x\,dx=c\Big[\frac{x^2}2\Big]_0^3=c\cdot\frac92=1 .
+$$
+*[1 point.]* So $c=\frac29$. *[1 point.]*
+
+(b) By @def-cdf-continuous, for $0\le x\le3$:
+$$
+F(x)=\int_0^x\frac29t\,dt=\frac29\Big[\frac{t^2}2\Big]_0^x=\frac29\cdot\frac{x^2}2=\frac{x^2}9 .
+$$
+*[1 point.]* All three pieces:
+$$
+F(x)=\begin{cases}0, & x<0,\\[2pt] \dfrac{x^2}9, & 0\le x\le3,\\[4pt] 1, & x>3.\end{cases}
+$$
+*[1 point for the pieces 0 and 1.]* Check: $F(3)=\frac99=1$.
+
+(c)
+$$
+\Prob(1\le X\le2)=F(2)-F(1)=\frac49-\frac19=\frac39=\frac13\approx0.333 .
+$$
+*[1 point.]*
+
+(d) The median is $x_{0.5}$ (@def-quantile). Solve
+$$
+\frac{m^2}9=0.5\quad\Longrightarrow\quad m^2=4.5\quad\Longrightarrow\quad m=\sqrt{4.5}\approx2.12 .
+$$
+*[1 point for the equation, 1 point for 2.12.]*
+
+(e) By @def-moments-continuous, multiply by $x$ first: $x\,f(x)=\frac29x^2$ and $x^2f(x)=\frac29x^3$. Then
+$$
+\begin{aligned}
+\E[X]&=\int_0^3\frac29x^2\,dx=\frac29\Big[\frac{x^3}3\Big]_0^3=\frac29\cdot9=2,\\
+\E[X^2]&=\int_0^3\frac29x^3\,dx=\frac29\Big[\frac{x^4}4\Big]_0^3=\frac29\cdot\frac{81}4=\frac{162}{36}=4.5 .
+\end{aligned}
+$$
+*[1 point each.]* By @thm-var-shortcut, $\Var(X)=4.5-2^2=0.5$. *[1 point.]*
+:::
+
+## Problem 6 {.unnumbered}
+
+<!-- built on S06 P2 (b), (d), S06 P1 (f), S06 P8 (a)–(b) -->
+
+*As in Seminar 6, Problems 1, 2 and 8.*
+
+Let $X\sim\operatorname{N}(40,\,25)$. Use the normal table (@sec-normal-table).
+
+(a) Find $\Prob(X\le47)$. *(2 points)*
+(b) Find $\Prob(32\le X\le45)$. *(2 points)*
+(c) Find the value that $X$ exceeds with probability 10%. *(2 points)*
+
+Now let $Y=100-2X$.
+
+(d) Find the distribution of $Y$, with both parameters. *(2 points)*
+(e) Find $\Prob(Y>35)$. *(2 points)*
+
+::: sol
+(a) In $\operatorname{N}(\mu,\sigma^2)$ the second number is the variance (@def-normal), so $\mu=40$ and $\sigma=\sqrt{25}=5$. *[1 point for $\sigma=5$.]* By @eq-standardize,
+$$
+\Prob(X\le47)=\Phi\Big(\frac{47-40}5\Big)=\Phi(1.40)=0.9192 .
+$$
+*[1 point.]*
+
+(b) Standardize both ends: $\frac{32-40}5=-1.60$ and $\frac{45-40}5=1.00$. *[1 point.]* By @eq-phi-interval and the symmetry rule @eq-phi-symmetry,
+$$
+\Prob(32\le X\le45)=\Phi(1.00)-\Phi(-1.60)=0.8413-\big(1-0.9452\big)=0.8413-0.0548=0.7865 .
+$$
+*[1 point.]*
+
+(c) Probability 10% to the right means 90% to the left, so we need the quantile $x_{0.90}$ (@def-quantile). In the table, $\Phi(1.28)=0.8997$ is the entry nearest to 0.90, so $z_{0.90}\approx1.28$. *[1 point.]* By @eq-normal-quantile,
+$$
+x_{0.90}=\mu+z_{0.90}\,\sigma=40+1.28\cdot5=46.4 .
+$$
+*[1 point.]* $X$ exceeds 46.4 with probability 10%. Answers from 46.4 to 46.41 get full marks: $z_{0.90}=1.28$ from the normal table gives 46.4, and $z_{0.90}=1.282$ from the quantile table in Lecture 5 (@sec-L05-quantiles) gives $40+1.282\cdot5=46.41$.
+
+(d) By @thm-normal-linear with $a=-2$ and $b=100$:
+$$
+\E[Y]=-2\cdot40+100=20,\qquad \Var(Y)=(-2)^2\cdot25=4\cdot25=100 .
+$$
+So $Y\sim\operatorname{N}(20,\,100)$, with $\operatorname{SD}(Y)=10$. *[1 point for the mean, 1 point for the variance.]*
+
+(e) The z-score of 35 is $\frac{35-20}{10}=1.50$, so
+$$
+\Prob(Y>35)=1-\Phi(1.50)=1-0.9332=0.0668 .
+$$
+*[1 point for the z-score, 1 point for 0.0668.]* Check through $X$: $100-2X>35$ means $X<32.5$, and $\Phi\big(\frac{32.5-40}5\big)=\Phi(-1.50)=0.0668$, the same.
+:::
+
+## Problem 7 {.unnumbered}
+
+<!-- built on S07 P1 (a), (c), S07 P5 (a), (c), S07 P2 (d), S08 P1 (a) -->
+
+*As in Seminar 7, Problems 1, 2 and 5, and Seminar 8, Problem 1.*
+
+$X$ takes the values 0, 1, 2 and $Y$ the values 0, 1. Their joint PMF is below: the rows are the values of $Y$ and the columns the values of $X$. One cell is missing and marked $c$.
+
+| | $x=0$ | $x=1$ | $x=2$ |
+|:---|:-:|:-:|:-:|
+| $y=0$ | 0.30 | 0.20 | 0.10 |
+| $y=1$ | 0.10 | $c$ | 0.20 |
+
+(a) Find $c$. *(2 points)*
+(b) Find both marginal PMFs, $p_X$ and $p_Y$, and the means $\E[X]$ and $\E[Y]$. *(3 points)*
+(c) Find $\Cov(X,Y)$ with the shortcut formula. Are $X$ and $Y$ independent? Answer in one word and give the reason. *(3 points)*
+(d) You are given $\Var(X)=0.69$ and $\Var(Y)=0.24$. Find $\E[X+Y]$ and $\Var(X+Y)$. *(2 points)*
+
+::: sol
+(a) By @def-joint-pmf all the cells add up to 1:
+$$
+0.30+0.20+0.10+0.10+c+0.20=0.90+c=1 ,
+$$
+so $c=0.10$. *[1 point for the sum, 1 point for $c$.]*
+
+(b) By @def-marginal, $p_X$ is the column sums and $p_Y$ the row sums:
+$$
+p_X(0)=0.30+0.10=0.40,\quad p_X(1)=0.20+0.10=0.30,\quad p_X(2)=0.10+0.20=0.30;
+$$
+$$
+p_Y(0)=0.30+0.20+0.10=0.60,\quad p_Y(1)=0.10+0.10+0.20=0.40 .
+$$
+*[1 point for each marginal PMF.]* Then
+$$
+\E[X]=0\cdot0.40+1\cdot0.30+2\cdot0.30=0.90,\qquad \E[Y]=0\cdot0.60+1\cdot0.40=0.40 .
+$$
+*[1 point for both means.]*
+
+(c) First $\E[XY]$ by @eq-joint-lotus. In the row $y=0$ every product $xy$ is 0, so only the row $y=1$ is left:
+$$
+\E[XY]=0\cdot1\cdot0.10+1\cdot1\cdot0.10+2\cdot1\cdot0.20=0+0.10+0.40=0.50 .
+$$
+*[1 point.]* By @thm-cov-shortcut,
+$$
+\Cov(X,Y)=\E[XY]-\E[X]\,\E[Y]=0.50-0.90\cdot0.40=0.50-0.36=0.14 .
+$$
+*[1 point.]* No, they are not independent. By @def-independent-rv every cell would have to equal the product of its margins, and $p(0,0)=0.30$ while $p_X(0)\,p_Y(0)=0.40\cdot0.60=0.24$. (Also enough: independent variables have covariance 0 by @cor-indep-cov, and here $\Cov(X,Y)=0.14\ne0$.) *[1 point for "no" with a reason.]*
+
+(d) By @thm-linearity, $\E[X+Y]=\E[X]+\E[Y]=0.90+0.40=1.30$. *[1 point.]* By @thm-var-sum,
+$$
+\Var(X+Y)=\Var(X)+\Var(Y)+2\Cov(X,Y)=0.69+0.24+2\cdot0.14=0.69+0.24+0.28=1.21 .
+$$
+*[1 point.]* Forgetting the covariance term would give 0.93, which is wrong here because $X$ and $Y$ are dependent.
+:::

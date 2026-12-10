@@ -15,6 +15,14 @@ These decisions used to live in the laptop's auto-memory. Cloud sessions can't s
 
 - **Technique first, then math/example pairs** (2 Dec 2026, S05). Open with drills on the technique the sheet needs (for S05: standard integrals and integration by parts). Then, for each topic, a plain-math problem (no story) followed by the same idea in a business example, then a starred tail. Cover the important distributions properly. No "find the mistake" item unless Aleksandr asks, whatever CLAUDE.md's "vary the framing" list says.
 
+## Midterm and exams
+
+- **Mock = midterm** (9 Dec 2026). Students were promised that the mock midterm (published with solutions) is practically the real one: the same problems, almost the same wording, new numbers, at most a small change in what a part asks. *Why:* a fair paper for business students who are not mathematicians. *How to apply:* write the mock first; each real variant is the mock with new numbers. Keep the difficulty at seminar level and check that new numbers don't make a variant harder (no awkward table lookups, no long arithmetic).
+- **Problems come from seminars actually solved** (9 Dec 2026). Mock and exam problems are built on seminar problems that all three groups solved in class, listed in `admin/seminar-coverage.md`. Ask Aleksandr to update that list after each seminar.
+- **Only very simple integrals** (9 Dec 2026). The class is weak at derivatives and integrals. A density like $f(x)=cx$ on an interval (find $c$, a probability, the mean) is the ceiling. No products of polynomials and exponentials, no integration by parts on a paper. *How to apply:* for continuous problems prefer the uniform, the exponential through its CDF formula, and the normal through the Φ table.
+- **Exam problems in plain maths** (9 Dec 2026). Mock, midterm and exam problems are stated in plain mathematical terms ("$X\sim\operatorname{U}(-1,3)$", "events $A$ and $B$ with…", "an urn with 6 white and 4 black balls"), not as business stories. *Why:* easier for these students to read under time pressure. This overrides CLAUDE.md's "every concept arrives with a business situation" for assessment only; lectures and seminars keep their business cases.
+- **No Python in mock or exam solutions** (9 Dec 2026). The solution is written the way a full-marks answer looks on paper.
+
 ## Build checks: accepted, don't report
 
 - **Speaker notes** (`::: {.notes}`) in the published slide HTML are accepted (24 Nov 2026). They hold only timing and board cues. Not a leak, not a FAIL.

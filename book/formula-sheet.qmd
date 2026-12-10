@@ -1,0 +1,11 @@
+---
+tbl-colwidths: false
+---
+
+# Formula sheet {#sec-formula-sheet}
+
+{{< include ../_shared/_macros.qmd >}}
+
+This page is printed with the midterm paper, word for word, together with the normal table (@sec-normal-table). It covers Lectures 1–6. Each formula holds only under the conditions stated in its lecture, and the sheet does not repeat them: knowing when a formula applies is part of the exam.
+
+{{< include ../_shared/_formula-sheet.qmd >}}

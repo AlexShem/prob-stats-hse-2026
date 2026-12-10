@@ -33,6 +33,7 @@ Weights sum to 1.
 - **Seminar activity.** Counts problems a student presents at seminars. The official wording also mentions regular homework; this course has **no homework**, so activity = board presentations only.
 - **Attendance.** Share of seminars attended × 10 (e.g. 9 of 14 → 6.43).
 - **Midterm, final exam.** Each task has points; the total is converted to 0–10. The final exam score is not rounded.
+- **Midterm format** (decided 9 Dec 2026). S10, one 80-minute slot, covers L1–L7. 7 problems, some with parts, 10 points each, 70 in total, grade = points / 7 (6 problems on L1–L5 plus one joint-table problem on L6, decided 9 Dec 2026). Allowed: a simple calculator, the Φ table printed on the paper, a formula sheet printed with the paper (the same one as in the mock), and one A4 sheet of the student's own notes. A **mock midterm** with full solutions is published in the book (`book/seminars/S10-mock-midterm.qmd`) about a week before. The real paper uses the same problems with almost the same wording and new numbers, in three variants (one per group: G3 Thu 17 Dec, G1 and G2 Sat 19 Dec). The real papers live only in `assessment/midterm/` (gitignored).
 - **Retake.** If the total grade is below 3.5 (ПУД: "If the total grade is less then 3.5"). In the programme only the final exam has "Пересдача: Да", so the retake is a retake of the final exam. Open: what the retake paper covers, and how its mark enters the total.
 - Rounding of the final grade: TODO (HSE default unless Aleksandr says otherwise).
 
@@ -67,4 +68,4 @@ This is second half of the course Probability Theory and Mathematical Statistics
 ## Policies
 
 - Attendance: counted at every seminar, 10% of the grade (see above).
-- TODO: calculators at the midterm and exam, use of AI tools, missed quizzes.
+- Midterm aids: calculator, Φ table, printed formula sheet, one A4 own sheet (see "Midterm format"). TODO: the same for the final exam, use of AI tools, missed quizzes.

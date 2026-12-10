@@ -33,12 +33,14 @@ book:
         - seminars/S06-normal.qmd
         - seminars/S07-joint-tables-covariance.qmd
         - seminars/S08-variance-of-sums.qmd
+        - seminars/S10-mock-midterm.qmd
   appendices:
     - schedule.qmd
     - normal-table.qmd
+    - formula-sheet.qmd
 
 # Seminars whose solutions students can see (by number prefix). Add one after each seminar.
-solutions-released: [S01, S02, S03, S04, S05, S06]
+solutions-released: [S01, S02, S03, S04, S05, S06, S10]
 
 filters:
   - ../_shared/course.lua
