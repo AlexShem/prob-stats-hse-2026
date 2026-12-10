@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -36,18 +71,19 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../schedule.html" rel="next">
+<link href="../seminars/S07-joint-tables-covariance.html" rel="next">
 <link href="../seminars/S05-densities-uniform-exponential.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-fde786507b123b2ba480ba3caec7cd03.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-2cdb3ca65ec724cfc6ab6e8c02b69294.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -109,17 +145,17 @@ window.Quarto = {
 <link rel="stylesheet" href="../../_shared/book.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../seminars/S01-counting.html">Seminars</a></li><li class="breadcrumb-item"><a href="../seminars/S06-normal.html">Seminar 6: the normal distribution</a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../seminars/S01-counting.html">Seminars</a></li><li class="breadcrumb-item"><a href="../seminars/S06-normal.html">Seminar 6: the normal distribution</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -130,7 +166,7 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="../">Probability Theory and Mathematical Statistics</a> 
@@ -154,13 +190,10 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Lectures</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Lectures</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/L00-about-me.html" class="sidebar-item-text sidebar-link">
@@ -203,17 +236,20 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Two random variables at once</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L07-lln-clt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Many customers: Chebyshev, the law of large numbers and the CLT</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Seminars</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Seminars</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../seminars/S01-counting.html" class="sidebar-item-text sidebar-link">
@@ -250,17 +286,26 @@ window.Quarto = {
  <span class="menu-text">Seminar 6: the normal distribution</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../seminars/S07-joint-tables-covariance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Seminar 7: joint tables, covariance and correlation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../seminars/S08-variance-of-sums.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Seminar 8: the variance of sums, portfolios and the sample mean</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Appendices</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../schedule.html" class="sidebar-item-text sidebar-link">
@@ -281,7 +326,7 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
@@ -299,9 +344,9 @@ window.Quarto = {
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../seminars/S01-counting.html">Seminars</a></li><li class="breadcrumb-item"><a href="../seminars/S06-normal.html">Seminar 6: the normal distribution</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../seminars/S01-counting.html">Seminars</a></li><li class="breadcrumb-item"><a href="../seminars/S06-normal.html">Seminar 6: the normal distribution</a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title"><span id="sec-S06" class="quarto-section-identifier">Seminar 6: the normal distribution</span></h1>
 </div>
@@ -321,7 +366,7 @@ window.Quarto = {
 
 
 <div class="chapter-downloads">
-<p><a href="../pdf/S06-normal.pdf">PDF</a> · Solutions appear here after the seminar.</p>
+<p><a href="../pdf/S06-normal.pdf">PDF</a></p>
 </div>
 <!-- Math macros for HTML/revealjs (MathJax). PDF gets the same ones from _shared/preamble.tex. Keep both in sync. -->
 <div class="hidden">
@@ -338,7 +383,7 @@ window.Quarto = {
 <section id="problem-1" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="problem-1">Problem 1</h2>
 <p><em>Warm-up: the normal table, forwards and backwards.</em></p>
-<div class="callout callout-style-default callout-note callout-titled" title="How to read $|Z|$">
+<div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -361,6 +406,56 @@ window.Quarto = {
 <li>Find the number <span class="math inline">\(z\)</span> with <span class="math inline">\(\Phi(z)=0.90\)</span>. This is the quantile <span class="math inline">\(z_{0.90}\)</span>.</li>
 <li>Find <span class="math inline">\(z_{0.05}\)</span>.</li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li><p>Row 1.2, column 0.05: <span class="math inline">\(\Phi(1.25)=0.8944\)</span>.</p></li>
+<li><p>The table gives the area to the <em>left</em>. The area to the right is the rest, by the complement rule (<a href="../lectures/L01-probability-basics.html#thm-consequences" class="quarto-xref">Theorem&nbsp;<span>1.2</span></a>): <span class="math display">\[
+\Prob(Z&gt;0.84)=1-\Phi(0.84)=1-0.7995=0.2005 .
+\]</span></p></li>
+<li><p>The table has no negative rows. By the symmetry rule <a href="../lectures/L05-exponential-and-normal.html#eq-phi-symmetry" class="quarto-xref">Equation&nbsp;<span>5.2</span></a>, <span class="math display">\[
+\Phi(-1.5)=1-\Phi(1.5)=1-0.9332=0.0668 .
+\]</span></p></li>
+<li><p>An interval is a difference of two values of <span class="math inline">\(\Phi\)</span> (<a href="../lectures/L05-exponential-and-normal.html#eq-phi-interval" class="quarto-xref">Equation&nbsp;<span>5.3</span></a>), and the negative end goes through the symmetry rule: <span class="math display">\[
+\Prob(-0.5\le Z\le1.2)=\Phi(1.2)-\Phi(-0.5)=0.8849-\big(1-0.6915\big)=0.8849-0.3085=0.5764 .
+\]</span></p></li>
+<li><p><span class="math inline">\(\{|Z|\le2\}\)</span> is <span class="math inline">\(\{-2\le Z\le2\}\)</span>, so <span class="math display">\[
+\Prob(|Z|\le2)=\Phi(2)-\Phi(-2)=0.9772-\big(1-0.9772\big)=0.9772-0.0228=0.9544 .
+\]</span> This is <a href="../lectures/L05-exponential-and-normal.html#eq-three-sigma" class="quarto-xref">Equation&nbsp;<span>5.6</span></a> with <span class="math inline">\(k=2\)</span>: <span class="math inline">\(2\Phi(2)-1=2\cdot0.9772-1=0.9544\)</span>. (The computer gives 0.9545; the last digit comes from rounding in the table.)</p></li>
+<li><p>Now backwards: we know the area and want <span class="math inline">\(z\)</span>. Look for 0.90 <em>inside</em> the table and read <span class="math inline">\(z\)</span> at the margin. The nearest entries are <span class="math inline">\(\Phi(1.28)=0.8997\)</span> and <span class="math inline">\(\Phi(1.29)=0.9015\)</span>, and 0.8997 is closer to 0.90. So <span class="math inline">\(z_{0.90}\approx1.28\)</span>.</p></li>
+<li><p><span class="math inline">\(z_{0.05}\)</span> has area 0.05 to its left, less than half, so it is a negative number, and the table cannot show it directly. By symmetry, the area 0.05 left of <span class="math inline">\(-z\)</span> matches the area 0.05 right of <span class="math inline">\(z\)</span>, so <span class="math inline">\(z_{0.05}=-z_{0.95}\)</span>. Look for 0.95 inside the table: <span class="math inline">\(\Phi(1.64)=0.9495\)</span> and <span class="math inline">\(\Phi(1.65)=0.9505\)</span>, and 0.95 is exactly halfway, so <span class="math inline">\(z_{0.95}\approx1.645\)</span>. Therefore <span class="math inline">\(z_{0.05}\approx-1.645\)</span>. Check: <span class="math inline">\(\Phi(-1.645)=1-\Phi(1.645)=1-0.95=0.05\)</span>.</p></li>
+</ol>
+<div id="d150e2bc" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>Z <span class="op">=</span> stats.norm()                              <span class="co"># N(0, 1): loc = 0 and scale = 1 by default</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"(a) Phi(1.25) = </span><span class="sc">{</span>Z<span class="sc">.</span>cdf(<span class="fl">1.25</span>)<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"(b) P(Z &gt; 0.84) = </span><span class="sc">{</span>Z<span class="sc">.</span>sf(<span class="fl">0.84</span>)<span class="sc">:.4f}</span><span class="ss">"</span>)     <span class="co"># sf(z) means P(Z &gt; z)</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"(c) Phi(-1.5) = </span><span class="sc">{</span>Z<span class="sc">.</span>cdf(<span class="op">-</span><span class="fl">1.5</span>)<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"(d) P(-0.5 &lt;= Z &lt;= 1.2) = </span><span class="sc">{</span>Z<span class="sc">.</span>cdf(<span class="fl">1.2</span>) <span class="op">-</span> Z<span class="sc">.</span>cdf(<span class="op">-</span><span class="fl">0.5</span>)<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"(e) P(|Z| &lt;= 2) = </span><span class="sc">{</span>Z<span class="sc">.</span>cdf(<span class="dv">2</span>) <span class="op">-</span> Z<span class="sc">.</span>cdf(<span class="op">-</span><span class="dv">2</span>)<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"(f) z_0.90 = </span><span class="sc">{</span>Z<span class="sc">.</span>ppf(<span class="fl">0.90</span>)<span class="sc">:.3f}</span><span class="ss">"</span>)          <span class="co"># ppf(p) is the quantile z_p</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"(g) z_0.05 = </span><span class="sc">{</span>Z<span class="sc">.</span>ppf(<span class="fl">0.05</span>)<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>(a) Phi(1.25) = 0.8944
+(b) P(Z &gt; 0.84) = 0.2005
+(c) Phi(-1.5) = 0.0668
+(d) P(-0.5 &lt;= Z &lt;= 1.2) = 0.5764
+(e) P(|Z| &lt;= 2) = 0.9545
+(f) z_0.90 = 1.282
+(g) z_0.05 = -1.645</code></pre>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="problem-2" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="problem-2">Problem 2</h2>
@@ -373,6 +468,51 @@ window.Quarto = {
 <li>Find <span class="math inline">\(\Prob(8\le X\le14)\)</span>.</li>
 <li>Find <span class="math inline">\(\Prob(|X-10|&gt;3)\)</span>, the probability that <span class="math inline">\(X\)</span> is more than 3 away from 10, that is <span class="math inline">\(X&lt;7\)</span> or <span class="math inline">\(X&gt;13\)</span>.</li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li><p>In <span class="math inline">\(\operatorname{N}(\mu,\sigma^2)\)</span> the second number is the variance (<a href="../lectures/L05-exponential-and-normal.html#def-normal" class="quarto-xref">Definition&nbsp;<span>5.2</span></a>). So <span class="math inline">\(\mu=10\)</span>, <span class="math inline">\(\sigma^2=4\)</span> and <span class="math inline">\(\sigma=\sqrt4=2\)</span>. The trap is to take <span class="math inline">\(\sigma=4\)</span>: then in (b) the z-score would be <span class="math inline">\(\frac{13-10}4=0.75\)</span> and the answer <span class="math inline">\(\Phi(0.75)=0.7734\)</span>, which is wrong.</p></li>
+<li><p>By <a href="../lectures/L05-exponential-and-normal.html#eq-standardize" class="quarto-xref">Equation&nbsp;<span>5.4</span></a>, with the z-score <span class="math inline">\(\frac{13-10}2=1.5\)</span>: <span class="math display">\[
+\Prob(X\le13)=\Phi\Big(\frac{13-10}2\Big)=\Phi(1.5)=0.9332 .
+\]</span></p></li>
+<li><p>The z-score of 7 is <span class="math inline">\(\frac{7-10}2=-1.5\)</span>. By the complement rule and the symmetry rule <a href="../lectures/L05-exponential-and-normal.html#eq-phi-symmetry" class="quarto-xref">Equation&nbsp;<span>5.2</span></a>, <span class="math display">\[
+\Prob(X&gt;7)=1-\Phi(-1.5)=1-\big(1-\Phi(1.5)\big)=\Phi(1.5)=0.9332 .
+\]</span> Why equal: 7 and 13 are both 3 away from the mean 10, and the bell is symmetric about 10. The area to the right of 7 is the mirror image of the area to the left of 13.</p></li>
+<li><p>Standardize both ends: <span class="math inline">\(\frac{8-10}2=-1\)</span> and <span class="math inline">\(\frac{14-10}2=2\)</span>. By <a href="../lectures/L05-exponential-and-normal.html#eq-phi-interval" class="quarto-xref">Equation&nbsp;<span>5.3</span></a>, <span class="math display">\[
+\Prob(8\le X\le14)=\Phi(2)-\Phi(-1)=0.9772-\big(1-0.8413\big)=0.9772-0.1587=0.8185 .
+\]</span> (The computer gives 0.8186, again a rounding difference.)</p></li>
+<li><p>The event has two pieces, <span class="math inline">\(X&lt;7\)</span> and <span class="math inline">\(X&gt;13\)</span>. They cannot both happen, so their probabilities add: <span class="math display">\[
+\begin{aligned}
+\Prob(|X-10|&gt;3)&amp;=\Prob(X&lt;7)+\Prob(X&gt;13)=\Phi(-1.5)+\big(1-\Phi(1.5)\big)\\
+&amp;=0.0668+0.0668=0.1336 .
+\end{aligned}
+\]</span> Another way: the opposite event is <span class="math inline">\(7\le X\le13\)</span>, with probability <span class="math inline">\(\Phi(1.5)-\Phi(-1.5)=0.9332-0.0668=0.8664\)</span>, and <span class="math inline">\(1-0.8664=0.1336\)</span>.</p></li>
+</ol>
+<div id="28f96757" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> stats.norm(loc<span class="op">=</span><span class="dv">10</span>, scale<span class="op">=</span><span class="dv">2</span>)   <span class="co"># N(10, 4): scale = sigma = 2, the SD, not the variance 4 (and not 1/lambda as in stats.expon)</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(X &lt;= 13) = </span><span class="sc">{</span>X<span class="sc">.</span>cdf(<span class="dv">13</span>)<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(X &gt; 7) = </span><span class="sc">{</span>X<span class="sc">.</span>sf(<span class="dv">7</span>)<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(8 &lt;= X &lt;= 14) = </span><span class="sc">{</span>X<span class="sc">.</span>cdf(<span class="dv">14</span>) <span class="op">-</span> X<span class="sc">.</span>cdf(<span class="dv">8</span>)<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(|X - 10| &gt; 3) = </span><span class="sc">{</span>X<span class="sc">.</span>cdf(<span class="dv">7</span>) <span class="op">+</span> X<span class="sc">.</span>sf(<span class="dv">13</span>)<span class="sc">:.4f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>P(X &lt;= 13) = 0.9332
+P(X &gt; 7) = 0.9332
+P(8 &lt;= X &lt;= 14) = 0.8186
+P(|X - 10| &gt; 3) = 0.1336</code></pre>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="problem-3" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="problem-3">Problem 3</h2>
@@ -384,6 +524,53 @@ window.Quarto = {
 <li>What share of receipts are between 1,500 and 3,600 rubles?</li>
 <li>Gulnara calls a receipt “small” if it is under 2,000 rubles. What share of receipts are small?</li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><em>The variable:</em> <span class="math inline">\(X\)</span> = the amount of one receipt in rubles. A count or a measurement? A measurement (in kopecks there are so many possible values that we treat it as continuous). So <span class="math inline">\(X\sim\operatorname{N}(2400,\,600^2)\)</span>, with <span class="math inline">\(\mu=2400\)</span> and <span class="math inline">\(\sigma=600\)</span>.</p>
+<ol type="a">
+<li><p>The z-score of 3,000 is <span class="math inline">\(\frac{3000-2400}{600}=\frac{600}{600}=1\)</span>. By <a href="../lectures/L05-exponential-and-normal.html#eq-standardize" class="quarto-xref">Equation&nbsp;<span>5.4</span></a> and the complement rule, <span class="math display">\[
+\Prob(X&gt;3000)=1-\Phi(1)=1-0.8413=0.1587 .
+\]</span> About 16% of receipts are above 3,000 rubles.</p></li>
+<li><p>Standardize both ends: <span class="math inline">\(\frac{1500-2400}{600}=\frac{-900}{600}=-1.5\)</span> and <span class="math inline">\(\frac{3600-2400}{600}=\frac{1200}{600}=2\)</span>. By <a href="../lectures/L05-exponential-and-normal.html#eq-phi-interval" class="quarto-xref">Equation&nbsp;<span>5.3</span></a> and <a href="../lectures/L05-exponential-and-normal.html#eq-phi-symmetry" class="quarto-xref">Equation&nbsp;<span>5.2</span></a>, <span class="math display">\[
+\Prob(1500\le X\le3600)=\Phi(2)-\Phi(-1.5)=0.9772-\big(1-0.9332\big)=0.9772-0.0668=0.9104 .
+\]</span></p></li>
+<li><p>The z-score of 2,000 is <span class="math inline">\(\frac{2000-2400}{600}=\frac{-400}{600}=-0.666\ldots\)</span>, which we round to <span class="math inline">\(-0.67\)</span> for the table: <span class="math display">\[
+\Prob(X&lt;2000)=\Phi(-0.67)=1-\Phi(0.67)=1-0.7486=0.2514 .
+\]</span> About a quarter of receipts are small. The computer, with the unrounded z-score, gives 0.2525: rounding <span class="math inline">\(z\)</span> to two decimals moves the third decimal of the answer, which is fine for a business question.</p></li>
+</ol>
+<p>A normal model allows negative receipts, which do not exist. Here this does not matter: 0 rubles is <span class="math inline">\(\frac{0-2400}{600}=-4\)</span> SDs from the mean, and the table says the area below <span class="math inline">\(-3.5\)</span> is already less than 0.0003.</p>
+<div id="90b7a4ea" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="S06-normal_files/figure-html/cell-5-output-1.png" alt="A bell curve centred at 2400 rubles over the axis from 0 to 4800. The area between 1500 and 3600 is shaded and labelled 0.9104. The axis is marked at 1500, 2400, 3000 and 3600." width="879" height="235" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="ef8654bc" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>receipt <span class="op">=</span> stats.norm(loc<span class="op">=</span><span class="dv">2400</span>, scale<span class="op">=</span><span class="dv">600</span>)        <span class="co"># N(2400, 600^2): scale is the SD, 600 rubles</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(X &gt; 3000) = </span><span class="sc">{</span>receipt<span class="sc">.</span>sf(<span class="dv">3000</span>)<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(1500 &lt;= X &lt;= 3600) = </span><span class="sc">{</span>receipt<span class="sc">.</span>cdf(<span class="dv">3600</span>) <span class="op">-</span> receipt<span class="sc">.</span>cdf(<span class="dv">1500</span>)<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(X &lt; 2000) = </span><span class="sc">{</span>receipt<span class="sc">.</span>cdf(<span class="dv">2000</span>)<span class="sc">:.4f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>P(X &gt; 3000) = 0.1587
+P(1500 &lt;= X &lt;= 3600) = 0.9104
+P(X &lt; 2000) = 0.2525</code></pre>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="problem-4" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="problem-4">Problem 4</h2>
@@ -395,6 +582,48 @@ window.Quarto = {
 <li>Find the interval from <span class="math inline">\(x_{0.025}\)</span> to <span class="math inline">\(x_{0.975}\)</span>. What share of the values of <span class="math inline">\(X\)</span> lies in it?</li>
 <li>Find the median of <span class="math inline">\(X\)</span> and compare it with the mean. For comparison: an exponential <span class="math inline">\(T\sim\operatorname{Exp}(2)\)</span> has median <span class="math inline">\(\frac{\ln2}2\approx0.347\)</span> and mean <span class="math inline">\(0.5\)</span>, so its median is below its mean. Why is the normal different?</li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Here <span class="math inline">\(\mu=50\)</span> and <span class="math inline">\(\sigma=8\)</span>. Each quantile comes from <a href="../lectures/L05-exponential-and-normal.html#eq-normal-quantile" class="quarto-xref">Equation&nbsp;<span>5.5</span></a>, <span class="math inline">\(x_p=\mu+z_p\sigma\)</span>: find <span class="math inline">\(z_p\)</span> in the table, then turn it back into units of <span class="math inline">\(X\)</span>.</p>
+<ol type="a">
+<li><p><span class="math inline">\(z_{0.90}\approx1.28\)</span> (the table has <span class="math inline">\(\Phi(1.28)=0.8997\)</span>). So <span class="math display">\[
+x_{0.90}=50+1.28\cdot8=50+10.24=60.24\approx60.2 .
+\]</span> Check: <span class="math inline">\(\Phi\big(\frac{60.24-50}8\big)=\Phi(1.28)=0.8997\approx0.90\)</span>.</p></li>
+<li><p><span class="math inline">\(z_{0.05}=-z_{0.95}\approx-1.645\)</span>. So <span class="math display">\[
+x_{0.05}=50-1.645\cdot8=50-13.16=36.84\approx36.8 .
+\]</span></p></li>
+<li><p><span class="math inline">\(z_{0.975}=1.96\)</span> (the table has <span class="math inline">\(\Phi(1.96)=0.9750\)</span>), and by symmetry <span class="math inline">\(z_{0.025}=-1.96\)</span>. So <span class="math display">\[
+x_{0.025}=50-1.96\cdot8=50-15.68=34.32,\qquad x_{0.975}=50+1.96\cdot8=65.68 .
+\]</span> The interval <span class="math inline">\([34.32,\ 65.68]\)</span> holds <span class="math inline">\(0.975-0.025=0.95\)</span>, the middle 95% of the values, with 2.5% cut off on each side.</p></li>
+<li><p>The median is <span class="math inline">\(x_{0.5}\)</span>. Since <span class="math inline">\(\Phi(0)=0.5\)</span>, <span class="math inline">\(z_{0.5}=0\)</span>, and <span class="math display">\[
+x_{0.5}=50+0\cdot8=50 ,
+\]</span> the same as the mean <span class="math inline">\(\E[X]=\mu=50\)</span> (<a href="../lectures/L05-exponential-and-normal.html#thm-normal-moments" class="quarto-xref">Theorem&nbsp;<span>5.3</span></a>). The bell is symmetric about <span class="math inline">\(\mu\)</span>, so half of the area lies on each side of it. The exponential density has a long tail to the right: a few large values pull the mean up, past the median. The normal has the same tail on both sides, and the two pulls cancel.</p></li>
+</ol>
+<div id="e688b557" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> stats.norm(loc<span class="op">=</span><span class="dv">50</span>, scale<span class="op">=</span><span class="dv">8</span>)                 <span class="co"># N(50, 8^2): scale is the SD</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"x_0.90 = </span><span class="sc">{</span>X<span class="sc">.</span>ppf(<span class="fl">0.90</span>)<span class="sc">:.2f}</span><span class="ss">"</span>)              <span class="co"># ppf(p) is the quantile x_p</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"x_0.05 = </span><span class="sc">{</span>X<span class="sc">.</span>ppf(<span class="fl">0.05</span>)<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"middle 95%: from </span><span class="sc">{</span>X<span class="sc">.</span>ppf(<span class="fl">0.025</span>)<span class="sc">:.2f}</span><span class="ss"> to </span><span class="sc">{</span>X<span class="sc">.</span>ppf(<span class="fl">0.975</span>)<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"median = </span><span class="sc">{</span>X<span class="sc">.</span>median()<span class="sc">:.1f}</span><span class="ss">, mean = </span><span class="sc">{</span>X<span class="sc">.</span>mean()<span class="sc">:.1f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>x_0.90 = 60.25
+x_0.05 = 36.84
+middle 95%: from 34.32 to 65.68
+median = 50.0, mean = 50.0</code></pre>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="problem-5" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="problem-5">Problem 5</h2>
@@ -405,6 +634,45 @@ window.Quarto = {
 <li>The fastest 10% of deliveries take less than how many minutes?</li>
 <li>Find the interval that holds the middle 90% of delivery times, with 5% cut off on each side.</li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><em>The variable:</em> <span class="math inline">\(X\)</span> = the delivery time of one lunch, in minutes. A measurement. So <span class="math inline">\(X\sim\operatorname{N}(35,\,6^2)\)</span>, with <span class="math inline">\(\mu=35\)</span> and <span class="math inline">\(\sigma=6\)</span>.</p>
+<ol type="a">
+<li><p>A lunch is free when <span class="math inline">\(X&gt;T\)</span>, and we want <span class="math inline">\(\Prob(X&gt;T)=0.05\)</span>, that is <span class="math inline">\(\Prob(X\le T)=0.95\)</span>. So <span class="math inline">\(T\)</span> is the quantile <span class="math inline">\(x_{0.95}\)</span> (<a href="../lectures/L05-exponential-and-normal.html#def-quantile" class="quarto-xref">Definition&nbsp;<span>5.4</span></a>). With <span class="math inline">\(z_{0.95}\approx1.645\)</span> and <a href="../lectures/L05-exponential-and-normal.html#eq-normal-quantile" class="quarto-xref">Equation&nbsp;<span>5.5</span></a>, <span class="math display">\[
+T=x_{0.95}=35+1.645\cdot6=35+9.87=44.87\text{ minutes}.
+\]</span> Round <em>up</em>, to 45 minutes. A longer promise means fewer late lunches: <span class="math inline">\(\Prob(X&gt;45)=1-\Phi\big(\frac{45-35}6\big)=1-\Phi(1.67)=1-0.9525=0.0475\)</span>, under 5% (the computer, with the unrounded z-score, gives 0.0478). Rounding down to 44 would give <span class="math inline">\(\Prob(X&gt;44)=1-\Phi(1.5)=1-0.9332=0.0668\)</span>, more than 5%.</p></li>
+<li><p>We need <span class="math inline">\(x_{0.10}\)</span>. By symmetry <span class="math inline">\(z_{0.10}=-z_{0.90}\approx-1.28\)</span>, so <span class="math display">\[
+x_{0.10}=35-1.28\cdot6=35-7.68=27.32\approx27.3\text{ minutes}.
+\]</span> The fastest 10% of lunches arrive in less than about 27 minutes.</p></li>
+<li><p>Cutting 5% on each side leaves the interval from <span class="math inline">\(x_{0.05}\)</span> to <span class="math inline">\(x_{0.95}\)</span>. With <span class="math inline">\(z_{0.05}=-1.645\)</span>: <span class="math display">\[
+x_{0.05}=35-9.87=25.13,\qquad x_{0.95}=35+9.87=44.87 .
+\]</span> So the middle 90% of deliveries take between about 25.1 and 44.9 minutes.</p></li>
+</ol>
+<div id="7772c455" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>delivery <span class="op">=</span> stats.norm(loc<span class="op">=</span><span class="dv">35</span>, scale<span class="op">=</span><span class="dv">6</span>)          <span class="co"># N(35, 6^2) minutes: scale is the SD</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"x_0.95 = </span><span class="sc">{</span>delivery<span class="sc">.</span>ppf(<span class="fl">0.95</span>)<span class="sc">:.2f}</span><span class="ss"> min"</span>)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(X &gt; 45) = </span><span class="sc">{</span>delivery<span class="sc">.</span>sf(<span class="dv">45</span>)<span class="sc">:.4f}</span><span class="ss">, P(X &gt; 44) = </span><span class="sc">{</span>delivery<span class="sc">.</span>sf(<span class="dv">44</span>)<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"x_0.10 = </span><span class="sc">{</span>delivery<span class="sc">.</span>ppf(<span class="fl">0.10</span>)<span class="sc">:.2f}</span><span class="ss"> min"</span>)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"middle 90%: from </span><span class="sc">{</span>delivery<span class="sc">.</span>ppf(<span class="fl">0.05</span>)<span class="sc">:.2f}</span><span class="ss"> to </span><span class="sc">{</span>delivery<span class="sc">.</span>ppf(<span class="fl">0.95</span>)<span class="sc">:.2f}</span><span class="ss"> min"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>x_0.95 = 44.87 min
+P(X &gt; 45) = 0.0478, P(X &gt; 44) = 0.0668
+x_0.10 = 27.31 min
+middle 90%: from 25.13 to 44.87 min</code></pre>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="problem-6" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="problem-6">Problem 6</h2>
@@ -413,6 +681,40 @@ window.Quarto = {
 <li><span class="math inline">\(X\sim\operatorname{N}(\mu,\,4^2)\)</span>, and <span class="math inline">\(\Prob(X\le20)=0.9\)</span>. Find <span class="math inline">\(\mu\)</span>.</li>
 <li><span class="math inline">\(X\sim\operatorname{N}(100,\,\sigma^2)\)</span>, and <span class="math inline">\(\Prob(X&gt;110)=0.05\)</span>. Find <span class="math inline">\(\sigma\)</span>.</li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Both parts use <a href="../lectures/L05-exponential-and-normal.html#eq-normal-quantile" class="quarto-xref">Equation&nbsp;<span>5.5</span></a>, <span class="math inline">\(x_p=\mu+z_p\sigma\)</span>, read the other way round: now <span class="math inline">\(x_p\)</span> is known and <span class="math inline">\(\mu\)</span> or <span class="math inline">\(\sigma\)</span> is not.</p>
+<ol type="a">
+<li><p><span class="math inline">\(\Prob(X\le20)=0.9\)</span> says that 20 is the quantile <span class="math inline">\(x_{0.90}\)</span>. With <span class="math inline">\(\sigma=4\)</span> and <span class="math inline">\(z_{0.90}\approx1.28\)</span>: <span class="math display">\[
+20=\mu+1.28\cdot4=\mu+5.12\quad\Longrightarrow\quad\mu=20-5.12=14.88\approx14.9 .
+\]</span> Check: <span class="math inline">\(\Prob(X\le20)=\Phi\big(\frac{20-14.88}4\big)=\Phi(1.28)=0.8997\approx0.9\)</span>.</p></li>
+<li><p>First turn the right tail into a left one, because quantiles in this course count the area on the left: <span class="math inline">\(\Prob(X&gt;110)=0.05\)</span> means <span class="math inline">\(\Prob(X\le110)=0.95\)</span>. So 110 is the quantile <span class="math inline">\(x_{0.95}\)</span>. With <span class="math inline">\(\mu=100\)</span> and <span class="math inline">\(z_{0.95}\approx1.645\)</span>: <span class="math display">\[
+110=100+1.645\,\sigma\quad\Longrightarrow\quad 1.645\,\sigma=10\quad\Longrightarrow\quad\sigma=\frac{10}{1.645}\approx6.08 .
+\]</span> Check: <span class="math inline">\(\Prob(X&gt;110)=1-\Phi\big(\frac{110-100}{6.08}\big)=1-\Phi(1.64)=1-0.9495=0.0505\approx0.05\)</span>.</p></li>
+</ol>
+<div id="016315de" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>Z <span class="op">=</span> stats.norm()                                 <span class="co"># N(0, 1), for z_p</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>mu <span class="op">=</span> <span class="dv">20</span> <span class="op">-</span> Z.ppf(<span class="fl">0.90</span>) <span class="op">*</span> <span class="dv">4</span>                        <span class="co"># from 20 = mu + z_0.90 * 4</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>sigma <span class="op">=</span> (<span class="dv">110</span> <span class="op">-</span> <span class="dv">100</span>) <span class="op">/</span> Z.ppf(<span class="fl">0.95</span>)                <span class="co"># from 110 = 100 + z_0.95 * sigma</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"(a) mu = </span><span class="sc">{</span>mu<span class="sc">:.2f}</span><span class="ss">; check P(X &lt;= 20) = </span><span class="sc">{</span>stats<span class="sc">.</span>norm(loc<span class="op">=</span>mu, scale<span class="op">=</span><span class="dv">4</span>)<span class="sc">.</span>cdf(<span class="dv">20</span>)<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"(b) sigma = </span><span class="sc">{</span>sigma<span class="sc">:.2f}</span><span class="ss">; check P(X &gt; 110) = </span><span class="sc">{</span>stats<span class="sc">.</span>norm(loc<span class="op">=</span><span class="dv">100</span>, scale<span class="op">=</span>sigma)<span class="sc">.</span>sf(<span class="dv">110</span>)<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>(a) mu = 14.87; check P(X &lt;= 20) = 0.900
+(b) sigma = 6.08; check P(X &gt; 110) = 0.050</code></pre>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="problem-7" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="problem-7">Problem 7</h2>
@@ -422,6 +724,46 @@ window.Quarto = {
 <li>The machine’s mean is set at 1,005 ml. How large may the standard deviation <span class="math inline">\(\sigma\)</span> be?</li>
 <li>After a service the machine has <span class="math inline">\(\sigma=5\)</span> ml. Olesya now wants at most 1% of cartons under 990 ml, and as little extra juice as possible. Which mean <span class="math inline">\(\mu\)</span> should she set?</li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><em>The variable:</em> <span class="math inline">\(X\)</span> = the volume of juice in one carton, in ml. A measurement, <span class="math inline">\(X\sim\operatorname{N}(\mu,\sigma^2)\)</span>.</p>
+<ol type="a">
+<li><p>Here <span class="math inline">\(\mu=1005\)</span> and <span class="math inline">\(\sigma\)</span> is unknown. By <a href="../lectures/L05-exponential-and-normal.html#eq-standardize" class="quarto-xref">Equation&nbsp;<span>5.4</span></a> the share of short cartons is <span class="math display">\[
+\Prob(X&lt;990)=\Phi\Big(\frac{990-1005}{\sigma}\Big)=\Phi\Big(-\frac{15}{\sigma}\Big),
+\]</span> and we want it to be at most 0.02. <span class="math inline">\(\Phi\)</span> grows, so this holds when <span class="math inline">\(-\frac{15}\sigma\)</span> is at most the point where <span class="math inline">\(\Phi\)</span> equals 0.02, the quantile <span class="math inline">\(z_{0.02}\)</span>. To find it, look for 0.98 inside the table: <span class="math inline">\(\Phi(2.05)=0.9798\)</span> and <span class="math inline">\(\Phi(2.06)=0.9803\)</span>, and 0.9798 is closer. So <span class="math inline">\(z_{0.98}\approx2.05\)</span> and, by symmetry, <span class="math inline">\(z_{0.02}\approx-2.05\)</span>. Then <span class="math display">\[
+-\frac{15}{\sigma}\le-2.05\quad\Longrightarrow\quad\frac{15}{\sigma}\ge2.05\quad\Longrightarrow\quad\sigma\le\frac{15}{2.05}\approx7.32 .
+\]</span> Multiplying both sides by <span class="math inline">\(-1\)</span> turns <span class="math inline">\(\le\)</span> into <span class="math inline">\(\ge\)</span>; then multiply by <span class="math inline">\(\sigma\)</span> (positive) and divide by 2.05. The 2.05 from the table is itself rounded (the computer gives <span class="math inline">\(z_{0.98}=2.054\)</span> and <span class="math inline">\(\sigma\le7.30\)</span>), so Olesya should round in the safe direction, <em>down</em>: the SD may be at most about 7.3 ml.</p></li>
+<li><p>Now <span class="math inline">\(\sigma=5\)</span> and <span class="math inline">\(\mu\)</span> is unknown. We want <span class="math inline">\(\Prob(X&lt;990)=0.01\)</span>, so 990 is the quantile <span class="math inline">\(x_{0.01}\)</span>. In the table, <span class="math inline">\(\Phi(2.33)=0.9901\)</span> is the entry closest to 0.99, so <span class="math inline">\(z_{0.99}\approx2.33\)</span> and <span class="math inline">\(z_{0.01}\approx-2.33\)</span>. By <a href="../lectures/L05-exponential-and-normal.html#eq-normal-quantile" class="quarto-xref">Equation&nbsp;<span>5.5</span></a>, <span class="math display">\[
+990=\mu-2.33\cdot5=\mu-11.65\quad\Longrightarrow\quad\mu=990+11.65=1001.65\text{ ml}.
+\]</span> Here the safe direction is <em>up</em>: a lower mean puts more than 1% of cartons under 990 ml. So she sets the mean at about 1,001.7 ml (the computer, with <span class="math inline">\(z_{0.99}=2.326\)</span>, gives 1,001.63 ml). Compare with (a): the steadier machine lets her fill every carton about 3.3 ml less and still have fewer short cartons.</p></li>
+</ol>
+<div id="9b51aff6" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>Z <span class="op">=</span> stats.norm()                                    <span class="co"># N(0, 1), for z_p</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>sigma_max <span class="op">=</span> (<span class="dv">1005</span> <span class="op">-</span> <span class="dv">990</span>) <span class="op">/</span> Z.ppf(<span class="fl">0.98</span>)              <span class="co"># from -15/sigma = z_0.02 = -z_0.98</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>mu_needed <span class="op">=</span> <span class="dv">990</span> <span class="op">-</span> Z.ppf(<span class="fl">0.01</span>) <span class="op">*</span> <span class="dv">5</span>                   <span class="co"># from 990 = mu + z_0.01 * 5</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"(a) sigma at most </span><span class="sc">{</span>sigma_max<span class="sc">:.2f}</span><span class="ss"> ml"</span>)</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"    check: P(X &lt; 990) = </span><span class="sc">{</span>stats<span class="sc">.</span>norm(loc<span class="op">=</span><span class="dv">1005</span>, scale<span class="op">=</span>sigma_max)<span class="sc">.</span>cdf(<span class="dv">990</span>)<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"(b) mu = </span><span class="sc">{</span>mu_needed<span class="sc">:.2f}</span><span class="ss"> ml"</span>)</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"    check with mu = 1001.7: P(X &lt; 990) = </span><span class="sc">{</span>stats<span class="sc">.</span>norm(loc<span class="op">=</span><span class="fl">1001.7</span>, scale<span class="op">=</span><span class="dv">5</span>)<span class="sc">.</span>cdf(<span class="dv">990</span>)<span class="sc">:.4f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>(a) sigma at most 7.30 ml
+    check: P(X &lt; 990) = 0.0200
+(b) mu = 1001.63 ml
+    check with mu = 1001.7: P(X &lt; 990) = 0.0096</code></pre>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="problem-8" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="problem-8">Problem 8</h2>
@@ -437,6 +779,62 @@ window.Quarto = {
 <li>Find the probability that a day ends with a loss.</li>
 <li>Find the expected daily profit.</li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li><p>By <a href="../lectures/L05-exponential-and-normal.html#thm-normal-linear" class="quarto-xref">Theorem&nbsp;<span>5.4</span></a> with <span class="math inline">\(a=-2\)</span>, <span class="math inline">\(b=5\)</span>, <span class="math inline">\(\mu=3\)</span> and <span class="math inline">\(\sigma^2=4\)</span>: <span class="math display">\[
+\E[Y]=a\mu+b=-2\cdot3+5=-1,\qquad \Var(Y)=a^2\sigma^2=(-2)^2\cdot4=4\cdot4=16 .
+\]</span> So <span class="math inline">\(Y\sim\operatorname{N}(-1,\,16)\)</span>, with <span class="math inline">\(\operatorname{SD}(Y)=4\)</span>. The minus sign of <span class="math inline">\(a\)</span> disappears in the variance, because <span class="math inline">\(a\)</span> is squared. A variance <span class="math inline">\(-2\cdot4=-8\)</span> would be impossible: a variance is never negative.</p></li>
+<li><p><em>From <span class="math inline">\(Y\)</span>:</em> the z-score of 3 is <span class="math inline">\(\frac{3-(-1)}4=\frac44=1\)</span>, so <span class="math display">\[
+\Prob(Y&gt;3)=1-\Phi(1)=1-0.8413=0.1587 .
+\]</span> <em>From <span class="math inline">\(X\)</span>:</em> solve the inequality for <span class="math inline">\(X\)</span>: <span class="math display">\[
+5-2X&gt;3\quad\Longleftrightarrow\quad-2X&gt;-2\quad\Longleftrightarrow\quad X&lt;1 .
+\]</span> In the last step we divide by <span class="math inline">\(-2\)</span>, and dividing by a negative number turns <span class="math inline">\(&gt;\)</span> into <span class="math inline">\(&lt;\)</span>. Then <span class="math display">\[
+\Prob(X&lt;1)=\Phi\Big(\frac{1-3}2\Big)=\Phi(-1)=1-0.8413=0.1587 .
+\]</span> The same answer, as it must be: <span class="math inline">\(\{Y&gt;3\}\)</span> and <span class="math inline">\(\{X&lt;1\}\)</span> are the same event.</p></li>
+</ol>
+<p><em>The variables from (c) on:</em> <span class="math inline">\(R\)</span> = the revenue of one day in rubles, a measurement, <span class="math inline">\(R\sim\operatorname{N}(80\,000,\,12\,000^2)\)</span>; <span class="math inline">\(G\)</span> = the profit of that day, <span class="math inline">\(G=0.3R-15\,000\)</span>.</p>
+<ol start="3" type="a">
+<li><p>By <a href="../lectures/L05-exponential-and-normal.html#thm-normal-linear" class="quarto-xref">Theorem&nbsp;<span>5.4</span></a> with <span class="math inline">\(a=0.3\)</span> and <span class="math inline">\(b=-15\,000\)</span>: <span class="math display">\[
+\E[G]=0.3\cdot80\,000-15\,000=24\,000-15\,000=9\,000,\qquad \Var(G)=0.3^2\cdot12\,000^2=(0.3\cdot12\,000)^2=3\,600^2 .
+\]</span> So <span class="math inline">\(G\sim\operatorname{N}(9\,000,\,3\,600^2)\)</span>: the SD of the profit is <span class="math inline">\(0.3\cdot12\,000=3\,600\)</span> rubles. The fixed costs move the bell but do not widen it.</p></li>
+<li><p>A loss is <span class="math inline">\(G&lt;0\)</span>. The z-score of 0 is <span class="math inline">\(\frac{0-9000}{3600}=-2.5\)</span>, so <span class="math display">\[
+\Prob(G&lt;0)=\Phi(-2.5)=1-\Phi(2.5)=1-0.9938=0.0062 .
+\]</span> Check through <span class="math inline">\(R\)</span>: <span class="math inline">\(0.3R-15\,000&lt;0\)</span> means <span class="math inline">\(R&lt;50\,000\)</span>, and <span class="math inline">\(\Phi\big(\frac{50\,000-80\,000}{12\,000}\big)=\Phi(-2.5)\)</span>, the same. About 6 days in 1,000 end with a loss, roughly two days a year.</p></li>
+<li><p>By <a href="../lectures/L05-exponential-and-normal.html#thm-normal-moments" class="quarto-xref">Theorem&nbsp;<span>5.3</span></a>, <span class="math inline">\(\E[G]=9\,000\)</span> rubles per day.</p></li>
+</ol>
+<p>The simulation draws 100,000 values of <span class="math inline">\(X\sim\operatorname{N}(3,\,2^2)\)</span>, computes <span class="math inline">\(Y=5-2X\)</span> for each, and looks at the mean and the SD of the results.</p>
+<div id="64e60d13" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>Y <span class="op">=</span> stats.norm(loc<span class="op">=-</span><span class="dv">1</span>, scale<span class="op">=</span><span class="dv">4</span>)                  <span class="co"># N(-1, 16): scale is the SD, 4</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> stats.norm(loc<span class="op">=</span><span class="dv">3</span>, scale<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">2026</span>)</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>y_sim <span class="op">=</span> <span class="dv">5</span> <span class="op">-</span> <span class="dv">2</span> <span class="op">*</span> rng.normal(loc<span class="op">=</span><span class="dv">3</span>, scale<span class="op">=</span><span class="dv">2</span>, size<span class="op">=</span><span class="dv">100_000</span>)</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"(a) simulated Y: mean </span><span class="sc">{</span>y_sim<span class="sc">.</span>mean()<span class="sc">:.2f}</span><span class="ss">, SD </span><span class="sc">{</span>y_sim<span class="sc">.</span>std()<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"(b) P(Y &gt; 3) = </span><span class="sc">{</span>Y<span class="sc">.</span>sf(<span class="dv">3</span>)<span class="sc">:.4f}</span><span class="ss">, P(X &lt; 1) = </span><span class="sc">{</span>X<span class="sc">.</span>cdf(<span class="dv">1</span>)<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>revenue <span class="op">=</span> stats.norm(loc<span class="op">=</span><span class="dv">80_000</span>, scale<span class="op">=</span><span class="dv">12_000</span>)  <span class="co"># R ~ N(80 000, 12 000^2)</span></span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>profit <span class="op">=</span> stats.norm(loc<span class="op">=</span><span class="fl">0.3</span> <span class="op">*</span> <span class="dv">80_000</span> <span class="op">-</span> <span class="dv">15_000</span>, scale<span class="op">=</span><span class="fl">0.3</span> <span class="op">*</span> <span class="dv">12_000</span>)   <span class="co"># G = 0.3R - 15 000</span></span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"(c) profit: mean </span><span class="sc">{</span>profit<span class="sc">.</span>mean()<span class="sc">:.0f}</span><span class="ss"> rubles, SD </span><span class="sc">{</span>profit<span class="sc">.</span>std()<span class="sc">:.0f}</span><span class="ss"> rubles"</span>)</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"(d) P(G &lt; 0) = </span><span class="sc">{</span>profit<span class="sc">.</span>cdf(<span class="dv">0</span>)<span class="sc">:.4f}</span><span class="ss">, P(R &lt; 50 000) = </span><span class="sc">{</span>revenue<span class="sc">.</span>cdf(<span class="dv">50_000</span>)<span class="sc">:.4f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>(a) simulated Y: mean -1.00, SD 3.99
+(b) P(Y &gt; 3) = 0.1587, P(X &lt; 1) = 0.1587
+(c) profit: mean 9000 rubles, SD 3600 rubles
+(d) P(G &lt; 0) = 0.0062, P(R &lt; 50 000) = 0.0062</code></pre>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="problem-9" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="problem-9">Problem 9</h2>
@@ -447,11 +845,136 @@ window.Quarto = {
 <li><p>Galina is the quality engineer at a confectionery factory that makes 100 g chocolate bars. The weight of a bar, in grams, is normal with mean 100 g and standard deviation 0.5 g. The check on the line flags a bar if its weight is <em>more</em> than three standard deviations away from the mean. Find the band of weights that are not flagged. Which of these bars are flagged: 100.5 g, 98.4 g, 99.0 g, 98.5 g?</p></li>
 <li><p>A waiting time <span class="math inline">\(T\sim\operatorname{Exp}(\lambda)\)</span> has <span class="math inline">\(\E[T]=\frac1\lambda\)</span>, <span class="math inline">\(\operatorname{SD}(T)=\frac1\lambda\)</span> and <span class="math inline">\(\Prob(T&gt;x)=e^{-\lambda x}\)</span> for <span class="math inline">\(x\ge0\)</span>. Find <span class="math inline">\(\mu+3\sigma\)</span> for <span class="math inline">\(T\)</span> and the probability <span class="math inline">\(\Prob(T&gt;\mu+3\sigma)\)</span>. Compare it with <span class="math inline">\(\Prob(X&gt;\mu+3\sigma)\)</span> for a normal <span class="math inline">\(X\)</span>. What does this say about the three-sigma rule?</p></li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li><p>By <a href="../lectures/L05-exponential-and-normal.html#eq-three-sigma" class="quarto-xref">Equation&nbsp;<span>5.6</span></a> the probability is <span class="math inline">\(2\Phi(k)-1\)</span>, whatever <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma\)</span> are: <span class="math display">\[
+\begin{aligned}
+k=1:&amp;\quad 2\cdot0.8413-1=0.6826,\\
+k=2:&amp;\quad 2\cdot0.9772-1=0.9544,\\
+k=3:&amp;\quad 2\cdot0.9987-1=0.9974 .
+\end{aligned}
+\]</span> About 68%, 95% and 99.7%. (The computer gives 0.6827, 0.9545 and 0.9973.)</p></li>
+<li><p><em>The variable:</em> <span class="math inline">\(X\)</span> = the weight of one bar in grams, a measurement, <span class="math inline">\(X\sim\operatorname{N}(100,\,0.5^2)\)</span>, with <span class="math inline">\(\mu=100\)</span> and <span class="math inline">\(\sigma=0.5\)</span>. The band is <span class="math inline">\(\mu\pm3\sigma=100\pm1.5\)</span>, from 98.5 g to 101.5 g. A bar is flagged if it is below 98.5 g or above 101.5 g. The z-scores of the four bars:</p></li>
+</ol>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Weight, g</th>
+<th style="text-align: center;">100.5</th>
+<th style="text-align: center;">98.4</th>
+<th style="text-align: center;">99.0</th>
+<th style="text-align: center;">98.5</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(z=\frac{x-100}{0.5}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(-3.2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(-2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(-3\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Flagged?</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;">no</td>
+</tr>
+</tbody>
+</table>
+<p>Only the 98.4 g bar is flagged. The 98.5 g bar is exactly three SDs below the mean, on the edge of the band, and the rule flags only bars <em>more</em> than three SDs away. The 99.0 g bar looks light, but two SDs below the mean happens to about 2 bars in 100. By (a), while the line works as usual it flags only <span class="math inline">\(1-0.9974=0.0026\)</span> of the bars, about 3 in 1,000.</p>
+<ol start="3" type="a">
+<li>For the exponential <span class="math inline">\(\mu=\sigma=\frac1\lambda\)</span>, so <span class="math display">\[
+\mu+3\sigma=\frac1\lambda+\frac3\lambda=\frac4\lambda,\qquad \Prob\Big(T&gt;\frac4\lambda\Big)=e^{-\lambda\cdot\frac4\lambda}=e^{-4}\approx0.0183 .
+\]</span> For a normal <span class="math inline">\(X\)</span>, by <a href="../lectures/L05-exponential-and-normal.html#eq-standardize" class="quarto-xref">Equation&nbsp;<span>5.4</span></a> and the complement rule, <span class="math display">\[
+\Prob(X&gt;\mu+3\sigma)=1-\Phi(3)=1-0.9987=0.0013 .
+\]</span> The exponential goes above <span class="math inline">\(\mu+3\sigma\)</span> about 18 times in 1,000, the normal about once in 1,000: roughly 14 times more often. (And <span class="math inline">\(\mu-3\sigma=-\frac2\lambda\)</span> is below 0, so the lower end of the band is useless for a waiting time.) The three-sigma rule is for bells. A check built on it for waiting times would flag many quite ordinary long waits.</li>
+</ol>
+<div id="e38f6c7f" class="cell" data-execution_count="11">
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="S06-normal_files/figure-html/cell-12-output-1.png" alt="A bell curve for chocolate bar weights centred at 100 grams over the axis from 97.8 to 102.2. The band from 98.5 to 101.5 is shaded and bounded by dashed lines labelled 98.5 and 101.5. Four points on the axis: 100.5, 99.0 and 98.5 as blue dots, 98.4 as a red cross just outside the band." width="864" height="235" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="a35e0e05" class="cell" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>Z <span class="op">=</span> stats.norm()</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> k <span class="kw">in</span> (<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>):</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"(a) k = </span><span class="sc">{</span>k<span class="sc">}</span><span class="ss">: P(within </span><span class="sc">{</span>k<span class="sc">}</span><span class="ss"> SD) = </span><span class="sc">{</span>Z<span class="sc">.</span>cdf(k) <span class="op">-</span> Z<span class="sc">.</span>cdf(<span class="op">-</span>k)<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> weight <span class="kw">in</span> (<span class="fl">100.5</span>, <span class="fl">98.4</span>, <span class="fl">99.0</span>, <span class="fl">98.5</span>):</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>    z <span class="op">=</span> (weight <span class="op">-</span> <span class="dv">100</span>) <span class="op">/</span> <span class="fl">0.5</span></span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"(b) </span><span class="sc">{</span>weight<span class="sc">}</span><span class="ss"> g: z = </span><span class="sc">{</span>z<span class="sc">:.1f}</span><span class="ss">, flagged: </span><span class="sc">{</span><span class="bu">abs</span>(z) <span class="op">&gt;</span> <span class="dv">3</span><span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"(c) exponential above mu + 3 sigma: </span><span class="sc">{</span>np<span class="sc">.</span>exp(<span class="op">-</span><span class="dv">4</span>)<span class="sc">:.4f}</span><span class="ss">, normal: </span><span class="sc">{</span>Z<span class="sc">.</span>sf(<span class="dv">3</span>)<span class="sc">:.4f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>(a) k = 1: P(within 1 SD) = 0.6827
+(a) k = 2: P(within 2 SD) = 0.9545
+(a) k = 3: P(within 3 SD) = 0.9973
+(b) 100.5 g: z = 1.0, flagged: False
+(b) 98.4 g: z = -3.2, flagged: True
+(b) 99.0 g: z = -2.0, flagged: False
+(b) 98.5 g: z = -3.0, flagged: False
+(c) exponential above mu + 3 sigma: 0.0183, normal: 0.0013</code></pre>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="problem-10" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="problem-10">Problem 10*</h2>
 <p><em>If time allows: two quantiles, two unknowns.</em></p>
 <p>Bair runs a drinking-water delivery in Chita: 19-litre bottles to offices and a few flats. The delivery time <span class="math inline">\(X\)</span>, in minutes, is normal, but he does not know its mean and SD. From his records, 10% of deliveries take less than 20 minutes and 5% take more than 50 minutes. Find <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma\)</span>.</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><em>The variable:</em> <span class="math inline">\(X\)</span> = the delivery time of one order, in minutes. A measurement, <span class="math inline">\(X\sim\operatorname{N}(\mu,\sigma^2)\)</span> with both parameters unknown.</p>
+<p>Each fact is a quantile. “10% take less than 20 minutes” says <span class="math inline">\(\Prob(X&lt;20)=0.10\)</span>, so <span class="math inline">\(20=x_{0.10}\)</span>. “5% take more than 50 minutes” says <span class="math inline">\(\Prob(X\le50)=0.95\)</span>, so <span class="math inline">\(50=x_{0.95}\)</span>. With <span class="math inline">\(z_{0.10}\approx-1.28\)</span>, <span class="math inline">\(z_{0.95}\approx1.645\)</span> and <a href="../lectures/L05-exponential-and-normal.html#eq-normal-quantile" class="quarto-xref">Equation&nbsp;<span>5.5</span></a>: <span class="math display">\[
+\begin{aligned}
+\mu-1.28\,\sigma&amp;=20,\\
+\mu+1.645\,\sigma&amp;=50 .
+\end{aligned}
+\]</span> Subtract the first equation from the second: <span class="math inline">\(\mu\)</span> cancels, and <span class="math display">\[
+1.645\,\sigma+1.28\,\sigma=50-20\quad\Longrightarrow\quad2.925\,\sigma=30\quad\Longrightarrow\quad\sigma=\frac{30}{2.925}\approx10.26 .
+\]</span> Put it into the first equation: <span class="math inline">\(\mu=20+1.28\cdot10.26=20+13.13=33.13\)</span>. So <span class="math inline">\(\mu\approx33.1\)</span> minutes and <span class="math inline">\(\sigma\approx10.3\)</span> minutes. Check with the second equation: <span class="math inline">\(33.13+1.645\cdot10.26=33.13+16.88=50.01\approx50\)</span>.</p>
+<p>With full-precision quantiles the computer gives <span class="math inline">\(\mu=33.14\)</span> and <span class="math inline">\(\sigma=10.25\)</span>.</p>
+<div id="8c2db78e" class="cell" data-execution_count="13">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>Z <span class="op">=</span> stats.norm()</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>z_10, z_95 <span class="op">=</span> Z.ppf(<span class="fl">0.10</span>), Z.ppf(<span class="fl">0.95</span>)</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>sigma <span class="op">=</span> (<span class="dv">50</span> <span class="op">-</span> <span class="dv">20</span>) <span class="op">/</span> (z_95 <span class="op">-</span> z_10)                <span class="co"># subtract the two equations</span></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>mu <span class="op">=</span> <span class="dv">20</span> <span class="op">-</span> z_10 <span class="op">*</span> sigma                           <span class="co"># from 20 = mu + z_0.10 * sigma</span></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"mu = </span><span class="sc">{</span>mu<span class="sc">:.2f}</span><span class="ss"> min, sigma = </span><span class="sc">{</span>sigma<span class="sc">:.2f}</span><span class="ss"> min"</span>)</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>delivery <span class="op">=</span> stats.norm(loc<span class="op">=</span>mu, scale<span class="op">=</span>sigma)</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"check: P(X &lt; 20) = </span><span class="sc">{</span>delivery<span class="sc">.</span>cdf(<span class="dv">20</span>)<span class="sc">:.3f}</span><span class="ss">, P(X &gt; 50) = </span><span class="sc">{</span>delivery<span class="sc">.</span>sf(<span class="dv">50</span>)<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>mu = 33.14 min, sigma = 10.25 min
+check: P(X &lt; 20) = 0.100, P(X &gt; 50) = 0.050</code></pre>
+</div>
+</div>
+</div>
+</div>
 
 
 </section>
@@ -535,7 +1058,8 @@ window.Quarto = {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -544,8 +1068,69 @@ window.Quarto = {
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -559,6 +1144,7 @@ window.Quarto = {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -721,44 +1307,54 @@ window.Quarto = {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -857,15 +1453,18 @@ window.Quarto = {
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="../seminars/S05-densities-uniform-exponential.html" class="pagination-link" aria-label="Seminar 5: densities, the uniform and the exponential distribution">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Seminar 5: densities, the uniform and the exponential distribution</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../schedule.html" class="pagination-link" aria-label="Schedule">
-        <span class="nav-page-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Schedule</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../seminars/S07-joint-tables-covariance.html" class="pagination-link" aria-label="Seminar 7: joint tables, covariance and correlation">
+        <span class="nav-page-text">Seminar 7: joint tables, covariance and correlation</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

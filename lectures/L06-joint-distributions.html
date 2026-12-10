@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -36,18 +36,19 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../seminars/S01-counting.html" rel="next">
+<link href="../lectures/L07-lln-clt.html" rel="next">
 <link href="../lectures/L05-exponential-and-normal.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-fde786507b123b2ba480ba3caec7cd03.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-2cdb3ca65ec724cfc6ab6e8c02b69294.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -109,17 +110,17 @@ window.Quarto = {
 <link rel="stylesheet" href="../../_shared/book.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lectures/L00-about-me.html">Lectures</a></li><li class="breadcrumb-item"><a href="../lectures/L06-joint-distributions.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Two random variables at once</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lectures/L00-about-me.html">Lectures</a></li><li class="breadcrumb-item"><a href="../lectures/L06-joint-distributions.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Two random variables at once</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -130,7 +131,7 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="../">Probability Theory and Mathematical Statistics</a> 
@@ -154,13 +155,10 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Lectures</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Lectures</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/L00-about-me.html" class="sidebar-item-text sidebar-link">
@@ -203,17 +201,20 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Two random variables at once</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L07-lln-clt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Many customers: Chebyshev, the law of large numbers and the CLT</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Seminars</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Seminars</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../seminars/S01-counting.html" class="sidebar-item-text sidebar-link">
@@ -250,17 +251,26 @@ window.Quarto = {
  <span class="menu-text">Seminar 6: the normal distribution</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../seminars/S07-joint-tables-covariance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Seminar 7: joint tables, covariance and correlation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../seminars/S08-variance-of-sums.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Seminar 8: the variance of sums, portfolios and the sample mean</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Appendices</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../schedule.html" class="sidebar-item-text sidebar-link">
@@ -281,7 +291,7 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
@@ -297,9 +307,9 @@ window.Quarto = {
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lectures/L00-about-me.html">Lectures</a></li><li class="breadcrumb-item"><a href="../lectures/L06-joint-distributions.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Two random variables at once</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lectures/L00-about-me.html">Lectures</a></li><li class="breadcrumb-item"><a href="../lectures/L06-joint-distributions.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Two random variables at once</span></a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title"><span id="sec-L06" class="quarto-section-identifier"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Two random variables at once</span></span></h1>
 </div>
@@ -346,7 +356,7 @@ p(x,y)=\Prob(X=x,\ Y=y),
 \]</span> for each value <span class="math inline">\(x\)</span> of <span class="math inline">\(X\)</span> and each value <span class="math inline">\(y\)</span> of <span class="math inline">\(Y\)</span>. It is usually written as a table, with one row for each value of <span class="math inline">\(Y\)</span> and one column for each value of <span class="math inline">\(X\)</span>.</p>
 </div>
 <p>The events <span class="math inline">\(\{X=x,\ Y=y\}\)</span> for all the pairs form a partition of <span class="math inline">\(\Omega\)</span> (<a href="L01-probability-basics.html#def-disjoint" class="quarto-xref">Definition&nbsp;<span>1.3</span></a>), exactly as <span class="math inline">\(\{X=x\}\)</span> did in Lecture 3. So, as in <a href="L03-discrete-random-variables.html#thm-pmf" class="quarto-xref">Theorem&nbsp;<span>3.1</span></a>, every cell is at least 0, and all the cells of the table add up to 1.</p>
-<div class="callout callout-style-default callout-note callout-titled" title="How to read $p(x,y)$">
+<div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -367,7 +377,7 @@ p_X(x)=\sum_y p(x,y),\qquad p_Y(y)=\sum_x p(x,y).
 \]</span> They are called the <strong>marginal PMFs</strong> of <span class="math inline">\(X\)</span> and of <span class="math inline">\(Y\)</span>.</p>
 </div>
 <p>The name comes from where they are written: <span class="math inline">\(p_X\)</span> is the column sums, written in an extra row under the table, and <span class="math inline">\(p_Y\)</span> is the row sums, written in an extra column on its right, in the margins. The reason the formula works: <span class="math inline">\(\{X=x\}\)</span> is the union of the mutually exclusive events <span class="math inline">\(\{X=x,\ Y=y\}\)</span> over all values <span class="math inline">\(y\)</span>, so their probabilities add (<a href="L01-probability-basics.html#def-probability" class="quarto-xref">Definition&nbsp;<span>1.4</span></a>).</p>
-<div class="callout callout-style-default callout-note callout-titled" title="How to read $p_X(x)$ and $\sum_y p(x,y)$">
+<div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -448,7 +458,7 @@ p(x\mid y)=\Prob(X=x\mid Y=y)=\frac{p(x,y)}{p_Y(y)} .
 \]</span> In this course <span class="math inline">\(p(x\mid y)\)</span> always means the PMF of <span class="math inline">\(X\)</span> given <span class="math inline">\(Y=y\)</span>. The other way round, <span class="math inline">\(Y\)</span> given <span class="math inline">\(X=x\)</span>, is defined the same way, <span class="math inline">\(\Prob(Y=y\mid X=x)=p(x,y)/p_X(x)\)</span>, and we always write it out in full like this.</p>
 </div>
 <p>In the table: take the row of <span class="math inline">\(y\)</span> and divide each cell by the row total. The new row adds up to 1, so it is a PMF in its own right, and it has an expected value like any other PMF (<a href="L03-discrete-random-variables.html#def-expectation" class="quarto-xref">Definition&nbsp;<span>3.4</span></a>).</p>
-<div class="callout callout-style-default callout-note callout-titled" title="How to read $p(x\mid y)$ and $\E[X\mid Y=1]$">
+<div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -493,7 +503,7 @@ p(0\mid1)=\frac{0.15}{0.30}=0.5,\qquad p(1\mid1)=\frac{0.09}{0.30}=0.3,\qquad p(
 <p>Veronika earns money from bikes <em>and</em> from rain capes, so her revenue is a function of both <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>. (All random variables in this lecture have a finite mean and variance, and <span class="math inline">\(\sigma&gt;0\)</span> wherever we divide by <span class="math inline">\(\sigma\)</span>.) For one variable, Lecture 3 gave the rule <span class="math inline">\(\E[g(X)]=\sum_i g(x_i)\,p(x_i)\)</span> (<a href="L03-discrete-random-variables.html#eq-lotus" class="quarto-xref">Equation&nbsp;<span>3.2</span></a>). With two variables the rule is the same, one cell at a time: for any function <span class="math inline">\(g\)</span> of two numbers, <span id="eq-joint-lotus"><span class="math display">\[
 \E[g(X,Y)]=\sum_x\sum_y g(x,y)\,p(x,y).
 \tag{6.1}\]</span></span> The reason is the one from Lecture 3: <span class="math inline">\(g(X,Y)\)</span> is a new random variable, and it takes the value <span class="math inline">\(g(x,y)\)</span> when <span class="math inline">\(X=x\)</span> and <span class="math inline">\(Y=y\)</span>, which has probability <span class="math inline">\(p(x,y)\)</span>.</p>
-<div class="callout callout-style-default callout-note callout-titled" title="How to read the double sum $\sum_x\sum_y$">
+<div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -527,7 +537,7 @@ p(0\mid1)=\frac{0.15}{0.30}=0.5,\qquad p(1\mid1)=\frac{0.09}{0.30}=0.3,\qquad p(
 </div>
 <p>Nowhere did the proof use <span class="math inline">\(p(x,y)=p_X(x)p_Y(y)\)</span>. This pays off two promises. Lecture 3 (<a href="L03-discrete-random-variables.html#thm-binomial-moments" class="quarto-xref">Theorem&nbsp;<span>3.4</span></a>) needed <span class="math inline">\(\E[X_1+\dots+X_n]=p+\dots+p=np\)</span> for a binomial count; that is now proved. Lecture 4 (<a href="L04-poisson-and-continuous.html#def-hypergeometric" class="quarto-xref">Definition&nbsp;<span>4.2</span></a>) gave the hypergeometric mean <span class="math inline">\(n\,M/N\)</span>: item <span class="math inline">\(j\)</span> of the sample is special with probability <span class="math inline">\(M/N\)</span> (by symmetry, each position in the sample is equally likely to hold any of the <span class="math inline">\(N\)</span> items), so with <span class="math inline">\(X_j=1\)</span> if it is special, <span class="math inline">\(\E[X]=\E[X_1]+\dots+\E[X_n]=n\cdot M/N\)</span>. The draws without putting back are <em>dependent</em>, and the rule still works. (Problem 9*(d) of Seminar 3 split <span class="math inline">\(\E[g(X)]\)</span> into two sums the same way, without the name.)</p>
 <p>For a product the rule is different: it needs independence.</p>
-<div id="thm-product" class="theorem">
+<div id="thm-exp-product" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 6.2 (Expected value of a product)</strong></span> If <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are independent, then <span class="math inline">\(\E[XY]=\E[X]\,\E[Y]\)</span>.</p>
 </div>
 <details class="proof-fold"><summary>Proof</summary><div class="proof-body">
@@ -554,7 +564,7 @@ p(0\mid1)=\frac{0.15}{0.30}=0.5,\qquad p(1\mid1)=\frac{0.09}{0.30}=0.3,\qquad p(
 \Cov(X,Y)=\E\big[(X-\mu_X)(Y-\mu_Y)\big]=\sum_x\sum_y (x-\mu_X)(y-\mu_Y)\,p(x,y).
 \]</span></p>
 </div>
-<div class="callout callout-style-default callout-note callout-titled" title="How to read $\Cov(X,Y)$, $\mu_X$ and $\sigma_X$">
+<div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -604,7 +614,7 @@ Figure&nbsp;6.2: Veronika’s six cells as bubbles, area proportional to <span c
 <p><span class="theorem-title"><strong>Corollary 6.1 (Independent variables have zero covariance)</strong></span> If <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are independent, then <span class="math inline">\(\Cov(X,Y)=0\)</span>.</p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>By <a href="#thm-product" class="quarto-xref">Theorem&nbsp;<span>6.2</span></a>, <span class="math inline">\(\E[XY]=\E[X]\,\E[Y]\)</span>, so <a href="#thm-cov-shortcut" class="quarto-xref">Theorem&nbsp;<span>6.3</span></a> gives <span class="math inline">\(\Cov(X,Y)=0\)</span>.</p>
+<p><span class="proof-title"><em>Proof</em>. </span>By <a href="#thm-exp-product" class="quarto-xref">Theorem&nbsp;<span>6.2</span></a>, <span class="math inline">\(\E[XY]=\E[X]\,\E[Y]\)</span>, so <a href="#thm-cov-shortcut" class="quarto-xref">Theorem&nbsp;<span>6.3</span></a> gives <span class="math inline">\(\Cov(X,Y)=0\)</span>.</p>
 </div>
 <div id="exm-veronika-cov" class="theorem example">
 <p><span class="theorem-title"><strong>Example 6.4 (Rain and rentals: the covariance)</strong></span> <em>Given:</em> Veronika’s joint table: dry row (<span class="math inline">\(y=0\)</span>) 0.07, 0.21, 0.42; rain row (<span class="math inline">\(y=1\)</span>) 0.15, 0.09, 0.06, for <span class="math inline">\(x=0,1,2\)</span> bikes. From <a href="#exm-veronika-revenue" class="quarto-xref">Example&nbsp;<span>6.3</span></a>: <span class="math inline">\(\E[X]=1.26\)</span>, <span class="math inline">\(\E[Y]=0.3\)</span>. From the double-sum callout: <span class="math inline">\(\E[XY]=0.21\)</span>.</p>
@@ -612,7 +622,7 @@ Figure&nbsp;6.2: Veronika’s six cells as bubbles, area proportional to <span c
 <p>Find <span class="math inline">\(\Cov(X,Y)\)</span>.</p>
 <p><strong>Solution.</strong> By <a href="#thm-cov-shortcut" class="quarto-xref">Theorem&nbsp;<span>6.3</span></a>, <span class="math display">\[
 \Cov(X,Y)=\E[XY]-\E[X]\,\E[Y]=0.21-1.26\cdot0.3=0.21-0.378=-0.168 .
-\]</span> The covariance is negative: rain comes with fewer rentals. In <a href="#fig-cov-bubbles" class="quarto-xref">Figure&nbsp;<span>6.2</span></a> the two big red bubbles, <span class="math inline">\((2,0)\)</span> with 0.42 and <span class="math inline">\((0,1)\)</span> with 0.15, outweigh the blue ones. Note also that <span class="math inline">\(\E[XY]=0.21\)</span> is not <span class="math inline">\(\E[X]\,\E[Y]=0.378\)</span>, as it would have to be for independent variables (<a href="#thm-product" class="quarto-xref">Theorem&nbsp;<span>6.2</span></a>).</p>
+\]</span> The covariance is negative: rain comes with fewer rentals. In <a href="#fig-cov-bubbles" class="quarto-xref">Figure&nbsp;<span>6.2</span></a> the two big red bubbles, <span class="math inline">\((2,0)\)</span> with 0.42 and <span class="math inline">\((0,1)\)</span> with 0.15, outweigh the blue ones. Note also that <span class="math inline">\(\E[XY]=0.21\)</span> is not <span class="math inline">\(\E[X]\,\E[Y]=0.378\)</span>, as it would have to be for independent variables (<a href="#thm-exp-product" class="quarto-xref">Theorem&nbsp;<span>6.2</span></a>).</p>
 </div>
 <p>The converse of <a href="#cor-indep-cov" class="quarto-xref">Corollary&nbsp;<span>6.1</span></a> is false: covariance 0 does <em>not</em> mean independent. The covariance only picks up a straight-line tendency (“large with large” or “large with small”). Two variables can be tied together in a way that has no such tendency, and then the positive and negative products cancel. Exercise 2 has a table with three non-zero cells where <span class="math inline">\(\Cov(X,Y)=0\)</span> although <span class="math inline">\(Y\)</span> is completely determined by <span class="math inline">\(X\)</span>.</p>
 </section>
@@ -624,7 +634,7 @@ Figure&nbsp;6.2: Veronika’s six cells as bubbles, area proportional to <span c
 \rho=\Corr(X,Y)=\frac{\Cov(X,Y)}{\sigma_X\,\sigma_Y} .
 \]</span> If <span class="math inline">\(\rho=0\)</span>, <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are called <strong>uncorrelated</strong>.</p>
 </div>
-<div class="callout callout-style-default callout-note callout-titled" title="How to read $\rho$">
+<div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -764,7 +774,7 @@ Figure&nbsp;6.3: Ulyana’s portfolio <span class="math inline">\(R=wX+(1-w)Y\)<
 <h2 data-number="6.7" class="anchored" data-anchor-id="sec-L06-sample-mean"><span class="header-section-number">6.7</span> Many independent variables and the sample mean</h2>
 <p>Zhanna’s roastery in Tver (Lecture 5) fills 250 g bags and packs them 25 to a box for a café chain. The chain weighs whole boxes. To say anything about a box, we need sums of many random variables.</p>
 <p>First, what “independent” means for more than two. Random variables <span class="math inline">\(X_1,\dots,X_n\)</span> are <strong>independent</strong> if every event about them factorizes, as for mutually independent events (<a href="L02-conditional-probability.html#def-mutual" class="quarto-xref">Definition&nbsp;<span>2.3</span></a>): for discrete ones, <span class="math inline">\(\Prob(X_1=x_1,\dots,X_n=x_n)=\Prob(X_1=x_1)\cdots\Prob(X_n=x_n)\)</span> for all values. For continuous ones, such as weights, it means that events such as <span class="math inline">\(\{X_1\le255\}\)</span>, <span class="math inline">\(\{X_2&gt;250\}\)</span>, … are mutually independent. A sum of some of them is then independent of the rest; we use this without proof. The rules of this lecture (<a href="#thm-linearity" class="quarto-xref">Theorem&nbsp;<span>6.1</span></a> to <a href="#cor-var-indep" class="quarto-xref">Corollary&nbsp;<span>6.2</span></a>) also hold for continuous variables, with integrals in place of sums. We use them without proof, as Lecture 4 did for the rules of Lecture 3.</p>
-<div class="callout callout-style-default callout-note callout-titled" title="How to read $X_1,\dots,X_n$ and $\bar X$">
+<div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -938,7 +948,8 @@ Figure&nbsp;6.4: Zhanna’s bags. The flat curve is the density of one bag, <spa
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -947,8 +958,69 @@ Figure&nbsp;6.4: Zhanna’s bags. The flat curve is the density of one bag, <spa
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -962,6 +1034,7 @@ Figure&nbsp;6.4: Zhanna’s bags. The flat curve is the density of one bag, <spa
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1124,44 +1197,54 @@ Figure&nbsp;6.4: Zhanna’s bags. The flat curve is the density of one bag, <spa
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1260,15 +1343,18 @@ Figure&nbsp;6.4: Zhanna’s bags. The flat curve is the density of one bag, <spa
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="../lectures/L05-exponential-and-normal.html" class="pagination-link" aria-label="Waiting times and the normal curve">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Waiting times and the normal curve</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../seminars/S01-counting.html" class="pagination-link" aria-label="Seminar 1: events, counting, classical and geometric probability">
-        <span class="nav-page-text">Seminar 1: events, counting, classical and geometric probability</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../lectures/L07-lln-clt.html" class="pagination-link" aria-label="Many customers: Chebyshev, the law of large numbers and the CLT">
+        <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Many customers: Chebyshev, the law of large numbers and the CLT</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

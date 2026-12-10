@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>7&nbsp; Many customers: Chebyshev, the law of large numbers and the CLT – Probability Theory and Mathematical Statistics</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../seminars/S01-counting.html" rel="next">
+<link href="../lectures/L06-joint-distributions.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-2cdb3ca65ec724cfc6ab6e8c02b69294.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../_shared/book.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lectures/L00-about-me.html">Lectures</a></li><li class="breadcrumb-item"><a href="../lectures/L07-lln-clt.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Many customers: Chebyshev, the law of large numbers and the CLT</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Probability Theory and Mathematical Statistics</a> 
+        <div class="sidebar-tools-main">
+    <a href="../Probability-Theory-and-Mathematical-Statistics.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About this book</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Lectures</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L00-about-me.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About the course and about me</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L01-probability-basics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Events, probability and counting</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L02-conditional-probability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Conditional probability and Bayes’ theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L03-discrete-random-variables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Discrete random variables</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L04-poisson-and-continuous.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Counting events and measuring time</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L05-exponential-and-normal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Waiting times and the normal curve</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L06-joint-distributions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Two random variables at once</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L07-lln-clt.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Many customers: Chebyshev, the law of large numbers and the CLT</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Seminars</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../seminars/S01-counting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Seminar 1: events, counting, classical and geometric probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../seminars/S02-conditional-probability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Seminar 2: conditional probability, independence and Bayes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../seminars/S03-discrete-random-variables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Seminar 3: discrete random variables, expected value, variance and the binomial</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../seminars/S04-geometric-poisson.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Seminar 4: the geometric and Poisson distributions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../seminars/S05-densities-uniform-exponential.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Seminar 5: densities, the uniform and the exponential distribution</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../seminars/S06-normal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Seminar 6: the normal distribution</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../seminars/S07-joint-tables-covariance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Seminar 7: joint tables, covariance and correlation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../seminars/S08-variance-of-sums.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Seminar 8: the variance of sums, portfolios and the sample mean</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../schedule.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Schedule</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../normal-table.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Normal table</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-L07-chebyshev" id="toc-sec-L07-chebyshev" class="nav-link active" data-scroll-target="#sec-L07-chebyshev"><span class="header-section-number">7.1</span> Chebyshev’s inequality</a></li>
+  <li><a href="#sec-L07-lln" id="toc-sec-L07-lln" class="nav-link" data-scroll-target="#sec-L07-lln"><span class="header-section-number">7.2</span> The law of large numbers</a></li>
+  <li><a href="#sec-L07-clt" id="toc-sec-L07-clt" class="nav-link" data-scroll-target="#sec-L07-clt"><span class="header-section-number">7.3</span> The central limit theorem</a></li>
+  <li><a href="#sec-L07-binomial" id="toc-sec-L07-binomial" class="nav-link" data-scroll-target="#sec-L07-binomial"><span class="header-section-number">7.4</span> Normal approximation to the binomial</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises">Exercises</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lectures/L00-about-me.html">Lectures</a></li><li class="breadcrumb-item"><a href="../lectures/L07-lln-clt.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Many customers: Chebyshev, the law of large numbers and the CLT</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-L07" class="quarto-section-identifier"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Many customers: Chebyshev, the law of large numbers and the CLT</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="chapter-downloads">
+<p><a href="../pdf/L07-lln-clt.pdf">PDF</a> · <a href="../slides/L07-lln-clt.html">Slides</a> (<a href="../slides/L07-lln-clt.pdf">PDF</a>)</p>
+</div>
+<!-- Math macros for HTML/revealjs (MathJax). PDF gets the same ones from _shared/preamble.tex. Keep both in sync. -->
+<div class="hidden">
+<p><span class="math display">\[
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Corr}{\operatorname{Corr}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\]</span></p>
+</div>
+<!-- Covers sources/Модули_1_2_новые.md, lines 1027–1393 (limit theorems), rewritten in this
+     course's notation. Contexts, names and numbers are new and made up for this course.
+     The inverse "how many trials" task 9.4 is left to Seminar 9. -->
+<p>Svetlana runs a 125-room hotel in Murmansk. In late February a travel blog promised a strong northern-lights weekend, and she has accepted 160 bookings. That is not as reckless as it sounds: from past winters she knows that about a quarter of the guests never turn up (flights from Moscow get cancelled, tour groups shrink, someone catches the flu). So each guest arrives with probability 0.75. The sauna is already fully booked, and the receptionist has started a list of nearby hotels on a sticky note. Svetlana’s question: how likely is it that more than 125 guests arrive and she has to send someone to another hotel?</p>
+<p>On average <span class="math inline">\(160\cdot0.75=120\)</span> guests arrive, five fewer than she has rooms. But the question is about more than 125, a sum of 160 binomial probabilities that nobody adds up by hand.</p>
+<section id="sec-L07-chebyshev" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="sec-L07-chebyshev"><span class="header-section-number">7.1</span> Chebyshev’s inequality</h2>
+<p>Lecture 6 gave us the mean and the SD of a sum (<a href="L06-joint-distributions.html#thm-sum-iid" class="quarto-xref">Theorem&nbsp;<span>6.6</span></a>) and of a sample mean (<a href="L06-joint-distributions.html#cor-sample-mean" class="quarto-xref">Corollary&nbsp;<span>6.3</span></a>). Often that is all we know about a variable: two numbers, and not the shape of its distribution. What can two numbers say about probabilities?</p>
+<div id="thm-chebyshev" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 7.1 (Chebyshev’s inequality)</strong></span> Let <span class="math inline">\(X\)</span> be any random variable with mean <span class="math inline">\(\mu\)</span> and variance <span class="math inline">\(\sigma^2\)</span>, <span class="math inline">\(\sigma&gt;0\)</span>. For every number <span class="math inline">\(\varepsilon&gt;0\)</span>, <span class="math display">\[
+\Prob\big(|X-\mu|\ge\varepsilon\big)\le\frac{\sigma^2}{\varepsilon^2}.
+\]</span> With <span class="math inline">\(\varepsilon=k\sigma\)</span> for a number <span class="math inline">\(k&gt;0\)</span> this reads <span class="math display">\[
+\Prob\big(|X-\mu|\ge k\sigma\big)\le\frac{1}{k^2},\qquad\text{equivalently}\qquad \Prob\big(|X-\mu|&lt;k\sigma\big)\ge1-\frac{1}{k^2}.
+\]</span></p>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>How to read <span class="math inline">\({|X-\mu|\ge\varepsilon}\)</span>
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\varepsilon\)</span> is the small Greek letter epsilon. It is a positive number that we choose: how far counts as “far”. <span class="math inline">\(|X-\mu|\)</span> is the distance between <span class="math inline">\(X\)</span> and its mean; the bars are the absolute value from Lecture 3 and Seminar 6 (drop the minus sign: <span class="math inline">\(|-3|=3\)</span>). So <span class="math inline">\(\{|X-\mu|\ge\varepsilon\}\)</span> reads “X lands at least epsilon away from mu”, on either side.</p>
+<p>On a number line: mark <span class="math inline">\(\mu\)</span>, step <span class="math inline">\(\varepsilon\)</span> to the left and <span class="math inline">\(\varepsilon\)</span> to the right. The event is “<span class="math inline">\(X\)</span> is outside the band”, in one of the two tails. With <span class="math inline">\(\mu=10\)</span> and <span class="math inline">\(\varepsilon=3\)</span>, <span class="math display">\[
+\{|X-10|\ge3\}=\{X\le7\ \text{or}\ X\ge13\},\qquad \{|X-10|&lt;3\}=\{7&lt;X&lt;13\}.
+\]</span> In the <span class="math inline">\(k\sigma\)</span> form, <span class="math inline">\(k\)</span> counts standard deviations: with <span class="math inline">\(\sigma=2\)</span> and <span class="math inline">\(k=1.5\)</span>, the band is <span class="math inline">\(\mu\pm3\)</span>.</p>
+</div>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><em>Step 1 (Markov’s inequality).</em> Let <span class="math inline">\(Y\)</span> be a random variable that is never negative, and let <span class="math inline">\(a&gt;0\)</span>. Then <span class="math inline">\(\Prob(Y\ge a)\le\E[Y]/a\)</span>. Take a discrete <span class="math inline">\(Y\)</span> with values <span class="math inline">\(y_i\)</span>. In <span class="math inline">\(\E[Y]=\sum_i y_i\,p(y_i)\)</span> (<a href="L03-discrete-random-variables.html#def-expectation" class="quarto-xref">Definition&nbsp;<span>3.4</span></a>), drop the terms with <span class="math inline">\(y_i&lt;a\)</span>; they are not negative, so the sum can only get smaller. In the terms that remain, <span class="math inline">\(y_i\ge a\)</span>, so replacing <span class="math inline">\(y_i\)</span> by <span class="math inline">\(a\)</span> makes it smaller again: <span class="math display">\[
+\E[Y]\ \ge\sum_{i:\ y_i\ge a} y_i\,p(y_i)\ \ge\sum_{i:\ y_i\ge a} a\,p(y_i)=a\,\Prob(Y\ge a).
+\]</span> (The condition under <span class="math inline">\(\sum\)</span> says which terms we keep.) Divide by <span class="math inline">\(a\)</span>. For a continuous <span class="math inline">\(Y\)</span> the same two steps work with <span class="math inline">\(\int y\,f(y)\,dy\)</span> in place of the sum.</p>
+<p><em>Step 2.</em> Take <span class="math inline">\(Y=(X-\mu)^2\)</span>. It is never negative, and <span class="math inline">\(\E[Y]=\Var(X)=\sigma^2\)</span> (<a href="L03-discrete-random-variables.html#def-variance" class="quarto-xref">Definition&nbsp;<span>3.5</span></a>). Both sides of <span class="math inline">\(|X-\mu|\ge\varepsilon\)</span> are non-negative, so squaring keeps the order: the event is the same as <span class="math inline">\((X-\mu)^2\ge\varepsilon^2\)</span>. Markov with <span class="math inline">\(a=\varepsilon^2\)</span> gives <span class="math display">\[
+\Prob\big(|X-\mu|\ge\varepsilon\big)=\Prob\big((X-\mu)^2\ge\varepsilon^2\big)\le\frac{\sigma^2}{\varepsilon^2}.
+\]</span> For the second form put <span class="math inline">\(\varepsilon=k\sigma\)</span>: <span class="math inline">\(\sigma^2/(k^2\sigma^2)=1/k^2\)</span>. The third is the complement rule (<a href="L01-probability-basics.html#thm-consequences" class="quarto-xref">Theorem&nbsp;<span>1.2</span></a>).</p>
+</div>
+<div id="exm-shawarma-chebyshev" class="theorem example">
+<p><span class="theorem-title"><strong>Example 7.1 (A guarantee for a shawarma kiosk)</strong></span> <em>Given:</em> Timofey has a shawarma kiosk near the central market in Khabarovsk. His daily revenue has mean 40,000 rubles and SD 3,000 rubles. He knows nothing about its shape: his notebook of past days is half in pencil and has a coffee stain over most of January.</p>
+<p><em>The variable:</em> <span class="math inline">\(R\)</span> = the revenue of one day in rubles, <span class="math inline">\(\mu=40{,}000\)</span>, <span class="math inline">\(\sigma=3{,}000\)</span>, distribution unknown.</p>
+<p>What can Timofey say about the probability that tomorrow’s revenue is between 34,000 and 46,000 rubles?</p>
+<p><strong>Solution.</strong> Both ends are <span class="math inline">\(6{,}000\)</span> rubles from the mean, and <span class="math inline">\(6{,}000=2\cdot3{,}000\)</span>, so <span class="math inline">\(k=2\)</span>. The event is <span class="math inline">\(\{34{,}000&lt;R&lt;46{,}000\}=\{|R-40{,}000|&lt;6{,}000\}\)</span>. By <a href="#thm-chebyshev" class="quarto-xref">Theorem&nbsp;<span>7.1</span></a> with <span class="math inline">\(\varepsilon=6{,}000\)</span>, <span class="math display">\[
+\Prob\big(|R-40{,}000|\ge6{,}000\big)\le\frac{3{,}000^2}{6{,}000^2}=\frac14 ,
+\]</span> so, by the complement, <span class="math display">\[
+\Prob(34{,}000&lt;R&lt;46{,}000)\ge1-\frac14=0.75 .
+\]</span> At least three days in four, whatever the distribution. If <span class="math inline">\(R\)</span> were normal, <a href="L05-exponential-and-normal.html#eq-three-sigma" class="quarto-xref">Equation&nbsp;<span>5.6</span></a> would give <span class="math inline">\(2\Phi(2)-1=2\cdot0.9772-1=0.9544\)</span> (computer: 0.9545).</p>
+</div>
+<p>0.75 against 0.95: Chebyshev is crude, and it has to be, because it covers every distribution with this mean and SD, including very lopsided ones. For <span class="math inline">\(k\le1\)</span> it says nothing, since <span class="math inline">\(1/k^2\ge1\)</span>. It earns its place twice: when the shape is unknown and someone wants a guarantee rather than an estimate, and as the engine of the next section.</p>
+</section>
+<section id="sec-L07-lln" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="sec-L07-lln"><span class="header-section-number">7.2</span> The law of large numbers</h2>
+<p>A single guest, a single customer, a single coin toss is unpredictable. Yet hotels, insurers and banks plan with confidence. The reason is that averages over many independent cases are predictable.</p>
+<div id="thm-lln" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 7.2 (Law of large numbers)</strong></span> Let <span class="math inline">\(X_1,X_2,\dots,X_n\)</span> be independent, each with mean <span class="math inline">\(\mu\)</span> and variance <span class="math inline">\(\sigma^2\)</span>, and let <span class="math inline">\(\bar X_n=(X_1+\dots+X_n)/n\)</span> be their average. Then for every <span class="math inline">\(\varepsilon&gt;0\)</span>, <span class="math display">\[
+\Prob\big(|\bar X_n-\mu|\ge\varepsilon\big)\le\frac{\sigma^2}{n\varepsilon^2},
+\]</span> and so <span class="math inline">\(\Prob\big(|\bar X_n-\mu|\ge\varepsilon\big)\to0\)</span> as <span class="math inline">\(n\to\infty\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>As in the proof of <a href="L06-joint-distributions.html#cor-sample-mean" class="quarto-xref">Corollary&nbsp;<span>6.3</span></a> (it uses only the means and variances), <span class="math inline">\(\E[\bar X_n]=\mu\)</span> and <span class="math inline">\(\Var(\bar X_n)=\sigma^2/n\)</span>. Apply <a href="#thm-chebyshev" class="quarto-xref">Theorem&nbsp;<span>7.1</span></a> to the variable <span class="math inline">\(\bar X_n\)</span>, with variance <span class="math inline">\(\sigma^2/n\)</span> in place of <span class="math inline">\(\sigma^2\)</span>: the bound is <span class="math inline">\(\dfrac{\sigma^2/n}{\varepsilon^2}=\dfrac{\sigma^2}{n\varepsilon^2}\)</span>. For a fixed <span class="math inline">\(\varepsilon\)</span> the denominator grows without limit, so the bound goes to 0, and the probability, which lies between 0 and the bound, goes to 0 with it.</p>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>How to read <span class="math inline">\(\bar X_n\)</span>, <span class="math inline">\(n\to\infty\)</span> and <span class="math inline">\(\to0\)</span>
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\bar X_n\)</span> (“X bar n”) is the sample mean of Lecture 6 with the number of terms written as an index: <span class="math inline">\(\bar X_{10}\)</span> is the average of 10 customers, <span class="math inline">\(\bar X_{1000}\)</span> the average of 1,000.</p>
+<p><span class="math inline">\(n\to\infty\)</span> reads “n tends to infinity”: <span class="math inline">\(n\)</span> grows without any upper limit, <span class="math inline">\(10, 100, 1000,\dots\)</span> (as in Lecture 5, <span class="math inline">\(\infty\)</span> is not a number we ever reach). “<span class="math inline">\(\to0\)</span>” reads “tends to zero”: the quantity gets as close to 0 as we like, and stays there, once <span class="math inline">\(n\)</span> is large enough. With <span class="math inline">\(\sigma^2=1\)</span> and <span class="math inline">\(\varepsilon=0.5\)</span>, the bound <span class="math inline">\(\sigma^2/(n\varepsilon^2)=4/n\)</span> is 0.4 for <span class="math inline">\(n=10\)</span>, 0.04 for <span class="math inline">\(n=100\)</span> and 0.004 for <span class="math inline">\(n=1000\)</span>. For <span class="math inline">\(n=2\)</span> it is 2, which says nothing: a probability is at most 1 anyway.</p>
+</div>
+</div>
+<p>The most used case is a share.</p>
+<div id="cor-lln-bernoulli" class="theorem corollary">
+<p><span class="theorem-title"><strong>Corollary 7.1 (Law of large numbers for shares)</strong></span> Let <span class="math inline">\(X_1,\dots,X_n\)</span> be independent and each Bernoulli(<span class="math inline">\(p\)</span>): <span class="math inline">\(X_j=1\)</span> if trial <span class="math inline">\(j\)</span> is a success, 0 if not. Then <span class="math inline">\(\bar X_n\)</span> is the share of successes, and for every <span class="math inline">\(\varepsilon&gt;0\)</span>, <span class="math display">\[
+\Prob\big(|\bar X_n-p|\ge\varepsilon\big)\le\frac{p(1-p)}{n\varepsilon^2}\to0\qquad\text{as }n\to\infty .
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><span class="math inline">\(X_1+\dots+X_n\)</span> counts the successes (it is the binomial count written as a sum, <a href="L06-joint-distributions.html#sec-L06-sample-mean" class="quarto-xref"><span>Section 6.7</span></a>), so <span class="math inline">\(\bar X_n\)</span> is the number of successes divided by <span class="math inline">\(n\)</span>, the share. Each <span class="math inline">\(X_j\)</span> has mean <span class="math inline">\(p\)</span> and variance <span class="math inline">\(p(1-p)\)</span> (<a href="L03-discrete-random-variables.html#def-bernoulli" class="quarto-xref">Definition&nbsp;<span>3.6</span></a>). Apply <a href="#thm-lln" class="quarto-xref">Theorem&nbsp;<span>7.2</span></a> with <span class="math inline">\(\mu=p\)</span> and <span class="math inline">\(\sigma^2=p(1-p)\)</span>.</p>
+</div>
+<p>This is the oldest limit theorem; Jacob Bernoulli proved it in a book published in 1713. It is why “probability = long-run share” works. <a href="#fig-running-shares" class="quarto-xref">Figure&nbsp;<span>7.1</span></a> shows four runs of a simulated stream of trials with <span class="math inline">\(p=0.3\)</span>, for example customers who each buy with probability 0.3.</p>
+<div id="cell-fig-running-shares" class="cell" data-execution_count="2">
+<div class="cell-output cell-output-display">
+<div id="fig-running-shares" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H" alt="Four wiggly lines in different colours over n from 1 to 1000 on a stretched horizontal axis with equal steps from 1 to 10 to 100 to 1000, share of successes from 0 to 1 on the vertical axis. In the first 50 trials they spread between about 0.1 and 0.6; after 500 trials all four stay between about 0.26 and 0.33, close to a dashed horizontal line at 0.3.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-running-shares-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="L07-lln-clt_files/figure-html/fig-running-shares-output-1.png" data-fig-pos="H" alt="Four wiggly lines in different colours over n from 1 to 1000 on a stretched horizontal axis with equal steps from 1 to 10 to 100 to 1000, share of successes from 0 to 1 on the vertical axis. In the first 50 trials they spread between about 0.1 and 0.6; after 500 trials all four stay between about 0.26 and 0.33, close to a dashed horizontal line at 0.3." width="879" height="311" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-running-shares-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.1: Four simulated runs of 1,000 independent trials with success probability <span class="math inline">\(p=0.3\)</span>. Each line is the running share of successes <span class="math inline">\(\bar X_n\)</span> after <span class="math inline">\(n\)</span> trials. The horizontal axis is stretched at the start (1, 10, 100, 1000 are equal steps), so the early jumps are visible; by <span class="math inline">\(n=1000\)</span> all four lines are close to the dashed line at 0.3.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>The share settles because each new result counts for only <span class="math inline">\(1/n\)</span> of the average, so the old results get diluted. The coin is not “catching up” after a run of tails; it has no memory (<a href="L02-conditional-probability.html#exm-gambler" class="quarto-xref">Example&nbsp;<span>2.4</span></a>). The <em>count</em> does not settle at all. For a fair coin, the number of heads minus <span class="math inline">\(n/2\)</span> has SD <span class="math inline">\(\sqrt{n\cdot0.5\cdot0.5}\)</span> (<a href="L03-discrete-random-variables.html#thm-binomial-moments" class="quarto-xref">Theorem&nbsp;<span>3.4</span></a>): about 5 after 100 tosses and about 50 after 10,000. The difference in counts grows, while the difference in shares, <span class="math inline">\(5/100=0.05\)</span> and <span class="math inline">\(50/10{,}000=0.005\)</span>, shrinks.</p>
+<div id="exm-survey-size" class="theorem example">
+<p><span class="theorem-title"><strong>Example 7.2 (How many customers to ask)</strong></span> <em>Given:</em> Dilara manages three bakeries in Syktyvkar. She is thinking about a loyalty card for 300 rubles, and the cashiers will ask customers at the till, after they have paid, whether they would buy one. Each customer says yes with the same unknown probability <span class="math inline">\(p\)</span>, independently of the others. Dilara wants the share of yes answers to be within 0.05 of <span class="math inline">\(p\)</span> with probability at least 0.9, whatever <span class="math inline">\(p\)</span> is.</p>
+<p><em>The variable:</em> <span class="math inline">\(X_i=1\)</span> if customer <span class="math inline">\(i\)</span> says yes and 0 if not, so <span class="math inline">\(X_i\)</span> is Bernoulli(<span class="math inline">\(p\)</span>), and <span class="math inline">\(X_1,\dots,X_n\)</span> are independent. <span class="math inline">\(\bar X=(X_1+\dots+X_n)/n\)</span> = the share of yes answers among <span class="math inline">\(n\)</span> customers.</p>
+<p>How many customers must the cashiers ask so that <span class="math inline">\(\Prob(|\bar X-p|\ge0.05)\le0.1\)</span> for every <span class="math inline">\(p\)</span>?</p>
+<p><strong>Solution.</strong> By <a href="#cor-lln-bernoulli" class="quarto-xref">Corollary&nbsp;<span>7.1</span></a> with <span class="math inline">\(\varepsilon=0.05\)</span>, <span class="math inline">\(\varepsilon^2=0.0025\)</span>: <span class="math display">\[
+\Prob\big(|\bar X-p|\ge0.05\big)\le\frac{p(1-p)}{0.0025\,n}.
+\]</span> We don’t know <span class="math inline">\(p\)</span>, but <span class="math inline">\(p(1-p)\)</span> can’t be large: it is <span class="math inline">\(0.1\cdot0.9=0.09\)</span> for <span class="math inline">\(p=0.1\)</span>, <span class="math inline">\(0.3\cdot0.7=0.21\)</span> for <span class="math inline">\(p=0.3\)</span>, <span class="math inline">\(0.5\cdot0.5=0.25\)</span> for <span class="math inline">\(p=0.5\)</span>, and the same values again for <span class="math inline">\(0.7\)</span> and <span class="math inline">\(0.9\)</span>. The largest is at <span class="math inline">\(p=0.5\)</span>, and in general <span class="math inline">\(p(1-p)=\frac14-\big(p-\frac12\big)^2\le\frac14\)</span> (multiply out the square to check). So for every <span class="math inline">\(p\)</span> <span class="math display">\[
+\Prob\big(|\bar X-p|\ge0.05\big)\le\frac{0.25}{0.0025\,n}=\frac{100}{n},
+\]</span> and <span class="math inline">\(100/n\le0.1\)</span> when <span class="math inline">\(n\ge1000\)</span>. Asking 1,000 customers is enough, whatever the true share.</p>
+<p>Safe, but wasteful: the central limit theorem of the next section shows that about 271 customers already do the job (Seminar 9 works it out).</p>
+</div>
+</section>
+<section id="sec-L07-clt" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="sec-L07-clt"><span class="header-section-number">7.3</span> The central limit theorem</h2>
+<p>The law of large numbers says that <span class="math inline">\(\bar X\)</span> settles at <span class="math inline">\(\mu\)</span>. It doesn’t say how the remaining wobble is distributed. For normal variables Lecture 6 knew the answer: a sum of independent normals is normal (<a href="L06-joint-distributions.html#thm-normal-sum" class="quarto-xref">Theorem&nbsp;<span>6.7</span></a>). But Timofey’s single receipts are far from normal: most are one shawarma and a tea, a few are a whole football team after training.</p>
+<div id="thm-clt" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 7.3 (Central limit theorem (CLT))</strong></span> Let <span class="math inline">\(X_1,\dots,X_n\)</span> be independent, all with the same distribution, with mean <span class="math inline">\(\mu\)</span> and finite variance <span class="math inline">\(\sigma^2&gt;0\)</span>. Let <span class="math inline">\(S=X_1+\dots+X_n\)</span> and <span class="math inline">\(\bar X=S/n\)</span>. For large <span class="math inline">\(n\)</span>, <span class="math display">\[
+S\approx\operatorname{N}(n\mu,\ n\sigma^2)\qquad\text{and}\qquad\bar X\approx\operatorname{N}\Big(\mu,\ \frac{\sigma^2}{n}\Big).
+\]</span> Precisely: for any numbers <span class="math inline">\(a&lt;b\)</span>, <span class="math display">\[
+\Prob\Big(a\le\frac{S-n\mu}{\sigma\sqrt n}\le b\Big)\to\Phi(b)-\Phi(a)\qquad\text{as }n\to\infty .
+\]</span></p>
+</div>
+<p>The fraction in the middle is <span class="math inline">\(S\)</span> standardized (<a href="L05-exponential-and-normal.html#eq-standardize" class="quarto-xref">Equation&nbsp;<span>5.4</span></a>): by <a href="L06-joint-distributions.html#thm-sum-iid" class="quarto-xref">Theorem&nbsp;<span>6.6</span></a>, <span class="math inline">\(S\)</span> has mean <span class="math inline">\(n\mu\)</span> and SD <span class="math inline">\(\sigma\sqrt n\)</span>. The proof needs tools beyond this course, and we use the theorem without it. (De Moivre had the coin-toss version in 1733, Laplace extended it to any <span class="math inline">\(p\)</span>, and Lyapunov proved a general version in 1901.)</p>
+<p>Compare with <a href="L06-joint-distributions.html#thm-normal-sum" class="quarto-xref">Theorem&nbsp;<span>6.7</span></a>: there the summands were normal and the sum was <em>exactly</em> normal. Here the summands can have any distribution with a finite variance, and the sum is <em>approximately</em> normal, the more so the larger <span class="math inline">\(n\)</span>. This keeps the promise of Lecture 5: a fill weight, a day’s revenue or an insurer’s total claims is a sum of many small independent pushes, so it comes out close to a bell.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>How to read <span class="math inline">\(\approx\)</span> for a distribution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(S\approx\operatorname{N}(40{,}000,\ 3{,}000^2)\)</span> reads “S is approximately normal with mean 40,000 and SD 3,000”. It does not say that <span class="math inline">\(S\)</span> <em>is</em> normal. It means that probabilities about <span class="math inline">\(S\)</span> can be computed as if <span class="math inline">\(S\)</span> were normal, with a small error. For instance, <span class="math inline">\(\Prob(S\le43{,}000)\approx\Phi\big(\frac{43{,}000-40{,}000}{3{,}000}\big)=\Phi(1)=0.8413\)</span>; the true value is close to this, not equal.</p>
+</div>
+</div>
+<p><a href="#fig-clt-receipts" class="quarto-xref">Figure&nbsp;<span>7.2</span></a> shows the theorem at work on simulated receipts with mean 400 rubles and SD 300 rubles, skewed to the right like Timofey’s.</p>
+<div id="cell-fig-clt-receipts" class="cell" data-execution_count="3">
+<div class="cell-output cell-output-display">
+<div id="fig-clt-receipts" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H" alt="Four histograms in a two-by-two grid with a red normal curve on each. n = 1: histogram from 0 rubles with a peak near 200 and a long right tail to about 2000; the normal curve is centred at 400 and extends below zero. n = 4: peak near 1400, still a longer right tail. n = 25: almost symmetric around 10,000. n = 100: symmetric around 40,000, the curve matches the bars closely.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-clt-receipts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="L07-lln-clt_files/figure-html/fig-clt-receipts-output-1.png" data-fig-pos="H" alt="Four histograms in a two-by-two grid with a red normal curve on each. n = 1: histogram from 0 rubles with a peak near 200 and a long right tail to about 2000; the normal curve is centred at 400 and extends below zero. n = 4: peak near 1400, still a longer right tail. n = 25: almost symmetric around 10,000. n = 100: symmetric around 40,000, the curve matches the bars closely." width="730" height="450" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-clt-receipts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.2: Simulated receipts with mean 400 rubles and SD 300 rubles, skewed to the right. Each panel is a histogram of 20,000 simulated sums of <span class="math inline">\(n\)</span> independent receipts, with the CLT curve <span class="math inline">\(\operatorname{N}(400n,\ 300^2 n)\)</span> on top. For <span class="math inline">\(n=1\)</span> the bell is a poor fit (it even goes below 0); for <span class="math inline">\(n=25\)</span> and <span class="math inline">\(n=100\)</span> it is hard to tell the two apart.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>How large must <span class="math inline">\(n\)</span> be? It depends on the summands. Close to symmetric: <span class="math inline">\(n=10\)</span> may be plenty. Very skewed (a few huge insurance claims among many small ones): even <span class="math inline">\(n=100\)</span> can be too few. The “<span class="math inline">\(n\ge30\)</span>” of many textbooks is a habit, not a theorem, and I would not lean on it. For the binomial we use the rule of Section 7.4.</p>
+<div id="exm-shawarma-clt" class="theorem example">
+<p><span class="theorem-title"><strong>Example 7.3 (A slow day at the kiosk)</strong></span> <em>Given:</em> Timofey’s single receipts have mean 400 rubles and SD 300 rubles and are clearly skewed: many small orders, a few big group orders. He has 100 customers a day, and their receipts are independent.</p>
+<p><em>The variable:</em> <span class="math inline">\(X_i\)</span> = the receipt of customer <span class="math inline">\(i\)</span> in rubles, <span class="math inline">\(i=1,\dots,100\)</span>, independent, same distribution, <span class="math inline">\(\mu=400\)</span>, <span class="math inline">\(\sigma=300\)</span>. <span class="math inline">\(S=X_1+\dots+X_{100}\)</span> = the day’s revenue.</p>
+<p>Find the approximate probability that the day’s revenue is below 36,000 rubles.</p>
+<p><strong>Solution.</strong> By <a href="L06-joint-distributions.html#thm-sum-iid" class="quarto-xref">Theorem&nbsp;<span>6.6</span></a>, <span class="math display">\[
+\E[S]=100\cdot400=40{,}000\text{ rubles},\qquad \operatorname{SD}(S)=300\cdot\sqrt{100}=3{,}000\text{ rubles}.
+\]</span> <span class="math inline">\(n=100\)</span> receipts of a moderately skewed kind: by <a href="#thm-clt" class="quarto-xref">Theorem&nbsp;<span>7.3</span></a>, <span class="math inline">\(S\approx\operatorname{N}(40{,}000,\ 3{,}000^2)\)</span>. Standardize and use the symmetry of <span class="math inline">\(\Phi\)</span> (<a href="L05-exponential-and-normal.html#eq-phi-symmetry" class="quarto-xref">Equation&nbsp;<span>5.2</span></a>): <span class="math display">\[
+\Prob(S&lt;36{,}000)\approx\Phi\Big(\frac{36{,}000-40{,}000}{3{,}000}\Big)=\Phi(-1.33)=1-0.9082=0.0918 .
+\]</span> (With <span class="math inline">\(z=-1.333\)</span> unrounded, a computer gives 0.0912.) About one day in eleven is that slow.</p>
+<p>These are exactly the numbers of <a href="#exm-shawarma-chebyshev" class="quarto-xref">Example&nbsp;<span>7.1</span></a>: mean 40,000, SD 3,000. Knowing only these two, Chebyshev promised <span class="math inline">\(\Prob(34{,}000&lt;S&lt;46{,}000)\ge0.75\)</span>. The CLT also uses that <span class="math inline">\(S\)</span> is a sum of 100 independent receipts, and says <span class="math inline">\(\approx2\Phi(2)-1=0.9544\)</span>.</p>
+</div>
+</section>
+<section id="sec-L07-binomial" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="sec-L07-binomial"><span class="header-section-number">7.4</span> Normal approximation to the binomial</h2>
+<p>A binomial count is a sum of independent Bernoulli variables (<a href="L06-joint-distributions.html#sec-L06-sample-mean" class="quarto-xref"><span>Section 6.7</span></a>), so the CLT applies to it directly.</p>
+<div id="thm-de-moivre-laplace" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 7.4 (Normal approximation to the binomial (de Moivre–Laplace))</strong></span> Let <span class="math inline">\(X\sim\operatorname{Bin}(n,p)\)</span>. For large <span class="math inline">\(n\)</span>, <span class="math display">\[
+X\approx\operatorname{N}\big(np,\ np(1-p)\big).
+\]</span> Our rule of thumb: the approximation is good enough when <span class="math inline">\(np\ge5\)</span> and <span class="math inline">\(n(1-p)\ge5\)</span>, that is, enough successes <em>and</em> enough failures on average. (Some books ask for 10 instead of 5; with the continuity correction below, 5 is enough for our purposes.)</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Write <span class="math inline">\(X=X_1+\dots+X_n\)</span>, where <span class="math inline">\(X_j=1\)</span> if trial <span class="math inline">\(j\)</span> is a success and 0 if not. The <span class="math inline">\(X_j\)</span> are independent and all Bernoulli(<span class="math inline">\(p\)</span>), with <span class="math inline">\(\mu=p\)</span> and <span class="math inline">\(\sigma^2=p(1-p)\)</span>. By <a href="#thm-clt" class="quarto-xref">Theorem&nbsp;<span>7.3</span></a>, <span class="math inline">\(X\approx\operatorname{N}(n\mu,\ n\sigma^2)=\operatorname{N}\big(np,\ np(1-p)\big)\)</span>, the mean and variance of <a href="L03-discrete-random-variables.html#thm-binomial-moments" class="quarto-xref">Theorem&nbsp;<span>3.4</span></a>.</p>
+</div>
+<p>A binomial count takes only whole numbers; the normal is continuous. Draw the PMF as bars of width 1: the bar at <span class="math inline">\(k\)</span> stands from <span class="math inline">\(k-0.5\)</span> to <span class="math inline">\(k+0.5\)</span>, and its height is <span class="math inline">\(\Prob(X=k)\)</span>, so its area is <span class="math inline">\(\Prob(X=k)\)</span>. The normal curve runs through the tops of the bars. So the area under the curve that matches “the bars from 126 up” starts at 125.5, not at 126 or 125 (<a href="#fig-continuity" class="quarto-xref">Figure&nbsp;<span>7.3</span></a>). Moving the boundary half a step like this is called the <strong>continuity correction</strong>.</p>
+<div id="cell-fig-continuity" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-display">
+<div id="fig-continuity" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H" alt="Bars for k = 105 to 135 forming a bell shape centred at 120, the bars from 126 on in red, the rest in blue. A smooth red curve passes through the tops of the bars. A dashed vertical line at 125.5 marks the left edge of the bar at 126, and the area under the curve right of it is shaded.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-continuity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="L07-lln-clt_files/figure-html/fig-continuity-output-1.png" data-fig-pos="H" alt="Bars for k = 105 to 135 forming a bell shape centred at 120, the bars from 126 on in red, the rest in blue. A smooth red curve passes through the tops of the bars. A dashed vertical line at 125.5 marks the left edge of the bar at 126, and the area under the curve right of it is shaded." width="879" height="250" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-continuity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.3: Svetlana’s count <span class="math inline">\(X\sim\operatorname{Bin}(160,\,0.75)\)</span> as bars of width 1, with the normal curve <span class="math inline">\(\operatorname{N}(120,\,30)\)</span>. The red bars are <span class="math inline">\(X\ge126\)</span>; they start at 125.5. The shaded area under the curve to the right of 125.5 approximates their total, <span class="math inline">\(\Prob(X&gt;125)\)</span>.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>The same reasoning for every kind of question about a count <span class="math inline">\(X\)</span> (whole numbers) and a whole number <span class="math inline">\(k\)</span>:</p>
+<div id="tbl-continuity" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-continuity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7.1: Continuity correction for a count <span class="math inline">\(X\)</span>: decide which bars are in the event, then move half a step outwards.
+</figcaption>
+<div aria-describedby="tbl-continuity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">First rewrite as</th>
+<th style="text-align: left;">Normal area to use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\Prob(X\le k)\)</span></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">left of <span class="math inline">\(k+0.5\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\Prob(X&lt;k)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\Prob(X\le k-1)\)</span></td>
+<td style="text-align: left;">left of <span class="math inline">\(k-0.5\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\Prob(X\ge k)\)</span></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">right of <span class="math inline">\(k-0.5\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\Prob(X&gt;k)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\Prob(X\ge k+1)\)</span></td>
+<td style="text-align: left;">right of <span class="math inline">\(k+0.5\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\Prob(X=k)\)</span></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">between <span class="math inline">\(k-0.5\)</span> and <span class="math inline">\(k+0.5\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The usual mistake is to switch to the normal too early. For the normal, <span class="math inline">\(&gt;\)</span> and <span class="math inline">\(\ge\)</span> give the same area; for a count they are different events, as Lecture 3 warned (<a href="L03-discrete-random-variables.html#eq-cdf-interval" class="quarto-xref">Equation&nbsp;<span>3.1</span></a>).</p>
+<p>Lecture 4’s Poisson approximation (<a href="L04-poisson-and-continuous.html#thm-poisson-approx" class="quarto-xref">Theorem&nbsp;<span>4.2</span></a>) covers a different case: rare successes, <span class="math inline">\(n\ge100\)</span> and <span class="math inline">\(np\le10\)</span>. Many successes and many failures, <span class="math inline">\(np\ge5\)</span> and <span class="math inline">\(n(1-p)\ge5\)</span>: normal. Svetlana’s <span class="math inline">\(p=0.75\)</span> is nowhere near small.</p>
+<div id="exm-hotel" class="theorem example">
+<p><span class="theorem-title"><strong>Example 7.4 (Svetlana’s overbooking)</strong></span> <em>Given:</em> 160 bookings for a 125-room hotel; each guest arrives with probability 0.75, independently of the others.</p>
+<p><em>The variable:</em> <span class="math inline">\(X\)</span> = the number of guests who arrive. There are 160 guests, each arrives (a success) with probability 0.75, independently, so <span class="math inline">\(X\sim\operatorname{Bin}(160,\ 0.75)\)</span> (<a href="L03-discrete-random-variables.html#def-binomial" class="quarto-xref">Definition&nbsp;<span>3.7</span></a>).</p>
+<p>Find the probability that more than 125 guests arrive.</p>
+<p><strong>Solution.</strong> <em>Check the rule:</em> <span class="math inline">\(np=160\cdot0.75=120\ge5\)</span> and <span class="math inline">\(n(1-p)=160\cdot0.25=40\ge5\)</span>. By <a href="L03-discrete-random-variables.html#thm-binomial-moments" class="quarto-xref">Theorem&nbsp;<span>3.4</span></a>, <span class="math display">\[
+\E[X]=120,\qquad \Var(X)=160\cdot0.75\cdot0.25=30,\qquad \operatorname{SD}(X)=\sqrt{30}\approx5.48 .
+\]</span> By <a href="#thm-de-moivre-laplace" class="quarto-xref">Theorem&nbsp;<span>7.4</span></a>, <span class="math inline">\(X\approx\operatorname{N}(120,\ 30)\)</span>. <em>Which bars:</em> “more than 125” is <span class="math inline">\(X\ge126\)</span>, so the area starts at 125.5 (<a href="#tbl-continuity" class="quarto-xref">Table&nbsp;<span>7.1</span></a>). Then <span class="math display">\[
+\Prob(X&gt;125)=\Prob(X\ge126)\approx1-\Phi\Big(\frac{125.5-120}{5.48}\Big)=1-\Phi(1.00)=1-0.8413=0.1587 .
+\]</span> (A computer gives 0.1577 for the normal area and 0.1575 for the exact binomial sum.) About one such weekend in six, Svetlana has to move at least one guest. Without the correction, <span class="math inline">\(1-\Phi\big(\frac{125-120}{5.48}\big)=1-\Phi(0.91)=1-0.8186=0.1814\)</span> (computer: 0.1807), noticeably worse.</p>
+</div>
+<p>The answer rests on independence, and here it can fail. One snowstorm that closes Murmansk airport keeps dozens of guests away at once, and a tour group of 30 arrives or cancels as a block. Then the binomial is wrong and the true spread is wider than <span class="math inline">\(\sqrt{30}\)</span>. The sticky note with nearby hotels stays on the desk.</p>
+</section>
+<section id="exercises" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="exercises">Exercises</h2>
+<ol type="1">
+<li><span class="math inline">\(X\)</span> has mean 50 and SD 5; its shape is unknown. Give an upper bound for <span class="math inline">\(\Prob(|X-50|\ge15)\)</span>. What would the probability be if <span class="math inline">\(X\)</span> were normal?</li>
+<li>Aruzhan’s night shift at a taxi call centre in Kemerovo (Seminar 8): the number of calls in one night hour is <span class="math inline">\(\operatorname{Pois}(12)\)</span>, the 8 hours of a shift are independent, and <span class="math inline">\(T\)</span> is the number of calls in a shift. Find the mean and SD of <span class="math inline">\(T\)</span>, and approximate <span class="math inline">\(\Prob(T&gt;110)\)</span>.</li>
+<li>A shop sends 400 marketing e-mails; each is opened with probability 0.2, independently. Approximate the probability that at least 90 are opened.</li>
+</ol>
+<p>Answers: (1) <span class="math inline">\(\varepsilon=15\)</span> is <span class="math inline">\(k=3\)</span> SDs, so by <a href="#thm-chebyshev" class="quarto-xref">Theorem&nbsp;<span>7.1</span></a> <span class="math inline">\(\Prob(|X-50|\ge15)\le1/9\approx0.111\)</span>. If <span class="math inline">\(X\)</span> were normal: <span class="math inline">\(2\big(1-\Phi(3)\big)=2(1-0.9987)=0.0026\)</span> (computer: 0.0027), about forty times less. (2) <span class="math inline">\(T=X_1+\dots+X_8\)</span> with <span class="math inline">\(X_i\)</span> = calls in hour <span class="math inline">\(i\)</span>, independent, each with mean and variance 12 (<a href="L04-poisson-and-continuous.html#thm-poisson-moments" class="quarto-xref">Theorem&nbsp;<span>4.3</span></a>), so by <a href="L06-joint-distributions.html#thm-sum-iid" class="quarto-xref">Theorem&nbsp;<span>6.6</span></a> <span class="math inline">\(\E[T]=\Var(T)=96\)</span> and <span class="math inline">\(\operatorname{SD}(T)=\sqrt{96}\approx9.80\)</span>. <span class="math inline">\(T\)</span> is a sum of 8 independent variables with the same distribution. Eight is not many, but each <span class="math inline">\(\operatorname{Pois}(12)\)</span> is already close to a bell, so <a href="#thm-clt" class="quarto-xref">Theorem&nbsp;<span>7.3</span></a> gives <span class="math inline">\(T\approx\operatorname{N}(96,\ 96)\)</span>; <span class="math inline">\(T\)</span> is a count, so <span class="math inline">\(\Prob(T&gt;110)=\Prob(T\ge111)\approx1-\Phi\big(\frac{110.5-96}{9.80}\big)=1-\Phi(1.48)=1-0.9306=0.0694\)</span> (the exact Poisson sum, by computer: 0.0719). (3) <span class="math inline">\(X\)</span> = number opened, <span class="math inline">\(X\sim\operatorname{Bin}(400,\ 0.2)\)</span>, <span class="math inline">\(np=80\)</span>, <span class="math inline">\(n(1-p)=320\)</span>, <span class="math inline">\(\Var(X)=64\)</span>, SD 8. <span class="math inline">\(\Prob(X\ge90)\approx1-\Phi\big(\frac{89.5-80}{8}\big)=1-\Phi(1.19)=1-0.8830=0.1170\)</span> (computer: 0.1175 for the normal area, 0.1184 exact). Seminar 9 (17 December for G3, 19 December for G1 and G2) practises Chebyshev’s inequality, the law of large numbers, the CLT and the normal approximation, including how many customers or trials are needed for a given accuracy. The midterm follows it in the second slot of the same day.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../lectures/L06-joint-distributions.html" class="pagination-link" aria-label="Two random variables at once">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Two random variables at once</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../seminars/S01-counting.html" class="pagination-link" aria-label="Seminar 1: events, counting, classical and geometric probability">
+        <span class="nav-page-text">Seminar 1: events, counting, classical and geometric probability</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
