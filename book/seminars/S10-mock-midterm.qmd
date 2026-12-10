@@ -111,7 +111,7 @@ A random variable $X$ takes the values 1, 3 and 6 with probabilities 0.4, 0.5 an
 |:--|:-:|:-:|:-:|
 | $p(x)=\Prob(X=x)$ | 0.4 | 0.5 | $p$ |
 
-(a) The values of $X$ in a list are $x_1$, $x_2$, $x_3$. Write $\sum_{i=1}^{3}p(x_i)=1$ out term by term and find $p=p(x_3)$. *(2 points)*
+(a) List the values of $X$ as $x_1=1$, $x_2=3$, $x_3=6$. Write $\sum_{i=1}^{3}p(x_i)=1$ out term by term and find $p=p(x_3)$. *(2 points)*
 (b) Find $F(4)$ and $F(6)$. Say in words what $F(4)$ is. *(2 points)*
 (c) Find $\E[X]$. Write the sum out before you add. *(2 points)*
 (d) Find $\Var(X)$ with the shortcut formula, and $\operatorname{SD}(X)$. *(4 points)*
@@ -143,7 +143,7 @@ $$
 $$
 *[1 point.]* By @thm-var-shortcut,
 $$
-\Var(X)=\E[X^2]-\mu^2=8.5-2.5^2=8.5-6.25=2.25 .
+\Var(X)=\E[X^2]-(\E[X])^2=8.5-2.5^2=8.5-6.25=2.25 .
 $$
 *[1 point for the formula, 1 point for 2.25.]* So $\operatorname{SD}(X)=\sqrt{2.25}=1.5$. *[1 point.]*
 :::
@@ -159,7 +159,7 @@ Let $X\sim\operatorname{Bin}(6,\,0.8)$.
 (a) Find $\Prob(X=4)$ and $\Prob(X\ge5)$. *(4 points)*
 (b) Find $\E[X]$ and $\operatorname{SD}(X)$. *(2 points)*
 
-Events occur at random, independently of each other, at an average rate of 4 per hour. Let $Y$ be the number of events in one hour and $W$ the number of events in half an hour.
+Events occur at random, one at a time and independently of each other, at a constant average rate of 4 per hour. Let $Y$ be the number of events in one hour and $W$ the number of events in half an hour.
 
 (c) Write $Y\sim\dots$ with the parameter. Find $\Prob(Y\ge2)$. *(2 points)*
 (d) Write $W\sim\dots$ with the parameter. Find $\Prob(W=0)$. *(2 points)*
@@ -188,7 +188,7 @@ $$
 $$
 *[1 point for $\E[X]$, 1 point for the SD.]*
 
-(c) Events at random, independent, at an average rate of 4 per hour: so $Y\sim\operatorname{Pois}(4)$ (@def-poisson). *[1 point.]* "At least 2" has no last value, so use the complement, "0 or 1". By @eq-pois-pmf, with $e^{-4}\approx0.01832$:
+(c) Events at random, one at a time, independent, at a constant average rate of 4 per hour: so $Y\sim\operatorname{Pois}(4)$ (@def-poisson). *[1 point.]* "At least 2" has no last value, so use the complement, "0 or 1". By @eq-pois-pmf, with $e^{-4}\approx0.01832$:
 $$
 \Prob(Y\ge2)=1-\big[\Prob(Y=0)+\Prob(Y=1)\big]=1-\Big[e^{-4}\frac{4^0}{0!}+e^{-4}\frac{4^1}{1!}\Big]=1-5e^{-4}\approx1-0.0916=0.908 .
 $$
