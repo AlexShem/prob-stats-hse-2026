@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Mock midterm – Probability Theory and Mathematical Statistics</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../schedule.html" rel="next">
+<link href="../seminars/S08-variance-of-sums.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-2cdb3ca65ec724cfc6ab6e8c02b69294.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../_shared/book.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../seminars/S01-counting.html">Seminars</a></li><li class="breadcrumb-item"><a href="../seminars/S10-mock-midterm.html">Mock midterm</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Probability Theory and Mathematical Statistics</a> 
+        <div class="sidebar-tools-main">
+    <a href="../Probability-Theory-and-Mathematical-Statistics.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About this book</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Lectures</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L00-about-me.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About the course and about me</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L01-probability-basics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Events, probability and counting</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L02-conditional-probability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Conditional probability and Bayes’ theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L03-discrete-random-variables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Discrete random variables</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L04-poisson-and-continuous.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Counting events and measuring time</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L05-exponential-and-normal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Waiting times and the normal curve</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L06-joint-distributions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Two random variables at once</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/L07-lln-clt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Many customers: Chebyshev, the law of large numbers and the CLT</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Seminars</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../seminars/S01-counting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Seminar 1: events, counting, classical and geometric probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../seminars/S02-conditional-probability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Seminar 2: conditional probability, independence and Bayes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../seminars/S03-discrete-random-variables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Seminar 3: discrete random variables, expected value, variance and the binomial</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../seminars/S04-geometric-poisson.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Seminar 4: the geometric and Poisson distributions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../seminars/S05-densities-uniform-exponential.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Seminar 5: densities, the uniform and the exponential distribution</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../seminars/S06-normal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Seminar 6: the normal distribution</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../seminars/S07-joint-tables-covariance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Seminar 7: joint tables, covariance and correlation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../seminars/S08-variance-of-sums.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Seminar 8: the variance of sums, portfolios and the sample mean</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../seminars/S10-mock-midterm.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Mock midterm</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../schedule.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Schedule</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../normal-table.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Normal table</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../formula-sheet.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Formula sheet</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#problem-1" id="toc-problem-1" class="nav-link active" data-scroll-target="#problem-1">Problem 1</a></li>
+  <li><a href="#problem-2" id="toc-problem-2" class="nav-link" data-scroll-target="#problem-2">Problem 2</a></li>
+  <li><a href="#problem-3" id="toc-problem-3" class="nav-link" data-scroll-target="#problem-3">Problem 3</a></li>
+  <li><a href="#problem-4" id="toc-problem-4" class="nav-link" data-scroll-target="#problem-4">Problem 4</a></li>
+  <li><a href="#problem-5" id="toc-problem-5" class="nav-link" data-scroll-target="#problem-5">Problem 5</a></li>
+  <li><a href="#problem-6" id="toc-problem-6" class="nav-link" data-scroll-target="#problem-6">Problem 6</a></li>
+  <li><a href="#problem-7" id="toc-problem-7" class="nav-link" data-scroll-target="#problem-7">Problem 7</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../seminars/S01-counting.html">Seminars</a></li><li class="breadcrumb-item"><a href="../seminars/S10-mock-midterm.html">Mock midterm</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-S10" class="quarto-section-identifier">Mock midterm</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="chapter-downloads">
+<p><a href="../pdf/S10-mock-midterm.pdf">PDF</a></p>
+</div>
+<!-- Math macros for HTML/revealjs (MathJax). PDF gets the same ones from _shared/preamble.tex. Keep both in sync. -->
+<div class="hidden">
+<p><span class="math display">\[
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Corr}{\operatorname{Corr}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\]</span></p>
+</div>
+<!-- Seminar 10 slot: the midterm itself (G3 Thu 17 Dec, G1 and G2 Sat 19 Dec 2026).
+     The real paper is this mock with new numbers and almost the same wording; it lives only
+     in assessment/midterm/ (gitignored). Every problem is built on seminar problems that all
+     three groups solved in class (admin/seminar-coverage.md). No Python on this sheet. -->
+<p>The midterm is 80 minutes on paper: 7 problems, 10 points each, 70 points in total, and your grade is the points divided by 7. You may use a simple calculator, the normal table (<a href="../normal-table.html" class="quarto-xref"><span>Appendix B — Normal table</span></a>) and the formula sheet (<a href="../formula-sheet.html" class="quarto-xref"><span>Appendix C — Formula sheet</span></a>) printed with the paper, and one A4 sheet of your own notes. Show your working. An answer without working gets no points, even when the number is right. The real midterm has the same problems as this mock, with different numbers and almost the same wording. Under each problem title it says which seminar problems it repeats, so you know what to revise. In the solutions, the marks in square brackets show how the points are given.</p>
+<section id="problem-1" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="problem-1">Problem 1</h2>
+<!-- built on S01 P3 (a)–(c) and S01 P11 -->
+<p><em>As in Seminar 1, Problems 3 and 11.</em></p>
+<p>Events <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> have <span class="math inline">\(\Prob(A)=0.45\)</span>, <span class="math inline">\(\Prob(B)=0.30\)</span> and <span class="math inline">\(\Prob(A\cup B)=0.60\)</span>. Find</p>
+<ol type="a">
+<li><p><span class="math inline">\(\Prob(A\cap B)\)</span> <em>(2 points)</em>;</p></li>
+<li><p><span class="math inline">\(\Prob(A^c\cap B^c)\)</span>, the probability that neither <span class="math inline">\(A\)</span> nor <span class="math inline">\(B\)</span> happens <em>(2 points)</em>;</p></li>
+<li><p>the probability that exactly one of <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> happens, that is <span class="math inline">\(\Prob\big((A\cap B^c)\cup(A^c\cap B)\big)\)</span> <em>(2 points)</em>.</p></li>
+<li><p>A box contains 6 white and 4 black balls. Four balls are drawn at random without replacement. Find the probability that at least 2 of the four balls are black. <em>(4 points)</em></p></li>
+</ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li><p>By <a href="../lectures/L01-probability-basics.html#thm-consequences" class="quarto-xref">Theorem&nbsp;<span>1.2</span></a>(4), <span class="math display">\[
+\Prob(A\cap B)=\Prob(A)+\Prob(B)-\Prob(A\cup B)=0.45+0.30-0.60=0.15 .
+\]</span> <em>[1 point for the formula, 1 point for 0.15.]</em></p></li>
+<li><p>By De Morgan’s law (<a href="../lectures/L01-probability-basics.html#thm-demorgan" class="quarto-xref">Theorem&nbsp;<span>1.1</span></a>), <span class="math inline">\(A^c\cap B^c=(A\cup B)^c\)</span>, so by the complement rule <span class="math display">\[
+\Prob(A^c\cap B^c)=1-\Prob(A\cup B)=1-0.60=0.40 .
+\]</span> <em>[1 point for using the complement of <span class="math inline">\(A\cup B\)</span>, 1 point for 0.40.]</em></p></li>
+<li><p>The two pieces <span class="math inline">\(A\cap B^c\)</span> and <span class="math inline">\(A^c\cap B\)</span> are mutually exclusive, so their probabilities add: <span class="math display">\[
+\Prob(A\cap B^c)=0.45-0.15=0.30,\qquad \Prob(A^c\cap B)=0.30-0.15=0.15,
+\]</span> and the answer is <span class="math inline">\(0.30+0.15=0.45\)</span>. Check: it is the union minus the overlap, <span class="math inline">\(0.60-0.15=0.45\)</span>. <em>[1 point for the method, 1 point for 0.45.]</em></p></li>
+<li><p>The order of the four balls does not matter, so the outcomes are combinations (<a href="../lectures/L01-probability-basics.html#def-combination" class="quarto-xref">Definition&nbsp;<span>1.8</span></a>). Think of the 10 balls as numbered, so that all outcomes are equally likely. By <a href="../lectures/L01-probability-basics.html#eq-binom" class="quarto-xref">Equation&nbsp;<span>1.2</span></a> <span class="math display">\[
+|\Omega|=\binom{10}{4}=\frac{10\cdot9\cdot8\cdot7}{4\cdot3\cdot2\cdot1}=\frac{5040}{24}=210 .
+\]</span> <em>[1 point.]</em> “At least 2 black” means 2, 3 or 4 black. The complement is shorter: 0 or 1 black. <em>[1 point for the complement.]</em></p></li>
+</ol>
+<ul>
+<li>0 black (all 4 white): <span class="math inline">\(\binom{4}{0}\binom{6}{4}=1\cdot15=15\)</span>.</li>
+<li>1 black and 3 white: <span class="math inline">\(\binom{4}{1}\binom{6}{3}=4\cdot20=80\)</span>.</li>
+</ul>
+<p><em>[1 point for 15 and 80.]</em> By <a href="../lectures/L01-probability-basics.html#def-classical" class="quarto-xref">Definition&nbsp;<span>1.5</span></a> and the complement rule, <span class="math display">\[
+\Prob(\text{at least 2 black})=1-\frac{15+80}{210}=1-\frac{95}{210}=\frac{115}{210}\approx0.548 .
+\]</span> <em>[1 point.]</em></p>
+</div>
+</div>
+</section>
+<section id="problem-2" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="problem-2">Problem 2</h2>
+<!-- built on S02 P6–P7 -->
+<p><em>As in Seminar 2, Problems 6 and 7.</em></p>
+<p>The events <span class="math inline">\(H_1\)</span>, <span class="math inline">\(H_2\)</span>, <span class="math inline">\(H_3\)</span> form a partition, with <span class="math display">\[
+\Prob(H_1)=0.6,\qquad \Prob(H_2)=0.3,\qquad \Prob(H_3)=0.1 .
+\]</span> For an event <span class="math inline">\(A\)</span>, <span class="math display">\[
+\Prob(A\mid H_1)=0.01,\qquad \Prob(A\mid H_2)=0.02,\qquad \Prob(A\mid H_3)=0.08 .
+\]</span></p>
+<ol type="a">
+<li>Find <span class="math inline">\(\Prob(A)\)</span>. <em>(3 points)</em></li>
+<li>Find <span class="math inline">\(\Prob(H_k\mid A)\)</span> for <span class="math inline">\(k=1,2,3\)</span>. <em>(5 points)</em></li>
+<li>Given that <span class="math inline">\(A\)</span> happened, which <span class="math inline">\(H_k\)</span> is the most likely? Explain in one sentence why it is not <span class="math inline">\(H_1\)</span>, although <span class="math inline">\(\Prob(H_1)\)</span> is the largest. <em>(2 points)</em></li>
+</ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li><p>The three events form a partition, so <a href="../lectures/L02-conditional-probability.html#eq-total" class="quarto-xref">Equation&nbsp;<span>2.2</span></a> applies <em>[1 point for naming the rule]</em>: <span class="math display">\[
+\Prob(A)=\Prob(A\mid H_1)\Prob(H_1)+\Prob(A\mid H_2)\Prob(H_2)+\Prob(A\mid H_3)\Prob(H_3)
+\]</span> <em>[1 point for the formula]</em> <span class="math display">\[
+=0.01\cdot0.6+0.02\cdot0.3+0.08\cdot0.1=0.006+0.006+0.008=0.020 .
+\]</span> <em>[1 point for 0.020.]</em></p></li>
+<li><p>By <a href="../lectures/L02-conditional-probability.html#eq-bayes" class="quarto-xref">Equation&nbsp;<span>2.3</span></a>, <span class="math inline">\(\Prob(H_k\mid A)=\dfrac{\Prob(A\mid H_k)\Prob(H_k)}{\Prob(A)}\)</span>: each probability is one term of (a) divided by <span class="math inline">\(\Prob(A)=0.020\)</span>. <em>[2 points for the formula with the right numerator and denominator.]</em> <span class="math display">\[
+\Prob(H_1\mid A)=\frac{0.006}{0.020}=0.30,\qquad
+\Prob(H_2\mid A)=\frac{0.006}{0.020}=0.30,\qquad
+\Prob(H_3\mid A)=\frac{0.008}{0.020}=0.40 .
+\]</span> <em>[1 point for each of the three numbers.]</em> Check: <span class="math inline">\(0.30+0.30+0.40=1\)</span>.</p></li>
+<li><p><span class="math inline">\(H_3\)</span>, with <span class="math inline">\(\Prob(H_3\mid A)=0.40\)</span>. <em>[1 point.]</em> <span class="math inline">\(\Prob(A\mid H_3)\)</span> is 8 times <span class="math inline">\(\Prob(A\mid H_1)\)</span>, and that beats <span class="math inline">\(\Prob(H_3)\)</span> being 6 times smaller than <span class="math inline">\(\Prob(H_1)\)</span>: <span class="math inline">\(0.1\cdot0.08=0.008\)</span> against <span class="math inline">\(0.6\cdot0.01=0.006\)</span>. <em>[1 point for the reason.]</em></p></li>
+</ol>
+</div>
+</div>
+</section>
+<section id="problem-3" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="problem-3">Problem 3</h2>
+<!-- built on S03 P1 -->
+<p><em>As in Seminar 3, Problem 1.</em></p>
+<p>A random variable <span class="math inline">\(X\)</span> takes the values 1, 3 and 6 with probabilities 0.4, 0.5 and <span class="math inline">\(p\)</span>:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span class="math inline">\(x\)</span></th>
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">3</th>
+<th style="text-align: center;">6</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(p(x)=\Prob(X=x)\)</span></td>
+<td style="text-align: center;">0.4</td>
+<td style="text-align: center;">0.5</td>
+<td style="text-align: center;"><span class="math inline">\(p\)</span></td>
+</tr>
+</tbody>
+</table>
+<ol type="a">
+<li>List the values of <span class="math inline">\(X\)</span> as <span class="math inline">\(x_1=1\)</span>, <span class="math inline">\(x_2=3\)</span>, <span class="math inline">\(x_3=6\)</span>. Write <span class="math inline">\(\sum_{i=1}^{3}p(x_i)=1\)</span> out term by term and find <span class="math inline">\(p=p(x_3)\)</span>. <em>(2 points)</em></li>
+<li>Find <span class="math inline">\(F(4)\)</span> and <span class="math inline">\(F(6)\)</span>. Say in words what <span class="math inline">\(F(4)\)</span> is. <em>(2 points)</em></li>
+<li>Find <span class="math inline">\(\E[X]\)</span>. Write the sum out before you add. <em>(2 points)</em></li>
+<li>Find <span class="math inline">\(\Var(X)\)</span> with the shortcut formula, and <span class="math inline">\(\operatorname{SD}(X)\)</span>. <em>(4 points)</em></li>
+</ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The table in the statement is the PMF of <span class="math inline">\(X\)</span>, with one unknown number, <span class="math inline">\(p\)</span>.</p>
+<ol type="a">
+<li><p><span class="math inline">\(x_1=1\)</span>, <span class="math inline">\(x_2=3\)</span>, <span class="math inline">\(x_3=6\)</span>. By <a href="../lectures/L03-discrete-random-variables.html#thm-pmf" class="quarto-xref">Theorem&nbsp;<span>3.1</span></a> the probabilities add up to 1: <span class="math display">\[
+\sum_{i=1}^{3}p(x_i)=p(x_1)+p(x_2)+p(x_3)=0.4+0.5+p=1 .
+\]</span> <em>[1 point.]</em> So <span class="math inline">\(p=p(6)=1-0.9=0.1\)</span>. <em>[1 point.]</em></p></li>
+<li><p>By <a href="../lectures/L03-discrete-random-variables.html#def-cdf" class="quarto-xref">Definition&nbsp;<span>3.3</span></a>, <span class="math inline">\(F(4)=\Prob(X\le4)\)</span>, the probability that <span class="math inline">\(X\)</span> is at most 4. The values of <span class="math inline">\(X\)</span> that are at most 4 are 1 and 3, so <span class="math display">\[
+F(4)=p(1)+p(3)=0.4+0.5=0.9 .
+\]</span> <em>[1 point for 0.9 and the meaning.]</em> All three values are at most 6, so <span class="math inline">\(F(6)=0.4+0.5+0.1=1\)</span>. <em>[1 point.]</em></p></li>
+<li><p>By <a href="../lectures/L03-discrete-random-variables.html#def-expectation" class="quarto-xref">Definition&nbsp;<span>3.4</span></a>, <span class="math display">\[
+\E[X]=1\cdot p(1)+3\cdot p(3)+6\cdot p(6)=1\cdot0.4+3\cdot0.5+6\cdot0.1=0.4+1.5+0.6=2.5 .
+\]</span> <em>[1 point for the sum written out, 1 point for 2.5.]</em></p></li>
+<li><p>First <span class="math inline">\(\E[X^2]\)</span>, by <a href="../lectures/L03-discrete-random-variables.html#eq-lotus" class="quarto-xref">Equation&nbsp;<span>3.2</span></a> with <span class="math inline">\(g(x)=x^2\)</span>: <span class="math display">\[
+\E[X^2]=1^2\cdot0.4+3^2\cdot0.5+6^2\cdot0.1=0.4+4.5+3.6=8.5 .
+\]</span> <em>[1 point.]</em> By <a href="../lectures/L03-discrete-random-variables.html#thm-var-shortcut" class="quarto-xref">Theorem&nbsp;<span>3.2</span></a>, <span class="math display">\[
+\Var(X)=\E[X^2]-(\E[X])^2=8.5-2.5^2=8.5-6.25=2.25 .
+\]</span> <em>[1 point for the formula, 1 point for 2.25.]</em> So <span class="math inline">\(\operatorname{SD}(X)=\sqrt{2.25}=1.5\)</span>. <em>[1 point.]</em></p></li>
+</ol>
+</div>
+</div>
+</section>
+<section id="problem-4" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="problem-4">Problem 4</h2>
+<!-- built on S03 P6 and S04 P2 -->
+<p><em>As in Seminar 3, Problem 6, and Seminar 4, Problem 2.</em></p>
+<p>Let <span class="math inline">\(X\sim\operatorname{Bin}(6,\,0.8)\)</span>.</p>
+<ol type="a">
+<li>Find <span class="math inline">\(\Prob(X=4)\)</span> and <span class="math inline">\(\Prob(X\ge5)\)</span>. <em>(4 points)</em></li>
+<li>Find <span class="math inline">\(\E[X]\)</span> and <span class="math inline">\(\operatorname{SD}(X)\)</span>. <em>(2 points)</em></li>
+</ol>
+<p>Events occur at random, one at a time and independently of each other, at a constant average rate of 4 per hour. Let <span class="math inline">\(Y\)</span> be the number of events in one hour and <span class="math inline">\(W\)</span> the number of events in half an hour.</p>
+<ol start="3" type="a">
+<li>Write <span class="math inline">\(Y\sim\dots\)</span> with the parameter. Find <span class="math inline">\(\Prob(Y\ge2)\)</span>. <em>(2 points)</em></li>
+<li>Write <span class="math inline">\(W\sim\dots\)</span> with the parameter. Find <span class="math inline">\(\Prob(W=0)\)</span>. <em>(2 points)</em></li>
+</ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li><p><span class="math inline">\(X\sim\operatorname{Bin}(6,\,0.8)\)</span> (<a href="../lectures/L03-discrete-random-variables.html#def-binomial" class="quarto-xref">Definition&nbsp;<span>3.7</span></a>), so <a href="../lectures/L03-discrete-random-variables.html#eq-binom-pmf" class="quarto-xref">Equation&nbsp;<span>3.3</span></a> with <span class="math inline">\(n=6\)</span> and <span class="math inline">\(p=0.8\)</span> gives <span class="math display">\[
+\Prob(X=k)=\binom{6}{k}0.8^k\cdot0.2^{6-k},\qquad k=0,1,\dots,6 .
+\]</span> <em>[1 point for the PMF with the numbers.]</em> With <span class="math inline">\(\binom{6}{4}=\frac{6\cdot5}{2\cdot1}=15\)</span>: <span class="math display">\[
+\Prob(X=4)=\binom{6}{4}0.8^4\cdot0.2^2=15\cdot0.4096\cdot0.04\approx0.246 .
+\]</span> <em>[1 point.]</em> “At least 5” means <span class="math inline">\(X=5\)</span> or <span class="math inline">\(X=6\)</span>: <em>[1 point]</em> <span class="math display">\[
+\begin{aligned}
+\Prob(X=5)&amp;=\binom{6}{5}0.8^5\cdot0.2^1=6\cdot0.32768\cdot0.2\approx0.393,\\
+\Prob(X=6)&amp;=\binom{6}{6}0.8^6\cdot0.2^0=1\cdot0.262144\cdot1\approx0.262,
+\end{aligned}
+\]</span> so <span class="math inline">\(\Prob(X\ge5)\approx0.393+0.262=0.655\)</span>. <em>[1 point.]</em></p></li>
+<li><p>By <a href="../lectures/L03-discrete-random-variables.html#thm-binomial-moments" class="quarto-xref">Theorem&nbsp;<span>3.4</span></a>, <span class="math display">\[
+\E[X]=np=6\cdot0.8=4.8,\qquad \Var(X)=np(1-p)=6\cdot0.8\cdot0.2=0.96,\qquad \operatorname{SD}(X)=\sqrt{0.96}\approx0.98 .
+\]</span> <em>[1 point for <span class="math inline">\(\E[X]\)</span>, 1 point for the SD.]</em></p></li>
+<li><p>Events at random, one at a time, independent, at a constant average rate of 4 per hour: so <span class="math inline">\(Y\sim\operatorname{Pois}(4)\)</span> (<a href="../lectures/L04-poisson-and-continuous.html#def-poisson" class="quarto-xref">Definition&nbsp;<span>4.3</span></a>). <em>[1 point.]</em> “At least 2” has no last value, so use the complement, “0 or 1”. By <a href="../lectures/L04-poisson-and-continuous.html#eq-pois-pmf" class="quarto-xref">Equation&nbsp;<span>4.2</span></a>, with <span class="math inline">\(e^{-4}\approx0.01832\)</span>: <span class="math display">\[
+\Prob(Y\ge2)=1-\big[\Prob(Y=0)+\Prob(Y=1)\big]=1-\Big[e^{-4}\frac{4^0}{0!}+e^{-4}\frac{4^1}{1!}\Big]=1-5e^{-4}\approx1-0.0916=0.908 .
+\]</span> <em>[1 point.]</em></p></li>
+<li><p><span class="math inline">\(\lambda\)</span> goes with the interval: 4 per hour is <span class="math inline">\(4/2=2\)</span> per half hour, so <span class="math inline">\(W\sim\operatorname{Pois}(2)\)</span>. <em>[1 point.]</em> Then <span class="math display">\[
+\Prob(W=0)=e^{-2}\cdot\frac{2^0}{0!}=e^{-2}\approx0.135 .
+\]</span> <em>[1 point.]</em> Keeping <span class="math inline">\(\lambda=4\)</span> for the half hour gives <span class="math inline">\(e^{-4}\approx0.018\)</span>, which is wrong.</p></li>
+</ol>
+</div>
+</div>
+</section>
+<section id="problem-5" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="problem-5">Problem 5</h2>
+<!-- built on S05 P2, with c*x instead of c*x^2 -->
+<p><em>As in Seminar 5, Problem 2.</em></p>
+<p>A random variable <span class="math inline">\(X\)</span> has the density <span class="math display">\[
+f(x)=c\,x\quad\text{for }0\le x\le3,\qquad f(x)=0\ \text{otherwise},
+\]</span> where <span class="math inline">\(c\)</span> is a number.</p>
+<ol type="a">
+<li>Find <span class="math inline">\(c\)</span>. <em>(2 points)</em></li>
+<li>Find the CDF <span class="math inline">\(F(x)\)</span>. Write all three pieces: <span class="math inline">\(x&lt;0\)</span>, <span class="math inline">\(0\le x\le3\)</span> and <span class="math inline">\(x&gt;3\)</span>. <em>(2 points)</em></li>
+<li>Find <span class="math inline">\(\Prob(1\le X\le2)\)</span> using <span class="math inline">\(F\)</span>. <em>(1 point)</em></li>
+<li>Find the median of <span class="math inline">\(X\)</span>, the number <span class="math inline">\(m\)</span> with <span class="math inline">\(F(m)=0.5\)</span>. You will need a square root: use the <span class="math inline">\(\sqrt{\ }\)</span> key of the calculator. <em>(2 points)</em></li>
+<li>Find <span class="math inline">\(\E[X]\)</span>, <span class="math inline">\(\E[X^2]\)</span> and <span class="math inline">\(\Var(X)\)</span>. <em>(3 points)</em></li>
+</ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li><p>The total area under a density is 1 (<a href="../lectures/L04-poisson-and-continuous.html#def-continuous" class="quarto-xref">Definition&nbsp;<span>4.4</span></a>): <span class="math display">\[
+\int_0^3 c\,x\,dx=c\Big[\frac{x^2}2\Big]_0^3=c\cdot\frac92=1 .
+\]</span> <em>[1 point.]</em> So <span class="math inline">\(c=\frac29\)</span>. <em>[1 point.]</em></p></li>
+<li><p>By <a href="../lectures/L04-poisson-and-continuous.html#def-cdf-continuous" class="quarto-xref">Definition&nbsp;<span>4.5</span></a>, for <span class="math inline">\(0\le x\le3\)</span>: <span class="math display">\[
+F(x)=\int_0^x\frac29t\,dt=\frac29\Big[\frac{t^2}2\Big]_0^x=\frac29\cdot\frac{x^2}2=\frac{x^2}9 .
+\]</span> <em>[1 point.]</em> All three pieces: <span class="math display">\[
+F(x)=\begin{cases}0, &amp; x&lt;0,\\[2pt] \dfrac{x^2}9, &amp; 0\le x\le3,\\[4pt] 1, &amp; x&gt;3.\end{cases}
+\]</span> <em>[1 point for the pieces 0 and 1.]</em> Check: <span class="math inline">\(F(3)=\frac99=1\)</span>.</p></li>
+<li><p><span class="math display">\[
+\Prob(1\le X\le2)=F(2)-F(1)=\frac49-\frac19=\frac39=\frac13\approx0.333 .
+\]</span> <em>[1 point.]</em></p></li>
+<li><p>The median is <span class="math inline">\(x_{0.5}\)</span> (<a href="../lectures/L05-exponential-and-normal.html#def-quantile" class="quarto-xref">Definition&nbsp;<span>5.4</span></a>). Solve <span class="math display">\[
+\frac{m^2}9=0.5\quad\Longrightarrow\quad m^2=4.5\quad\Longrightarrow\quad m=\sqrt{4.5}\approx2.12 .
+\]</span> <em>[1 point for the equation, 1 point for 2.12.]</em></p></li>
+<li><p>By <a href="../lectures/L04-poisson-and-continuous.html#def-moments-continuous" class="quarto-xref">Definition&nbsp;<span>4.6</span></a>, multiply by <span class="math inline">\(x\)</span> first: <span class="math inline">\(x\,f(x)=\frac29x^2\)</span> and <span class="math inline">\(x^2f(x)=\frac29x^3\)</span>. Then <span class="math display">\[
+\begin{aligned}
+\E[X]&amp;=\int_0^3\frac29x^2\,dx=\frac29\Big[\frac{x^3}3\Big]_0^3=\frac29\cdot9=2,\\
+\E[X^2]&amp;=\int_0^3\frac29x^3\,dx=\frac29\Big[\frac{x^4}4\Big]_0^3=\frac29\cdot\frac{81}4=\frac{162}{36}=4.5 .
+\end{aligned}
+\]</span> <em>[1 point each.]</em> By <a href="../lectures/L03-discrete-random-variables.html#thm-var-shortcut" class="quarto-xref">Theorem&nbsp;<span>3.2</span></a>, <span class="math inline">\(\Var(X)=4.5-2^2=0.5\)</span>. <em>[1 point.]</em></p></li>
+</ol>
+</div>
+</div>
+</section>
+<section id="problem-6" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="problem-6">Problem 6</h2>
+<!-- built on S06 P2 (b), (d), S06 P1 (f), S06 P8 (a)–(b) -->
+<p><em>As in Seminar 6, Problems 1, 2 and 8.</em></p>
+<p>Let <span class="math inline">\(X\sim\operatorname{N}(40,\,25)\)</span>. Use the normal table (<a href="../normal-table.html" class="quarto-xref"><span>Appendix B — Normal table</span></a>).</p>
+<ol type="a">
+<li>Find <span class="math inline">\(\Prob(X\le47)\)</span>. <em>(2 points)</em></li>
+<li>Find <span class="math inline">\(\Prob(32\le X\le45)\)</span>. <em>(2 points)</em></li>
+<li>Find the value that <span class="math inline">\(X\)</span> exceeds with probability 10%. <em>(2 points)</em></li>
+</ol>
+<p>Now let <span class="math inline">\(Y=100-2X\)</span>.</p>
+<ol start="4" type="a">
+<li>Find the distribution of <span class="math inline">\(Y\)</span>, with both parameters. <em>(2 points)</em></li>
+<li>Find <span class="math inline">\(\Prob(Y&gt;35)\)</span>. <em>(2 points)</em></li>
+</ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li><p>In <span class="math inline">\(\operatorname{N}(\mu,\sigma^2)\)</span> the second number is the variance (<a href="../lectures/L05-exponential-and-normal.html#def-normal" class="quarto-xref">Definition&nbsp;<span>5.2</span></a>), so <span class="math inline">\(\mu=40\)</span> and <span class="math inline">\(\sigma=\sqrt{25}=5\)</span>. <em>[1 point for <span class="math inline">\(\sigma=5\)</span>.]</em> By <a href="../lectures/L05-exponential-and-normal.html#eq-standardize" class="quarto-xref">Equation&nbsp;<span>5.4</span></a>, <span class="math display">\[
+\Prob(X\le47)=\Phi\Big(\frac{47-40}5\Big)=\Phi(1.40)=0.9192 .
+\]</span> <em>[1 point.]</em></p></li>
+<li><p>Standardize both ends: <span class="math inline">\(\frac{32-40}5=-1.60\)</span> and <span class="math inline">\(\frac{45-40}5=1.00\)</span>. <em>[1 point.]</em> By <a href="../lectures/L05-exponential-and-normal.html#eq-phi-interval" class="quarto-xref">Equation&nbsp;<span>5.3</span></a> and the symmetry rule <a href="../lectures/L05-exponential-and-normal.html#eq-phi-symmetry" class="quarto-xref">Equation&nbsp;<span>5.2</span></a>, <span class="math display">\[
+\Prob(32\le X\le45)=\Phi(1.00)-\Phi(-1.60)=0.8413-\big(1-0.9452\big)=0.8413-0.0548=0.7865 .
+\]</span> <em>[1 point.]</em></p></li>
+<li><p>Probability 10% to the right means 90% to the left, so we need the quantile <span class="math inline">\(x_{0.90}\)</span> (<a href="../lectures/L05-exponential-and-normal.html#def-quantile" class="quarto-xref">Definition&nbsp;<span>5.4</span></a>). In the table, <span class="math inline">\(\Phi(1.28)=0.8997\)</span> is the entry nearest to 0.90, so <span class="math inline">\(z_{0.90}\approx1.28\)</span>. <em>[1 point.]</em> By <a href="../lectures/L05-exponential-and-normal.html#eq-normal-quantile" class="quarto-xref">Equation&nbsp;<span>5.5</span></a>, <span class="math display">\[
+x_{0.90}=\mu+z_{0.90}\,\sigma=40+1.28\cdot5=46.4 .
+\]</span> <em>[1 point.]</em> <span class="math inline">\(X\)</span> exceeds 46.4 with probability 10%. Answers from 46.4 to 46.41 get full marks: <span class="math inline">\(z_{0.90}=1.28\)</span> from the normal table gives 46.4, and <span class="math inline">\(z_{0.90}=1.282\)</span> from the quantile table in Lecture 5 (<a href="../lectures/L05-exponential-and-normal.html#sec-L05-quantiles" class="quarto-xref"><span>Quantiles</span></a>) gives <span class="math inline">\(40+1.282\cdot5=46.41\)</span>.</p></li>
+<li><p>By <a href="../lectures/L05-exponential-and-normal.html#thm-normal-linear" class="quarto-xref">Theorem&nbsp;<span>5.4</span></a> with <span class="math inline">\(a=-2\)</span> and <span class="math inline">\(b=100\)</span>: <span class="math display">\[
+\E[Y]=-2\cdot40+100=20,\qquad \Var(Y)=(-2)^2\cdot25=4\cdot25=100 .
+\]</span> So <span class="math inline">\(Y\sim\operatorname{N}(20,\,100)\)</span>, with <span class="math inline">\(\operatorname{SD}(Y)=10\)</span>. <em>[1 point for the mean, 1 point for the variance.]</em></p></li>
+<li><p>The z-score of 35 is <span class="math inline">\(\frac{35-20}{10}=1.50\)</span>, so <span class="math display">\[
+\Prob(Y&gt;35)=1-\Phi(1.50)=1-0.9332=0.0668 .
+\]</span> <em>[1 point for the z-score, 1 point for 0.0668.]</em> Check through <span class="math inline">\(X\)</span>: <span class="math inline">\(100-2X&gt;35\)</span> means <span class="math inline">\(X&lt;32.5\)</span>, and <span class="math inline">\(\Phi\big(\frac{32.5-40}5\big)=\Phi(-1.50)=0.0668\)</span>, the same.</p></li>
+</ol>
+</div>
+</div>
+</section>
+<section id="problem-7" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="problem-7">Problem 7</h2>
+<!-- built on S07 P1 (a), (c), S07 P5 (a), (c), S07 P2 (d), S08 P1 (a) -->
+<p><em>As in Seminar 7, Problems 1, 2 and 5, and Seminar 8, Problem 1.</em></p>
+<p><span class="math inline">\(X\)</span> takes the values 0, 1, 2 and <span class="math inline">\(Y\)</span> the values 0, 1. Their joint PMF is below: the rows are the values of <span class="math inline">\(Y\)</span> and the columns the values of <span class="math inline">\(X\)</span>. One cell is missing and marked <span class="math inline">\(c\)</span>.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;"><span class="math inline">\(x=0\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(x=1\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(x=2\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(y=0\)</span></td>
+<td style="text-align: center;">0.30</td>
+<td style="text-align: center;">0.20</td>
+<td style="text-align: center;">0.10</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(y=1\)</span></td>
+<td style="text-align: center;">0.10</td>
+<td style="text-align: center;"><span class="math inline">\(c\)</span></td>
+<td style="text-align: center;">0.20</td>
+</tr>
+</tbody>
+</table>
+<ol type="a">
+<li>Find <span class="math inline">\(c\)</span>. <em>(2 points)</em></li>
+<li>Find both marginal PMFs, <span class="math inline">\(p_X\)</span> and <span class="math inline">\(p_Y\)</span>, and the means <span class="math inline">\(\E[X]\)</span> and <span class="math inline">\(\E[Y]\)</span>. <em>(3 points)</em></li>
+<li>Find <span class="math inline">\(\Cov(X,Y)\)</span> with the shortcut formula. Are <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> independent? Answer in one word and give the reason. <em>(3 points)</em></li>
+<li>You are given <span class="math inline">\(\Var(X)=0.69\)</span> and <span class="math inline">\(\Var(Y)=0.24\)</span>. Find <span class="math inline">\(\E[X+Y]\)</span> and <span class="math inline">\(\Var(X+Y)\)</span>. <em>(2 points)</em></li>
+</ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li><p>By <a href="../lectures/L06-joint-distributions.html#def-joint-pmf" class="quarto-xref">Definition&nbsp;<span>6.1</span></a> all the cells add up to 1: <span class="math display">\[
+0.30+0.20+0.10+0.10+c+0.20=0.90+c=1 ,
+\]</span> so <span class="math inline">\(c=0.10\)</span>. <em>[1 point for the sum, 1 point for <span class="math inline">\(c\)</span>.]</em></p></li>
+<li><p>By <a href="../lectures/L06-joint-distributions.html#def-marginal" class="quarto-xref">Definition&nbsp;<span>6.2</span></a>, <span class="math inline">\(p_X\)</span> is the column sums and <span class="math inline">\(p_Y\)</span> the row sums: <span class="math display">\[
+p_X(0)=0.30+0.10=0.40,\quad p_X(1)=0.20+0.10=0.30,\quad p_X(2)=0.10+0.20=0.30;
+\]</span> <span class="math display">\[
+p_Y(0)=0.30+0.20+0.10=0.60,\quad p_Y(1)=0.10+0.10+0.20=0.40 .
+\]</span> <em>[1 point for each marginal PMF.]</em> Then <span class="math display">\[
+\E[X]=0\cdot0.40+1\cdot0.30+2\cdot0.30=0.90,\qquad \E[Y]=0\cdot0.60+1\cdot0.40=0.40 .
+\]</span> <em>[1 point for both means.]</em></p></li>
+<li><p>First <span class="math inline">\(\E[XY]\)</span> by <a href="../lectures/L06-joint-distributions.html#eq-joint-lotus" class="quarto-xref">Equation&nbsp;<span>6.1</span></a>. In the row <span class="math inline">\(y=0\)</span> every product <span class="math inline">\(xy\)</span> is 0, so only the row <span class="math inline">\(y=1\)</span> is left: <span class="math display">\[
+\E[XY]=0\cdot1\cdot0.10+1\cdot1\cdot0.10+2\cdot1\cdot0.20=0+0.10+0.40=0.50 .
+\]</span> <em>[1 point.]</em> By <a href="../lectures/L06-joint-distributions.html#thm-cov-shortcut" class="quarto-xref">Theorem&nbsp;<span>6.3</span></a>, <span class="math display">\[
+\Cov(X,Y)=\E[XY]-\E[X]\,\E[Y]=0.50-0.90\cdot0.40=0.50-0.36=0.14 .
+\]</span> <em>[1 point.]</em> No, they are not independent. By <a href="../lectures/L06-joint-distributions.html#def-independent-rv" class="quarto-xref">Definition&nbsp;<span>6.4</span></a> every cell would have to equal the product of its margins, and <span class="math inline">\(p(0,0)=0.30\)</span> while <span class="math inline">\(p_X(0)\,p_Y(0)=0.40\cdot0.60=0.24\)</span>. (Also enough: independent variables have covariance 0 by <a href="../lectures/L06-joint-distributions.html#cor-indep-cov" class="quarto-xref">Corollary&nbsp;<span>6.1</span></a>, and here <span class="math inline">\(\Cov(X,Y)=0.14\ne0\)</span>.) <em>[1 point for “no” with a reason.]</em></p></li>
+<li><p>By <a href="../lectures/L06-joint-distributions.html#thm-linearity" class="quarto-xref">Theorem&nbsp;<span>6.1</span></a>, <span class="math inline">\(\E[X+Y]=\E[X]+\E[Y]=0.90+0.40=1.30\)</span>. <em>[1 point.]</em> By <a href="../lectures/L06-joint-distributions.html#thm-var-sum" class="quarto-xref">Theorem&nbsp;<span>6.5</span></a>, <span class="math display">\[
+\Var(X+Y)=\Var(X)+\Var(Y)+2\Cov(X,Y)=0.69+0.24+2\cdot0.14=0.69+0.24+0.28=1.21 .
+\]</span> <em>[1 point.]</em> Forgetting the covariance term would give 0.93, which is wrong here because <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are dependent.</p></li>
+</ol>
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../seminars/S08-variance-of-sums.html" class="pagination-link" aria-label="Seminar 8: the variance of sums, portfolios and the sample mean">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Seminar 8: the variance of sums, portfolios and the sample mean</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../schedule.html" class="pagination-link" aria-label="Schedule">
+        <span class="nav-page-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Schedule</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

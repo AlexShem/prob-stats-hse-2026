@@ -263,6 +263,12 @@ window.Quarto = {
  <span class="menu-text">Seminar 8: the variance of sums, portfolios and the sample mean</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../seminars/S10-mock-midterm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mock midterm</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -281,6 +287,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../normal-table.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Normal table</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../formula-sheet.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Formula sheet</span></span></a>
   </div>
 </li>
       </ul>
@@ -436,7 +448,7 @@ p_X(2)=\sum_y p(2,y)=p(2,0)+p(2,1)=0.42+0.06=0.48 .
 </div>
 <div id="cell-fig-veronika-table" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display">
-<div id="fig-veronika-table" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H" alt="A grid with two rows (y = 0 dry, y = 1 rain) and three columns (x = 0, 1, 2 bikes). Inner cells: 0.07, 0.21, 0.42 in the dry row and 0.15, 0.09, 0.06 in the rain row, shaded blue by size. An extra orange column on the right holds 0.70 and 0.30; an extra orange row at the bottom holds 0.22, 0.30, 0.48; the corner holds 1.">
+<div id="fig-veronika-table" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A grid with two rows (y = 0 dry, y = 1 rain) and three columns (x = 0, 1, 2 bikes). Inner cells: 0.07, 0.21, 0.42 in the dry row and 0.15, 0.09, 0.06 in the rain row, shaded blue by size. An extra orange column on the right holds 0.70 and 0.30; an extra orange row at the bottom holds 0.22, 0.30, 0.48; the corner holds 1." data-fig-pos="H">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-veronika-table-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="L06-joint-distributions_files/figure-html/fig-veronika-table-output-1.png" data-fig-pos="H" alt="A grid with two rows (y = 0 dry, y = 1 rain) and three columns (x = 0, 1, 2 bikes). Inner cells: 0.07, 0.21, 0.42 in the dry row and 0.15, 0.09, 0.06 in the rain row, shaded blue by size. An extra orange column on the right holds 0.70 and 0.30; an extra orange row at the bottom holds 0.22, 0.30, 0.48; the corner holds 1." width="880" height="280" class="figure-img">
@@ -582,7 +594,7 @@ p(0\mid1)=\frac{0.15}{0.30}=0.5,\qquad p(1\mid1)=\frac{0.09}{0.30}=0.3,\qquad p(
 <p>The sign is what the covariance is for. Cut the plane at <span class="math inline">\(x=\mu_X\)</span> and <span class="math inline">\(y=\mu_Y\)</span> into four quadrants. A cell in the top-right or bottom-left quadrant (both above or both below their means) gives a positive product; a cell in the other two gives a negative one. If the probability sits mostly in the “positive” quadrants, <span class="math inline">\(\Cov&gt;0\)</span>: large <span class="math inline">\(X\)</span> tends to come with large <span class="math inline">\(Y\)</span>. If it sits mostly in the “negative” ones, <span class="math inline">\(\Cov&lt;0\)</span>: large <span class="math inline">\(X\)</span> comes with small <span class="math inline">\(Y\)</span>. <a href="#fig-cov-bubbles" class="quarto-xref">Figure&nbsp;<span>6.2</span></a> shows Veronika’s six cells this way.</p>
 <div id="cell-fig-cov-bubbles" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display">
-<div id="fig-cov-bubbles" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H" alt="Scatter of six bubbles at x = 0, 1, 2 and y = 0, 1, sized by probability. A vertical dashed line at x = 1.26 and a horizontal dashed line at y = 0.3 split the plane into four quadrants, marked plus (top right, bottom left) and minus (top left, bottom right). The large bubble at (2, 0) labelled 0.42 and the bubble at (0, 1) labelled 0.15 are red; the bubbles at (0, 0) 0.07, (1, 0) 0.21 and (2, 1) 0.06 are blue; the bubble at (1, 1) 0.09 is red.">
+<div id="fig-cov-bubbles" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Scatter of six bubbles at x = 0, 1, 2 and y = 0, 1, sized by probability. A vertical dashed line at x = 1.26 and a horizontal dashed line at y = 0.3 split the plane into four quadrants, marked plus (top right, bottom left) and minus (top left, bottom right). The large bubble at (2, 0) labelled 0.42 and the bubble at (0, 1) labelled 0.15 are red; the bubbles at (0, 0) 0.07, (1, 0) 0.21 and (2, 1) 0.06 are blue; the bubble at (1, 1) 0.09 is red." data-fig-pos="H">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-cov-bubbles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="L06-joint-distributions_files/figure-html/fig-cov-bubbles-output-1.png" data-fig-pos="H" alt="Scatter of six bubbles at x = 0, 1, 2 and y = 0, 1, sized by probability. A vertical dashed line at x = 1.26 and a horizontal dashed line at y = 0.3 split the plane into four quadrants, marked plus (top right, bottom left) and minus (top left, bottom right). The large bubble at (2, 0) labelled 0.42 and the bubble at (0, 1) labelled 0.15 are red; the bubbles at (0, 0) 0.07, (1, 0) 0.21 and (2, 1) 0.06 are blue; the bubble at (1, 1) 0.09 is red." width="880" height="328" class="figure-img">
@@ -757,7 +769,7 @@ a^2(X-\mu_X)^2+b^2(Y-\mu_Y)^2+2ab\,(X-\mu_X)(Y-\mu_Y).
 <p>The term <span class="math inline">\(-16.5\)</span> is the whole effect. If the two funds were independent, <span class="math inline">\(\Var(R)\)</span> would be <span class="math inline">\(22.5+3.4=25.9\)</span> and the SD about 5.09%. If they moved together perfectly (<span class="math inline">\(\rho=1\)</span>), the SD would be the plain average <span class="math inline">\(0.5\cdot9.49+0.5\cdot3.69\approx6.59\%\)</span>. A negative covariance pulls it down to 3.07%. <a href="#fig-portfolio" class="quarto-xref">Figure&nbsp;<span>6.3</span></a> shows all <span class="math inline">\(w\)</span> from 0 to 1 (Exercise 4 tries <span class="math inline">\(w=0.25\)</span>). This is the idea behind “don’t put all your eggs in one basket”, and behind Harry Markowitz’s portfolio theory of the 1950s.</p>
 <div id="cell-fig-portfolio" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display">
-<div id="fig-portfolio" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H" alt="A curve in the plane with SD of return in percent on the horizontal axis (0 to 10) and expected return in percent on the vertical axis (3.8 to 5.2). It starts at the bond fund point (3.69, 4) for w = 0, bends left to about (0.9, 4.27) and then goes right and up to the stock fund point (9.49, 5) for w = 1. The point w = 0.5 at (3.07, 4.5) is marked. A dashed straight line joins the two fund points.">
+<div id="fig-portfolio" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A curve in the plane with SD of return in percent on the horizontal axis (0 to 10) and expected return in percent on the vertical axis (3.8 to 5.2). It starts at the bond fund point (3.69, 4) for w = 0, bends left to about (0.9, 4.27) and then goes right and up to the stock fund point (9.49, 5) for w = 1. The point w = 0.5 at (3.07, 4.5) is marked. A dashed straight line joins the two fund points." data-fig-pos="H">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-portfolio-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="L06-joint-distributions_files/figure-html/fig-portfolio-output-1.png" data-fig-pos="H" alt="A curve in the plane with SD of return in percent on the horizontal axis (0 to 10) and expected return in percent on the vertical axis (3.8 to 5.2). It starts at the bond fund point (3.69, 4) for w = 0, bends left to about (0.9, 4.27) and then goes right and up to the stock fund point (9.49, 5) for w = 1. The point w = 0.5 at (3.07, 4.5) is marked. A dashed straight line joins the two fund points." width="880" height="325" class="figure-img">
@@ -841,7 +853,7 @@ X+Y\sim\operatorname{N}(\mu_1+\mu_2,\ \sigma_1^2+\sigma_2^2).
 <p>The usual mistake in (a) is to add the SDs: <span class="math inline">\(25\cdot4=100\)</span> g. That gives <span class="math inline">\(\Phi(-30/100)=\Phi(-0.3)\approx0.38\)</span>, a complaint about every third box instead of every fifteenth. Variances add; SDs don’t. (The independence is an assumption: if the machine drifts during the day, neighbouring bags in a box are alike, and the box varies more.)</p>
 <div id="cell-fig-mean-vs-one" class="cell" data-execution_count="5">
 <div class="cell-output cell-output-display">
-<div id="fig-mean-vs-one" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H" alt="Two bell curves centred at 256 grams over the axis 244 to 268. A wide, low blue curve with peak about 0.10 and a narrow, tall red curve with peak about 0.50. A dashed vertical line at 254.8 grams.">
+<div id="fig-mean-vs-one" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two bell curves centred at 256 grams over the axis 244 to 268. A wide, low blue curve with peak about 0.10 and a narrow, tall red curve with peak about 0.50. A dashed vertical line at 254.8 grams." data-fig-pos="H">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-mean-vs-one-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="L06-joint-distributions_files/figure-html/fig-mean-vs-one-output-1.png" data-fig-pos="H" alt="Two bell curves centred at 256 grams over the axis 244 to 268. A wide, low blue curve with peak about 0.10 and a narrow, tall red curve with peak about 0.50. A dashed vertical line at 254.8 grams." width="880" height="280" class="figure-img">
