@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -343,7 +378,7 @@ window.Quarto = {
 
 
 <div class="chapter-downloads">
-<p><a href="../pdf/S07-joint-tables-covariance.pdf">PDF</a> · Solutions appear here after the seminar.</p>
+<p><a href="../pdf/S07-joint-tables-covariance.pdf">PDF</a></p>
 </div>
 <!-- Math macros for HTML/revealjs (MathJax). PDF gets the same ones from _shared/preamble.tex. Keep both in sync. -->
 <div class="hidden">
@@ -400,6 +435,113 @@ window.Quarto = {
 <li>Find both marginal PMFs, <span class="math inline">\(p_X\)</span> and <span class="math inline">\(p_Y\)</span>.</li>
 <li>Find <span class="math inline">\(\Prob(X=Y)\)</span>, <span class="math inline">\(\Prob(X+Y\ge3)\)</span> and <span class="math inline">\(\Prob(X&lt;Y)\)</span>.</li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li><p>By <a href="../lectures/L06-joint-distributions.html#def-joint-pmf" class="quarto-xref">Definition&nbsp;<span>6.1</span></a> the cells add up to 1. Fix <span class="math inline">\(x\)</span>, add over the three values of <span class="math inline">\(y\)</span> (one column), then add the three results: <span class="math display">\[
+\begin{aligned}
+\sum_x\sum_y p(x,y)&amp;=\big(p(0,0)+p(0,1)+p(0,2)\big)&amp;&amp;x=0\\
+&amp;+\big(p(1,0)+p(1,1)+p(1,2)\big)&amp;&amp;x=1\\
+&amp;+\big(p(2,0)+p(2,1)+p(2,2)\big)&amp;&amp;x=2\\
+&amp;=(0.10+0.10+0.05)+(0.05+0.20+c)+(0.05+0.15+0.10)\\
+&amp;=0.25+(0.25+c)+0.30=0.80+c .
+\end{aligned}
+\]</span> So <span class="math inline">\(0.80+c=1\)</span> and <span class="math inline">\(c=0.20\)</span>.</p></li>
+<li><p>The first place is the value of <span class="math inline">\(X\)</span>, the column; the second is the value of <span class="math inline">\(Y\)</span>, the row. <span class="math inline">\(p(2,1)=\Prob(X=2,\ Y=1)=0.15\)</span>: column <span class="math inline">\(x=2\)</span>, row <span class="math inline">\(y=1\)</span>. <span class="math inline">\(p(1,2)=\Prob(X=1,\ Y=2)=c=0.20\)</span>: column <span class="math inline">\(x=1\)</span>, row <span class="math inline">\(y=2\)</span>. Swapping the two numbers gives a different cell.</p></li>
+<li><p>By <a href="../lectures/L06-joint-distributions.html#def-marginal" class="quarto-xref">Definition&nbsp;<span>6.2</span></a>, <span class="math inline">\(p_X\)</span> is the column sums and <span class="math inline">\(p_Y\)</span> the row sums. The three brackets in (a) were already the column sums: <span class="math inline">\(p_X(0)=0.25\)</span>, <span class="math inline">\(p_X(1)=0.05+0.20+0.20=0.45\)</span>, <span class="math inline">\(p_X(2)=0.30\)</span>. Row by row: <span class="math display">\[
+\begin{aligned}
+p_Y(0)&amp;=0.10+0.05+0.05=0.20,\\
+p_Y(1)&amp;=0.10+0.20+0.15=0.45,\\
+p_Y(2)&amp;=0.05+0.20+0.10=0.35 .
+\end{aligned}
+\]</span> Both add up to 1: <span class="math inline">\(0.25+0.45+0.30=1\)</span> and <span class="math inline">\(0.20+0.45+0.35=1\)</span>.</p></li>
+</ol>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;"><span class="math inline">\(x=0\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(x=1\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(x=2\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(p_Y(y)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(y=0\)</span></td>
+<td style="text-align: center;">0.10</td>
+<td style="text-align: center;">0.05</td>
+<td style="text-align: center;">0.05</td>
+<td style="text-align: center;"><strong>0.20</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(y=1\)</span></td>
+<td style="text-align: center;">0.10</td>
+<td style="text-align: center;">0.20</td>
+<td style="text-align: center;">0.15</td>
+<td style="text-align: center;"><strong>0.45</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(y=2\)</span></td>
+<td style="text-align: center;">0.05</td>
+<td style="text-align: center;">0.20</td>
+<td style="text-align: center;">0.10</td>
+<td style="text-align: center;"><strong>0.35</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(p_X(x)\)</span></td>
+<td style="text-align: center;"><strong>0.25</strong></td>
+<td style="text-align: center;"><strong>0.45</strong></td>
+<td style="text-align: center;"><strong>0.30</strong></td>
+<td style="text-align: center;">1</td>
+</tr>
+</tbody>
+</table>
+<ol start="4" type="a">
+<li>An event about <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> together is a set of cells, and its probability is the sum of those cells.</li>
+</ol>
+<p><span class="math inline">\(\{X=Y\}\)</span> is the diagonal, <span class="math inline">\((0,0)\)</span>, <span class="math inline">\((1,1)\)</span>, <span class="math inline">\((2,2)\)</span>: <span class="math display">\[
+\Prob(X=Y)=p(0,0)+p(1,1)+p(2,2)=0.10+0.20+0.10=0.40 .
+\]</span> <span class="math inline">\(\{X+Y\ge3\}\)</span> has the cells with <span class="math inline">\(x+y=3\)</span> or <span class="math inline">\(4\)</span>, that is <span class="math inline">\((1,2)\)</span>, <span class="math inline">\((2,1)\)</span>, <span class="math inline">\((2,2)\)</span>: <span class="math display">\[
+\Prob(X+Y\ge3)=p(1,2)+p(2,1)+p(2,2)=0.20+0.15+0.10=0.45 .
+\]</span> <span class="math inline">\(\{X&lt;Y\}\)</span> has the cells where the row value <span class="math inline">\(y\)</span> is bigger than the column value <span class="math inline">\(x\)</span>: <span class="math inline">\((0,1)\)</span>, <span class="math inline">\((0,2)\)</span>, <span class="math inline">\((1,2)\)</span>: <span class="math display">\[
+\Prob(X&lt;Y)=p(0,1)+p(0,2)+p(1,2)=0.10+0.05+0.20=0.35 .
+\]</span> Check: the other three cells give <span class="math inline">\(\Prob(X&gt;Y)=0.05+0.05+0.15=0.25\)</span>, and <span class="math inline">\(0.40+0.35+0.25=1\)</span>.</p>
+<div id="a14bad40" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> y <span class="op">=</span> np.array([<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>])              <span class="co"># values of X (columns) and of Y (rows)</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>joint <span class="op">=</span> np.array([[<span class="fl">0.10</span>, <span class="fl">0.05</span>, <span class="fl">0.05</span>],    <span class="co"># y = 0</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>                  [<span class="fl">0.10</span>, <span class="fl">0.20</span>, <span class="fl">0.15</span>],    <span class="co"># y = 1</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>                  [<span class="fl">0.05</span>, <span class="fl">0.20</span>, <span class="fl">0.10</span>]])   <span class="co"># y = 2, with c = 0.20 filled in</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>p_X <span class="op">=</span> joint.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">0</span>)                  <span class="co"># axis=0: add down each column</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>p_Y <span class="op">=</span> joint.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>)                  <span class="co"># axis=1: add along each row</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"sum of all cells = </span><span class="sc">{</span>joint<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"p_X = </span><span class="sc">{</span>p_X[<span class="dv">0</span>]<span class="sc">:.2f}</span><span class="ss">, </span><span class="sc">{</span>p_X[<span class="dv">1</span>]<span class="sc">:.2f}</span><span class="ss">, </span><span class="sc">{</span>p_X[<span class="dv">2</span>]<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"p_Y = </span><span class="sc">{</span>p_Y[<span class="dv">0</span>]<span class="sc">:.2f}</span><span class="ss">, </span><span class="sc">{</span>p_Y[<span class="dv">1</span>]<span class="sc">:.2f}</span><span class="ss">, </span><span class="sc">{</span>p_Y[<span class="dv">2</span>]<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>X, Y <span class="op">=</span> np.meshgrid(x, y)                 <span class="co"># the value of X and of Y in every cell</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(X = Y) = </span><span class="sc">{</span>joint[X <span class="op">==</span> Y]<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(X + Y &gt;= 3) = </span><span class="sc">{</span>joint[X <span class="op">+</span> Y <span class="op">&gt;=</span> <span class="dv">3</span>]<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(X &lt; Y) = </span><span class="sc">{</span>joint[X <span class="op">&lt;</span> Y]<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">:.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>sum of all cells = 1.00
+p_X = 0.25, 0.45, 0.30
+p_Y = 0.20, 0.45, 0.35
+P(X = Y) = 0.40
+P(X + Y &gt;= 3) = 0.45
+P(X &lt; Y) = 0.35</code></pre>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="problem-2" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="problem-2">Problem 2</h2>
@@ -436,6 +578,95 @@ window.Quarto = {
 <li>Are <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> independent?</li>
 <li>Build the joint table that has the same two marginal PMFs and in which <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> <em>are</em> independent. Which cells of the original table already agree with it?</li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li><p>Column sums (<a href="../lectures/L06-joint-distributions.html#def-marginal" class="quarto-xref">Definition&nbsp;<span>6.2</span></a>): <span class="math inline">\(p_X(1)=0.12+0.16=0.28\)</span>, <span class="math inline">\(p_X(2)=0.24+0.16=0.40\)</span>, <span class="math inline">\(p_X(3)=0.24+0.08=0.32\)</span>. Row sums: <span class="math inline">\(p_Y(0)=0.12+0.24+0.24=0.60\)</span>, <span class="math inline">\(p_Y(1)=0.16+0.16+0.08=0.40\)</span>. Then (<a href="../lectures/L03-discrete-random-variables.html#def-expectation" class="quarto-xref">Definition&nbsp;<span>3.4</span></a>) <span class="math display">\[
+\E[X]=1\cdot0.28+2\cdot0.40+3\cdot0.32=0.28+0.80+0.96=2.04 .
+\]</span></p></li>
+<li><p>By <a href="../lectures/L06-joint-distributions.html#def-conditional-pmf" class="quarto-xref">Definition&nbsp;<span>6.3</span></a>, divide each row by its total. Row <span class="math inline">\(y=0\)</span>, total 0.60: <span class="math display">\[
+p(1\mid0)=\frac{0.12}{0.60}=0.2,\quad p(2\mid0)=\frac{0.24}{0.60}=0.4,\quad p(3\mid0)=\frac{0.24}{0.60}=0.4 .
+\]</span> Row <span class="math inline">\(y=1\)</span>, total 0.40: <span class="math display">\[
+p(1\mid1)=\frac{0.16}{0.40}=0.4,\quad p(2\mid1)=\frac{0.16}{0.40}=0.4,\quad p(3\mid1)=\frac{0.08}{0.40}=0.2 .
+\]</span> Each new row adds up to 1, as a PMF must.</p></li>
+<li><p>Each conditional mean is the mean of a conditional PMF from (b): <span class="math display">\[
+\begin{aligned}
+\E[X\mid Y=0]&amp;=1\cdot0.2+2\cdot0.4+3\cdot0.4=0.2+0.8+1.2=2.2,\\
+\E[X\mid Y=1]&amp;=1\cdot0.4+2\cdot0.4+3\cdot0.2=0.4+0.8+0.6=1.8 .
+\end{aligned}
+\]</span> A check with (a): weight the two conditional means by <span class="math inline">\(p_Y\)</span>, the same weighting as in the law of total probability: <span class="math inline">\(0.60\cdot2.2+0.40\cdot1.8=1.32+0.72=2.04=\E[X]\)</span>.</p></li>
+<li><p>By <a href="../lectures/L06-joint-distributions.html#def-independent-rv" class="quarto-xref">Definition&nbsp;<span>6.4</span></a>, each cell must equal the product of its two margins. Take the cell <span class="math inline">\(x=1\)</span>, <span class="math inline">\(y=0\)</span>: the table has <span class="math inline">\(p(1,0)=0.12\)</span>, while <span class="math inline">\(p_X(1)\,p_Y(0)=0.28\cdot0.60=0.168\)</span>. Since <span class="math inline">\(0.12\ne0.168\)</span>, <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are dependent. (Also visible in (b): the two conditional rows are different, so knowing <span class="math inline">\(Y\)</span> changes the chances for <span class="math inline">\(X\)</span>.)</p></li>
+<li><p>Independence fixes every cell: <span class="math inline">\(p(x,y)=p_X(x)\,p_Y(y)\)</span>. Row <span class="math inline">\(y=0\)</span> is <span class="math inline">\(0.60\)</span> times each <span class="math inline">\(p_X\)</span>: <span class="math inline">\(0.60\cdot0.28=0.168\)</span>, <span class="math inline">\(0.60\cdot0.40=0.24\)</span>, <span class="math inline">\(0.60\cdot0.32=0.192\)</span>. Row <span class="math inline">\(y=1\)</span> is <span class="math inline">\(0.40\)</span> times each <span class="math inline">\(p_X\)</span>: <span class="math inline">\(0.40\cdot0.28=0.112\)</span>, <span class="math inline">\(0.40\cdot0.40=0.16\)</span>, <span class="math inline">\(0.40\cdot0.32=0.128\)</span>.</p></li>
+</ol>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;"><span class="math inline">\(x=1\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(x=2\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(x=3\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(p_Y(y)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(y=0\)</span></td>
+<td style="text-align: center;">0.168</td>
+<td style="text-align: center;">0.24</td>
+<td style="text-align: center;">0.192</td>
+<td style="text-align: center;"><strong>0.60</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(y=1\)</span></td>
+<td style="text-align: center;">0.112</td>
+<td style="text-align: center;">0.16</td>
+<td style="text-align: center;">0.128</td>
+<td style="text-align: center;"><strong>0.40</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(p_X(x)\)</span></td>
+<td style="text-align: center;"><strong>0.28</strong></td>
+<td style="text-align: center;"><strong>0.40</strong></td>
+<td style="text-align: center;"><strong>0.32</strong></td>
+<td style="text-align: center;">1</td>
+</tr>
+</tbody>
+</table>
+<p>The rows still add up to 0.60 and 0.40, and the columns to 0.28, 0.40, 0.32. The column <span class="math inline">\(x=2\)</span> of the original table, <span class="math inline">\(0.24\)</span> and <span class="math inline">\(0.16\)</span>, agrees with this table. So two cells of the original pass the product test, and the variables are still dependent: one failing cell is enough for “dependent”, but “independent” needs every cell.</p>
+<div id="27ff804e" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>])</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>joint <span class="op">=</span> np.array([[<span class="fl">0.12</span>, <span class="fl">0.24</span>, <span class="fl">0.24</span>],   <span class="co"># y = 0</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>                  [<span class="fl">0.16</span>, <span class="fl">0.16</span>, <span class="fl">0.08</span>]])  <span class="co"># y = 1</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>p_X, p_Y <span class="op">=</span> joint.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">0</span>), joint.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>cond <span class="op">=</span> joint <span class="op">/</span> p_Y[:, <span class="va">None</span>]             <span class="co"># each row divided by its row total</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> y <span class="kw">in</span> (<span class="dv">0</span>, <span class="dv">1</span>):</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"p(x | </span><span class="sc">{</span>y<span class="sc">}</span><span class="ss">) = </span><span class="sc">{</span>cond[y]<span class="sc">.</span><span class="bu">round</span>(<span class="dv">2</span>)<span class="sc">}</span><span class="ss">,  E[X | Y = </span><span class="sc">{</span>y<span class="sc">}</span><span class="ss">] = </span><span class="sc">{</span>x <span class="op">@</span> cond[y]<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>indep <span class="op">=</span> np.outer(p_Y, p_X)              <span class="co"># cell (y, x) = p_Y(y) * p_X(x)</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"independent table:</span><span class="ch">\n</span><span class="st">"</span>, indep.<span class="bu">round</span>(<span class="dv">3</span>))</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"cells that agree:</span><span class="ch">\n</span><span class="st">"</span>, np.isclose(joint, indep))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>p(x | 0) = [0.2 0.4 0.4],  E[X | Y = 0] = 2.20
+p(x | 1) = [0.4 0.4 0.2],  E[X | Y = 1] = 1.80
+independent table:
+ [[0.168 0.24  0.192]
+ [0.112 0.16  0.128]]
+cells that agree:
+ [[False  True False]
+ [False  True False]]</code></pre>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="problem-3" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="problem-3">Problem 3</h2>
@@ -471,6 +702,51 @@ window.Quarto = {
 <li>Is leaving independent of the number of support calls?</li>
 <li>Among the customers who left, what share had called support twice? Is this the same question as (b)?</li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><em>The variable:</em> <span class="math inline">\(X\)</span> = the number of support calls of a random customer in November (0, 1, 2), <span class="math inline">\(Y\)</span> = 1 if this customer leaves in December, 0 if not. <span class="math inline">\(Y\)</span> is a Bernoulli variable (<a href="../lectures/L03-discrete-random-variables.html#def-bernoulli" class="quarto-xref">Definition&nbsp;<span>3.6</span></a>). Both are about the same customer, so they have a joint PMF, given in the table.</p>
+<ol type="a">
+<li><p>Column sums give <span class="math inline">\(p_X\)</span>: <span class="math inline">\(p_X(0)=0.57+0.03=0.60\)</span>, <span class="math inline">\(p_X(1)=0.23+0.02=0.25\)</span>, <span class="math inline">\(p_X(2)=0.12+0.03=0.15\)</span>. Row sums give <span class="math inline">\(p_Y\)</span>: <span class="math inline">\(p_Y(0)=0.57+0.23+0.12=0.92\)</span> and <span class="math inline">\(p_Y(1)=0.03+0.02+0.03=0.08\)</span>. So 8% of customers leave.</p></li>
+<li><p>This is <span class="math inline">\(Y\)</span> given <span class="math inline">\(X\)</span>, so we write it out in full (<a href="../lectures/L06-joint-distributions.html#def-conditional-pmf" class="quarto-xref">Definition&nbsp;<span>6.3</span></a>): the cell divided by the <em>column</em> total. <span class="math display">\[
+\begin{aligned}
+\Prob(Y=1\mid X=2)&amp;=\frac{p(2,1)}{p_X(2)}=\frac{0.03}{0.15}=0.20,\\
+\Prob(Y=1\mid X=0)&amp;=\frac{p(0,1)}{p_X(0)}=\frac{0.03}{0.60}=0.05 .
+\end{aligned}
+\]</span> A customer who called twice leaves with probability 20%, four times as often as a customer who never called (5%), and 2.5 times the overall 8%. (For one call: <span class="math inline">\(0.02/0.25=0.08\)</span>.)</p></li>
+<li><p>No.&nbsp;Take the cell <span class="math inline">\(x=2\)</span>, <span class="math inline">\(y=1\)</span>: <span class="math inline">\(p(2,1)=0.03\)</span>, while <span class="math inline">\(p_X(2)\,p_Y(1)=0.15\cdot0.08=0.012\)</span>. Since <span class="math inline">\(0.03\ne0.012\)</span>, <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are dependent (<a href="../lectures/L06-joint-distributions.html#def-independent-rv" class="quarto-xref">Definition&nbsp;<span>6.4</span></a>). The data do not say <em>why</em>: the calls may annoy customers, or customers who are already unhappy call and then leave.</p></li>
+<li><p>Now the condition is “left”, <span class="math inline">\(Y=1\)</span>, and the question is about <span class="math inline">\(X\)</span>. That is <span class="math inline">\(p(2\mid1)\)</span>, the cell divided by the <em>row</em> total: <span class="math display">\[
+p(2\mid1)=\frac{p(2,1)}{p_Y(1)}=\frac{0.03}{0.08}=0.375 .
+\]</span> Not the same question: (b) divides the same cell 0.03 by its column, (d) by its row. “Callers who leave” (20% of the callers) and “leavers who called” (37.5% of the leavers) are different groups to compare against, as with the promo code and the app in Lecture 2 (<a href="../lectures/L02-conditional-probability.html#exm-promo-conditional" class="quarto-xref">Example&nbsp;<span>2.1</span></a>).</p></li>
+</ol>
+<div id="00ade4b4" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>joint <span class="op">=</span> np.array([[<span class="fl">0.57</span>, <span class="fl">0.23</span>, <span class="fl">0.12</span>],   <span class="co"># y = 0: stayed</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>                  [<span class="fl">0.03</span>, <span class="fl">0.02</span>, <span class="fl">0.03</span>]])  <span class="co"># y = 1: left</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>p_calls <span class="op">=</span> joint.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">0</span>)             <span class="co"># p_X: 0, 1, 2 calls</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>p_leave <span class="op">=</span> joint[<span class="dv">1</span>].<span class="bu">sum</span>()                <span class="co"># p_Y(1)</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>churn_given_calls <span class="op">=</span> joint[<span class="dv">1</span>] <span class="op">/</span> p_calls  <span class="co"># P(Y = 1 | X = x) for x = 0, 1, 2</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(leave) = </span><span class="sc">{</span>p_leave<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(leave | 0, 1, 2 calls) = </span><span class="sc">{</span>churn_given_calls<span class="sc">.</span><span class="bu">round</span>(<span class="dv">2</span>)<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"p(2,1) = </span><span class="sc">{</span>joint[<span class="dv">1</span>, <span class="dv">2</span>]<span class="sc">:.3f}</span><span class="ss"> vs p_X(2) p_Y(1) = </span><span class="sc">{</span>p_calls[<span class="dv">2</span>] <span class="op">*</span> p_leave<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"p(2 | 1) = </span><span class="sc">{</span>joint[<span class="dv">1</span>, <span class="dv">2</span>] <span class="op">/</span> p_leave<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>P(leave) = 0.08
+P(leave | 0, 1, 2 calls) = [0.05 0.08 0.2 ]
+p(2,1) = 0.030 vs p_X(2) p_Y(1) = 0.012
+p(2 | 1) = 0.375</code></pre>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="problem-4" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="problem-4">Problem 4</h2>
@@ -483,6 +759,93 @@ window.Quarto = {
 <li>Find <span class="math inline">\(\E[XY]\)</span> again, from <span class="math inline">\(\E[X]\)</span> and <span class="math inline">\(\E[Y]\)</span> only.</li>
 <li>Without any more computation, what is <span class="math inline">\(\Cov(X,Y)\)</span>?</li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li>Independent means <span class="math inline">\(p(x,y)=p_X(x)\,p_Y(y)\)</span> in every cell (<a href="../lectures/L06-joint-distributions.html#def-independent-rv" class="quarto-xref">Definition&nbsp;<span>6.4</span></a>). So each cell is its column’s <span class="math inline">\(p_X\)</span> times its row’s <span class="math inline">\(p_Y\)</span>. Row <span class="math inline">\(y=1\)</span>: <span class="math inline">\(0.2\cdot0.4=0.08\)</span>, <span class="math inline">\(0.5\cdot0.4=0.20\)</span>, <span class="math inline">\(0.3\cdot0.4=0.12\)</span>. Row <span class="math inline">\(y=2\)</span>: <span class="math inline">\(0.2\cdot0.6=0.12\)</span>, <span class="math inline">\(0.5\cdot0.6=0.30\)</span>, <span class="math inline">\(0.3\cdot0.6=0.18\)</span>.</li>
+</ol>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;"><span class="math inline">\(x=0\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(x=1\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(x=2\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(p_Y(y)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(y=1\)</span></td>
+<td style="text-align: center;">0.08</td>
+<td style="text-align: center;">0.20</td>
+<td style="text-align: center;">0.12</td>
+<td style="text-align: center;"><strong>0.4</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(y=2\)</span></td>
+<td style="text-align: center;">0.12</td>
+<td style="text-align: center;">0.30</td>
+<td style="text-align: center;">0.18</td>
+<td style="text-align: center;"><strong>0.6</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(p_X(x)\)</span></td>
+<td style="text-align: center;"><strong>0.2</strong></td>
+<td style="text-align: center;"><strong>0.5</strong></td>
+<td style="text-align: center;"><strong>0.3</strong></td>
+<td style="text-align: center;">1</td>
+</tr>
+</tbody>
+</table>
+<p>The six cells add up to <span class="math inline">\(0.40+0.60=1\)</span>.</p>
+<ol start="2" type="a">
+<li><p><span class="math inline">\(X+Y=2\)</span> in two cells: <span class="math inline">\(x=1\)</span>, <span class="math inline">\(y=1\)</span> and <span class="math inline">\(x=0\)</span>, <span class="math inline">\(y=2\)</span>. So <span class="math display">\[
+\Prob(X+Y=2)=p(1,1)+p(0,2)=0.20+0.12=0.32 .
+\]</span></p></li>
+<li><p>By <a href="../lectures/L06-joint-distributions.html#eq-joint-lotus" class="quarto-xref">Equation&nbsp;<span>6.1</span></a> with <span class="math inline">\(g(x,y)=xy\)</span>, one bracket for each value of <span class="math inline">\(x\)</span>: <span class="math display">\[
+\begin{aligned}
+\E[XY]=\sum_x\sum_y xy\,p(x,y)&amp;=\big(0\cdot1\cdot0.08+0\cdot2\cdot0.12\big)&amp;&amp;x=0\\
+&amp;+\big(1\cdot1\cdot0.20+1\cdot2\cdot0.30\big)&amp;&amp;x=1\\
+&amp;+\big(2\cdot1\cdot0.12+2\cdot2\cdot0.18\big)&amp;&amp;x=2\\
+&amp;=0+(0.20+0.60)+(0.24+0.72)=0.80+0.96=1.76 .
+\end{aligned}
+\]</span></p></li>
+<li><p><span class="math inline">\(\E[X]=0\cdot0.2+1\cdot0.5+2\cdot0.3=1.1\)</span> and <span class="math inline">\(\E[Y]=1\cdot0.4+2\cdot0.6=1.6\)</span>. Since <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are independent, <a href="../lectures/L06-joint-distributions.html#thm-exp-product" class="quarto-xref">Theorem&nbsp;<span>6.2</span></a> gives <span class="math display">\[
+\E[XY]=\E[X]\,\E[Y]=1.1\cdot1.6=1.76 ,
+\]</span> the same as (c) with two multiplications instead of six.</p></li>
+<li><p><span class="math inline">\(\Cov(X,Y)=0\)</span>, because independent variables have covariance 0 (<a href="../lectures/L06-joint-distributions.html#cor-indep-cov" class="quarto-xref">Corollary&nbsp;<span>6.1</span></a>). By the shortcut, <span class="math inline">\(1.76-1.1\cdot1.6=0\)</span>.</p></li>
+</ol>
+<div id="09e86df4" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>x, p_X <span class="op">=</span> np.array([<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>]), np.array([<span class="fl">0.2</span>, <span class="fl">0.5</span>, <span class="fl">0.3</span>])</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>y, p_Y <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">2</span>]), np.array([<span class="fl">0.4</span>, <span class="fl">0.6</span>])</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>joint <span class="op">=</span> np.outer(p_Y, p_X)              <span class="co"># rows y = 1, 2; columns x = 0, 1, 2</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>X, Y <span class="op">=</span> np.meshgrid(x, y)</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"joint table:</span><span class="ch">\n</span><span class="st">"</span>, joint.<span class="bu">round</span>(<span class="dv">2</span>))</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(X + Y = 2) = </span><span class="sc">{</span>joint[X <span class="op">+</span> Y <span class="op">==</span> <span class="dv">2</span>]<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"E[XY] from the table = </span><span class="sc">{</span>(X <span class="op">*</span> Y <span class="op">*</span> joint)<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"E[X] E[Y] = </span><span class="sc">{</span>x <span class="op">@</span> p_X<span class="sc">:.1f}</span><span class="ss"> * </span><span class="sc">{</span>y <span class="op">@</span> p_Y<span class="sc">:.1f}</span><span class="ss"> = </span><span class="sc">{</span>(x <span class="op">@</span> p_X) <span class="op">*</span> (y <span class="op">@</span> p_Y)<span class="sc">:.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>joint table:
+ [[0.08 0.2  0.12]
+ [0.12 0.3  0.18]]
+P(X + Y = 2) = 0.32
+E[XY] from the table = 1.76
+E[X] E[Y] = 1.1 * 1.6 = 1.76</code></pre>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="problem-5" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="problem-5">Problem 5</h2>
@@ -518,6 +881,127 @@ window.Quarto = {
 <li>Find <span class="math inline">\(\Cov(X,Y)\)</span> again with the shortcut formula.</li>
 <li>Find <span class="math inline">\(\sigma_X\)</span>, <span class="math inline">\(\sigma_Y\)</span> and the correlation <span class="math inline">\(\rho\)</span>.</li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li><p>Column sums: <span class="math inline">\(p_X(0)=0.3\)</span>, <span class="math inline">\(p_X(1)=0.4\)</span>, <span class="math inline">\(p_X(2)=0.3\)</span>. Row sums: <span class="math inline">\(p_Y(0)=0.5\)</span>, <span class="math inline">\(p_Y(2)=0.5\)</span>. So <span class="math display">\[
+\mu_X=0\cdot0.3+1\cdot0.4+2\cdot0.3=1,\qquad \mu_Y=0\cdot0.5+2\cdot0.5=1 .
+\]</span></p></li>
+<li><p>By <a href="../lectures/L06-joint-distributions.html#def-covariance" class="quarto-xref">Definition&nbsp;<span>6.5</span></a>, <span class="math inline">\(\Cov(X,Y)=\sum_x\sum_y(x-\mu_X)(y-\mu_Y)\,p(x,y)\)</span>, one term per cell, with <span class="math inline">\(\mu_X=\mu_Y=1\)</span>. The column “product” is <span class="math inline">\((x-1)(y-1)\)</span>:</p></li>
+</ol>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(x\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(y\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(x-1\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(y-1\)</span></th>
+<th style="text-align: center;">product</th>
+<th style="text-align: center;"><span class="math inline">\(p(x,y)\)</span></th>
+<th style="text-align: center;">product <span class="math inline">\(\cdot\,p\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><span class="math inline">\(-1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(-1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: center;">0.2</td>
+<td style="text-align: center;"><span class="math inline">\(0.2\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(-1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: center;">0.2</td>
+<td style="text-align: center;"><span class="math inline">\(0\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(-1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(-1\)</span></td>
+<td style="text-align: center;">0.1</td>
+<td style="text-align: center;"><span class="math inline">\(-0.1\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;"><span class="math inline">\(-1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(-1\)</span></td>
+<td style="text-align: center;">0.1</td>
+<td style="text-align: center;"><span class="math inline">\(-0.1\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: center;">0.2</td>
+<td style="text-align: center;"><span class="math inline">\(0\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: center;">0.2</td>
+<td style="text-align: center;"><span class="math inline">\(0.2\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>The last column adds up to <span class="math inline">\(0.2+0-0.1-0.1+0+0.2=0.2\)</span>. So <span class="math inline">\(\Cov(X,Y)=0.2\)</span>. The two cells where both variables are on the same side of their means, <span class="math inline">\((0,0)\)</span> and <span class="math inline">\((2,2)\)</span>, have more probability (0.2 each) than the two where they are on opposite sides (0.1 each), so the covariance is positive.</p>
+<ol start="3" type="a">
+<li><p>First <span class="math inline">\(\E[XY]\)</span> by <a href="../lectures/L06-joint-distributions.html#eq-joint-lotus" class="quarto-xref">Equation&nbsp;<span>6.1</span></a>. The row <span class="math inline">\(y=0\)</span> gives <span class="math inline">\(xy=0\)</span> in every cell, so only the row <span class="math inline">\(y=2\)</span> is left: <span class="math display">\[
+\E[XY]=0\cdot2\cdot0.1+1\cdot2\cdot0.2+2\cdot2\cdot0.2=0+0.4+0.8=1.2 .
+\]</span> By <a href="../lectures/L06-joint-distributions.html#thm-cov-shortcut" class="quarto-xref">Theorem&nbsp;<span>6.3</span></a>, <span class="math inline">\(\Cov(X,Y)=\E[XY]-\E[X]\,\E[Y]=1.2-1\cdot1=0.2\)</span>, as in (b).</p></li>
+<li><p>The deviations are already in the table of (b). By <a href="../lectures/L03-discrete-random-variables.html#def-variance" class="quarto-xref">Definition&nbsp;<span>3.5</span></a>, <span class="math display">\[
+\Var(X)=(-1)^2\cdot0.3+0^2\cdot0.4+1^2\cdot0.3=0.6,\qquad \Var(Y)=(-1)^2\cdot0.5+1^2\cdot0.5=1 ,
+\]</span> so <span class="math inline">\(\sigma_X=\sqrt{0.6}\approx0.775\)</span> and <span class="math inline">\(\sigma_Y=1\)</span>. By <a href="../lectures/L06-joint-distributions.html#def-correlation" class="quarto-xref">Definition&nbsp;<span>6.6</span></a>, <span class="math display">\[
+\rho=\frac{\Cov(X,Y)}{\sigma_X\,\sigma_Y}=\frac{0.2}{0.775\cdot1}\approx0.26 .
+\]</span> Between <span class="math inline">\(-1\)</span> and <span class="math inline">\(1\)</span>, as it must be (<a href="../lectures/L06-joint-distributions.html#thm-corr-bounds" class="quarto-xref">Theorem&nbsp;<span>6.4</span></a>): a weak positive link. Divide by the SDs, not the variances: <span class="math inline">\(0.2/(0.6\cdot1)\approx0.33\)</span> would be wrong.</p></li>
+</ol>
+<div id="d12dff34" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>x, y <span class="op">=</span> np.array([<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>]), np.array([<span class="dv">0</span>, <span class="dv">2</span>])</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>joint <span class="op">=</span> np.array([[<span class="fl">0.2</span>, <span class="fl">0.2</span>, <span class="fl">0.1</span>],      <span class="co"># y = 0</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>                  [<span class="fl">0.1</span>, <span class="fl">0.2</span>, <span class="fl">0.2</span>]])     <span class="co"># y = 2</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>X, Y <span class="op">=</span> np.meshgrid(x, y)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>mu_X, mu_Y <span class="op">=</span> (X <span class="op">*</span> joint).<span class="bu">sum</span>(), (Y <span class="op">*</span> joint).<span class="bu">sum</span>()</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>cov_def <span class="op">=</span> ((X <span class="op">-</span> mu_X) <span class="op">*</span> (Y <span class="op">-</span> mu_Y) <span class="op">*</span> joint).<span class="bu">sum</span>()     <span class="co"># the definition</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>cov_short <span class="op">=</span> (X <span class="op">*</span> Y <span class="op">*</span> joint).<span class="bu">sum</span>() <span class="op">-</span> mu_X <span class="op">*</span> mu_Y       <span class="co"># the shortcut</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>sd_X <span class="op">=</span> np.sqrt(((X <span class="op">-</span> mu_X) <span class="op">**</span> <span class="dv">2</span> <span class="op">*</span> joint).<span class="bu">sum</span>())</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>sd_Y <span class="op">=</span> np.sqrt(((Y <span class="op">-</span> mu_Y) <span class="op">**</span> <span class="dv">2</span> <span class="op">*</span> joint).<span class="bu">sum</span>())</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"mu_X = </span><span class="sc">{</span>mu_X<span class="sc">:.1f}</span><span class="ss">, mu_Y = </span><span class="sc">{</span>mu_Y<span class="sc">:.1f}</span><span class="ss">"</span>)</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Cov by definition = </span><span class="sc">{</span>cov_def<span class="sc">:.2f}</span><span class="ss">, by shortcut = </span><span class="sc">{</span>cov_short<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"sigma_X = </span><span class="sc">{</span>sd_X<span class="sc">:.3f}</span><span class="ss">, sigma_Y = </span><span class="sc">{</span>sd_Y<span class="sc">:.1f}</span><span class="ss">"</span>)</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"rho = </span><span class="sc">{</span>cov_def <span class="op">/</span> (sd_X <span class="op">*</span> sd_Y)<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>mu_X = 1.0, mu_Y = 1.0
+Cov by definition = 0.20, by shortcut = 0.20
+sigma_X = 0.775, sigma_Y = 1.0
+rho = 0.258</code></pre>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="problem-6" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="problem-6">Problem 6</h2>
@@ -553,6 +1037,62 @@ window.Quarto = {
 <li>Find <span class="math inline">\(\Cov(X,Y)\)</span>.</li>
 <li>Find <span class="math inline">\(\sigma_X\)</span>, <span class="math inline">\(\sigma_Y\)</span> and <span class="math inline">\(\rho\)</span>. What does the sign of <span class="math inline">\(\rho\)</span> say about Grigory’s customers?</li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><em>The variable:</em> <span class="math inline">\(X\)</span> = the number of puzzles in a random order (1, 2, 3), <span class="math inline">\(Y\)</span> = 1 if the order uses a promo code, 0 if not, so <span class="math inline">\(Y\)</span> is Bernoulli (<a href="../lectures/L03-discrete-random-variables.html#def-bernoulli" class="quarto-xref">Definition&nbsp;<span>3.6</span></a>). Both describe the same order.</p>
+<ol type="a">
+<li><p>Column sums: <span class="math inline">\(p_X(1)=0.54+0.06=0.60\)</span>, <span class="math inline">\(p_X(2)=0.14+0.06=0.20\)</span>, <span class="math inline">\(p_X(3)=0.12+0.08=0.20\)</span>. Row sums: <span class="math inline">\(p_Y(0)=0.54+0.14+0.12=0.80\)</span>, <span class="math inline">\(p_Y(1)=0.06+0.06+0.08=0.20\)</span>. Then <span class="math display">\[
+\begin{aligned}
+\E[X]&amp;=1\cdot0.6+2\cdot0.2+3\cdot0.2=0.6+0.4+0.6=1.6,\\
+\E[Y]&amp;=0\cdot0.8+1\cdot0.2=0.2 .
+\end{aligned}
+\]</span></p></li>
+<li><p>By <a href="../lectures/L06-joint-distributions.html#thm-linearity" class="quarto-xref">Theorem&nbsp;<span>6.1</span></a> with <span class="math inline">\(a=900\)</span> and <span class="math inline">\(b=-150\)</span>, <span class="math display">\[
+\E[R]=900\,\E[X]-150\,\E[Y]=900\cdot1.6-150\cdot0.2=1440-30=1410\text{ rubles}.
+\]</span> Only the two margins are needed, although <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> may be dependent.</p></li>
+<li><p>First <span class="math inline">\(\E[XY]\)</span> by <a href="../lectures/L06-joint-distributions.html#eq-joint-lotus" class="quarto-xref">Equation&nbsp;<span>6.1</span></a>. In the row <span class="math inline">\(y=0\)</span> every product <span class="math inline">\(xy\)</span> is 0, so only the row <span class="math inline">\(y=1\)</span> counts: <span class="math display">\[
+\E[XY]=1\cdot1\cdot0.06+2\cdot1\cdot0.06+3\cdot1\cdot0.08=0.06+0.12+0.24=0.42 .
+\]</span> By <a href="../lectures/L06-joint-distributions.html#thm-cov-shortcut" class="quarto-xref">Theorem&nbsp;<span>6.3</span></a>, <span class="math display">\[
+\Cov(X,Y)=0.42-1.6\cdot0.2=0.42-0.32=0.10 .
+\]</span></p></li>
+<li><p>By <a href="../lectures/L03-discrete-random-variables.html#thm-var-shortcut" class="quarto-xref">Theorem&nbsp;<span>3.2</span></a>, <span class="math inline">\(\E[X^2]=1\cdot0.6+4\cdot0.2+9\cdot0.2=0.6+0.8+1.8=3.2\)</span> and <span class="math display">\[
+\Var(X)=3.2-1.6^2=3.2-2.56=0.64,\qquad \sigma_X=\sqrt{0.64}=0.8\text{ puzzles}.
+\]</span> <span class="math inline">\(Y\)</span> is Bernoulli(0.2), so <span class="math inline">\(\Var(Y)=0.2\cdot0.8=0.16\)</span> and <span class="math inline">\(\sigma_Y=0.4\)</span>. By <a href="../lectures/L06-joint-distributions.html#def-correlation" class="quarto-xref">Definition&nbsp;<span>6.6</span></a>, <span class="math display">\[
+\rho=\frac{0.10}{0.8\cdot0.4}=\frac{0.10}{0.32}\approx0.31 .
+\]</span> The sign is positive: larger orders come with promo codes more often. The table shows it column by column: a code is used in <span class="math inline">\(0.06/0.60=10\%\)</span> of one-puzzle orders, <span class="math inline">\(0.06/0.20=30\%\)</span> of two-puzzle orders and <span class="math inline">\(0.08/0.20=40\%\)</span> of three-puzzle orders. The size, 0.31, says the link is clear but loose: most large orders still come without a code. Which way it works (a code tempts people to buy more, or people who buy a lot look for codes), the table cannot tell.</p></li>
+</ol>
+<div id="8b9096e3" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>x, y <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>]), np.array([<span class="dv">0</span>, <span class="dv">1</span>])</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>joint <span class="op">=</span> np.array([[<span class="fl">0.54</span>, <span class="fl">0.14</span>, <span class="fl">0.12</span>],   <span class="co"># y = 0: no code</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>                  [<span class="fl">0.06</span>, <span class="fl">0.06</span>, <span class="fl">0.08</span>]])  <span class="co"># y = 1: code</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>X, Y <span class="op">=</span> np.meshgrid(x, y)</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>E_X, E_Y <span class="op">=</span> (X <span class="op">*</span> joint).<span class="bu">sum</span>(), (Y <span class="op">*</span> joint).<span class="bu">sum</span>()</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"E[X] = </span><span class="sc">{</span>E_X<span class="sc">:.1f}</span><span class="ss">, E[Y] = </span><span class="sc">{</span>E_Y<span class="sc">:.1f}</span><span class="ss">"</span>)</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"E[R] = </span><span class="sc">{</span><span class="dv">900</span> <span class="op">*</span> E_X <span class="op">-</span> <span class="dv">150</span> <span class="op">*</span> E_Y<span class="sc">:.0f}</span><span class="ss"> rubles"</span>)</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>cov <span class="op">=</span> (X <span class="op">*</span> Y <span class="op">*</span> joint).<span class="bu">sum</span>() <span class="op">-</span> E_X <span class="op">*</span> E_Y</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>sd_X <span class="op">=</span> np.sqrt((X<span class="op">**</span><span class="dv">2</span> <span class="op">*</span> joint).<span class="bu">sum</span>() <span class="op">-</span> E_X<span class="op">**</span><span class="dv">2</span>)</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>sd_Y <span class="op">=</span> np.sqrt((Y<span class="op">**</span><span class="dv">2</span> <span class="op">*</span> joint).<span class="bu">sum</span>() <span class="op">-</span> E_Y<span class="op">**</span><span class="dv">2</span>)</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Cov = </span><span class="sc">{</span>cov<span class="sc">:.2f}</span><span class="ss">, sigma_X = </span><span class="sc">{</span>sd_X<span class="sc">:.1f}</span><span class="ss">, sigma_Y = </span><span class="sc">{</span>sd_Y<span class="sc">:.1f}</span><span class="ss">"</span>)</span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"rho = </span><span class="sc">{</span>cov <span class="op">/</span> (sd_X <span class="op">*</span> sd_Y)<span class="sc">:.4f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>E[X] = 1.6, E[Y] = 0.2
+E[R] = 1410 rubles
+Cov = 0.10, sigma_X = 0.8, sigma_Y = 0.4
+rho = 0.3125</code></pre>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="problem-7" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="problem-7">Problem 7</h2>
@@ -589,6 +1129,63 @@ window.Quarto = {
 </tbody>
 </table>
 <p>Take <span class="math inline">\(\Cov(X,Y)\)</span>, <span class="math inline">\(\sigma_X\)</span>, <span class="math inline">\(\sigma_Y\)</span> and <span class="math inline">\(\rho\)</span> for this table from Problem 6, or compute them again. The accountant keeps two other columns: <span class="math inline">\(U=900X\)</span>, the money for the puzzles in rubles, and <span class="math inline">\(D=-150Y\)</span>, the discount in rubles (negative, because it is taken off). Find <span class="math inline">\(\Cov(U,Y)\)</span> and <span class="math inline">\(\Corr(U,Y)\)</span>, then <span class="math inline">\(\Cov(U,D)\)</span> and <span class="math inline">\(\Corr(U,D)\)</span>.</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li><p>By <a href="../lectures/L03-discrete-random-variables.html#thm-linear" class="quarto-xref">Theorem&nbsp;<span>3.3</span></a>, <span class="math inline">\(aX+b\)</span> has mean <span class="math inline">\(a\mu_X+b\)</span>, so its deviation from the mean is <span class="math display">\[
+(aX+b)-(a\mu_X+b)=aX-a\mu_X=a\,(X-\mu_X).
+\]</span> The <span class="math inline">\(b\)</span> cancels: shifting a variable does not change its deviations. In the same way <span class="math inline">\(cY+d\)</span> has the deviation <span class="math inline">\(c\,(Y-\mu_Y)\)</span>. By <a href="../lectures/L06-joint-distributions.html#def-covariance" class="quarto-xref">Definition&nbsp;<span>6.5</span></a>, the covariance is the expected value of the product of the deviations: <span class="math display">\[
+\begin{aligned}
+\Cov(aX+b,\ cY+d)&amp;=\E\big[a(X-\mu_X)\cdot c(Y-\mu_Y)\big]\\
+&amp;=ac\,\E\big[(X-\mu_X)(Y-\mu_Y)\big]=ac\,\Cov(X,Y),
+\end{aligned}
+\]</span> where the number <span class="math inline">\(ac\)</span> comes out in front of <span class="math inline">\(\E\)</span> (<a href="../lectures/L03-discrete-random-variables.html#thm-linear" class="quarto-xref">Theorem&nbsp;<span>3.3</span></a>).</p></li>
+<li><p>By <a href="../lectures/L03-discrete-random-variables.html#thm-linear" class="quarto-xref">Theorem&nbsp;<span>3.3</span></a>, <span class="math inline">\(\operatorname{SD}(aX+b)=|a|\,\sigma_X\)</span> and <span class="math inline">\(\operatorname{SD}(cY+d)=|c|\,\sigma_Y\)</span>. With (a) and <a href="../lectures/L06-joint-distributions.html#def-correlation" class="quarto-xref">Definition&nbsp;<span>6.6</span></a>, <span class="math display">\[
+\begin{aligned}
+\Corr(aX+b,\ cY+d)&amp;=\frac{ac\,\Cov(X,Y)}{|a|\,\sigma_X\cdot|c|\,\sigma_Y}\\
+&amp;=\frac{ac}{|ac|}\cdot\frac{\Cov(X,Y)}{\sigma_X\sigma_Y}=\frac{ac}{|ac|}\,\rho .
+\end{aligned}
+\]</span> If <span class="math inline">\(ac&gt;0\)</span>, then <span class="math inline">\(|ac|=ac\)</span> and the fraction <span class="math inline">\(\frac{ac}{|ac|}\)</span> is <span class="math inline">\(1\)</span>; if <span class="math inline">\(ac&lt;0\)</span>, then <span class="math inline">\(|ac|=-ac\)</span> and it is <span class="math inline">\(-1\)</span>. So the size of <span class="math inline">\(\rho\)</span> never changes with the units, and only its sign can flip.</p></li>
+<li><p>From Problem 6 (the same table): <span class="math inline">\(\Cov(X,Y)=0.42-1.6\cdot0.2=0.10\)</span>, <span class="math inline">\(\sigma_X=0.8\)</span>, <span class="math inline">\(\sigma_Y=0.4\)</span>, <span class="math inline">\(\rho=0.10/0.32\approx0.31\)</span>. Here <span class="math inline">\(U=900X\)</span> (<span class="math inline">\(a=900\)</span>, <span class="math inline">\(b=0\)</span>) and <span class="math inline">\(Y\)</span> itself (<span class="math inline">\(c=1\)</span>, <span class="math inline">\(d=0\)</span>). By (a), <span class="math display">\[
+\Cov(U,Y)=900\cdot1\cdot0.10=90 ,
+\]</span> 900 times the covariance in puzzles. The correlation: <span class="math inline">\(\sigma_U=900\cdot0.8=720\)</span> rubles, so <span class="math display">\[
+\Corr(U,Y)=\frac{90}{720\cdot0.4}=\frac{90}{288}\approx0.31 ,
+\]</span> the same as before, as (b) says with <span class="math inline">\(ac=900&gt;0\)</span>. For <span class="math inline">\(U\)</span> and <span class="math inline">\(D=-150Y\)</span>: <span class="math inline">\(a=900\)</span>, <span class="math inline">\(c=-150\)</span>, <span class="math inline">\(ac=-135\,000&lt;0\)</span>. By (a), <span class="math display">\[
+\Cov(U,D)=900\cdot(-150)\cdot0.10=-13\,500 .
+\]</span> With <span class="math inline">\(\sigma_D=|-150|\cdot0.4=60\)</span> rubles, <span class="math display">\[
+\Corr(U,D)=\frac{-13\,500}{720\cdot60}=\frac{-13\,500}{43\,200}\approx-0.31 .
+\]</span> The covariance went from 0.10 to 90 and to <span class="math inline">\(-13\,500\)</span> while nothing changed in Grigory’s store, only the units. The correlation stayed at <span class="math inline">\(0.31\)</span>, with the sign flipped for <span class="math inline">\(D\)</span> because a bigger discount is a more negative number. This is why we read the strength of a link from <span class="math inline">\(\rho\)</span>, not from the covariance.</p></li>
+</ol>
+<div id="059aa2e7" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>x, y <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>]), np.array([<span class="dv">0</span>, <span class="dv">1</span>])</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>joint <span class="op">=</span> np.array([[<span class="fl">0.54</span>, <span class="fl">0.14</span>, <span class="fl">0.12</span>],</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>                  [<span class="fl">0.06</span>, <span class="fl">0.06</span>, <span class="fl">0.08</span>]])</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>X, Y <span class="op">=</span> np.meshgrid(x, y)</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>U, D <span class="op">=</span> <span class="dv">900</span> <span class="op">*</span> X, <span class="op">-</span><span class="dv">150</span> <span class="op">*</span> Y                <span class="co"># puzzles in rubles, discount in rubles</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>E <span class="op">=</span> <span class="kw">lambda</span> A: (A <span class="op">*</span> joint).<span class="bu">sum</span>()         <span class="co"># expected value of A on the joint table</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, A, B <span class="kw">in</span> [(<span class="st">"X, Y"</span>, X, Y), (<span class="st">"U, Y"</span>, U, Y), (<span class="st">"U, D"</span>, U, D)]:</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>    cov <span class="op">=</span> E(A <span class="op">*</span> B) <span class="op">-</span> E(A) <span class="op">*</span> E(B)</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>    corr <span class="op">=</span> cov <span class="op">/</span> np.sqrt((E(A<span class="op">**</span><span class="dv">2</span>) <span class="op">-</span> E(A)<span class="op">**</span><span class="dv">2</span>) <span class="op">*</span> (E(B<span class="op">**</span><span class="dv">2</span>) <span class="op">-</span> E(B)<span class="op">**</span><span class="dv">2</span>))</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">: Cov = </span><span class="sc">{</span>cov<span class="sc">:9.2f}</span><span class="ss">, Corr = </span><span class="sc">{</span>corr<span class="sc">:.4f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>X, Y: Cov =      0.10, Corr = 0.3125
+U, Y: Cov =     90.00, Corr = 0.3125
+U, D: Cov = -13500.00, Corr = -0.3125</code></pre>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="problem-8" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="problem-8">Problem 8</h2>
@@ -601,6 +1198,88 @@ window.Quarto = {
 <li>Are <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> independent?</li>
 <li><span class="math inline">\(Y\)</span> is completely determined by <span class="math inline">\(X\)</span>, and yet the covariance is 0. Explain in one or two sentences why the covariance does not see this link.</li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><em>The variable:</em> <span class="math inline">\(X\)</span> = the price move on a Monday in steps, with <span class="math inline">\(\Prob(X=-1)=\Prob(X=0)=\Prob(X=1)=\frac13\)</span>; <span class="math inline">\(Y\)</span> = 1 if the labels are reprinted, 0 if not.</p>
+<ol type="a">
+<li>The labels are reprinted exactly when the price moves, that is when <span class="math inline">\(X=-1\)</span> or <span class="math inline">\(X=1\)</span>, and then <span class="math inline">\(X^2=1\)</span>. When <span class="math inline">\(X=0\)</span>, nothing is reprinted, and <span class="math inline">\(X^2=0\)</span>. So <span class="math inline">\(Y=X^2\)</span> in all three cases. Each value of <span class="math inline">\(X\)</span> comes with only one value of <span class="math inline">\(Y\)</span>, so each column of the table has one non-zero cell:</li>
+</ol>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;"><span class="math inline">\(x=-1\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(x=0\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(x=1\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(p_Y(y)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(y=0\)</span></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><span class="math inline">\(\frac13\)</span></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><span class="math inline">\(\frac13\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(y=1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\frac13\)</span></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><span class="math inline">\(\frac13\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\frac23\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(p_X(x)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\frac13\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\frac13\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\frac13\)</span></td>
+<td style="text-align: center;">1</td>
+</tr>
+</tbody>
+</table>
+<ol start="2" type="a">
+<li><p>Column sums: <span class="math inline">\(p_X(-1)=p_X(0)=p_X(1)=\frac13\)</span>. Row sums: <span class="math inline">\(p_Y(0)=\frac13\)</span> and <span class="math inline">\(p_Y(1)=\frac13+\frac13=\frac23\)</span>. She reprints the labels on two Mondays out of three.</p></li>
+<li><p>From the margins, <span class="math display">\[
+\E[X]=(-1)\cdot\frac13+0\cdot\frac13+1\cdot\frac13=0,\qquad \E[Y]=0\cdot\frac13+1\cdot\frac23=\frac23 .
+\]</span> For <span class="math inline">\(\E[XY]\)</span> use <a href="../lectures/L06-joint-distributions.html#eq-joint-lotus" class="quarto-xref">Equation&nbsp;<span>6.1</span></a>; only the three non-zero cells count: <span class="math display">\[
+\E[XY]=(-1)\cdot1\cdot\frac13+0\cdot0\cdot\frac13+1\cdot1\cdot\frac13=-\frac13+0+\frac13=0 .
+\]</span> (Since <span class="math inline">\(Y=X^2\)</span>, this is <span class="math inline">\(\E[X^3]\)</span>, and the cubes <span class="math inline">\(-1\)</span> and <span class="math inline">\(1\)</span> cancel.) By <a href="../lectures/L06-joint-distributions.html#thm-cov-shortcut" class="quarto-xref">Theorem&nbsp;<span>6.3</span></a>, <span class="math display">\[
+\Cov(X,Y)=\E[XY]-\E[X]\,\E[Y]=0-0\cdot\frac23=0 .
+\]</span> So <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are uncorrelated (<a href="../lectures/L06-joint-distributions.html#def-correlation" class="quarto-xref">Definition&nbsp;<span>6.6</span></a>).</p></li>
+<li><p>No.&nbsp;Take the cell <span class="math inline">\(x=0\)</span>, <span class="math inline">\(y=1\)</span> (“the price stays, and still the labels are reprinted”). It cannot happen, so <span class="math inline">\(p(0,1)=0\)</span>. Independence would need <span class="math inline">\(p_X(0)\,p_Y(1)=\frac13\cdot\frac23=\frac29\)</span>. Since <span class="math inline">\(0\ne\frac29\)</span>, <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are dependent (<a href="../lectures/L06-joint-distributions.html#def-independent-rv" class="quarto-xref">Definition&nbsp;<span>6.4</span></a>). In words: if you know <span class="math inline">\(X\)</span>, you know <span class="math inline">\(Y\)</span> for sure.</p></li>
+<li><p>The covariance measures only a straight-line tendency: does <span class="math inline">\(Y\)</span> tend to be larger when <span class="math inline">\(X\)</span> is larger? Here it does not: a cut (<span class="math inline">\(X=-1\)</span>) and a raise (<span class="math inline">\(X=1\)</span>) both give <span class="math inline">\(Y=1\)</span>, so the link has the shape of a V, the negative products cancel the positive ones, and the covariance is 0. Covariance 0 means “no straight-line link”, not “no link” (<a href="../lectures/L06-joint-distributions.html#cor-indep-cov" class="quarto-xref">Corollary&nbsp;<span>6.1</span></a> only works in one direction).</p></li>
+</ol>
+<div id="9bbb7c60" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>x, y <span class="op">=</span> np.array([<span class="op">-</span><span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>]), np.array([<span class="dv">0</span>, <span class="dv">1</span>])</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>joint <span class="op">=</span> np.array([[<span class="dv">0</span>, <span class="dv">1</span><span class="op">/</span><span class="dv">3</span>, <span class="dv">0</span>],          <span class="co"># y = 0: labels not reprinted</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>                  [<span class="dv">1</span><span class="op">/</span><span class="dv">3</span>, <span class="dv">0</span>, <span class="dv">1</span><span class="op">/</span><span class="dv">3</span>]])       <span class="co"># y = 1: labels reprinted</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>X, Y <span class="op">=</span> np.meshgrid(x, y)</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>E_X, E_Y, E_XY <span class="op">=</span> (X <span class="op">*</span> joint).<span class="bu">sum</span>(), (Y <span class="op">*</span> joint).<span class="bu">sum</span>(), (X <span class="op">*</span> Y <span class="op">*</span> joint).<span class="bu">sum</span>()</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"E[X] = </span><span class="sc">{</span>E_X<span class="sc">:.3f}</span><span class="ss">, E[Y] = </span><span class="sc">{</span>E_Y<span class="sc">:.3f}</span><span class="ss">, E[XY] = </span><span class="sc">{</span>E_XY<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Cov(X, Y) = </span><span class="sc">{</span>E_XY <span class="op">-</span> E_X <span class="op">*</span> E_Y<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>p_X, p_Y <span class="op">=</span> joint.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">0</span>), joint.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"p(0,1) = </span><span class="sc">{</span>joint[<span class="dv">1</span>, <span class="dv">1</span>]<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"p_X(0) p_Y(1) = </span><span class="sc">{</span>p_X[<span class="dv">1</span>] <span class="op">*</span> p_Y[<span class="dv">1</span>]<span class="sc">:.3f}</span><span class="ss"> (= 2/9)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>E[X] = 0.000, E[Y] = 0.667, E[XY] = 0.000
+Cov(X, Y) = 0.000
+p(0,1) = 0.000
+p_X(0) p_Y(1) = 0.222 (= 2/9)</code></pre>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="problem-9" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="problem-9">Problem 9</h2>
@@ -613,6 +1292,107 @@ window.Quarto = {
 <li>Find <span class="math inline">\(\Cov(X,Y)\)</span> and <span class="math inline">\(\rho\)</span>.</li>
 <li>A client has just made at least one claim this year. What is the probability that this client is a young driver?</li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><em>The variable:</em> <span class="math inline">\(X\)</span> = the number of claims of a random client in a year (0, 1, 2), <span class="math inline">\(Y\)</span> = 1 for a young driver and 0 for anyone else, so <span class="math inline">\(Y\)</span> is Bernoulli(0.2). The data give <span class="math inline">\(p_Y\)</span> and, for each value of <span class="math inline">\(Y\)</span>, the conditional PMF of <span class="math inline">\(X\)</span>.</p>
+<ol type="a">
+<li>The tree: young (0.2) splits into 0, 1, 2 claims with 0.6, 0.3, 0.1; not young (0.8) splits into 0, 1, 2 claims with 0.85, 0.10, 0.05. Six paths, one per cell. By the multiplication rule (<a href="../lectures/L02-conditional-probability.html#thm-multiplication" class="quarto-xref">Theorem&nbsp;<span>2.2</span></a>), a cell is the product along its path, <span class="math inline">\(p(x,y)=\Prob(Y=y)\cdot\Prob(X=x\mid Y=y)\)</span>: <span class="math display">\[
+\begin{aligned}
+p(0,0)&amp;=0.8\cdot0.85=0.68, &amp; p(0,1)&amp;=0.2\cdot0.6=0.12,\\
+p(1,0)&amp;=0.8\cdot0.10=0.08, &amp; p(1,1)&amp;=0.2\cdot0.3=0.06,\\
+p(2,0)&amp;=0.8\cdot0.05=0.04, &amp; p(2,1)&amp;=0.2\cdot0.1=0.02 .
+\end{aligned}
+\]</span></li>
+</ol>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;"><span class="math inline">\(x=0\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(x=1\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(x=2\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(p_Y(y)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(y=0\)</span> (not young)</td>
+<td style="text-align: center;">0.68</td>
+<td style="text-align: center;">0.08</td>
+<td style="text-align: center;">0.04</td>
+<td style="text-align: center;"><strong>0.80</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(y=1\)</span> (young)</td>
+<td style="text-align: center;">0.12</td>
+<td style="text-align: center;">0.06</td>
+<td style="text-align: center;">0.02</td>
+<td style="text-align: center;"><strong>0.20</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(p_X(x)\)</span></td>
+<td style="text-align: center;"><strong>0.80</strong></td>
+<td style="text-align: center;"><strong>0.14</strong></td>
+<td style="text-align: center;"><strong>0.06</strong></td>
+<td style="text-align: center;">1</td>
+</tr>
+</tbody>
+</table>
+<ol start="2" type="a">
+<li><p>The row sums give back <span class="math inline">\(0.80\)</span> and <span class="math inline">\(0.20\)</span>. Column sums: <span class="math inline">\(p_X(0)=0.68+0.12=0.80\)</span>, <span class="math inline">\(p_X(1)=0.08+0.06=0.14\)</span>, <span class="math inline">\(p_X(2)=0.04+0.02=0.06\)</span>. Then <span class="math display">\[
+\E[X]=0\cdot0.80+1\cdot0.14+2\cdot0.06=0.14+0.12=0.26 ,
+\]</span> 0.26 claims per client per year.</p></li>
+<li><p>The conditional PMFs are the ones we started from (divide each row of the table by its total and you get them back). So <span class="math display">\[
+\begin{aligned}
+\E[X\mid Y=1]&amp;=0\cdot0.6+1\cdot0.3+2\cdot0.1=0.5,\\
+\E[X\mid Y=0]&amp;=0\cdot0.85+1\cdot0.10+2\cdot0.05=0.2 .
+\end{aligned}
+\]</span> A young driver makes 2.5 times as many claims on average. Check: <span class="math inline">\(0.2\cdot0.5+0.8\cdot0.2=0.10+0.16=0.26=\E[X]\)</span>.</p></li>
+<li><p><span class="math inline">\(\E[Y]=0.2\)</span>. By <a href="../lectures/L06-joint-distributions.html#eq-joint-lotus" class="quarto-xref">Equation&nbsp;<span>6.1</span></a> only the row <span class="math inline">\(y=1\)</span> gives non-zero products: <span class="math display">\[
+\E[XY]=0\cdot1\cdot0.12+1\cdot1\cdot0.06+2\cdot1\cdot0.02=0.06+0.04=0.10 .
+\]</span> By <a href="../lectures/L06-joint-distributions.html#thm-cov-shortcut" class="quarto-xref">Theorem&nbsp;<span>6.3</span></a>, <span class="math display">\[
+\Cov(X,Y)=0.10-0.26\cdot0.2=0.10-0.052=0.048 .
+\]</span> For <span class="math inline">\(\rho\)</span> we need the SDs. <span class="math inline">\(\E[X^2]=1\cdot0.14+4\cdot0.06=0.14+0.24=0.38\)</span>, so by <a href="../lectures/L03-discrete-random-variables.html#thm-var-shortcut" class="quarto-xref">Theorem&nbsp;<span>3.2</span></a> <span class="math display">\[
+\Var(X)=0.38-0.26^2=0.38-0.0676=0.3124,\qquad \sigma_X=\sqrt{0.3124}\approx0.559 .
+\]</span> <span class="math inline">\(Y\)</span> is Bernoulli(0.2): <span class="math inline">\(\Var(Y)=0.2\cdot0.8=0.16\)</span>, <span class="math inline">\(\sigma_Y=0.4\)</span>. By <a href="../lectures/L06-joint-distributions.html#def-correlation" class="quarto-xref">Definition&nbsp;<span>6.6</span></a>, <span class="math display">\[
+\rho=\frac{0.048}{0.559\cdot0.4}=\frac{0.048}{0.2236}\approx0.21 .
+\]</span> Positive, as (c) suggested, but small. Being young raises the expected number of claims a lot, yet most young drivers (60%) make no claim at all, so the age alone predicts a single client’s claims poorly.</p></li>
+<li><p>“At least one claim” is the event <span class="math inline">\(X\ge1\)</span>, the cells with <span class="math inline">\(x=1\)</span> or <span class="math inline">\(x=2\)</span>. By <a href="../lectures/L02-conditional-probability.html#def-conditional" class="quarto-xref">Definition&nbsp;<span>2.1</span></a>, <span class="math display">\[
+\Prob(Y=1\mid X\ge1)=\frac{\Prob(Y=1,\ X\ge1)}{\Prob(X\ge1)}=\frac{0.06+0.02}{0.14+0.06}=\frac{0.08}{0.20}=0.4 .
+\]</span> Young drivers are 20% of all clients but 40% of the clients with a claim.</p></li>
+</ol>
+<div id="c59f668d" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>p_young <span class="op">=</span> <span class="fl">0.2</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>claims_young <span class="op">=</span> np.array([<span class="fl">0.6</span>, <span class="fl">0.3</span>, <span class="fl">0.1</span>])      <span class="co"># P(X = 0, 1, 2 | young)</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>claims_other <span class="op">=</span> np.array([<span class="fl">0.85</span>, <span class="fl">0.10</span>, <span class="fl">0.05</span>])   <span class="co"># P(X = 0, 1, 2 | not young)</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>joint <span class="op">=</span> np.array([(<span class="dv">1</span> <span class="op">-</span> p_young) <span class="op">*</span> claims_other,   <span class="co"># y = 0</span></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>                  p_young <span class="op">*</span> claims_young])        <span class="co"># y = 1</span></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.array([<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>])</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>p_X <span class="op">=</span> joint.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>E_X, E_XY <span class="op">=</span> x <span class="op">@</span> p_X, x <span class="op">@</span> joint[<span class="dv">1</span>]</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>cov <span class="op">=</span> E_XY <span class="op">-</span> E_X <span class="op">*</span> p_young</span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>rho <span class="op">=</span> cov <span class="op">/</span> (np.sqrt(x<span class="op">**</span><span class="dv">2</span> <span class="op">@</span> p_X <span class="op">-</span> E_X<span class="op">**</span><span class="dv">2</span>) <span class="op">*</span> np.sqrt(p_young <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> p_young)))</span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"E[X | young] = </span><span class="sc">{</span>x <span class="op">@</span> claims_young<span class="sc">:.2f}</span><span class="ss">, E[X | other] = </span><span class="sc">{</span>x <span class="op">@</span> claims_other<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"E[X] = </span><span class="sc">{</span>E_X<span class="sc">:.2f}</span><span class="ss">, Cov = </span><span class="sc">{</span>cov<span class="sc">:.3f}</span><span class="ss">, rho = </span><span class="sc">{</span>rho<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(young | at least one claim) = </span><span class="sc">{</span>joint[<span class="dv">1</span>, <span class="dv">1</span>:]<span class="sc">.</span><span class="bu">sum</span>() <span class="op">/</span> p_X[<span class="dv">1</span>:]<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">:.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>E[X | young] = 0.50, E[X | other] = 0.20
+E[X] = 0.26, Cov = 0.048, rho = 0.215
+P(young | at least one claim) = 0.40</code></pre>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="problem-10" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="problem-10">Problem 10*</h2>
@@ -624,6 +1404,73 @@ window.Quarto = {
 <li>Show that <span class="math inline">\(\Cov(X,Y)=0\)</span> exactly when <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are independent. (Problem 8 shows that this is false for other variables.)</li>
 <li>In a bank, 30% of customers have a credit card (<span class="math inline">\(A\)</span>) and 40% have a savings account (<span class="math inline">\(B\)</span>). Find <span class="math inline">\(\Cov(X,Y)\)</span> if 12% have both, and then <span class="math inline">\(\Cov(X,Y)\)</span> and <span class="math inline">\(\rho\)</span> if 20% have both.</li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li><span class="math inline">\(X=1\)</span> and <span class="math inline">\(Y=1\)</span> means “<span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> both happen”, and so on for the other cells:</li>
+</ol>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;"><span class="math inline">\(x=0\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(x=1\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(p_Y(y)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(y=0\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\Prob(A^c\cap B^c)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\Prob(A\cap B^c)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\Prob(B^c)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(y=1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\Prob(A^c\cap B)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\Prob(A\cap B)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\Prob(B)\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(p_X(x)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\Prob(A^c)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\Prob(A)\)</span></td>
+<td style="text-align: center;">1</td>
+</tr>
+</tbody>
+</table>
+<ol start="2" type="a">
+<li><p><span class="math inline">\(X\)</span> is Bernoulli with <span class="math inline">\(p=\Prob(A)\)</span>, so <span class="math inline">\(\E[X]=\Prob(A)\)</span> (<a href="../lectures/L03-discrete-random-variables.html#def-bernoulli" class="quarto-xref">Definition&nbsp;<span>3.6</span></a>); in the same way <span class="math inline">\(\E[Y]=\Prob(B)\)</span>. The product <span class="math inline">\(XY\)</span> is 1 only in the cell <span class="math inline">\(x=1\)</span>, <span class="math inline">\(y=1\)</span> and 0 in the other three, so by <a href="../lectures/L06-joint-distributions.html#eq-joint-lotus" class="quarto-xref">Equation&nbsp;<span>6.1</span></a> <span class="math inline">\(\E[XY]=1\cdot1\cdot\Prob(A\cap B)=\Prob(A\cap B)\)</span>. By <a href="../lectures/L06-joint-distributions.html#thm-cov-shortcut" class="quarto-xref">Theorem&nbsp;<span>6.3</span></a>, <span class="math display">\[
+\Cov(X,Y)=\E[XY]-\E[X]\,\E[Y]=\Prob(A\cap B)-\Prob(A)\,\Prob(B).
+\]</span></p></li>
+<li><p>If <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are independent, <span class="math inline">\(\Cov(X,Y)=0\)</span> by <a href="../lectures/L06-joint-distributions.html#cor-indep-cov" class="quarto-xref">Corollary&nbsp;<span>6.1</span></a>. The other direction: if <span class="math inline">\(\Cov(X,Y)=0\)</span>, then by (b) <span class="math inline">\(\Prob(A\cap B)=\Prob(A)\,\Prob(B)\)</span>, so the events <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are independent (<a href="../lectures/L02-conditional-probability.html#def-independent" class="quarto-xref">Definition&nbsp;<span>2.2</span></a>). Then so are <span class="math inline">\(A\)</span> and <span class="math inline">\(B^c\)</span>, <span class="math inline">\(A^c\)</span> and <span class="math inline">\(B\)</span>, <span class="math inline">\(A^c\)</span> and <span class="math inline">\(B^c\)</span> (<a href="../lectures/L02-conditional-probability.html#thm-complements" class="quarto-xref">Theorem&nbsp;<span>2.3</span></a>). These four statements say that each of the four cells in (a) equals the product of its margins, which is <a href="../lectures/L06-joint-distributions.html#def-independent-rv" class="quarto-xref">Definition&nbsp;<span>6.4</span></a>. So for indicators, uncorrelated and independent are the same thing. Problem 8 had three values of <span class="math inline">\(X\)</span>, and there it failed.</p></li>
+<li><p>With 12% having both: <span class="math inline">\(\Cov=0.12-0.3\cdot0.4=0.12-0.12=0\)</span>. The two events, and so <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>, are independent: a credit card says nothing about a savings account. With 20% having both: <span class="math inline">\(\Cov=0.20-0.12=0.08\)</span>. Both variables are Bernoulli, so <span class="math inline">\(\sigma_X=\sqrt{0.3\cdot0.7}=\sqrt{0.21}\approx0.458\)</span> and <span class="math inline">\(\sigma_Y=\sqrt{0.4\cdot0.6}=\sqrt{0.24}\approx0.490\)</span>, and <span class="math display">\[
+\rho=\frac{0.08}{0.458\cdot0.490}\approx\frac{0.08}{0.2245}\approx0.36 .
+\]</span></p></li>
+</ol>
+<div id="6e597eeb" class="cell" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>p_A, p_B <span class="op">=</span> <span class="fl">0.3</span>, <span class="fl">0.4</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> p_AB <span class="kw">in</span> (<span class="fl">0.12</span>, <span class="fl">0.20</span>):</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>    cov <span class="op">=</span> p_AB <span class="op">-</span> p_A <span class="op">*</span> p_B</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>    rho <span class="op">=</span> cov <span class="op">/</span> (np.sqrt(p_A <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> p_A)) <span class="op">*</span> np.sqrt(p_B <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> p_B)))</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"P(A and B) = </span><span class="sc">{</span>p_AB<span class="sc">:.2f}</span><span class="ss">: Cov = </span><span class="sc">{</span>cov<span class="sc">:.2f}</span><span class="ss">, rho = </span><span class="sc">{</span>rho<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>P(A and B) = 0.12: Cov = 0.00, rho = 0.000
+P(A and B) = 0.20: Cov = 0.08, rho = 0.356</code></pre>
+</div>
+</div>
+</div>
+</div>
 
 
 </section>
