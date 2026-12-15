@@ -8,8 +8,10 @@ Everything for the course is here. The **Lectures** part has one chapter per lec
 definitions, results, worked examples and figures from the board. The **Seminars** part has the
 problems for each seminar. Solutions with a short Python check appear after the seminar has taken place.
 
-Under each chapter title there are links to a PDF of that chapter (for printing or reading offline)
-and, for lectures, to the slides. The PDF of the whole book is under the download icon in the sidebar.
+Each chapter has a PDF link under its title. The probability lectures also have slides.
+In statistics, we work through each example together on the whiteboard. If you miss a step,
+you can find the full calculation in the chapter. The download icon in the sidebar gives you
+the PDF of the whole book.
 
 The dates and rooms are in the [Schedule](schedule.qmd).
 
