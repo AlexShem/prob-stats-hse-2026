@@ -5,7 +5,7 @@
 
 <!-- Covers sources/Модули_1_2_новые.md, lines 1027–1393 (limit theorems), rewritten in this
      course's notation. Contexts, names and numbers are new and made up for this course.
-     The inverse "how many trials" task 9.4 is left to Seminar 9. -->
+     The inverse "how many trials" task 9.4 is omitted. -->
 
 Svetlana runs a 125-room hotel in Murmansk. In late February a travel blog promised a strong northern-lights weekend, and she has accepted 160 bookings. That is not as reckless as it sounds: from past winters she knows that about a quarter of the guests never turn up (flights from Moscow get cancelled, tour groups shrink, someone catches the flu). So each guest arrives with probability 0.75. The sauna is already fully booked, and the receptionist has started a list of nearby hotels on a sticky note. Svetlana's question: how likely is it that more than 125 guests arrive and she has to send someone to another hotel?
 
@@ -163,7 +163,7 @@ $$
 $$
 and $100/n\le0.1$ when $n\ge1000$. Asking 1,000 customers is enough, whatever the true share.
 
-Safe, but wasteful: the central limit theorem of the next section shows that about 271 customers already do the job (Seminar 9 works it out).
+Safe, but wasteful: the central limit theorem of the next section shows that about 271 customers already do the job.
 :::
 
 ## The central limit theorem {#sec-L07-clt}
@@ -339,4 +339,6 @@ The answer rests on independence, and here it can fail. One snowstorm that close
 2. Aruzhan's night shift at a taxi call centre in Kemerovo (Seminar 8): the number of calls in one night hour is $\operatorname{Pois}(12)$, the 8 hours of a shift are independent, and $T$ is the number of calls in a shift. Find the mean and SD of $T$, and approximate $\Prob(T>110)$.
 3. A shop sends 400 marketing e-mails; each is opened with probability 0.2, independently. Approximate the probability that at least 90 are opened.
 
-Answers: (1) $\varepsilon=15$ is $k=3$ SDs, so by @thm-chebyshev $\Prob(|X-50|\ge15)\le1/9\approx0.111$. If $X$ were normal: $2\big(1-\Phi(3)\big)=2(1-0.9987)=0.0026$ (computer: 0.0027), about forty times less. (2) $T=X_1+\dots+X_8$ with $X_i$ = calls in hour $i$, independent, each with mean and variance 12 (@thm-poisson-moments), so by @thm-sum-iid $\E[T]=\Var(T)=96$ and $\operatorname{SD}(T)=\sqrt{96}\approx9.80$. $T$ is a sum of 8 independent variables with the same distribution. Eight is not many, but each $\operatorname{Pois}(12)$ is already close to a bell, so @thm-clt gives $T\approx\operatorname{N}(96,\ 96)$; $T$ is a count, so $\Prob(T>110)=\Prob(T\ge111)\approx1-\Phi\big(\frac{110.5-96}{9.80}\big)=1-\Phi(1.48)=1-0.9306=0.0694$ (the exact Poisson sum, by computer: 0.0719). (3) $X$ = number opened, $X\sim\operatorname{Bin}(400,\ 0.2)$, $np=80$, $n(1-p)=320$, $\Var(X)=64$, SD 8. $\Prob(X\ge90)\approx1-\Phi\big(\frac{89.5-80}{8}\big)=1-\Phi(1.19)=1-0.8830=0.1170$ (computer: 0.1175 for the normal area, 0.1184 exact). Seminar 9 (17 December for G3, 19 December for G1 and G2) practises Chebyshev's inequality, the law of large numbers, the CLT and the normal approximation, including how many customers or trials are needed for a given accuracy. The midterm follows it in the second slot of the same day.
+Answers: (1) $\varepsilon=15$ is $k=3$ SDs, so by @thm-chebyshev $\Prob(|X-50|\ge15)\le1/9\approx0.111$. If $X$ were normal: $2\big(1-\Phi(3)\big)=2(1-0.9987)=0.0026$ (computer: 0.0027), about forty times less. (2) $T=X_1+\dots+X_8$ with $X_i$ = calls in hour $i$, independent, each with mean and variance 12 (@thm-poisson-moments), so by @thm-sum-iid $\E[T]=\Var(T)=96$ and $\operatorname{SD}(T)=\sqrt{96}\approx9.80$. $T$ is a sum of 8 independent variables with the same distribution. Eight is not many, but each $\operatorname{Pois}(12)$ is already close to a bell, so @thm-clt gives $T\approx\operatorname{N}(96,\ 96)$; $T$ is a count, so $\Prob(T>110)=\Prob(T\ge111)\approx1-\Phi\big(\frac{110.5-96}{9.80}\big)=1-\Phi(1.48)=1-0.9306=0.0694$ (the exact Poisson sum, by computer: 0.0719). (3) $X$ = number opened, $X\sim\operatorname{Bin}(400,\ 0.2)$, $np=80$, $n(1-p)=320$, $\Var(X)=64$, SD 8. $\Prob(X\ge90)\approx1-\Phi\big(\frac{89.5-80}{8}\big)=1-\Phi(1.19)=1-0.8830=0.1170$ (computer: 0.1175 for the normal area, 0.1184 exact).
+
+**Final two seminars.** There is no separate seminar on Lecture 7. Each group will spend Seminar 9 working through the mock midterm together and take the midterm in Seminar 10. Both sessions are on 17 December for G3 and 19 December for G1 and G2.

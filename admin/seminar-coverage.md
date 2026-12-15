@@ -138,6 +138,6 @@ The mock's Problem 7 (joint table) is built on these parts. Aleksandr presents t
 | 9 | Review: a variable split into a sum | | | | |
 | 10* | How far does diversification go? (if time allows) | | | | |
 
-## S09 Chebyshev, LLN, CLT (17 Dec G3, 19 Dec G1/G2)
+## S09 Mock midterm walkthrough (17 Dec G3, 19 Dec G1/G2)
 
-Sheet not written yet. S09 runs on the same day as the midterm, so a CLT problem on the midterm can only rest on L07's examples.
+All groups work through `book/seminars/S10-mock-midterm.qmd` in S09 and take the midterm in S10. There is no separate seminar on L07.

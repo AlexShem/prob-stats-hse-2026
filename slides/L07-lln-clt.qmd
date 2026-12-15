@@ -690,7 +690,7 @@ So for every $p$: bound $\le\dfrac{0.25}{0.0025\,n}=\dfrac{100}{n}$.
 
 $100/n\le0.1$ when $n\ge1000$. [Asking 1,000 customers is enough]{.answer}, whatever the true share.
 
-[Safe, but wasteful: the CLT shows that about 271 already do the job (Seminar 9).]{.muted .small}
+[Safe, but wasteful: the CLT shows that about 271 already do the job.]{.muted .small}
 :::
 ::: {.column width="44%"}
 ```{python}
@@ -1299,4 +1299,4 @@ $X$ = number opened, $X\sim\operatorname{Bin}(400,\ 0.2)$: $np=80$, $n(1-p)=320$
 
 $\Prob(X\ge90)$: right of 89.5. $\ 1-\Phi\big(\tfrac{89.5-80}{8}\big)=1-\Phi(1.19)=$ [0.1170]{.answer}
 
-[At home: Exercise 2 (Aruzhan's night shift). Seminar 9 (17 Dec G3, 19 Dec G1 and G2) practises all of today; the midterm follows in the second slot.]{.muted .small}
+[Exercise 2 is for homework. No seminar on Lecture 7. All groups work through the mock midterm in Seminar 9 and take the midterm in Seminar 10.]{.muted .small}

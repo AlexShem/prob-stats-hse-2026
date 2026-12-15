@@ -2,6 +2,8 @@
 
 All sessions are at Shabolovka ul. 26-28. Each slot is 80 minutes. Rooms change from week to week, so check here or in RUZ before you come.
 
+**Final two seminars.** There is no separate seminar on Lecture 7. Each group will spend Seminar 9 working through the mock midterm together and take the midterm in Seminar 10. Both sessions are on 17 December for G3 and 19 December for G1 and G2.
+
 {{< include _schedule-tables.md >}}
 
 Module 3 (January–March 2027) will be added when the timetable is published.
