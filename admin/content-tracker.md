@@ -341,6 +341,23 @@ Status: branch `unit/S10-mock-midterm`.
 
 All seven problems are plain maths, no business stories (teaching-decisions, "Exam problems in plain maths", 9 Dec 2026; P1–P4 rewritten from stories the same day, same numbers and answers). Relies only on seminar parts listed as solved by all groups in `admin/seminar-coverage.md` (Problem 7 on the S07/S08 parts Aleksandr presents in every group). Nothing from L07 (S09 runs on midterm day). Integrals only of $cx$, $cx^2$, $cx^3$. **Promise to students:** the real midterm (`assessment/midterm/`, gitignored) is this sheet with new numbers and almost the same wording. The intro links the formula sheet (@sec-formula-sheet, book appendix C, `_shared/_formula-sheet.qmd`), which is printed with the real paper.
 
+## L08: Data and samples
+
+Files on `unit/L08-data-and-samples` include `book/lectures/L08-data-and-samples.qmd` and its frozen figures. This is the first whiteboard lecture under the [statistics plan](statistics-delivery-plan.md). Two 80-minute slots, with the break after 8.3. No deck.
+
+A service counter promises to serve 80% of visits within five minutes. Five Monday morning visits meet the target. Students decide whether that settles the question for the month.
+
+| Section | Items |
+|---|---|
+| 8.1 Whose waits did we measure? | Def 8.1 population and sample, Ex 8.1 service target. Selection bias and sampling variation. |
+| 8.2 Which wait is typical? | Def 8.2 observed mean and median, Ex 8.2 correcting 6 to 36 changes the mean from 4 to 10 and leaves the median at 4. |
+| 8.3 How far apart are the waits? | Def 8.3 two divisors, Ex 8.3 original list 2, 3, 4, 5, 6. Variance 2 for the list, corrected sample variance 2.5. Proof uses Cor 6.3. |
+| 8.4 From a time to a share, and back | Def 8.4 empirical CDF, Fig 8.1 steps, Def 8.5 empirical quantile, Ex 8.4 service limits. |
+| 8.5 Two pictures of the queue | Def 8.6 equal-width count histogram, Def 8.7 boxplot, Fig 8.2 both plots for 2, 3, 4, 5, 36. Check the outlier before deciding what to do with it. |
+| 8.6 A percentage in a report | Ex 8.5 carrier rates. A fall from 8% to 6% is 2 percentage points or 25% of the original rate. Reuse the comparison with larger samples and later discuss route mix. |
+
+Use lower-case $\bar x$ for the observed mean and $s^2$ for the variance with divisor $n-1$. The empirical CDF counts values $\le t$. Take the first observation in sorted order where the cumulative share reaches or exceeds $p$. For even samples distinguish the lower middle value at $p=0.5$ from the median, which averages the middle pair. Histogram bins include the left endpoint. Boxplot whiskers end at observed values within the 1.5 IQR limits.
+
 ## Template for a new entry
 
 ```
