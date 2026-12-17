@@ -6,6 +6,8 @@
 
 $\Prob(A^c)=1-\Prob(A)$. $\quad\Prob(A\cup B)=\Prob(A)+\Prob(B)-\Prob(A\cap B)$. $\quad$ Equally likely outcomes: $\Prob(A)=$ (outcomes in $A$) / (all outcomes).
 
+$\Prob(A\cap B^c)=\Prob(A)-\Prob(A\cap B)$. $\quad (A\cup B)^c=A^c\cap B^c$, $\ (A\cap B)^c=A^c\cup B^c$.
+
 From $n$ distinct objects: $n!$ orderings of all $n$; $\ \frac{n!}{(n-k)!}$ ordered selections of $k$; $\ \binom{n}{k}=\frac{n!}{k!\,(n-k)!}$ unordered selections of $k$.
 
 $\Prob(A\mid B)=\frac{\Prob(A\cap B)}{\Prob(B)}$. $\quad\Prob(A\cap B)=\Prob(A\mid B)\,\Prob(B)$. $\quad A$ and $B$ independent: $\Prob(A\cap B)=\Prob(A)\,\Prob(B)$.
@@ -21,7 +23,7 @@ $H_1,\dots,H_n$ a partition: $\ \Prob(A)=\sum_{i=1}^n\Prob(A\mid H_i)\Prob(H_i)$
 | Mean | $\E[X]=\sum_x x\,p(x)$ | $\E[X]=\int_{-\infty}^{\infty} x\,f(x)\,dx$ |
 | $\E[X^2]$ | $\sum_x x^2\,p(x)$ | $\int_{-\infty}^{\infty} x^2 f(x)\,dx$ |
 
-Continuous: $\Prob(a\le X\le b)=\int_a^b f(x)\,dx=F(b)-F(a)$. $\quad\int_a^b x^n\,dx=\Big[\frac{x^{n+1}}{n+1}\Big]_a^b$.
+$F(x)$ grows from 0 to 1: $F(x)=0$ left of all values of $X$, $F(x)=1$ right of them. Continuous: $\Prob(a\le X\le b)=\int_a^b f(x)\,dx=F(b)-F(a)$. $\quad\int_a^b x^n\,dx=\Big[\frac{x^{n+1}}{n+1}\Big]_a^b$.
 
 $\Var(X)=\E[X^2]-(\E[X])^2$. $\quad\operatorname{SD}(X)=\sqrt{\Var(X)}$. $\quad\E[aX+b]=a\E[X]+b$. $\quad\Var(aX+b)=a^2\Var(X)$.
 
@@ -39,7 +41,9 @@ Quantile of level $p$: the number $x_p$ with $F(x_p)=p$. The median is $x_{0.5}$
 | $\operatorname{Exp}(\lambda)$ | $\lambda e^{-\lambda x}$ for $x\ge0$; $\ F(x)=1-e^{-\lambda x}$ | $1/\lambda$ | $1/\lambda^2$ |
 | $\operatorname{N}(\mu,\sigma^2)$ | $F(x)=\Phi\big(\frac{x-\mu}{\sigma}\big)$; $\ \Phi(-z)=1-\Phi(z)$; $\ x_p=\mu+\sigma z_p$ | $\mu$ | $\sigma^2$ |
 
-If $X\sim\operatorname{N}(\mu,\sigma^2)$ and $a\ne0$: $\ aX+b\sim\operatorname{N}(a\mu+b,\ a^2\sigma^2)$.
+Events at a constant average rate $r$ per unit of time: the number of events in time $t$ is $\operatorname{Pois}(\lambda)$ with $\lambda=rt$.
+
+If $X\sim\operatorname{N}(\mu,\sigma^2)$ and $a\ne0$: $\ aX+b\sim\operatorname{N}(a\mu+b,\ a^2\sigma^2)$. $\quad z_p$ is the number with $\Phi(z_p)=p$: find $p$ inside the normal table and read off $z$.
 
 ### Two random variables {.unnumbered}
 
