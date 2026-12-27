@@ -1,0 +1,290 @@
+# Data and samples {#sec-L08}
+
+{{< include ../../_shared/_macros.qmd >}}
+{{< include ../../_shared/_setup.qmd >}}
+
+A service counter promises to start serving at least 80% of its customers within five minutes. On Monday morning, five customers waited 2, 3, 4, 5 and 6 minutes. The manager wants to tick “promise kept” in the monthly report. Would you sign it?
+
+::: lecturer
+First 80 minutes. Keep “80% within 5 min” and “Mon AM, 2, 3, 4, 5, 6 min” on the left. Say “I'll write everything you need. When I ask you to listen, put your pen down.” Pause after each line. Wait for pens to stop before asking why.
+:::
+
+## Whose waits did we measure? {#sec-L08-sample}
+
+::: {#def-population-sample}
+## Population and sample
+The **population** is the whole group we want to describe. A **sample** is the part we observe. For each member of the sample we record a value of a **variable**, such as waiting time. Each recorded value is an **observation**.
+:::
+
+For the monthly report the population consists of all customer visits to this counter during the month. One visit counts once, even if the same person comes back tomorrow. The clock starts when the customer joins the queue and stops when service begins.
+
+::: {#exm-counter}
+## Did the counter keep its promise?
+Of the waits 2, 3, 4, 5, 6 minutes, four were at most five minutes. The customer who waited exactly five minutes counts. The sample share is
+$$
+\frac{\text{visits with a wait of at most 5 minutes}}{\text{visits observed}}
+=\frac45=0.80.
+$$
+The counter met the target for these five visits. I'd leave the box for the month blank.
+:::
+
+Suppose queues grow after offices close. A morning sample then gives too favourable a picture. This systematic error in how we select visits is **selection bias**. Recording another hundred morning visits would still leave out the evening queue.
+
+If we have a complete list of the month's visits, we could draw visit numbers at random, without replacement, as we drew balls from an urn. Each visit then has the same chance of selection. Even a fair draw can give us a few unusually long waits by chance. We call this **sampling variation**.
+
+::: lecturer
+0–20 min. Centre “one row = one visit”, then “4 out of 5 = 80%”. Right “Monday sample, yes. Month, unknown.” Ask “Would 100 more morning visits fix this?” Wait for “evenings”. Draw two columns, morning and evening, and leave the second empty.
+:::
+
+## Which wait is typical? {#sec-L08-centre}
+
+In @def-sample-mean we wrote $\bar X$ before we knew what values the sample would give us. Now we have the observations. We use small letters for the numbers we saw.
+
+::: {#def-observed-centre}
+## Mean and median of the observations
+For $n$ observations $x_1,\dots,x_n$, the **sample mean** is
+$$
+\bar x=\frac{1}{n}\sum_{i=1}^{n} x_i=\frac{x_1+\dots+x_n}{n}.
+$$
+To find the **sample median**, sort the numbers from smallest to largest. Take the middle value for an odd number of observations. For an even number, average the two middle values.
+:::
+
+::: {.callout-note title="How to read $\bar x$"}
+Say “x-bar”. The little number in $x_1$ tells us which observation we mean. For two waits $x_1=2$ and $x_2=6$, we get $\bar x=(2+6)/2=4$ minutes. Here the median is also 4, although neither customer waited four minutes.
+:::
+
+::: {#exm-long-wait}
+## A correction to the last ticket
+For 2, 3, 4, 5, 6 minutes,
+$$
+\bar x=\frac{2+3+4+5+6}{5}=\frac{20}{5}=4\text{ minutes}.
+$$
+The third wait is 4 minutes, so the median is 4 minutes too.
+
+The clerk checks the last ticket. The customer waited **36** minutes. Someone left out the 3. Before adding again, which answer will change?
+
+The corrected waits are 2, 3, 4, 5, 36 minutes. The total rose by 30 minutes, so the mean rose by $30/5=6$ minutes.
+$$
+\bar x=\frac{2+3+4+5+36}{5}=\frac{50}{5}=10\text{ minutes}.
+$$
+The third wait is still 4 minutes. The share within five minutes is still $4/5$.
+:::
+
+If the counter pays compensation for every minute of waiting, I need the mean. Five times the mean gives the full 50 minutes. If a customer asks how long the middle person waited, I'd say four minutes. Neither answer alone tells the manager about the 36-minute wait.
+
+::: lecturer
+20–35 min. Write the two rows one below the other, headed “waits | mean | median”. Stop at 36. Ask for a prediction before filling in 10 and 4. Finish with “One long wait raised the mean. The middle wait stayed the same.” Ask which number recovers total waiting time.
+:::
+
+## How far apart are the waits? {#sec-L08-spread}
+
+Five customers who each waited four minutes would have the same mean as the original five. Their waits have no spread at all.
+
+::: {#def-sample-spread}
+## Two ways to divide the sum of squares
+The **deviation** of observation $i$ from the sample mean is $x_i-\bar x$. To describe the variance of the observed list, average the squared deviations over all $n$ observations,
+$$
+\frac{1}{n}\sum_{i=1}^n (x_i-\bar x)^2.
+$$
+To estimate a population variance $\sigma^2$ from independent observations with the same distribution, we use the **corrected sample variance** for $n>1$,
+$$
+s^2=\frac{1}{n-1}\sum_{i=1}^n (x_i-\bar x)^2.
+$$
+The **sample standard deviation** is $s=\sqrt{s^2}$.
+:::
+
+::: {.callout-note title="How to read $s^2$"}
+Say “s squared”. For a wait of 2 minutes and a mean of 4 minutes, the deviation is $2-4=-2$ minutes. Its square is $(-2)^2=4$ square minutes. Sum all the squares before dividing. Taking the square root puts $s$ back in minutes.
+:::
+
+::: {#exm-variance-waits}
+## The same sum, two questions
+Use the original list 2, 3, 4, 5, 6 to practise the arithmetic. Its mean is 4 minutes.
+
+| Wait $x_i$ | 2 | 3 | 4 | 5 | 6 | Sum |
+|:---|---:|---:|---:|---:|---:|---:|
+| $x_i-4$ | $-2$ | $-1$ | 0 | 1 | 2 | 0 |
+| $(x_i-4)^2$ | 4 | 1 | 0 | 1 | 4 | 10 |
+
+The deviations sum to zero. Squaring stops the negative and positive deviations from cancelling.
+
+**Describe these five values.** Their variance is $10/5=2$ square minutes. Their standard deviation is $\sqrt{2}\approx1.41$ minutes.
+
+**Estimate the population variance.** If the five values came from independent draws under the same conditions, we would use
+$$
+s^2=\frac{10}{5-1}=2.5\text{ square minutes},\qquad
+s=\sqrt{2.5}\approx1.58\text{ minutes}.
+$$
+Changing the divisor cannot fix the morning sample's selection bias.
+:::
+
+Why do we divide by one less? We used the data to find their own centre. Once we know four deviations, their sum tells us the fifth. In the table the first four add to $-2$, so the fifth must be 2. Only four deviations can vary freely.
+
+Here is why the correction works. The sample mean sits closer to the data, in squared distance, than any other centre. The following identity measures the difference.
+
+::: proof-fold
+Write $x_i-\mu=(x_i-\bar x)+(\bar x-\mu)$. Square and add. The cross terms vanish because $\sum_i(x_i-\bar x)=0$, leaving
+$$
+\sum_i(x_i-\mu)^2=\sum_i(x_i-\bar x)^2+n(\bar x-\mu)^2.
+$$
+Now imagine repeated samples, each containing $n$ independent observations from the same distribution with mean $\mu$ and finite variance $\sigma^2$. The left side averages $n\sigma^2$ over repeated samples. By @cor-sample-mean the last term averages $n\cdot\sigma^2/n=\sigma^2$. So the sum of squared deviations from the sample mean averages $(n-1)\sigma^2$. Dividing by $n-1$ gives the population variance on average.
+:::
+
+::: lecturer
+35–70 min. Restore the original five waits. Build the table row by row. Cover the last deviation and ask “What must go here?” Write “describe list, $10/5$” and “estimate variance, $10/4$”. Use the identity to explain the lost term. If behind, leave the expansion for reading.
+
+70–80 min. Try Exercise 1. Wait before writing the answer. Break after 80 minutes.
+:::
+
+## From a time to a share, and back {#sec-L08-ecdf}
+
+What if the manager changes the promise from five minutes to four? We can draw a graph that gives the share for every possible time limit.
+
+::: {#def-empirical-cdf}
+## Empirical cumulative distribution function
+The **empirical CDF** gives the fraction of observations at or below a number $t$,
+$$
+F_n(t)=\frac{\text{number of observations at most }t}{n}.
+$$
+:::
+
+::: {.callout-note title="How to read $F_n(t)$"}
+Say “F sub n of t”. Here $n$ counts observations and $t$ is the time limit. For the corrected waits 2, 3, 4, 5, 36 minutes, $F_5(4)=3/5=0.6$. Three of the five waits were at most four minutes.
+:::
+
+In @def-cdf, $F(t)$ gave the probability from a model. Here “empirical” means we count what we saw. At 4 minutes the customer who waited exactly 4 joins the count. At 4.9 minutes we still have the same three customers. At 5 the share jumps to $4/5$.
+
+```{python}
+#| label: fig-waits-ecdf
+#| fig-pos: "H"
+#| fig-cap: "The first four jumps for waits of 2, 3, 4, 5 and 36 minutes. The filled dot gives the value at the jump. The share stays at 0.8 until the last jump to 1 at 36 minutes, beyond the graph."
+#| fig-alt: "The share rises in steps of 0.2 at 2, 3, 4 and 5 minutes. The point at 4 minutes and 0.6 is filled."
+import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots(figsize=(6, 2.7))
+blue = "#165782"
+for i, (a, b) in enumerate(zip([0, 2, 3, 4, 5], [2, 3, 4, 5, 7])):
+    ax.hlines(i / 5, a, b, color=blue, lw=2.5)
+    if i < 4:
+        ax.plot(b, i / 5, "o", mec=blue, mfc="white", zorder=4)
+        ax.plot(b, (i + 1) / 5, "o", color=blue, zorder=4)
+ax.plot([4, 4, 0], [0, .6, .6], "--", color="#a44512", lw=1.5)
+ax.set(xlim=(0, 7), ylim=(-.05, 1.02), yticks=[0, .2, .4, .6, .8, 1],
+       xlabel="Time limit (minutes)", ylabel="Share within limit")
+plt.tight_layout()
+plt.show()
+```
+
+Now start with a share. How short a time limit can we promise if we want to cover at least 75% of these visits?
+
+::: {#def-sample-quantile}
+## Empirical quantile
+For a share $0<p\le1$, the **empirical quantile** $q_p$ is the smallest observed value at which $F_n$ reaches or exceeds $p$. Sort the list, multiply $n$ by $p$ and round up to a whole position. Keep an exact whole number unchanged.
+:::
+
+::: {.callout-note title="How to read $q_p$"}
+Say “q sub p”. For $q_{0.75}$, the 75th percentile, we need at least 75% of the observations at or below our answer. With five waits, $5\cdot0.75=3.75$, so take the fourth wait.
+:::
+
+::: {#exm-counter-quantiles}
+## A time limit for the counter
+In the ordered list 2, 3, 4, 5, 36 the fourth wait is 5 minutes. At 4 minutes the share is $3/5=0.60$. At 5 it is $4/5=0.80$. So $q_{0.75}=5$ minutes. No time gives exactly 75%. This is why the equality used for continuous distributions in @def-quantile needs care for a step function.
+
+For the 25th percentile, $5\cdot0.25=1.25$ gives position 2, so $q_{0.25}=3$ minutes. For the 90th percentile, $5\cdot0.90=4.5$ gives position 5. One customer determines the answer, 36 minutes. I'd want many more observations before promising a 90th percentile for the month.
+:::
+
+Quantile conventions vary. With an even sample size our empirical $q_{0.5}$ picks the lower middle value, while our sample median averages the two middle values. For 2, 3, 4, 5 these give 3 and 3.5 respectively.
+
+::: lecturer
+Second slot, 0–35 min. Restore “2, 3, 4, 5, 36 min”. Draw the steps to 7, mark the last jump in words. Ask “At 4?” and “Just below 4?” Trace up then left for 0.6 and 0.4. Reverse direction from 0.75. Wait for “5 minutes” before showing position 4.
+:::
+
+## Two pictures of the queue {#sec-L08-plots}
+
+::: {#def-wait-histogram}
+## Count histogram
+Divide the number line into equal-width intervals called **bins**. Draw a bar over each bin with height equal to the number of observations in it. A value on a shared boundary goes into the bin on its right.
+:::
+
+For 2, 3, 4, 5, 36 minutes, the first bin runs from 0 up to but excluding 5. It holds three waits. The second runs from 5 up to but excluding 10 and holds one. The next five bins are empty. The bin from 35 up to 40 holds one. The counts add to five. The first bar alone cannot tell us how many waited **at most** five minutes because the second bar includes 5.
+
+::: {#def-wait-boxplot}
+## Boxplot
+Use the lower and upper **quartiles**, $q_{0.25}$ and $q_{0.75}$, as the ends of a box. Mark the median inside. The **interquartile range** is the width of the box,
+$$
+\mathrm{IQR}=q_{0.75}-q_{0.25}.
+$$
+Flag a value as a possible **outlier** if it lies more than $1.5$ times the IQR beyond either end of the box. Draw lines called **whiskers** from the box to the smallest and largest unflagged observations. Plot flagged observations separately.
+:::
+
+::: {.callout-note title="How to read IQR"}
+Say “I, Q, R”. For the waits 2, 3, 4, 5, 36 the quartiles are 3 and 5 minutes. The IQR is $5-3=2$ minutes.
+:::
+
+The median is 4. Allow $1.5\cdot2=3$ minutes on each side of the box. The limits are $3-3=0$ and $5+3=8$ minutes. Only 36 falls outside. The whiskers end at 2 and 5, the observed extremes inside the limits. The right whisker has zero length.
+
+```{python}
+#| label: fig-wait-plots
+#| fig-pos: "H"
+#| fig-cap: "The same five waits on a common scale. The histogram shows a long empty stretch. The boxplot marks the 36-minute wait separately."
+#| fig-alt: "Histogram with counts 3, 1, five empty bins, and 1. Below it a box from 3 to 5 with a median at 4, a left whisker to 2 and a separate point at 36 minutes."
+import matplotlib.pyplot as plt
+
+fig, (a, b) = plt.subplots(2, 1, figsize=(6.3, 3.1), sharex=True,
+                           gridspec_kw={"height_ratios": [2, 1]})
+a.hist([2, 3, 4, 5, 36], bins=range(0, 41, 5), color="#3478a1", edgecolor="white")
+a.set(ylabel="Visits", yticks=[0, 1, 2, 3], ylim=(0, 3.3))
+a.set_axisbelow(True)
+b.bxp([dict(whislo=2, q1=3, med=4, q3=5, whishi=5, fliers=[36])],
+      orientation="horizontal", widths=.5, patch_artist=True, boxprops=dict(facecolor="#b2daed"),
+      medianprops=dict(color="#165782", linewidth=2),
+      flierprops=dict(marker="o", markerfacecolor="#a44512"))
+b.set(yticks=[], xticks=range(0, 41, 5), xlim=(0, 40), xlabel="Wait (minutes)")
+b.text(34, 1, "36", ha="right", va="center")
+plt.tight_layout()
+plt.show()
+```
+
+The clerk has already checked the ticket. Keep the 36 minutes. Find out what happened at the counter. Dropping this customer would turn a service problem into a perfect score of four out of four.
+
+::: lecturer
+35–60 min. Mark 0, 5, 10, …, 40. Ask “Where does 5 go?” before drawing bars. Draw the box below. Write “limits 0 and 8, whiskers 2 and 5”. Ask whether to delete 36. Leave “Check the ticket” on the right.
+:::
+
+## A percentage in a report {#sec-L08-rates}
+
+::: {#exm-carrier-rates}
+## Late deliveries
+The old carrier delivered 8 orders late out of 100. The new one delivered 6 late out of 100. One manager reports a fall of 2 percentage points. Another says 25%. Can both be right?
+
+The observed rates are $8/100=8\%$ and $6/100=6\%$. Subtract the rates to get the drop in **percentage points**. Divide that drop by the old rate to get the **relative reduction**.
+$$
+8\%-6\%=2\text{ percentage points},\qquad
+\frac{0.08-0.06}{0.08}=0.25=25\%.
+$$
+We saw two fewer late orders per hundred. Before switching carriers I'd ask whether they served similar routes.
+:::
+
+::: lecturer
+60–70 min. Write “8 of 100, 6 of 100”. Give half the room “2 points” and half “25%”. Ask “Which answer uses the old rate as the denominator?” If behind, keep just the two calculations. 70–80 min. Try Exercise 2. Ask which line was hard to finish copying.
+:::
+
+## Exercises {.unnumbered}
+
+1. Three waits are 2, 4, 6 minutes. Find the mean, the variance of this list and the corrected sample variance. Add a minute to every wait. Which answers change?
+2. Four waits are 1, 2, 2, 7 minutes. Find $F_4(2)$, the share strictly below 2 and $q_{0.75}$. How high is the jump at 2?
+3. A shop records only customers who complete a purchase. Can it use those waits to describe everyone who joined the queue? Give one reason.
+4. A histogram groups waits into five-minute bins starting at zero. The first bar counts 12 visits and the second counts 8. There are no other visits. Can we tell whether at least 75% waited at most five minutes?
+5. The late delivery rate goes back up from 6% to 8%. A manager calls this a 25% increase. Which rate belongs in the denominator?
+
+**Answers.**
+
+(1) The mean is $12/3=4$ minutes. The squared deviations sum to $4+0+4=8$. The two variances are $8/3$ and $8/2=4$ square minutes. The mean rises to 5 minutes. The deviations stay the same, so both variances stay the same.
+
+(2) Three waits are at most 2, so $F_4(2)=3/4$. Only one is strictly below 2, a share of $1/4$. The third wait gives $q_{0.75}=2$ minutes. The two ties give one jump of $2/4=0.5$.
+
+(3) Customers who leave the queue without buying are missing. Long waits may have driven them away.
+
+(4) We need 15 of the 20 visits. Twelve waits were below five minutes. We need at least three more at exactly five minutes, and the second bar doesn't tell us how many there were.
+
+(5) The starting rate is now 6%. The rise is 2 percentage points, or $(0.08-0.06)/0.06\approx 33.3\%$ of the starting rate.
