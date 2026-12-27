@@ -10,6 +10,7 @@ These decisions used to live in the laptop's auto-memory. Cloud sessions can't s
 ## Slides
 
 - **Deck size after L04** (1 Dec 2026). L04's deck (53 slides + title) worked and the class finished a bit early, so decks may be about L04's size (50–55 slides) instead of the 30–40 in CLAUDE.md. Place the break by teaching weight, not mechanically after a section. It may come after the most important topic has started (L05: inside the normal distribution).
+- **Decks stay in module 3** (27 Dec 2026). Every statistics lecture, from L08 on, gets a slide deck made from its chapter, as in module 2. This replaces the "skip lecture decks" line that was in `admin/statistics-delivery-plan.md`; the rest of that plan (whiteboard teaching, board plans in the lecturer copy) stands.
 
 ## Seminars
 

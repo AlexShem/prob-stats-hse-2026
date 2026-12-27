@@ -34,7 +34,7 @@ Students reported losing the explanation while copying numbers and listening in 
 2. **Course chapter for revision.** Turn the same sequence into the existing Quarto chapter. Use the same headings, symbols, examples and conclusions as the notebook. Include fuller reasoning for students who missed a step. Keep timing, prompts to the lecturer and unreleased answers private. Students can use the chapter after class.
 3. **Questions for the lecture.** Add one short prediction and one change to the example in the lecturer copy. Prepare an expected explanation in a single sentence. Use these orally during the lecture.
 
-Pilot these three items before preparing later units. Skip lecture decks, separate worksheets and software demonstrations. The current book workflow assumes a deck for each lecture. Before publishing L08, check the download links and build checks for a lecture without slides. Keep the existing links and checks for probability intact.
+Pilot these three items before preparing later units. Skip separate worksheets and software demonstrations. Each statistics lecture still gets a slide deck, made from the finished chapter with `/slides LNN` as in module 2 (decided 27 Dec 2026). The lecture itself is taught at the whiteboard, so nothing essential may appear only on a slide.
 
 ## How to teach one board
 

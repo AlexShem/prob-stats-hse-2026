@@ -4,6 +4,8 @@ Mock midterm and exam problems are built only on problems that **all three group
 
 S01–S06 reported 9 Dec 2026 as one list for all groups (S01: 1, 3, 8, 11, 12; S02: 1, 2, 6, 7; S03: 1, 6; S04: 1, 2, 4; S05: 1, 2, 4; S06: 1, 2, 8 (a)–(b)).
 
+S07–S08 reported 27 Dec 2026, also one list for all groups (S07: 1, 2, 5; S08: 1, 2, 4 (a), 6).
+
 Marks: `✓` solved in class, `½` started or only some parts (say which), `–` not reached, blank = not reported yet. "All" is `✓` only if all three groups have `✓`.
 
 ## S01 Counting, classical and geometric probability
@@ -112,31 +114,31 @@ The mock's Problem 7 (joint table) is built on these parts. Aleksandr presents t
 
 | # | What it is | G1 | G2 | G3 | All |
 |---|---|---|---|---|---|
-| 1 | Warm-up: reading a joint table, missing cell $c$ | | | | |
-| 2 | Conditional PMFs and independence, plain maths | | | | |
-| 3 | Conditional probabilities, business case: Albina, mobile operator | | | | |
-| 4 | From the margins to the table | | | | |
-| 5 | Covariance two ways, correlation | | | | |
-| 6 | Covariance, business case: Grigory's puzzle store | | | | |
-| 7 | Changing the units | | | | |
-| 8 | Covariance 0 and still a link | | | | |
-| 9 | Longer case: from a tree to the correlation | | | | |
-| 10* | Indicators (if time allows) | | | | |
+| 1 | Warm-up: reading a joint table, missing cell $c$ | ✓ | ✓ | ✓ | ✓ |
+| 2 | Conditional PMFs and independence, plain maths | ✓ | ✓ | ✓ | ✓ |
+| 3 | Conditional probabilities, business case: Albina, mobile operator | – | – | – | – |
+| 4 | From the margins to the table | – | – | – | – |
+| 5 | Covariance two ways, correlation | ✓ | ✓ | ✓ | ✓ |
+| 6 | Covariance, business case: Grigory's puzzle store | – | – | – | – |
+| 7 | Changing the units | – | – | – | – |
+| 8 | Covariance 0 and still a link | – | – | – | – |
+| 9 | Longer case: from a tree to the correlation | – | – | – | – |
+| 10* | Indicators (if time allows) | – | – | – | – |
 
 ## S08 Variance of sums (12 Dec)
 
 | # | What it is | G1 | G2 | G3 | All |
 |---|---|---|---|---|---|
-| 1 | Warm-up: the variance rules | | | | |
-| 2 | Variance of a sum on a table, plain maths | | | | |
-| 3 | Deposit and gold fund (two-asset portfolio) | | | | |
-| 4 | Sums and means of $n$ independent variables, plain maths | | | | |
-| 5 | Sums and means, business case: taxi call centre | | | | |
-| 6 | Independent normals, plain maths | | | | |
-| 7 | Independent normals, business case: Yulia's bakery | | | | |
-| 8 | Review L3: two binomial variables | | | | |
-| 9 | Review: a variable split into a sum | | | | |
-| 10* | How far does diversification go? (if time allows) | | | | |
+| 1 | Warm-up: the variance rules | ✓ | ✓ | ✓ | ✓ |
+| 2 | Variance of a sum on a table, plain maths | ✓ | ✓ | ✓ | ✓ |
+| 3 | Deposit and gold fund (two-asset portfolio) | – | – | – | – |
+| 4 | Sums and means of $n$ independent variables, plain maths | ✓ (a) only | ✓ (a) only | ✓ (a) only | ✓ (a) only |
+| 5 | Sums and means, business case: taxi call centre | – | – | – | – |
+| 6 | Independent normals, plain maths | ✓ | ✓ | ✓ | ✓ |
+| 7 | Independent normals, business case: Yulia's bakery | – | – | – | – |
+| 8 | Review L3: two binomial variables | – | – | – | – |
+| 9 | Review: a variable split into a sum | – | – | – | – |
+| 10* | How far does diversification go? (if time allows) | – | – | – | – |
 
 ## S09 Mock midterm walkthrough (17 Dec G3, 19 Dec G1/G2)
 
