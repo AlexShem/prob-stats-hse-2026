@@ -353,6 +353,7 @@ window.Quarto = {
 <section id="probability-rules" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="probability-rules">Probability rules</h3>
 <p><span class="math inline">\(\Prob(A^c)=1-\Prob(A)\)</span>. <span class="math inline">\(\quad\Prob(A\cup B)=\Prob(A)+\Prob(B)-\Prob(A\cap B)\)</span>. <span class="math inline">\(\quad\)</span> Equally likely outcomes: <span class="math inline">\(\Prob(A)=\)</span> (outcomes in <span class="math inline">\(A\)</span>) / (all outcomes).</p>
+<p><span class="math inline">\(\Prob(A\cap B^c)=\Prob(A)-\Prob(A\cap B)\)</span>. <span class="math inline">\(\quad (A\cup B)^c=A^c\cap B^c\)</span>, <span class="math inline">\(\ (A\cap B)^c=A^c\cup B^c\)</span>.</p>
 <p>From <span class="math inline">\(n\)</span> distinct objects: <span class="math inline">\(n!\)</span> orderings of all <span class="math inline">\(n\)</span>; <span class="math inline">\(\ \frac{n!}{(n-k)!}\)</span> ordered selections of <span class="math inline">\(k\)</span>; <span class="math inline">\(\ \binom{n}{k}=\frac{n!}{k!\,(n-k)!}\)</span> unordered selections of <span class="math inline">\(k\)</span>.</p>
 <p><span class="math inline">\(\Prob(A\mid B)=\frac{\Prob(A\cap B)}{\Prob(B)}\)</span>. <span class="math inline">\(\quad\Prob(A\cap B)=\Prob(A\mid B)\,\Prob(B)\)</span>. <span class="math inline">\(\quad A\)</span> and <span class="math inline">\(B\)</span> independent: <span class="math inline">\(\Prob(A\cap B)=\Prob(A)\,\Prob(B)\)</span>.</p>
 <p><span class="math inline">\(H_1,\dots,H_n\)</span> a partition: <span class="math inline">\(\ \Prob(A)=\sum_{i=1}^n\Prob(A\mid H_i)\Prob(H_i)\)</span>, <span class="math inline">\(\quad\Prob(H_k\mid A)=\frac{\Prob(A\mid H_k)\Prob(H_k)}{\Prob(A)}\)</span>.</p>
@@ -390,7 +391,7 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<p>Continuous: <span class="math inline">\(\Prob(a\le X\le b)=\int_a^b f(x)\,dx=F(b)-F(a)\)</span>. <span class="math inline">\(\quad\int_a^b x^n\,dx=\Big[\frac{x^{n+1}}{n+1}\Big]_a^b\)</span>.</p>
+<p><span class="math inline">\(F(x)\)</span> grows from 0 to 1: <span class="math inline">\(F(x)=0\)</span> left of all values of <span class="math inline">\(X\)</span>, <span class="math inline">\(F(x)=1\)</span> right of them. Continuous: <span class="math inline">\(\Prob(a\le X\le b)=\int_a^b f(x)\,dx=F(b)-F(a)\)</span>. <span class="math inline">\(\quad\int_a^b x^n\,dx=\Big[\frac{x^{n+1}}{n+1}\Big]_a^b\)</span>.</p>
 <p><span class="math inline">\(\Var(X)=\E[X^2]-(\E[X])^2\)</span>. <span class="math inline">\(\quad\operatorname{SD}(X)=\sqrt{\Var(X)}\)</span>. <span class="math inline">\(\quad\E[aX+b]=a\E[X]+b\)</span>. <span class="math inline">\(\quad\Var(aX+b)=a^2\Var(X)\)</span>.</p>
 <p>Quantile of level <span class="math inline">\(p\)</span>: the number <span class="math inline">\(x_p\)</span> with <span class="math inline">\(F(x_p)=p\)</span>. The median is <span class="math inline">\(x_{0.5}\)</span>.</p>
 </section>
@@ -450,7 +451,8 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<p>If <span class="math inline">\(X\sim\operatorname{N}(\mu,\sigma^2)\)</span> and <span class="math inline">\(a\ne0\)</span>: <span class="math inline">\(\ aX+b\sim\operatorname{N}(a\mu+b,\ a^2\sigma^2)\)</span>.</p>
+<p>Events at a constant average rate <span class="math inline">\(r\)</span> per unit of time: the number of events in time <span class="math inline">\(t\)</span> is <span class="math inline">\(\operatorname{Pois}(\lambda)\)</span> with <span class="math inline">\(\lambda=rt\)</span>.</p>
+<p>If <span class="math inline">\(X\sim\operatorname{N}(\mu,\sigma^2)\)</span> and <span class="math inline">\(a\ne0\)</span>: <span class="math inline">\(\ aX+b\sim\operatorname{N}(a\mu+b,\ a^2\sigma^2)\)</span>. <span class="math inline">\(\quad z_p\)</span> is the number with <span class="math inline">\(\Phi(z_p)=p\)</span>: find <span class="math inline">\(p\)</span> inside the normal table and read off <span class="math inline">\(z\)</span>.</p>
 </section>
 <section id="two-random-variables" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="two-random-variables">Two random variables</h3>

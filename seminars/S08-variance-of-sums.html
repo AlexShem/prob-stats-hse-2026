@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -343,7 +378,7 @@ window.Quarto = {
 
 
 <div class="chapter-downloads">
-<p><a href="../pdf/S08-variance-of-sums.pdf">PDF</a> · Solutions appear here after the seminar.</p>
+<p><a href="../pdf/S08-variance-of-sums.pdf">PDF</a></p>
 </div>
 <!-- Math macros for HTML/revealjs (MathJax). PDF gets the same ones from _shared/preamble.tex. Keep both in sync. -->
 <div class="hidden">
@@ -372,6 +407,69 @@ window.Quarto = {
 <li>Find the expected value and the variance of <span class="math inline">\(2X-3Y+5\)</span>.</li>
 <li>Suppose instead that <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are independent, with the same means and variances as above. Find the three variances of (a)–(c) again.</li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The expected values only need <a href="../lectures/L06-joint-distributions.html#thm-linearity" class="quarto-xref">Theorem&nbsp;<span>6.1</span></a>, which holds with or without independence. The variances need <a href="../lectures/L06-joint-distributions.html#thm-var-sum" class="quarto-xref">Theorem&nbsp;<span>6.5</span></a>, <span class="math display">\[
+\Var(aX+bY)=a^2\Var(X)+b^2\Var(Y)+2ab\,\Cov(X,Y).
+\]</span></p>
+<ol type="a">
+<li><p>Here <span class="math inline">\(a=1\)</span>, <span class="math inline">\(b=1\)</span>: <span class="math display">\[
+\begin{aligned}
+\E[X+Y]&amp;=2+5=7,\\
+\Var(X+Y)&amp;=1^2\cdot9+1^2\cdot16+2\cdot1\cdot1\cdot6\\
+&amp;=9+16+12=37 .
+\end{aligned}
+\]</span></p></li>
+<li><p>Here <span class="math inline">\(a=1\)</span>, <span class="math inline">\(b=-1\)</span>, so <span class="math inline">\(b^2=+1\)</span> and <span class="math inline">\(2ab=-2\)</span>: <span class="math display">\[
+\begin{aligned}
+\E[X-Y]&amp;=2-5=-3,\\
+\Var(X-Y)&amp;=1^2\cdot9+(-1)^2\cdot16+2\cdot1\cdot(-1)\cdot6\\
+&amp;=9+16-12=13 .
+\end{aligned}
+\]</span> The variance of <span class="math inline">\(Y\)</span> still comes with a plus. Only the covariance term changes sign.</p></li>
+<li><p>The <span class="math inline">\(+5\)</span> shifts the variable and does not change its spread (<a href="../lectures/L03-discrete-random-variables.html#thm-linear" class="quarto-xref">Theorem&nbsp;<span>3.3</span></a>). For <span class="math inline">\(2X-3Y\)</span> take <span class="math inline">\(a=2\)</span>, <span class="math inline">\(b=-3\)</span>: <span class="math display">\[
+\begin{aligned}
+\E[2X-3Y+5]&amp;=2\cdot2-3\cdot5+5=4-15+5=-6,\\
+\Var(2X-3Y+5)&amp;=2^2\cdot9+(-3)^2\cdot16+2\cdot2\cdot(-3)\cdot6\\
+&amp;=36+144-72=108 .
+\end{aligned}
+\]</span></p></li>
+<li><p>Independent variables have <span class="math inline">\(\Cov(X,Y)=0\)</span> (<a href="../lectures/L06-joint-distributions.html#cor-indep-cov" class="quarto-xref">Corollary&nbsp;<span>6.1</span></a>), so the last term drops out (<a href="../lectures/L06-joint-distributions.html#cor-var-indep" class="quarto-xref">Corollary&nbsp;<span>6.2</span></a>): <span class="math display">\[
+\begin{aligned}
+\Var(X+Y)&amp;=9+16=25,\\
+\Var(X-Y)&amp;=9+16=25,\\
+\Var(2X-3Y+5)&amp;=4\cdot9+9\cdot16=36+144=180 .
+\end{aligned}
+\]</span> With a positive covariance, <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> tend to move together. Then <span class="math inline">\(X+Y\)</span> swings more than for independent variables (37 against 25), and <span class="math inline">\(X-Y\)</span> swings less (13 against 25): when both go up, the difference stays about the same.</p></li>
+</ol>
+<div id="b0bcb677" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>var_X, var_Y, cov_XY <span class="op">=</span> <span class="dv">9</span>, <span class="dv">16</span>, <span class="dv">6</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> var_comb(a, b, cov):</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Var(aX + bY) by Theorem 6.5; adding a number does not change it</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> a<span class="op">**</span><span class="dv">2</span> <span class="op">*</span> var_X <span class="op">+</span> b<span class="op">**</span><span class="dv">2</span> <span class="op">*</span> var_Y <span class="op">+</span> <span class="dv">2</span> <span class="op">*</span> a <span class="op">*</span> b <span class="op">*</span> cov</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, a, b <span class="kw">in</span> [(<span class="st">"X + Y"</span>, <span class="dv">1</span>, <span class="dv">1</span>), (<span class="st">"X - Y"</span>, <span class="dv">1</span>, <span class="op">-</span><span class="dv">1</span>), (<span class="st">"2X - 3Y + 5"</span>, <span class="dv">2</span>, <span class="op">-</span><span class="dv">3</span>)]:</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    v_cov, v_indep <span class="op">=</span> var_comb(a, b, cov_XY), var_comb(a, b, <span class="dv">0</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Var(</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">) = </span><span class="sc">{</span>v_cov<span class="sc">}</span><span class="ss">,  if independent: </span><span class="sc">{</span>v_indep<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"E[2X - 3Y + 5] = </span><span class="sc">{</span><span class="dv">2</span> <span class="op">*</span> <span class="dv">2</span> <span class="op">-</span> <span class="dv">3</span> <span class="op">*</span> <span class="dv">5</span> <span class="op">+</span> <span class="dv">5</span><span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Var(X + Y) = 37,  if independent: 25
+Var(X - Y) = 13,  if independent: 25
+Var(2X - 3Y + 5) = 108,  if independent: 180
+E[2X - 3Y + 5] = -6</code></pre>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="problem-2" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="problem-2">Problem 2</h2>
@@ -404,6 +502,67 @@ window.Quarto = {
 <li>Find <span class="math inline">\(\Var(X)\)</span>, <span class="math inline">\(\Var(Y)\)</span> and <span class="math inline">\(\Cov(X,Y)\)</span> from the table, and then <span class="math inline">\(\Var(S)\)</span> by <a href="../lectures/L06-joint-distributions.html#thm-var-sum" class="quarto-xref">Theorem&nbsp;<span>6.5</span></a>. Compare with (a).</li>
 <li>What would you get for <span class="math inline">\(\Var(S)\)</span> if you forgot the covariance term? Is <span class="math inline">\(X+Y\)</span> more or less spread out than that, and why?</li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li><p><span class="math inline">\(S\)</span> takes the values <span class="math inline">\(0+1=1\)</span>, <span class="math inline">\(1+1=2\)</span>, <span class="math inline">\(0+2=2\)</span> and <span class="math inline">\(1+2=3\)</span>. Two cells give <span class="math inline">\(S=2\)</span>, so their probabilities add: <span class="math display">\[
+\begin{aligned}
+\Prob(S=1)&amp;=p(0,1)=0.4,\\
+\Prob(S=2)&amp;=p(1,1)+p(0,2)=0.1+0.2=0.3,\\
+\Prob(S=3)&amp;=p(1,2)=0.3 .
+\end{aligned}
+\]</span> They add up to 1. By <a href="../lectures/L03-discrete-random-variables.html#def-expectation" class="quarto-xref">Definition&nbsp;<span>3.4</span></a> and <a href="../lectures/L03-discrete-random-variables.html#thm-var-shortcut" class="quarto-xref">Theorem&nbsp;<span>3.2</span></a>, <span class="math display">\[
+\begin{aligned}
+\E[S]&amp;=1\cdot0.4+2\cdot0.3+3\cdot0.3=0.4+0.6+0.9=1.9,\\
+\E[S^2]&amp;=1\cdot0.4+4\cdot0.3+9\cdot0.3=0.4+1.2+2.7=4.3,\\
+\Var(S)&amp;=4.3-1.9^2=4.3-3.61=0.69 .
+\end{aligned}
+\]</span></p></li>
+<li><p>Column sums (<a href="../lectures/L06-joint-distributions.html#def-marginal" class="quarto-xref">Definition&nbsp;<span>6.2</span></a>): <span class="math inline">\(p_X(0)=0.4+0.2=0.6\)</span>, <span class="math inline">\(p_X(1)=0.1+0.3=0.4\)</span>. Row sums: <span class="math inline">\(p_Y(1)=0.4+0.1=0.5\)</span>, <span class="math inline">\(p_Y(2)=0.2+0.3=0.5\)</span>.</p></li>
+</ol>
+<p><span class="math inline">\(X\)</span> is Bernoulli(0.4), so <span class="math inline">\(\E[X]=0.4\)</span> and <span class="math inline">\(\Var(X)=0.4\cdot0.6=0.24\)</span> (<a href="../lectures/L03-discrete-random-variables.html#def-bernoulli" class="quarto-xref">Definition&nbsp;<span>3.6</span></a>). For <span class="math inline">\(Y\)</span>: <span class="math display">\[
+\begin{aligned}
+\E[Y]&amp;=1\cdot0.5+2\cdot0.5=1.5, &amp; \E[Y^2]&amp;=1\cdot0.5+4\cdot0.5=2.5,\\
+\Var(Y)&amp;=2.5-1.5^2=0.25 .
+\end{aligned}
+\]</span> For the covariance, <span class="math inline">\(\E[XY]\)</span> by <a href="../lectures/L06-joint-distributions.html#eq-joint-lotus" class="quarto-xref">Equation&nbsp;<span>6.1</span></a>. In the column <span class="math inline">\(x=0\)</span> every product <span class="math inline">\(xy\)</span> is 0, so only the column <span class="math inline">\(x=1\)</span> counts: <span class="math display">\[
+\E[XY]=1\cdot1\cdot0.1+1\cdot2\cdot0.3=0.1+0.6=0.7,
+\]</span> and by <a href="../lectures/L06-joint-distributions.html#thm-cov-shortcut" class="quarto-xref">Theorem&nbsp;<span>6.3</span></a> <span class="math inline">\(\Cov(X,Y)=0.7-0.4\cdot1.5=0.7-0.6=0.1\)</span>. Now <a href="../lectures/L06-joint-distributions.html#thm-var-sum" class="quarto-xref">Theorem&nbsp;<span>6.5</span></a> with <span class="math inline">\(a=b=1\)</span>: <span class="math display">\[
+\Var(X+Y)=0.24+0.25+2\cdot0.1=0.49+0.2=0.69 ,
+\]</span> the same as (a). (The means agree too: <span class="math inline">\(\E[X]+\E[Y]=0.4+1.5=1.9\)</span>.)</p>
+<ol start="3" type="a">
+<li>Without the covariance term we would get <span class="math inline">\(0.24+0.25=0.49\)</span>. The true value 0.69 is larger, because <span class="math inline">\(\Cov(X,Y)=0.1&gt;0\)</span>: within the column <span class="math inline">\(x=1\)</span> the big value <span class="math inline">\(y=2\)</span> is three times as likely as <span class="math inline">\(y=1\)</span> (0.3 against 0.1), so large values of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> tend to add up and the sum swings more. The rule “the variance of a sum is the sum of the variances” needs <span class="math inline">\(\Cov=0\)</span>, for example independence (<a href="../lectures/L06-joint-distributions.html#cor-var-indep" class="quarto-xref">Corollary&nbsp;<span>6.2</span></a>).</li>
+</ol>
+<div id="f67f31aa" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>x, y <span class="op">=</span> np.array([<span class="dv">0</span>, <span class="dv">1</span>]), np.array([<span class="dv">1</span>, <span class="dv">2</span>])</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>joint <span class="op">=</span> np.array([[<span class="fl">0.4</span>, <span class="fl">0.1</span>],     <span class="co"># y = 1</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>                  [<span class="fl">0.2</span>, <span class="fl">0.3</span>]])    <span class="co"># y = 2</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>X, Y <span class="op">=</span> np.meshgrid(x, y)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>E <span class="op">=</span> <span class="kw">lambda</span> A: (A <span class="op">*</span> joint).<span class="bu">sum</span>()   <span class="co"># expected value on the joint table</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>S <span class="op">=</span> X <span class="op">+</span> Y</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Var(S) from the PMF of S: </span><span class="sc">{</span>E(S<span class="op">**</span><span class="dv">2</span>) <span class="op">-</span> E(S)<span class="op">**</span><span class="dv">2</span><span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>var_X, var_Y <span class="op">=</span> E(X<span class="op">**</span><span class="dv">2</span>) <span class="op">-</span> E(X)<span class="op">**</span><span class="dv">2</span>, E(Y<span class="op">**</span><span class="dv">2</span>) <span class="op">-</span> E(Y)<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>cov <span class="op">=</span> E(X <span class="op">*</span> Y) <span class="op">-</span> E(X) <span class="op">*</span> E(Y)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Var X = </span><span class="sc">{</span>var_X<span class="sc">:.2f}</span><span class="ss">, Var Y = </span><span class="sc">{</span>var_Y<span class="sc">:.2f}</span><span class="ss">, Cov = </span><span class="sc">{</span>cov<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Var X + Var Y + 2 Cov = </span><span class="sc">{</span>var_X <span class="op">+</span> var_Y <span class="op">+</span> <span class="dv">2</span> <span class="op">*</span> cov<span class="sc">:.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Var(S) from the PMF of S: 0.69
+Var X = 0.24, Var Y = 0.25, Cov = 0.10
+Var X + Var Y + 2 Cov = 0.69</code></pre>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="problem-3" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="problem-3">Problem 3</h2>
@@ -445,6 +604,99 @@ window.Quarto = {
 <li>Write <span class="math inline">\(\Var(R)\)</span> as a quadratic function of <span class="math inline">\(w\)</span>, in the form <span class="math inline">\(aw^2+bw+c\)</span>.</li>
 <li>A parabola <span class="math inline">\(aw^2+bw+c\)</span> with <span class="math inline">\(a&gt;0\)</span> is lowest at <span class="math inline">\(w^*=-\frac{b}{2a}\)</span> (school algebra). Find the share <span class="math inline">\(w^*\)</span> with the smallest variance, and the expected return and SD of <span class="math inline">\(R\)</span> for this share. Compare with all money in the deposit (<span class="math inline">\(w=1\)</span>) and with half and half (<span class="math inline">\(w=0.5\)</span>).</li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><em>The variable:</em> <span class="math inline">\(X\)</span> = the deposit’s return next year, <span class="math inline">\(Y\)</span> = the gold fund’s return next year, both in % after inflation. The same scenario decides both, so <span class="math inline">\((X,Y)\)</span> has a joint PMF with three non-zero cells: <span class="math inline">\(p(6,10)=0.5\)</span>, <span class="math inline">\(p(-4,20)=0.3\)</span>, <span class="math inline">\(p(6,-20)=0.2\)</span>. <span class="math inline">\(R=wX+(1-w)Y\)</span> = the return of the whole savings.</p>
+<ol type="a">
+<li>By <a href="../lectures/L03-discrete-random-variables.html#def-expectation" class="quarto-xref">Definition&nbsp;<span>3.4</span></a> and <a href="../lectures/L03-discrete-random-variables.html#thm-var-shortcut" class="quarto-xref">Theorem&nbsp;<span>3.2</span></a>: <span class="math display">\[
+\begin{aligned}
+\E[X]&amp;=0.5\cdot6+0.3\cdot(-4)+0.2\cdot6=3-1.2+1.2=3,\\
+\E[X^2]&amp;=0.5\cdot36+0.3\cdot16+0.2\cdot36=18+4.8+7.2=30,\\
+\E[Y]&amp;=0.5\cdot10+0.3\cdot20+0.2\cdot(-20)=5+6-4=7,\\
+\E[Y^2]&amp;=0.5\cdot100+0.3\cdot400+0.2\cdot400=50+120+80=250 .
+\end{aligned}
+\]</span> So <span class="math inline">\(\Var(X)=30-3^2=21\)</span>, <span class="math inline">\(\sigma_X=\sqrt{21}\approx4.58\%\)</span>, and <span class="math inline">\(\Var(Y)=250-7^2=201\)</span>, <span class="math inline">\(\sigma_Y=\sqrt{201}\approx14.18\%\)</span>. Gold pays more on average and swings three times as much.</li>
+</ol>
+<p>For the covariance, one term per scenario: <span class="math display">\[
+\E[XY]=0.5\cdot6\cdot10+0.3\cdot(-4)\cdot20+0.2\cdot6\cdot(-20)=30-24-24=-18,
+\]</span> so by <a href="../lectures/L06-joint-distributions.html#thm-cov-shortcut" class="quarto-xref">Theorem&nbsp;<span>6.3</span></a> <span class="math inline">\(\Cov(X,Y)=-18-3\cdot7=-39\)</span>, and by <a href="../lectures/L06-joint-distributions.html#def-correlation" class="quarto-xref">Definition&nbsp;<span>6.6</span></a> <span class="math display">\[
+\rho=\frac{-39}{\sqrt{21\cdot201}}=\frac{-39}{\sqrt{4221}}\approx\frac{-39}{64.97}\approx-0.60 .
+\]</span> Gold does well exactly when inflation hurts the deposit.</p>
+<ol start="2" type="a">
+<li><p><a href="../lectures/L06-joint-distributions.html#thm-var-sum" class="quarto-xref">Theorem&nbsp;<span>6.5</span></a> with <span class="math inline">\(a=w\)</span> and <span class="math inline">\(b=1-w\)</span>: <span class="math display">\[
+\Var(R)=w^2\cdot21+(1-w)^2\cdot201+2w(1-w)\cdot(-39).
+\]</span> Open the brackets, <span class="math inline">\((1-w)^2=1-2w+w^2\)</span> and <span class="math inline">\(2w(1-w)=2w-2w^2\)</span>: <span class="math display">\[
+\begin{aligned}
+\Var(R)&amp;=21w^2+201-402w+201w^2-78w+78w^2\\
+&amp;=(21+201+78)\,w^2-(402+78)\,w+201\\
+&amp;=300w^2-480w+201 .
+\end{aligned}
+\]</span> Check at <span class="math inline">\(w=1\)</span>: <span class="math inline">\(300-480+201=21=\Var(X)\)</span>. At <span class="math inline">\(w=0\)</span>: <span class="math inline">\(201=\Var(Y)\)</span>.</p></li>
+<li><p>Here <span class="math inline">\(a=300\)</span>, <span class="math inline">\(b=-480\)</span>, so <span class="math display">\[
+w^*=-\frac{-480}{2\cdot300}=\frac{480}{600}=0.8 .
+\]</span> 80% in the deposit, 20% in gold. Then <span class="math display">\[
+\Var(R)=300\cdot0.64-480\cdot0.8+201=192-384+201=9,
+\]</span> so <span class="math inline">\(\operatorname{SD}(R)=\sqrt9=3\%\)</span>, and by <a href="../lectures/L06-joint-distributions.html#thm-linearity" class="quarto-xref">Theorem&nbsp;<span>6.1</span></a> <span class="math inline">\(\E[R]=0.8\cdot3+0.2\cdot7=2.4+1.4=3.8\%\)</span>.</p></li>
+</ol>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">share in the deposit</th>
+<th style="text-align: center;"><span class="math inline">\(\E[R]\)</span>, %</th>
+<th style="text-align: center;"><span class="math inline">\(\operatorname{SD}(R)\)</span>, %</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(w=1\)</span>, deposit only</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">4.58</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(w=0.8\)</span>, smallest variance</td>
+<td style="text-align: center;">3.8</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(w=0.5\)</span>, half and half</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">6</td>
+</tr>
+</tbody>
+</table>
+<p>For <span class="math inline">\(w=0.5\)</span>: <span class="math inline">\(\Var(R)=300\cdot0.25-480\cdot0.5+201=75-240+201=36\)</span>, SD 6%, and <span class="math inline">\(\E[R]=0.5\cdot3+0.5\cdot7=5\%\)</span>.</p>
+<p>The surprise is the first two rows: adding 20% of a risky fund to the “safe” deposit makes the savings <em>less</em> risky and pays more. Scenario by scenario, the 80/20 mix gives <span class="math inline">\(0.8\cdot6+0.2\cdot10=6.8\%\)</span> in a calm year, <span class="math inline">\(0.8\cdot(-4)+0.2\cdot20=0.8\%\)</span> after an inflation jump and <span class="math inline">\(0.8\cdot6+0.2\cdot(-20)=0.8\%\)</span> if the ruble gets stronger: never below zero, while the deposit alone loses 4% in one scenario. Half and half pays 5% on average, at the price of twice the SD. Which row Eldar picks is a question about him, not about probability.</p>
+<div id="1ba39e20" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>prob <span class="op">=</span> np.array([<span class="fl">0.5</span>, <span class="fl">0.3</span>, <span class="fl">0.2</span>])     <span class="co"># calm, inflation jump, stronger ruble</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>deposit <span class="op">=</span> np.array([<span class="dv">6</span>, <span class="op">-</span><span class="dv">4</span>, <span class="dv">6</span>])</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>gold <span class="op">=</span> np.array([<span class="dv">10</span>, <span class="dv">20</span>, <span class="op">-</span><span class="dv">20</span>])</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>E_d, E_g <span class="op">=</span> prob <span class="op">@</span> deposit, prob <span class="op">@</span> gold</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>var_d, var_g <span class="op">=</span> prob <span class="op">@</span> deposit<span class="op">**</span><span class="dv">2</span> <span class="op">-</span> E_d<span class="op">**</span><span class="dv">2</span>, prob <span class="op">@</span> gold<span class="op">**</span><span class="dv">2</span> <span class="op">-</span> E_g<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>cov <span class="op">=</span> prob <span class="op">@</span> (deposit <span class="op">*</span> gold) <span class="op">-</span> E_d <span class="op">*</span> E_g</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>rho <span class="op">=</span> cov <span class="op">/</span> np.sqrt(var_d <span class="op">*</span> var_g)</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Var: </span><span class="sc">{</span>var_d<span class="sc">:.0f}</span><span class="ss"> and </span><span class="sc">{</span>var_g<span class="sc">:.0f}</span><span class="ss">, Cov = </span><span class="sc">{</span>cov<span class="sc">:.0f}</span><span class="ss">, rho = </span><span class="sc">{</span>rho<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>w <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">101</span>)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>var_R <span class="op">=</span> w<span class="op">**</span><span class="dv">2</span> <span class="op">*</span> var_d <span class="op">+</span> (<span class="dv">1</span> <span class="op">-</span> w)<span class="op">**</span><span class="dv">2</span> <span class="op">*</span> var_g <span class="op">+</span> <span class="dv">2</span> <span class="op">*</span> w <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> w) <span class="op">*</span> cov</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>w_best <span class="op">=</span> w[np.argmin(var_R)]          <span class="co"># the share with the smallest variance</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"w* = </span><span class="sc">{</span>w_best<span class="sc">:.2f}</span><span class="ss">: SD = </span><span class="sc">{</span>np<span class="sc">.</span>sqrt(var_R.<span class="bu">min</span>())<span class="sc">:.2f}</span><span class="ss">%, "</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"mean = </span><span class="sc">{</span>w_best <span class="op">*</span> E_d <span class="op">+</span> (<span class="dv">1</span> <span class="op">-</span> w_best) <span class="op">*</span> E_g<span class="sc">:.2f}</span><span class="ss">%"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Var: 21 and 201, Cov = -39, rho = -0.60
+w* = 0.80: SD = 3.00%, mean = 3.80%</code></pre>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="problem-4" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="problem-4">Problem 4</h2>
@@ -455,6 +707,87 @@ window.Quarto = {
 <li>What happens to <span class="math inline">\(\operatorname{SD}(\bar X)\)</span> when <span class="math inline">\(n\)</span> is multiplied by 4? By 100?</li>
 <li>How large must <span class="math inline">\(n\)</span> be for <span class="math inline">\(\operatorname{SD}(\bar X)\)</span> to be at most 1?</li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li>By <a href="../lectures/L06-joint-distributions.html#thm-sum-iid" class="quarto-xref">Theorem&nbsp;<span>6.6</span></a>, <span class="math inline">\(\E[S]=n\mu\)</span> and <span class="math inline">\(\operatorname{SD}(S)=\sigma\sqrt n\)</span>. By <a href="../lectures/L06-joint-distributions.html#cor-sample-mean" class="quarto-xref">Corollary&nbsp;<span>6.3</span></a>, <span class="math inline">\(\E[\bar X]=\mu\)</span> and <span class="math inline">\(\operatorname{SD}(\bar X)=\sigma/\sqrt n\)</span>. With <span class="math inline">\(\mu=50\)</span> and <span class="math inline">\(\sigma=8\)</span>:</li>
+</ol>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(n\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(\sqrt n\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(\E[S]=50n\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(\operatorname{SD}(S)=8\sqrt n\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(\E[\bar X]\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(\operatorname{SD}(\bar X)=8/\sqrt n\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">200</td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">50</td>
+<td style="text-align: center;">4</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">800</td>
+<td style="text-align: center;">32</td>
+<td style="text-align: center;">50</td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">5000</td>
+<td style="text-align: center;">80</td>
+<td style="text-align: center;">50</td>
+<td style="text-align: center;">0.8</td>
+</tr>
+</tbody>
+</table>
+<p>The SD of the sum grows with <span class="math inline">\(n\)</span>, but more slowly than the mean of the sum: 100 items have a mean 25 times that of 4 items and an SD only 5 times as large.</p>
+<ol start="2" type="a">
+<li><p><span class="math inline">\(\sqrt{4n}=2\sqrt n\)</span>, so four times as many items give half the SD of the mean: 4 → 2 for <span class="math inline">\(n=4\to16\)</span>. A hundred times as many give a tenth: <span class="math inline">\(\sqrt{100}=10\)</span>. The SD of the mean falls like <span class="math inline">\(1/\sqrt n\)</span>, not like <span class="math inline">\(1/n\)</span>. The common slip is <span class="math inline">\(\sigma/n\)</span>, which would give <span class="math inline">\(8/100=0.08\)</span> for <span class="math inline">\(n=100\)</span>.</p></li>
+<li><p><span class="math inline">\(8/\sqrt n\le1\)</span> means <span class="math inline">\(\sqrt n\ge8\)</span>, that is <span class="math inline">\(n\ge64\)</span>. With 64 items, <span class="math inline">\(\operatorname{SD}(\bar X)=8/8=1\)</span>.</p></li>
+</ol>
+<div id="829a38cb" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>mu, sigma <span class="op">=</span> <span class="dv">50</span>, <span class="dv">8</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> n <span class="kw">in</span> (<span class="dv">4</span>, <span class="dv">16</span>, <span class="dv">64</span>, <span class="dv">100</span>):</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    sd_sum, sd_mean <span class="op">=</span> sigma <span class="op">*</span> np.sqrt(n), sigma <span class="op">/</span> np.sqrt(n)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"n = </span><span class="sc">{</span>n<span class="sc">:3d}</span><span class="ss">: E[S] = </span><span class="sc">{</span>n <span class="op">*</span> mu<span class="sc">:4d}</span><span class="ss">, SD(S) = </span><span class="sc">{</span>sd_sum<span class="sc">:4.1f}</span><span class="ss">, "</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"SD(mean) = </span><span class="sc">{</span>sd_mean<span class="sc">:.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>n =   4: E[S] =  200, SD(S) = 16.0, SD(mean) = 4.00
+n =  16: E[S] =  800, SD(S) = 32.0, SD(mean) = 2.00
+n =  64: E[S] = 3200, SD(S) = 64.0, SD(mean) = 1.00
+n = 100: E[S] = 5000, SD(S) = 80.0, SD(mean) = 0.80</code></pre>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="problem-5" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="problem-5">Problem 5</h2>
@@ -465,6 +798,54 @@ window.Quarto = {
 <li>Find the expected value and the SD of the total number of calls in a shift.</li>
 <li>Aruzhan reports the average number of calls per hour over the shift. Find its expected value and its SD.</li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><em>The variable:</em> <span class="math inline">\(X_i\)</span> = the number of calls in hour <span class="math inline">\(i\)</span> of the shift, <span class="math inline">\(i=1,\dots,8\)</span>; the <span class="math inline">\(X_i\)</span> are independent and each <span class="math inline">\(X_i\sim\operatorname{Pois}(12)\)</span> (<a href="../lectures/L04-poisson-and-continuous.html#def-poisson" class="quarto-xref">Definition&nbsp;<span>4.3</span></a>). <span class="math inline">\(S=X_1+\dots+X_8\)</span> = the calls in a shift, <span class="math inline">\(\bar X=S/8\)</span> = the average per hour.</p>
+<ol type="a">
+<li><p>By <a href="../lectures/L04-poisson-and-continuous.html#thm-poisson-moments" class="quarto-xref">Theorem&nbsp;<span>4.3</span></a>, a Poisson variable has mean and variance both equal to <span class="math inline">\(\lambda=12\)</span>. So <span class="math inline">\(\E[X_i]=12\)</span>, <span class="math inline">\(\Var(X_i)=12\)</span> and <span class="math inline">\(\operatorname{SD}(X_i)=\sqrt{12}\approx3.46\)</span> calls.</p></li>
+<li><p>By <a href="../lectures/L06-joint-distributions.html#thm-sum-iid" class="quarto-xref">Theorem&nbsp;<span>6.6</span></a> with <span class="math inline">\(n=8\)</span>, <span class="math inline">\(\mu=12\)</span>, <span class="math inline">\(\sigma^2=12\)</span>: <span class="math display">\[
+\begin{aligned}
+\E[S]&amp;=8\cdot12=96, &amp; \Var(S)&amp;=8\cdot12=96,\\
+\operatorname{SD}(S)&amp;=\sqrt{96}\approx9.80\text{ calls}.
+\end{aligned}
+\]</span> Adding the SDs would give <span class="math inline">\(8\cdot3.46\approx27.7\)</span> calls, almost three times too much. Variances add; SDs don’t.</p></li>
+<li><p>By <a href="../lectures/L06-joint-distributions.html#cor-sample-mean" class="quarto-xref">Corollary&nbsp;<span>6.3</span></a>, <span class="math display">\[
+\begin{aligned}
+\E[\bar X]&amp;=12, &amp; \Var(\bar X)&amp;=\frac{12}{8}=1.5,\\
+\operatorname{SD}(\bar X)&amp;=\sqrt{1.5}\approx1.22\text{ calls per hour}.
+\end{aligned}
+\]</span> One hour varies by about 3.5 calls around 12, the average over a shift by only about 1.2. (For probabilities such as <span class="math inline">\(\Prob(S&gt;110)\)</span> we would need the distribution of <span class="math inline">\(S\)</span>, not only its mean and SD. Lecture 7 gives a way.)</p></li>
+</ol>
+<div id="1e8f9a26" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">2026</span>)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 100,000 simulated shifts, one row per shift, one column per hour</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>calls <span class="op">=</span> rng.poisson(lam<span class="op">=</span><span class="dv">12</span>, size<span class="op">=</span>(<span class="dv">100_000</span>, <span class="dv">8</span>))</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>one_hour <span class="op">=</span> calls[:, <span class="dv">0</span>]</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>total <span class="op">=</span> calls.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>average <span class="op">=</span> calls.mean(axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"one hour: mean </span><span class="sc">{</span>one_hour<span class="sc">.</span>mean()<span class="sc">:.2f}</span><span class="ss">, SD </span><span class="sc">{</span>one_hour<span class="sc">.</span>std()<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"shift total: mean </span><span class="sc">{</span>total<span class="sc">.</span>mean()<span class="sc">:.1f}</span><span class="ss">, SD </span><span class="sc">{</span>total<span class="sc">.</span>std()<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"hourly average: mean </span><span class="sc">{</span>average<span class="sc">.</span>mean()<span class="sc">:.2f}</span><span class="ss">, SD </span><span class="sc">{</span>average<span class="sc">.</span>std()<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"theory: 12 and 3.46; 96 and 9.80; 12 and 1.225"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>one hour: mean 11.99, SD 3.46
+shift total: mean 96.0, SD 9.77
+hourly average: mean 12.00, SD 1.222
+theory: 12 and 3.46; 96 and 9.80; 12 and 1.225</code></pre>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="problem-6" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="problem-6">Problem 6</h2>
@@ -476,6 +857,57 @@ window.Quarto = {
 <li>Find <span class="math inline">\(\Prob(X&gt;Y)\)</span>.</li>
 <li>Find <span class="math inline">\(\Prob(X+Y&gt;20)\)</span>.</li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li><p>By <a href="../lectures/L06-joint-distributions.html#thm-normal-sum" class="quarto-xref">Theorem&nbsp;<span>6.7</span></a> the sum is normal, the means add and the variances add: <span class="math display">\[
+X+Y\sim\operatorname{N}(10+6,\ 9+16)=\operatorname{N}(16,\,25)=\operatorname{N}(16,\,5^2).
+\]</span> The SD is <span class="math inline">\(\sqrt{25}=5\)</span>, not <span class="math inline">\(3+4=7\)</span>.</p></li>
+<li><p>Write <span class="math inline">\(X-Y=X+(-Y)\)</span>. By <a href="../lectures/L05-exponential-and-normal.html#thm-normal-linear" class="quarto-xref">Theorem&nbsp;<span>5.4</span></a> with <span class="math inline">\(a=-1\)</span>, <span class="math inline">\(-Y\sim\operatorname{N}(-6,\,(-1)^2\cdot16)=\operatorname{N}(-6,\,16)\)</span>, and <span class="math inline">\(-Y\)</span> is still independent of <span class="math inline">\(X\)</span>. By <a href="../lectures/L06-joint-distributions.html#thm-normal-sum" class="quarto-xref">Theorem&nbsp;<span>6.7</span></a>, <span class="math display">\[
+X-Y\sim\operatorname{N}(10-6,\ 9+16)=\operatorname{N}(4,\,5^2).
+\]</span> The mean is a difference; the variance is a <em>sum</em>, the same 25 as in (a).</p></li>
+<li><p><span class="math inline">\(\{X&gt;Y\}\)</span> is the event <span class="math inline">\(\{X-Y&gt;0\}\)</span>, about the single variable <span class="math inline">\(X-Y\sim\operatorname{N}(4,\,5^2)\)</span> from (b). Standardize (<a href="../lectures/L05-exponential-and-normal.html#eq-standardize" class="quarto-xref">Equation&nbsp;<span>5.4</span></a>) and use the symmetry of <span class="math inline">\(\Phi\)</span> (<a href="../lectures/L05-exponential-and-normal.html#eq-phi-symmetry" class="quarto-xref">Equation&nbsp;<span>5.2</span></a>): <span class="math display">\[
+\begin{aligned}
+\Prob(X-Y&gt;0)&amp;=1-\Phi\Big(\frac{0-4}{5}\Big)=1-\Phi(-0.8)\\
+&amp;=\Phi(0.8)=0.7881 .
+\end{aligned}
+\]</span></p></li>
+<li><p>With (a): <span class="math display">\[
+\begin{aligned}
+\Prob(X+Y&gt;20)&amp;=1-\Phi\Big(\frac{20-16}{5}\Big)=1-\Phi(0.8)\\
+&amp;=1-0.7881=0.2119 .
+\end{aligned}
+\]</span></p></li>
+</ol>
+<div id="2d404bf5" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>sum_XY <span class="op">=</span> stats.norm(loc<span class="op">=</span><span class="dv">10</span> <span class="op">+</span> <span class="dv">6</span>, scale<span class="op">=</span>np.sqrt(<span class="dv">9</span> <span class="op">+</span> <span class="dv">16</span>))    <span class="co"># scale = SD</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>diff_XY <span class="op">=</span> stats.norm(loc<span class="op">=</span><span class="dv">10</span> <span class="op">-</span> <span class="dv">6</span>, scale<span class="op">=</span>np.sqrt(<span class="dv">9</span> <span class="op">+</span> <span class="dv">16</span>))</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(X &gt; Y) = P(X - Y &gt; 0) = </span><span class="sc">{</span>diff_XY<span class="sc">.</span>sf(<span class="dv">0</span>)<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(X + Y &gt; 20) = </span><span class="sc">{</span>sum_XY<span class="sc">.</span>sf(<span class="dv">20</span>)<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">2026</span>)</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>x, y <span class="op">=</span> rng.normal(<span class="dv">10</span>, <span class="dv">3</span>, <span class="dv">1_000_000</span>), rng.normal(<span class="dv">6</span>, <span class="dv">4</span>, <span class="dv">1_000_000</span>)</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"simulation: P(X &gt; Y) = </span><span class="sc">{</span>(x <span class="op">&gt;</span> y)<span class="sc">.</span>mean()<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"simulation: SD(X - Y) = </span><span class="sc">{</span>(x <span class="op">-</span> y)<span class="sc">.</span>std()<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>P(X &gt; Y) = P(X - Y &gt; 0) = 0.7881
+P(X + Y &gt; 20) = 0.2119
+simulation: P(X &gt; Y) = 0.7873
+simulation: SD(X - Y) = 5.004</code></pre>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="problem-7" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="problem-7">Problem 7</h2>
@@ -486,6 +918,59 @@ window.Quarto = {
 <li>Find the probability that a day ends with a loss.</li>
 <li>Find the distribution of the profit of a week of 7 days, and the probability that the week as a whole ends with a loss.</li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><em>The variable:</em> <span class="math inline">\(R\)</span> = the revenue of one day and <span class="math inline">\(C\)</span> = the costs of the same day, in rubles; <span class="math inline">\(R\sim\operatorname{N}(48\,000,\,6\,000^2)\)</span>, <span class="math inline">\(C\sim\operatorname{N}(40\,000,\,3\,000^2)\)</span>, independent. <span class="math inline">\(G=R-C\)</span> = the profit of the day.</p>
+<ol type="a">
+<li><p>As in Problem 6(b), <span class="math inline">\(-C\sim\operatorname{N}(-40\,000,\,3\,000^2)\)</span> by <a href="../lectures/L05-exponential-and-normal.html#thm-normal-linear" class="quarto-xref">Theorem&nbsp;<span>5.4</span></a>, and <a href="../lectures/L06-joint-distributions.html#thm-normal-sum" class="quarto-xref">Theorem&nbsp;<span>6.7</span></a> gives <span class="math display">\[
+\begin{aligned}
+\E[G]&amp;=48\,000-40\,000=8\,000,\\
+\Var(G)&amp;=6\,000^2+3\,000^2=36\,000\,000+9\,000\,000=45\,000\,000 .
+\end{aligned}
+\]</span> So <span class="math inline">\(G\sim\operatorname{N}(8\,000,\ 45\cdot10^6)\)</span>, and the SD of the daily profit is <span class="math inline">\(\sqrt{45\,000\,000}\approx6\,708\)</span> rubles. The variances add although the costs are <em>subtracted</em>. Subtracting the SDs, <span class="math inline">\(6\,000-3\,000\)</span>, would be wrong twice.</p></li>
+<li><p>A loss is <span class="math inline">\(G&lt;0\)</span>: <span class="math display">\[
+\begin{aligned}
+\Prob(G&lt;0)&amp;=\Phi\Big(\frac{0-8\,000}{6\,708}\Big)=\Phi(-1.19)\\
+&amp;=1-\Phi(1.19)=1-0.8830=0.1170 .
+\end{aligned}
+\]</span> (The computer, with <span class="math inline">\(z=-1.1926\)</span> unrounded, gives 0.1165.) About one day in nine ends with a loss.</p></li>
+<li><p>Let <span class="math inline">\(G_1,\dots,G_7\)</span> be the profits of the seven days, independent, each <span class="math inline">\(\operatorname{N}(8\,000,\,45\cdot10^6)\)</span>. Their sum <span class="math inline">\(W=G_1+\dots+G_7\)</span> is normal by <a href="../lectures/L06-joint-distributions.html#thm-normal-sum" class="quarto-xref">Theorem&nbsp;<span>6.7</span></a>, and by <a href="../lectures/L06-joint-distributions.html#thm-sum-iid" class="quarto-xref">Theorem&nbsp;<span>6.6</span></a> <span class="math display">\[
+\begin{aligned}
+\E[W]&amp;=7\cdot8\,000=56\,000,\\
+\Var(W)&amp;=7\cdot45\cdot10^6=315\cdot10^6,\\
+\operatorname{SD}(W)&amp;=\sqrt{315\,000\,000}\approx17\,748 .
+\end{aligned}
+\]</span> So <span class="math inline">\(W\sim\operatorname{N}(56\,000,\ 315\cdot10^6)\)</span> and <span class="math display">\[
+\begin{aligned}
+\Prob(W&lt;0)&amp;=\Phi\Big(\frac{0-56\,000}{17\,748}\Big)=\Phi(-3.16)\\
+&amp;=1-\Phi(3.16)=1-0.9992=0.0008 .
+\end{aligned}
+\]</span> A loss day comes about once in nine days, a loss week about once in 1,250 weeks. The expected profit grows 7 times and the SD only <span class="math inline">\(\sqrt7\approx2.65\)</span> times, so over a week the good days cover the bad ones.</p></li>
+</ol>
+<div id="a33335d3" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>mean_G, sd_G <span class="op">=</span> <span class="dv">48_000</span> <span class="op">-</span> <span class="dv">40_000</span>, np.sqrt(<span class="dv">6_000</span><span class="op">**</span><span class="dv">2</span> <span class="op">+</span> <span class="dv">3_000</span><span class="op">**</span><span class="dv">2</span>)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>day <span class="op">=</span> stats.norm(loc<span class="op">=</span>mean_G, scale<span class="op">=</span>sd_G)</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>week <span class="op">=</span> stats.norm(loc<span class="op">=</span><span class="dv">7</span> <span class="op">*</span> mean_G, scale<span class="op">=</span>np.sqrt(<span class="dv">7</span>) <span class="op">*</span> sd_G)</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"day:  SD = </span><span class="sc">{</span>day<span class="sc">.</span>std()<span class="sc">:,.0f}</span><span class="ss"> rubles, P(loss) = </span><span class="sc">{</span>day<span class="sc">.</span>cdf(<span class="dv">0</span>)<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"week: SD = </span><span class="sc">{</span>week<span class="sc">.</span>std()<span class="sc">:,.0f}</span><span class="ss"> rubles, P(loss) = </span><span class="sc">{</span>week<span class="sc">.</span>cdf(<span class="dv">0</span>)<span class="sc">:.4f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>day:  SD = 6,708 rubles, P(loss) = 0.1165
+week: SD = 17,748 rubles, P(loss) = 0.0008</code></pre>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="problem-8" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="problem-8">Problem 8</h2>
@@ -497,6 +982,56 @@ window.Quarto = {
 <li>Find the expected value and the variance of <span class="math inline">\(X-Y\)</span>, the number by which Radik’s team beats Nuriya’s.</li>
 <li><span class="math inline">\(X+Y\)</span> counts successes in 30 independent calls. Is <span class="math inline">\(X+Y\)</span> binomial?</li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li><em>The variable:</em> <span class="math inline">\(X\)</span> = the number of sales of Radik’s team tomorrow, <span class="math inline">\(Y\)</span> = the number of sales of Nuriya’s team. Each call is a trial that ends in a sale or not, with the same probability within a team, and the calls are independent, so (<a href="../lectures/L03-discrete-random-variables.html#def-binomial" class="quarto-xref">Definition&nbsp;<span>3.7</span></a>) <span class="math display">\[
+X\sim\operatorname{Bin}(20,\,0.3),\qquad Y\sim\operatorname{Bin}(10,\,0.5),
+\]</span> and <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are independent, because they are made of different, independent calls.</li>
+</ol>
+<p>By <a href="../lectures/L03-discrete-random-variables.html#thm-binomial-moments" class="quarto-xref">Theorem&nbsp;<span>3.4</span></a>: <span class="math display">\[
+\begin{aligned}
+\E[X]&amp;=20\cdot0.3=6, &amp; \Var(X)&amp;=20\cdot0.3\cdot0.7=4.2,\\
+\E[Y]&amp;=10\cdot0.5=5, &amp; \Var(Y)&amp;=10\cdot0.5\cdot0.5=2.5 .
+\end{aligned}
+\]</span></p>
+<ol start="2" type="a">
+<li><p>By <a href="../lectures/L06-joint-distributions.html#thm-linearity" class="quarto-xref">Theorem&nbsp;<span>6.1</span></a> and <a href="../lectures/L06-joint-distributions.html#cor-var-indep" class="quarto-xref">Corollary&nbsp;<span>6.2</span></a>: <span class="math display">\[
+\E[X+Y]=6+5=11,\qquad \Var(X+Y)=4.2+2.5=6.7,
+\]</span> and <span class="math inline">\(\operatorname{SD}(X+Y)=\sqrt{6.7}\approx2.59\)</span> sales.</p></li>
+<li><p><span class="math inline">\(\E[X-Y]=6-5=1\)</span> and, with the plus sign of <a href="../lectures/L06-joint-distributions.html#cor-var-indep" class="quarto-xref">Corollary&nbsp;<span>6.2</span></a>, <span class="math inline">\(\Var(X-Y)=4.2+2.5=6.7\)</span>, the same as for the sum.</p></li>
+<li><p>No. <a href="../lectures/L03-discrete-random-variables.html#def-binomial" class="quarto-xref">Definition&nbsp;<span>3.7</span></a> needs the <em>same</em> success probability in every trial, and here 20 trials have 0.3 and 10 have 0.5. A number check: if <span class="math inline">\(X+Y\)</span> were <span class="math inline">\(\operatorname{Bin}(30,p)\)</span>, its mean <span class="math inline">\(30p=11\)</span> would force <span class="math inline">\(p=11/30\)</span>, and then its variance would be <span class="math display">\[
+30\cdot\frac{11}{30}\cdot\frac{19}{30}=\frac{209}{30}\approx6.97,
+\]</span> not 6.7. So <span class="math inline">\(X+Y\)</span> is a sum of 30 independent Bernoulli variables, which is all we needed for (b), but not a binomial variable. (And <span class="math inline">\(X-Y\)</span> can be negative, so it is not binomial either.)</p></li>
+</ol>
+<div id="fa86b596" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">2026</span>)</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>sales_radik <span class="op">=</span> rng.binomial(<span class="dv">20</span>, <span class="fl">0.3</span>, size<span class="op">=</span><span class="dv">1_000_000</span>)</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>sales_nuriya <span class="op">=</span> rng.binomial(<span class="dv">10</span>, <span class="fl">0.5</span>, size<span class="op">=</span><span class="dv">1_000_000</span>)</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>total, diff <span class="op">=</span> sales_radik <span class="op">+</span> sales_nuriya, sales_radik <span class="op">-</span> sales_nuriya</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"X + Y: mean </span><span class="sc">{</span>total<span class="sc">.</span>mean()<span class="sc">:.2f}</span><span class="ss">, variance </span><span class="sc">{</span>total<span class="sc">.</span>var()<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"X - Y: mean </span><span class="sc">{</span>diff<span class="sc">.</span>mean()<span class="sc">:.2f}</span><span class="ss">, variance </span><span class="sc">{</span>diff<span class="sc">.</span>var()<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"theory: 11 and 6.7; 1 and 6.7"</span>)</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Bin(30, 11/30) would have variance </span><span class="sc">{</span><span class="dv">30</span> <span class="op">*</span> <span class="dv">11</span><span class="op">/</span><span class="dv">30</span> <span class="op">*</span> <span class="dv">19</span><span class="op">/</span><span class="dv">30</span><span class="sc">:.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>X + Y: mean 11.00, variance 6.70
+X - Y: mean 1.00, variance 6.70
+theory: 11 and 6.7; 1 and 6.7
+Bin(30, 11/30) would have variance 6.97</code></pre>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="problem-9" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="problem-9">Problem 9</h2>
@@ -508,6 +1043,56 @@ window.Quarto = {
 <li>Write <span class="math inline">\(X=2+U+20J\)</span>, where <span class="math inline">\(U\)</span> is the place of the floor within its block (0 for floors 2 and 22, …, 9 for floors 11 and 31), and <span class="math inline">\(J=1\)</span> if the guest is in the upper block, <span class="math inline">\(J=0\)</span> if not. Find the PMFs of <span class="math inline">\(U\)</span> and <span class="math inline">\(J\)</span>, and explain why <span class="math inline">\(U\)</span> and <span class="math inline">\(J\)</span> are independent.</li>
 <li>Find <span class="math inline">\(\Var(U)\)</span> and <span class="math inline">\(\Var(J)\)</span>, and then <span class="math inline">\(\Var(X)\)</span> and <span class="math inline">\(\operatorname{SD}(X)\)</span>.</li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><em>The variable:</em> <span class="math inline">\(X\)</span> = the floor of the next guest, equally likely to be any of 2, 3, …, 11, 22, 23, …, 31.</p>
+<ol type="a">
+<li><p>The two blocks are equally likely. The lower block has mean floor <span class="math inline">\((2+11)/2=6.5\)</span> and the upper one <span class="math inline">\((22+31)/2=26.5\)</span>, so <span class="math inline">\(\E[X]=(6.5+26.5)/2=16.5\)</span>. With (b), the same by <a href="../lectures/L06-joint-distributions.html#thm-linearity" class="quarto-xref">Theorem&nbsp;<span>6.1</span></a>: <span class="math inline">\(\E[X]=2+\E[U]+20\,\E[J]=2+4.5+20\cdot0.5=16.5\)</span>. No guest ever lives on floor 16.5, or anywhere near it: the mean is between the blocks.</p></li>
+<li><p>Check the formula on two floors: floor 5 is <span class="math inline">\(U=3\)</span>, <span class="math inline">\(J=0\)</span>, and <span class="math inline">\(2+3+0=5\)</span>; floor 25 is <span class="math inline">\(U=3\)</span>, <span class="math inline">\(J=1\)</span>, and <span class="math inline">\(2+3+20=25\)</span>. Each of the 20 floors is exactly one pair <span class="math inline">\((U,J)\)</span>, with <span class="math inline">\(U\)</span> one of <span class="math inline">\(0,\dots,9\)</span> and <span class="math inline">\(J\)</span> one of <span class="math inline">\(0,1\)</span>, and every pair is a floor. So each pair has probability <span class="math inline">\(\frac1{20}\)</span>: <span class="math display">\[
+\Prob(U=u,\ J=j)=\frac1{20}=\frac1{10}\cdot\frac12 .
+\]</span> Adding over <span class="math inline">\(j\)</span>, <span class="math inline">\(\Prob(U=u)=\frac1{20}+\frac1{20}=\frac1{10}\)</span> for each <span class="math inline">\(u=0,\dots,9\)</span>; adding over <span class="math inline">\(u\)</span>, <span class="math inline">\(\Prob(J=1)=\Prob(J=0)=\frac{10}{20}=\frac12\)</span>. So every cell of the joint table equals the product of its margins, and <span class="math inline">\(U\)</span> and <span class="math inline">\(J\)</span> are independent (<a href="../lectures/L06-joint-distributions.html#def-independent-rv" class="quarto-xref">Definition&nbsp;<span>6.4</span></a>). In words: knowing the block tells nothing about the place within the block.</p></li>
+<li><p><span class="math inline">\(J\)</span> is Bernoulli<span class="math inline">\((\frac12)\)</span>, so <span class="math inline">\(\Var(J)=\frac12\cdot\frac12=0.25\)</span> (<a href="../lectures/L03-discrete-random-variables.html#def-bernoulli" class="quarto-xref">Definition&nbsp;<span>3.6</span></a>). For <span class="math inline">\(U\)</span>, by <a href="../lectures/L03-discrete-random-variables.html#thm-var-shortcut" class="quarto-xref">Theorem&nbsp;<span>3.2</span></a>: <span class="math display">\[
+\begin{aligned}
+\E[U]&amp;=\frac{0+1+2+\dots+9}{10}=\frac{45}{10}=4.5,\\
+\E[U^2]&amp;=\frac{0+1+4+9+16+25+36+49+64+81}{10}\\
+&amp;=\frac{285}{10}=28.5,\\
+\Var(U)&amp;=28.5-4.5^2=28.5-20.25=8.25 .
+\end{aligned}
+\]</span> The 2 in <span class="math inline">\(X=2+U+20J\)</span> only shifts <span class="math inline">\(X\)</span> (<a href="../lectures/L03-discrete-random-variables.html#thm-linear" class="quarto-xref">Theorem&nbsp;<span>3.3</span></a>). For <span class="math inline">\(U+20J\)</span> use <a href="../lectures/L06-joint-distributions.html#thm-var-sum" class="quarto-xref">Theorem&nbsp;<span>6.5</span></a> with <span class="math inline">\(a=1\)</span>, <span class="math inline">\(b=20\)</span> and <span class="math inline">\(\Cov(U,J)=0\)</span>: <span class="math display">\[
+\begin{aligned}
+\Var(X)&amp;=\Var(U)+20^2\,\Var(J)=8.25+400\cdot0.25\\
+&amp;=8.25+100=108.25,
+\end{aligned}
+\]</span> and <span class="math inline">\(\operatorname{SD}(X)=\sqrt{108.25}\approx10.40\)</span> floors. Almost all of the variance, 100 of 108.25, comes from the choice of the block. The direct route, <span class="math inline">\(\E[X^2]\)</span> over 20 floors, works too, but needs twenty squares: the Python check does it.</p></li>
+</ol>
+<div id="e1eb8d1c" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="co"># floors 2..11 and 22..31, each with probability 1/20</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>floors <span class="op">=</span> np.r_[<span class="dv">2</span>:<span class="dv">12</span>, <span class="dv">22</span>:<span class="dv">32</span>]</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>mean_X <span class="op">=</span> floors.mean()</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>var_X <span class="op">=</span> (floors<span class="op">**</span><span class="dv">2</span>).mean() <span class="op">-</span> mean_X<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"E[X] = </span><span class="sc">{</span>mean_X<span class="sc">}</span><span class="ss">, E[X^2] = </span><span class="sc">{</span>(floors<span class="op">**</span><span class="dv">2</span>)<span class="sc">.</span>mean()<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Var(X) = </span><span class="sc">{</span>var_X<span class="sc">}</span><span class="ss">, SD = </span><span class="sc">{</span>np<span class="sc">.</span>sqrt(var_X)<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>u <span class="op">=</span> np.arange(<span class="dv">10</span>)                     <span class="co"># U = 0, ..., 9, each 1/10</span></span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>var_U <span class="op">=</span> (u<span class="op">**</span><span class="dv">2</span>).mean() <span class="op">-</span> u.mean()<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Var(U) + 400 Var(J) = </span><span class="sc">{</span>var_U<span class="sc">}</span><span class="ss"> + 400 * 0.25 = </span><span class="sc">{</span>var_U <span class="op">+</span> <span class="dv">400</span> <span class="op">*</span> <span class="fl">0.25</span><span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>E[X] = 16.5, E[X^2] = 380.5
+Var(X) = 108.25, SD = 10.40
+Var(U) + 400 Var(J) = 8.25 + 400 * 0.25 = 108.25</code></pre>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="problem-10" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="problem-10">Problem 10*</h2>
@@ -520,6 +1105,106 @@ window.Quarto = {
 \]</span> Start from <span class="math inline">\(n=3\)</span>: write out <span class="math inline">\(\Var(X_1+X_2+X_3)\)</span> with the same idea as the proof of <a href="../lectures/L06-joint-distributions.html#thm-var-sum" class="quarto-xref">Theorem&nbsp;<span>6.5</span></a>.</li>
 <li>Take <span class="math inline">\(\sigma=20\%\)</span> and <span class="math inline">\(\rho=0.3\)</span> (hypothetical numbers). Find <span class="math inline">\(\operatorname{SD}(R)\)</span> for <span class="math inline">\(n=1\)</span>, 10 and 100, in case (a) and in case (b). What does <span class="math inline">\(\Var(R)\)</span> approach as <span class="math inline">\(n\)</span> grows?</li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li><p>As in the proof of <a href="../lectures/L06-joint-distributions.html#thm-sum-iid" class="quarto-xref">Theorem&nbsp;<span>6.6</span></a> (add one variable at a time with <a href="../lectures/L06-joint-distributions.html#cor-var-indep" class="quarto-xref">Corollary&nbsp;<span>6.2</span></a>), <span class="math inline">\(\Var(X_1+\dots+X_n)=\sigma^2+\dots+\sigma^2=n\sigma^2\)</span>. That step uses only the variances, so the stocks may have different means. <span class="math inline">\(R\)</span> is the sum times <span class="math inline">\(\frac1n\)</span>, and by <a href="../lectures/L03-discrete-random-variables.html#thm-linear" class="quarto-xref">Theorem&nbsp;<span>3.3</span></a> the variance gets multiplied by <span class="math inline">\(\frac1{n^2}\)</span>: <span class="math display">\[
+\Var(R)=\frac{n\sigma^2}{n^2}=\frac{\sigma^2}n ,
+\]</span> as for the sample mean in <a href="../lectures/L06-joint-distributions.html#cor-sample-mean" class="quarto-xref">Corollary&nbsp;<span>6.3</span></a>.</p></li>
+<li><p><em>The variance of a sum of <span class="math inline">\(n\)</span> variables.</em> The proof of <a href="../lectures/L06-joint-distributions.html#thm-var-sum" class="quarto-xref">Theorem&nbsp;<span>6.5</span></a> squared the sum of two deviations from the mean. With three variables, write <span class="math inline">\(\mu_i=\E[X_i]\)</span> and <span class="math inline">\(D_i=X_i-\mu_i\)</span> for the deviations. The sum <span class="math inline">\(X_1+X_2+X_3\)</span> has mean <span class="math inline">\(\mu_1+\mu_2+\mu_3\)</span> (<a href="../lectures/L06-joint-distributions.html#thm-linearity" class="quarto-xref">Theorem&nbsp;<span>6.1</span></a>), so its deviation from the mean is <span class="math inline">\(D_1+D_2+D_3\)</span>, and its variance is the expected value of <span class="math inline">\((D_1+D_2+D_3)^2\)</span> (<a href="../lectures/L03-discrete-random-variables.html#def-variance" class="quarto-xref">Definition&nbsp;<span>3.5</span></a>). The square of a sum of three terms is <span class="math display">\[
+(D_1+D_2+D_3)^2=D_1^2+D_2^2+D_3^2+2D_1D_2+2D_1D_3+2D_2D_3 .
+\]</span> Take expected values term by term (<a href="../lectures/L06-joint-distributions.html#thm-linearity" class="quarto-xref">Theorem&nbsp;<span>6.1</span></a> again): <span class="math inline">\(\E[D_i^2]=\Var(X_i)\)</span> and <span class="math inline">\(\E[D_iD_j]=\Cov(X_i,X_j)\)</span> (<a href="../lectures/L06-joint-distributions.html#def-covariance" class="quarto-xref">Definition&nbsp;<span>6.5</span></a>), so <span class="math display">\[
+\begin{aligned}
+\Var(X_1+X_2+X_3)&amp;=\Var(X_1)+\Var(X_2)+\Var(X_3)\\
+&amp;\quad+2\Cov(X_1,X_2)+2\Cov(X_1,X_3)\\
+&amp;\quad+2\Cov(X_2,X_3).
+\end{aligned}
+\]</span> In general: <em>the variance of a sum of <span class="math inline">\(n\)</span> variables is the sum of the <span class="math inline">\(n\)</span> variances plus 2 times the sum of the covariances of all pairs.</em> There are <span class="math inline">\(\binom n2=\frac{n(n-1)}2\)</span> pairs (for <span class="math inline">\(n=3\)</span>: three).</p></li>
+</ol>
+<p>Here every variance is <span class="math inline">\(\sigma^2\)</span>, and every covariance is <span class="math inline">\(\Cov(X_i,X_j)=\rho\,\sigma\cdot\sigma=\rho\sigma^2\)</span> (<a href="../lectures/L06-joint-distributions.html#def-correlation" class="quarto-xref">Definition&nbsp;<span>6.6</span></a>). So <span class="math display">\[
+\begin{aligned}
+\Var(X_1+\dots+X_n)&amp;=n\sigma^2+2\cdot\frac{n(n-1)}2\cdot\rho\sigma^2\\
+&amp;=n\sigma^2+n(n-1)\rho\sigma^2 .
+\end{aligned}
+\]</span> <span class="math inline">\(R\)</span> is this sum times <span class="math inline">\(\frac1n\)</span>, so its variance is the sum’s variance times <span class="math inline">\(\frac1{n^2}\)</span> (<a href="../lectures/L03-discrete-random-variables.html#thm-linear" class="quarto-xref">Theorem&nbsp;<span>3.3</span></a>): <span class="math display">\[
+\begin{aligned}
+\Var(R)&amp;=\frac{n\sigma^2}{n^2}+\frac{n(n-1)}{n^2}\rho\sigma^2\\
+&amp;=\frac{\sigma^2}n+\frac{n-1}n\rho\sigma^2=\frac{\sigma^2}n+\Big(1-\frac1n\Big)\rho\sigma^2 .
+\end{aligned}
+\]</span> For <span class="math inline">\(\rho=0\)</span> this is (a) again.</p>
+<ol start="3" type="a">
+<li><span class="math inline">\(\sigma^2=400\)</span> and <span class="math inline">\(\rho\sigma^2=0.3\cdot400=120\)</span>.</li>
+</ol>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(n\)</span></th>
+<th style="text-align: center;">independent: <span class="math inline">\(400/n\)</span></th>
+<th style="text-align: center;">SD</th>
+<th style="text-align: center;"><span class="math inline">\(\rho=0.3\)</span>: <span class="math inline">\(400/n+(1-1/n)\cdot120\)</span></th>
+<th style="text-align: center;">SD</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">400</td>
+<td style="text-align: center;">20%</td>
+<td style="text-align: center;"><span class="math inline">\(400+0=400\)</span></td>
+<td style="text-align: center;">20%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">40</td>
+<td style="text-align: center;">6.32%</td>
+<td style="text-align: center;"><span class="math inline">\(40+0.9\cdot120=148\)</span></td>
+<td style="text-align: center;">12.17%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">2%</td>
+<td style="text-align: center;"><span class="math inline">\(4+0.99\cdot120=122.8\)</span></td>
+<td style="text-align: center;">11.08%</td>
+</tr>
+</tbody>
+</table>
+<p>With independent stocks the SD goes to 0 as <span class="math inline">\(n\)</span> grows. With <span class="math inline">\(\rho=0.3\)</span>, the first term <span class="math inline">\(400/n\)</span> goes to 0, <span class="math inline">\(1-\frac1n\)</span> goes to 1, and <span class="math inline">\(\Var(R)\)</span> approaches <span class="math inline">\(\rho\sigma^2=120\)</span>, an SD of <span class="math inline">\(\sqrt{120}\approx10.95\%\)</span>. Going from 10 stocks to 100 brings the SD down only from 12.17% to 11.08%. The part of the risk that all stocks share (the whole market falling) cannot be diversified away, however many stocks the investor buys.</p>
+<div id="d27d456a" class="cell" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>sigma, rho <span class="op">=</span> <span class="dv">20</span>, <span class="fl">0.3</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> n <span class="kw">in</span> (<span class="dv">1</span>, <span class="dv">10</span>, <span class="dv">100</span>, <span class="dv">10_000</span>):</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>    var_indep <span class="op">=</span> sigma<span class="op">**</span><span class="dv">2</span> <span class="op">/</span> n</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>    var_corr <span class="op">=</span> sigma<span class="op">**</span><span class="dv">2</span> <span class="op">/</span> n <span class="op">+</span> (<span class="dv">1</span> <span class="op">-</span> <span class="dv">1</span> <span class="op">/</span> n) <span class="op">*</span> rho <span class="op">*</span> sigma<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"n = </span><span class="sc">{</span>n<span class="sc">:6d}</span><span class="ss">: SD independent = </span><span class="sc">{</span>np<span class="sc">.</span>sqrt(var_indep)<span class="sc">:5.2f}</span><span class="ss">%, "</span></span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"SD with rho = 0.3: </span><span class="sc">{</span>np<span class="sc">.</span>sqrt(var_corr)<span class="sc">:5.2f}</span><span class="ss">%"</span>)</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"limit: sqrt(rho * sigma^2) = </span><span class="sc">{</span>np<span class="sc">.</span>sqrt(rho <span class="op">*</span> sigma<span class="op">**</span><span class="dv">2</span>)<span class="sc">:.2f}</span><span class="ss">%"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>n =      1: SD independent = 20.00%, SD with rho = 0.3: 20.00%
+n =     10: SD independent =  6.32%, SD with rho = 0.3: 12.17%
+n =    100: SD independent =  2.00%, SD with rho = 0.3: 11.08%
+n =  10000: SD independent =  0.20%, SD with rho = 0.3: 10.96%
+limit: sqrt(rho * sigma^2) = 10.95%</code></pre>
+</div>
+</div>
+</div>
+</div>
 
 
 </section>
