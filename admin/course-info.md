@@ -68,4 +68,4 @@ This is second half of the course Probability Theory and Mathematical Statistics
 ## Policies
 
 - Attendance: counted at every seminar, 10% of the grade (see above).
-- Midterm aids: calculator, Φ table, printed formula sheet, one A4 own sheet (see "Midterm format"). TODO: the same for the final exam, use of AI tools, missed quizzes.
+- Midterm aids: calculator, Φ table, printed formula sheet, one A4 own sheet (see "Midterm format"). TODO: the same for the final exam (Aleksandr decides later, 27 Dec 2026), use of AI tools, missed quizzes.
